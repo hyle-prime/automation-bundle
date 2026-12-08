@@ -260,7 +260,7 @@ function createHarness(options = {}) {
     PointerEvent: FakeEvent,
     MutationObserver: class {
       constructor(callback) { this.callback = callback; this.disconnected = false; calls.mutationObservers.push(this); }
-      observe() {}
+      observe(target, options) { this.target = target; this.options = options; }
       disconnect() { this.disconnected = true; }
       takeRecords() { return []; }
     },
@@ -285,7 +285,7 @@ function createHarness(options = {}) {
       if (options.useRealTimers) global.clearTimeout(timerId);
     }
   });
-  let source = fs.readFileSync(CONTENT_PATH, 'utf8');
+  let source = options.sourceOverride || fs.readFileSync(CONTENT_PATH, 'utf8');
   if (options.deferPendingCheck) {
     // Defer the visual continuation read too, until the harness is fully assigned.
     source = source.replace('  void restoreCheckoutResumeIndicator();', '  void 0;');
@@ -441,6 +441,9 @@ async function testSubmitWaitsForLoadingToFinishAndRemainStable() {
   const startedAt = Date.now();
   const releaseTimer = global.setTimeout(() => {
     button.setAttribute('aria-busy', 'false');
+    for (const observer of page.calls.mutationObservers) {
+      if (observer.options?.attributeFilter?.includes('aria-busy')) observer.callback([]);
+    }
   }, 40);
 
   try {
@@ -458,8 +461,14 @@ async function testSubmitReadinessResetsWhenLoadingReturns() {
   const page = createHarness({ useRealTimers: true, deferPendingCheck: true });
   const button = new FakeElement({ text: 'Subscribe', parentElement: page.body });
   const startedAt = Date.now();
-  const busyTimer = global.setTimeout(() => button.setAttribute('aria-busy', 'true'), 30);
-  const readyTimer = global.setTimeout(() => button.setAttribute('aria-busy', 'false'), 150);
+  const updateBusy = value => {
+    button.setAttribute('aria-busy', value);
+    for (const observer of page.calls.mutationObservers) {
+      if (observer.options?.attributeFilter?.includes('aria-busy')) observer.callback([]);
+    }
+  };
+  const busyTimer = global.setTimeout(() => updateBusy('true'), 30);
+  const readyTimer = global.setTimeout(() => updateBusy('false'), 150);
 
   try {
     const result = await page.api.waitForReadySubmitButton(800, 100);

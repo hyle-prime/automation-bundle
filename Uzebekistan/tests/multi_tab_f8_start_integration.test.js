@@ -29,7 +29,8 @@ function fixture(options = {}) {
   for (const tab of tabs.values()) {
     const window = {
       __safMultiF8Inspect: () => ({ ok: true, offerUnavailable: false, subscribeReady: false,
-        autofillRunning: Boolean(window.__stripeAutoFillRunning), sessionId: window.__safAutoFillSessionId || null }),
+        autofillRunning: Boolean(window.__stripeAutoFillRunning), addressReady: true,
+        sessionId: window.__safAutoFillSessionId || null }),
       __safRunAutoFill: (_billing, _cards, _config, sessionId, safeOptions) => {
         calls.accepted.push({ tabId: tab.id, sessionId, options: clone(safeOptions) });
         window.__stripeAutoFillRunning = true;

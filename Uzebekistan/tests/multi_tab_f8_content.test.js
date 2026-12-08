@@ -91,3 +91,67 @@ test('F8 waits for an explicit submit grant before it can continue', async () =>
   assert.equal(turn.token, ready.token);
   assert.equal(turn.sessionId, ready.sessionId);
 });
+
+test('background inspection wakes a throttled readiness wait without activating or clicking', async () => {
+  let now = 0;
+  const deferred = [];
+  const page = createHarness({ deferPendingCheck: true, now: () => now,
+    onTimeout(callback, delay) {
+      if (callback?.name === 'notify') deferred.push({ callback, delay });
+    }, useRealTimers: true });
+  const button = new FakeElement({ text: 'Subscribe', parentElement: page.body,
+    attributes: { 'aria-busy': 'true' } });
+  const waiting = page.api.waitForReadySubmitButton(100000, 1000);
+  button.setAttribute('aria-busy', 'false');
+  inspect(page); await Promise.resolve();
+  now = 1000; inspect(page);
+  const result = await waiting;
+  assert.equal(result.ready, true);
+  assert.equal(result.button, button);
+  const observers = page.calls.mutationObservers.filter(observer => observer.options?.attributeFilter?.includes('aria-busy'));
+  assert.ok(observers.length && observers.every(observer => observer.disconnected));
+  assert.ok(deferred.length);
+});
+
+test('address checkpoint requires committed postal code, province and complete verification', async () => {
+  for (const results of [
+    { postalCode: false, doSi: true, completion: { complete: true } },
+    { postalCode: true, doSi: false, completion: { complete: true } },
+    { postalCode: true, doSi: true, completion: { complete: false } },
+    { completion: { complete: true } }
+  ]) {
+    const page = createHarness({ deferPendingCheck: true });
+    page.window.__safAutoFillSessionId = 'address-fixture';
+    assert.equal(await page.api.reportMultiTabAddressReady('address-fixture', { success: true, results }), false);
+    assert.equal(page.calls.runtimeMessages.some(message => message.action === 'SAF_MULTI_F8_ADDRESS_READY'), false);
+    assert.equal(inspect(page).addressReady, false);
+  }
+  const page = createHarness({ deferPendingCheck: true });
+  page.window.__safAutoFillSessionId = 'address-fixture';
+  const response = { success: true, results: { postalCode: true, doSi: true, completion: { complete: true } } };
+  assert.equal(await page.api.reportMultiTabAddressReady('stale-fixture', response), false);
+  assert.equal(await page.api.reportMultiTabAddressReady('address-fixture', response), true);
+  assert.equal(inspect(page).addressReady, true);
+});
+
+test('a lost address checkpoint message remains observable by the background fallback', async () => {
+  const page = createHarness({ deferPendingCheck: true, runtimeHandler(message) {
+    if (message.action === 'SAF_MULTI_F8_ADDRESS_READY') throw new Error('fixture lost message');
+    return { ok: true };
+  } });
+  page.window.__safAutoFillSessionId = 'address-fixture';
+  assert.equal(await page.api.reportMultiTabAddressReady('address-fixture', {
+    success: true, results: { postalCode: true, doSi: true, completion: { complete: true } }
+  }), false);
+  assert.equal(inspect(page).addressReady, true);
+});
+
+test('a checkout reload preserves multi-tab coordination instead of resuming independently', () => {
+  const page = createHarness({ deferPendingCheck: true });
+  const command = page.api.buildCheckoutReloadResumeCommand({
+    billingInfo: {}, staticCards: [], config: {}, lazyCards: true, totalCards: 2,
+    nextIndex: 1, checkoutUrl: page.window.location.href, sessionId: 'multi-f8-fixture', multiTab: true
+  });
+  assert.equal(command.multiTab, true);
+  assert.equal(command.sessionId, 'multi-f8-fixture');
+});

@@ -25,11 +25,18 @@ async function main() {
     host_permissions: ['https://chatgpt.com/*'],
     background: { service_worker: 'worker.js' },
     content_scripts: [{ matches: ['https://chatgpt.com/*'],
-      js: ['timing-config.js', 'timing-utils.js', 'billing-trusted-client.js', 'content.js', 'fixture-accept.js'], run_at: 'document_idle' }]
+      js: ['fixture-init.js', 'timing-config.js', 'timing-utils.js', 'billing-trusted-client.js', 'content.js', 'fixture-accept.js'], run_at: 'document_idle' }]
   }));
+  fs.writeFileSync(path.join(extension, 'fixture-init.js'), 'self.__SAF_ENABLE_TEST_HOOKS__=true;');
   fs.writeFileSync(path.join(extension, 'worker.js'), `
     self.__SAF_ENABLE_TEST_HOOKS__ = true;
-    self.reports = []; self.fixtureAccepted = [];
+    self.reports = []; self.fixtureAccepted = []; self.fixtureAddressReady = [];
+    self.activations = []; self.activationEvents = [];
+    const originalUpdate = chrome.tabs.update.bind(chrome.tabs);
+    chrome.tabs.update = (id, changes) => {
+      if (changes.active) { self.activations.push(id); self.activationEvents.push({id,at:Date.now()}); }
+      return originalUpdate(id, changes);
+    };
     const originalSend = chrome.runtime.sendMessage;
     chrome.runtime.sendMessage = (message,...args) => {
       if(message.action==='STATUS_UPDATE') self.reports.push({text:message.text,type:message.type});
@@ -43,8 +50,9 @@ async function main() {
     importScripts('background.js');
     self.batch = self.__SAF_TEST_HOOKS__.MULTI_TAB_F8_BACKGROUND;
     chrome.runtime.onMessage.addListener((message,sender,reply)=>{
-      if(message.action!=='FIXTURE_F8_ACCEPTED')return false;
-      self.fixtureAccepted.push({tabId:sender.tab.id,at:Date.now(),sessionId:message.sessionId});
+      if(!['FIXTURE_F8_ACCEPTED','FIXTURE_ADDRESS_READY'].includes(message.action))return false;
+      const list=message.action==='FIXTURE_F8_ACCEPTED'?self.fixtureAccepted:self.fixtureAddressReady;
+      list.push({tabId:sender.tab.id,at:Date.now(),sessionId:message.sessionId});
       reply({ok:true});return false;
     });
   `);
@@ -56,8 +64,17 @@ async function main() {
         if(window.__stripeAutoFillRunning)return 'already-running';
         window.__stripeAutoFillRunning=true;
         window.__safAutoFillSessionId=sessionId;
+        setTimeout(()=>{
+          const postal=document.querySelector('#billingPostalCode'),province=document.querySelector('#billingAdministrativeArea');
+          postal.value='10100';province.value='Bangkok';
+          const postalCodeVerified=postal.value==='10100',provinceVerified=province.value==='Bangkok';
+          window.__safMultiF8AddressCheckpoint={sessionId,postalCodeVerified,provinceVerified};
+          chrome.runtime.sendMessage({action:'FIXTURE_ADDRESS_READY',sessionId});
+          chrome.runtime.sendMessage({action:'SAF_MULTI_F8_ADDRESS_READY',
+            sessionId,postalCodeVerified,provinceVerified});
+        },location.pathname.endsWith('_one')?8000:4000);
         chrome.runtime.sendMessage({action:'FIXTURE_F8_ACCEPTED',sessionId});
-        if(location.pathname.endsWith('_one'))setTimeout(()=>location.href='https://chatgpt.com/payments/success?fixture=1',17000);
+        if(location.pathname.endsWith('_one'))setTimeout(()=>location.href='https://chatgpt.com/payments/success?fixture=1',26000);
         if(location.pathname.endsWith('_two'))setTimeout(()=>document.body.innerHTML=
           '<form><h2>ไม่สามารถใช้ข้อเสนอนี้ได้</h2><p>คุณยังสมัครใช้งานได้โดยไม่ใช้ข้อเสนอนี้ ตรวจสอบราคาปกติก่อนสมัครใช้งาน</p><button type="submit">ตรวจสอบราคา</button></form>',8000);
         return 'started';
@@ -95,9 +112,13 @@ async function main() {
       }
       await send('Runtime.enable', {}, sessionId);
       await send('Runtime.runIfWaitingForDebugger', {}, sessionId);
+      sessions.get(targetInfo.targetId).ready = true;
     }
     if (message.method === 'Runtime.consoleAPICalled') {
       browserLogs.push(message.params.args.map(arg => arg.value || arg.description || '').join(' ').slice(0, 250));
+    }
+    if (message.method === 'Runtime.exceptionThrown') {
+      browserLogs.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
     }
     if (message.method !== 'Fetch.requestPaused') return;
     const { requestId, request, resourceType } = message.params;
@@ -111,6 +132,8 @@ async function main() {
       return send('Fetch.failRequest', { requestId, errorReason: 'Failed' }, sessionId);
     }
     const html = '<!doctype html><meta charset="utf-8"><title>Fixture checkout</title>' +
+      '<input id="billingPostalCode" aria-label="Postal code"><select id="billingAdministrativeArea" aria-label="จังหวัด">'
+      + '<option value="">Select</option><option value="Bangkok">Bangkok</option></select>' +
       '<p>Checkout fixture ready</p><button type="submit" aria-busy="false" aria-label="สมัครใช้งาน"><span>สมัครใช้งาน</span></button>';
     await send('Fetch.fulfillRequest', { requestId, responseCode: 200,
       responseHeaders: [{ name: 'Content-Type', value: 'text/html; charset=utf-8' }],
@@ -158,7 +181,14 @@ async function main() {
     assert.equal(await evaluate(worker, 'typeof self.batch'), 'object',
       JSON.stringify(await evaluate(worker, '({href:self.location.href,chromeKeys:Object.keys(chrome)})')));
     for(const name of ['one','two','three']){
-      await send('Target.createTarget', { url: 'https://chatgpt.com/checkout/openai_llc/cs_live_fixture_'+name });
+      const marker = 'about:blank#handoff-fixture-' + name;
+      const target = await send('Target.createTarget', { url: marker });
+      while (!sessions.get(target.targetId)?.ready && Date.now() < deadline) await delay(50);
+      assert.ok(sessions.get(target.targetId)?.ready, 'interception must precede navigation');
+      const id = await evaluate(worker, 'chrome.tabs.query({}).then(tabs=>tabs.find(tab=>tab.url==='
+        + JSON.stringify(marker) + ')?.id)');
+      await evaluate(worker, 'chrome.tabs.update(' + id + ',{url:'
+        + JSON.stringify('https://chatgpt.com/checkout/openai_llc/cs_live_fixture_' + name) + '})');
     }
     let initialId;
     while (!initialId && Date.now() < deadline) {
@@ -169,6 +199,28 @@ async function main() {
     while (!await evaluate(worker, 'chrome.tabs.query({url:"https://chatgpt.com/*"}).then(tabs=>tabs.every(tab=>tab.status==="complete"))')
       && Date.now() < deadline) await delay(50);
     assert.equal((await evaluate(worker, 'batch.start({id:' + initialId + '})')).ok, true);
+    assert.ok(await evaluate(worker, 'chrome.tabs.query({url:"https://chatgpt.com/*"}).then(tabs=>tabs.every(tab=>tab.autoDiscardable===false))'));
+    while (await evaluate(worker, 'self.fixtureAccepted.length') < 2 && Date.now() < deadline) await delay(100);
+    const interrupted = await evaluate(worker, 'batch.getActive()');
+    const acceptedFirst = await evaluate(worker, 'self.fixtureAccepted[0]');
+    assert.ok(interrupted, JSON.stringify({ accepted: await evaluate(worker, 'self.fixtureAccepted'),
+      addresses: await evaluate(worker, 'self.fixtureAddressReady'), reports: await evaluate(worker, 'self.reports'), browserLogs }));
+    assert.ok(interrupted.initializingTabId && interrupted.initializingTabId !== acceptedFirst.tabId);
+    const token = '11111111-1111-4111-8111-111111111111';
+    const submitSignal = action => evaluate(worker, `chrome.scripting.executeScript({target:{tabId:${acceptedFirst.tabId}},
+      func:async(action,sessionId,token)=>chrome.runtime.sendMessage({action,sessionId,token,status:'error'}),
+      args:${JSON.stringify([action, acceptedFirst.sessionId, token])}}).then(results=>results[0].result)`);
+    assert.equal((await submitSignal('SAF_MULTI_F8_SUBMIT_READY')).granted, true);
+    await submitSignal('SAF_MULTI_F8_SUBMIT_DISPATCHED');
+    assert.equal(await evaluate(worker, 'chrome.tabs.get(' + acceptedFirst.tabId + ').then(tab=>tab.active)'), true);
+    assert.equal(await evaluate(worker, 'self.fixtureAccepted.length'), 2);
+    await submitSignal('SAF_MULTI_F8_SUBMIT_RESULT');
+    assert.equal(await evaluate(worker, 'chrome.tabs.get(' + interrupted.initializingTabId + ').then(tab=>tab.active)'), true,
+      'failed submit returns focus to unfinished address filling');
+    while (await evaluate(worker, 'self.fixtureAccepted.length') < 3 && Date.now() < deadline) await delay(100);
+    const activationsBefore = await evaluate(worker, 'self.activations.length');
+    for (let i = 0; i < 3; i++) await evaluate(worker, 'batch.resume()');
+    assert.equal(await evaluate(worker, 'self.activations.length'), activationsBefore, 'scans do not drive the independent rotation timer');
     let state, reports;
     do {
       if (failures.length) throw failures[0];
@@ -185,27 +237,71 @@ async function main() {
     assert.equal(state, null, JSON.stringify({ state, reports, loadedPricing, browserLogs, diagnostics }));
     const tabs = await evaluate(worker, 'chrome.tabs.query({}).then(tabs=>tabs.map(({id,url,status})=>({id,url,status})))');
     const accepts = await evaluate(worker, 'self.fixtureAccepted');
+    const addresses = await evaluate(worker, 'self.fixtureAddressReady');
     assert.equal(new Set(accepts.map(item=>item.tabId)).size,3,JSON.stringify({accepts,reports}));
+    assert.equal(addresses.length, 3);
+    for (let i = 1; i < accepts.length; i++) {
+      const previousAddress = addresses.find(item => item.tabId === accepts[i - 1].tabId);
+      assert.ok(previousAddress && accepts[i].at >= previousAddress.at, JSON.stringify({ accepts, addresses }));
+    }
+    const activationEvents = await evaluate(worker, 'self.activationEvents');
+    const addressFinishedAt = Math.max(...addresses.map(item => item.at));
+    const idleRotations = activationEvents.filter(item => item.at > addressFinishedAt + 500
+      && item.at < accepts[0].at + 25000);
+    assert.ok(idleRotations.length >= 2, 'initialized tabs rotate while waiting: ' + JSON.stringify(activationEvents));
+    for (let i = 1; i < idleRotations.length; i++) {
+      assert.ok(idleRotations[i].at - idleRotations[i - 1].at >= 1800, 'rotation must not become a rapid loop');
+    }
     const owned = tabs.filter(tab=>tab.url.startsWith('https://chatgpt.com/'));
     assert.equal(owned.length,1,JSON.stringify({tabs,reports}));
     assert.ok(owned[0].url.startsWith('https://chatgpt.com/payments/success?'));
     assert.ok(reports.some(report=>/đã nhận Ctrl\+Shift\+F8/.test(report.text)));
     assert.ok(reports.some(report=>/Đã đóng tab/.test(report.text)));
     assert.ok(reports.some(report=>/thành công/.test(report.text)&&report.type==='done'));
-    console.log('PASS real background in isolated Chromium: three cs_live tabs accept F8, offer tab closes, success tab is retained; native/card execution is mocked');
-  } finally {
-    // Let this isolated browser release its profile handles before removal.
-    if (!exited && socket?.readyState === 1) {
-      try { await send('Browser.close'); } catch (_) {}
-      await Promise.race([exitedPromise, delay(3000)]);
+    assert.equal(await evaluate(worker, 'chrome.tabs.get(' + owned[0].id + ').then(tab=>tab.autoDiscardable)'), true);
+
+    const marker = 'about:blank#readiness-fixture';
+    const target = await send('Target.createTarget', { url: marker });
+    const readyDeadline = Date.now() + 10000;
+    while (!sessions.get(target.targetId)?.ready && Date.now() < readyDeadline) await delay(50);
+    assert.ok(sessions.get(target.targetId)?.ready);
+    const probeId = await evaluate(worker, 'chrome.tabs.query({}).then(tabs=>tabs.find(tab=>tab.url==='
+      + JSON.stringify(marker) + ')?.id)');
+    await evaluate(worker, 'chrome.tabs.update(' + owned[0].id + ',{active:true})');
+    await evaluate(worker, 'chrome.tabs.update(' + probeId + ',{url:"https://chatgpt.com/checkout/openai_llc/cs_live_fixture_observer"})');
+    while (!await evaluate(worker, 'chrome.scripting.executeScript({target:{tabId:' + probeId
+      + '},func:()=>Boolean(globalThis.__SAF_TEST_HOOKS__)}).then(results=>results[0]?.result).catch(()=>false)')) {
+      assert.ok(Date.now() < readyDeadline, 'background content hooks did not load');
+      await delay(50);
     }
+    const readiness = await evaluate(worker, `chrome.scripting.executeScript({target:{tabId:${probeId}},func:async()=>{
+      const button=document.querySelector('button[type="submit"]');
+      button.disabled=true;button.setAttribute('aria-busy','true');
+      let clicks=0;button.addEventListener('click',()=>clicks++);
+      const NativeObserver=globalThis.MutationObserver;let observers=0;
+      globalThis.MutationObserver=class extends NativeObserver{
+        constructor(callback){super(callback);observers++;}
+        disconnect(){super.disconnect();observers--;}
+      };
+      try{
+        const hidden=document.hidden;
+        const pending=__SAF_TEST_HOOKS__.waitForReadySubmitButton(10000,200);
+        button.disabled=false;button.setAttribute('aria-busy','false');
+        const result=await pending;
+        return {hidden,ready:result.ready,clicks,observers};
+      }finally{globalThis.MutationObserver=NativeObserver;}
+    }}).then(results=>results[0].result)`);
+    assert.deepEqual(readiness, { hidden: true, ready: true, clicks: 0, observers: 0 });
+    console.log('PASS isolated Chromium: background readiness observer, two-second idle rotation, discard protection/restoration, '
+      + 'address-gated F8 handoffs, submit preemption/return and success/error cleanup; native/card execution is mocked');
+  } finally {
     socket?.close();
     for (const handler of pending.values()) clearTimeout(handler.timer);
     if (!exited) child.kill();
     await Promise.race([exitedPromise, delay(3000)]);
     const resolved = path.resolve(root);
     if (exited && path.dirname(resolved) === path.resolve(os.tmpdir()) && path.basename(resolved).startsWith('saf-batch-canary-')) {
-      await fs.promises.rm(resolved, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      fs.rmSync(resolved, { recursive: true, force: true, maxRetries: 3 });
     }
   }
 }

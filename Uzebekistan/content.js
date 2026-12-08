@@ -34,6 +34,7 @@
   let activeInspectCycleId = 0;
   let armedFillCycleId = 0;
   let pendingMultiTabSubmitTurn = null;
+  const submitReadinessWakeups = new Set();
   let knownAuxiliaryIframes = new WeakSet();
   let popupChallengeDetectedAt = 0;
   let popupChallengeMessage = '';
@@ -815,12 +816,31 @@
     return matches.length === 1 ? matches[0] : null;
   }
   window.__safMultiF8Inspect = () => {
+    // A background probe also wakes a wait whose timer was throttled. It does
+    // not grant a submit turn or click any control.
+    for (const wake of submitReadinessWakeups) wake();
     const offer = findOfferUnavailableDialog();
+    const checkpoint = window.__safMultiF8AddressCheckpoint;
     return { ok: true, href: window.location.href, offerUnavailable: Boolean(offer),
       offerMessage: offer?.message || '', subscribeReady: Boolean(findReadySubscriptionButton()),
+      addressReady: Boolean(checkpoint?.sessionId === window.__safAutoFillSessionId
+        && checkpoint?.postalCodeVerified === true && checkpoint?.provinceVerified === true),
       autofillRunning: window.__stripeAutoFillRunning === true,
       waitingForResult: submitResultPending, sessionId: window.__safAutoFillSessionId || null };
   };
+
+  async function reportMultiTabAddressReady(sessionId, response) {
+    const result = response?.results;
+    if (stopRequested || !sessionId || window.__safAutoFillSessionId !== sessionId
+      || response?.success === false || result?.postalCode !== true || result?.doSi !== true
+      || result?.completion?.complete !== true) return false;
+    const checkpoint = { sessionId, postalCodeVerified: true, provinceVerified: true };
+    window.__safMultiF8AddressCheckpoint = checkpoint;
+    try {
+      const reply = await chrome.runtime.sendMessage({ action: 'SAF_MULTI_F8_ADDRESS_READY', ...checkpoint });
+      return reply?.ok === true;
+    } catch (_) { return false; } // The background inspection can recover this checkpoint.
+  }
 
   async function sendMultiTabSubmitMessage(action, turn, fields = {}) {
     if (!turn) return { ok: true, code: 'not_multi_tab' };
@@ -2452,41 +2472,77 @@
     let stableSignature = '';
     let stableSince = 0;
     let lastReason = 'not-found';
+    let wakeWait = null;
+    let waitTimer = null;
+    const notify = () => wakeWait?.();
+    submitReadinessWakeups.add(notify);
+    const observer = typeof MutationObserver === 'function' && document.documentElement
+      ? new MutationObserver(records => {
+        if (!fallback || fallback.isConnected === false || !records.length || records.some(record => {
+          const target = record.target.nodeType === 3 ? record.target.parentElement : record.target;
+          return target === fallback || target?.contains?.(fallback) || fallback.contains?.(target);
+        })) notify();
+      }) : null;
+    observer?.observe(document.documentElement, {
+      subtree: true, childList: true, characterData: true, attributes: true,
+      attributeFilter: ['disabled', 'aria-disabled', 'aria-busy', 'aria-hidden', 'aria-label',
+        'data-state', 'data-loading', 'data-disabled', 'class', 'style', 'hidden', 'inert', 'type']
+    });
+    document.addEventListener?.('visibilitychange', notify);
+    const waitForChange = delay => new Promise(resolve => {
+      wakeWait = () => {
+        clearTimeout(waitTimer);
+        wakeWait = null;
+        resolve();
+      };
+      waitTimer = setTimeout(notify, delay);
+    });
 
-    while ((Date.now() - startedAt) < timeout) {
-      if (stopRequested) {
-        return { button: fallback, ready: false, reason: 'stopped' };
-      }
-      const anyButton = findSubmitButton({ allowDisabled: true });
-      if (anyButton) {
-        fallback = anyButton;
-        lastReason = getSubmitReadinessBlockReason(anyButton);
-        if (!lastReason) {
-          const signature = getSubmitStateSignature(anyButton);
-          if (stableButton !== anyButton || stableSignature !== signature) {
-            stableButton = anyButton;
-            stableSignature = signature;
-            stableSince = Date.now();
-          }
-          if ((Date.now() - stableSince) >= stableMs) {
-            return { button: anyButton, ready: true, reason: '' };
+    try {
+      while ((Date.now() - startedAt) < timeout) {
+        if (stopRequested) {
+          return { button: fallback, ready: false, reason: 'stopped' };
+        }
+        const anyButton = findSubmitButton({ allowDisabled: true });
+        if (anyButton) {
+          fallback = anyButton;
+          lastReason = getSubmitReadinessBlockReason(anyButton);
+          if (!lastReason) {
+            const signature = getSubmitStateSignature(anyButton);
+            if (stableButton !== anyButton || stableSignature !== signature) {
+              stableButton = anyButton;
+              stableSignature = signature;
+              stableSince = Date.now();
+            }
+            if ((Date.now() - stableSince) >= stableMs) {
+              return { button: anyButton, ready: true, reason: '' };
+            }
+          } else {
+            stableButton = null;
+            stableSignature = '';
+            stableSince = 0;
           }
         } else {
+          lastReason = 'not-found';
           stableButton = null;
           stableSignature = '';
           stableSince = 0;
         }
-      } else {
-        lastReason = 'not-found';
-        stableButton = null;
-        stableSignature = '';
-        stableSince = 0;
+
+        // DOM changes wake this wait immediately, even in a hidden tab. Keep a
+        // low-frequency fallback for CSS/layout changes and cancellation.
+        const stableRemaining = stableButton ? Math.max(1, stableMs - (Date.now() - stableSince)) : 1000;
+        await waitForChange(Math.min(1000, stableRemaining, timeout - (Date.now() - startedAt)));
       }
 
-      await sleep(80);
+      return { button: fallback, ready: false, reason: lastReason };
+    } finally {
+      observer?.disconnect();
+      clearTimeout(waitTimer);
+      wakeWait = null;
+      submitReadinessWakeups.delete(notify);
+      document.removeEventListener?.('visibilitychange', notify);
     }
-
-    return { button: fallback, ready: false, reason: lastReason };
   }
 
   function describeSubmitFailureReason(reason) {
@@ -2708,7 +2764,8 @@
     totalCards,
     nextIndex,
     checkoutUrl,
-    sessionId
+    sessionId,
+    multiTab = false
   }) {
     return {
       action: 'START_AUTOFILL',
@@ -2721,6 +2778,7 @@
       resumeAfterCheckoutReload: true,
       resumeSafetyVersion: 1,
       allowPlusCheckout: true,
+      ...(multiTab ? { multiTab: true } : {}),
       checkoutUrl,
       timestamp: Date.now(),
       resumeAt: Date.now() + normalizeDelay(config?.cardDelay, 1000, 0, 600000),
@@ -2736,7 +2794,8 @@
     totalCards,
     nextIndex,
     checkoutUrl,
-    sessionId
+    sessionId,
+    multiTab = false
   }) {
     if (stopRequested || nextIndex >= totalCards || isOaicsCheckoutUrl(checkoutUrl)) return false;
     if (await isAutofillSessionCancelled(sessionId)) {
@@ -2759,7 +2818,8 @@
       totalCards,
       nextIndex,
       checkoutUrl,
-      sessionId
+      sessionId,
+      multiTab
     });
     const progress = buildCardPreview(
       staticCards[nextIndex] || {},
@@ -4008,6 +4068,9 @@
     billingInfo = sanitizeBillingInfo(billingInfo);
     config = normalizeAutofillConfig(config || {});
     const sessionId = options.sessionId || `run_${Date.now()}`;
+    if (options.multiTab && window.__safMultiF8AddressCheckpoint?.sessionId !== sessionId) {
+      window.__safMultiF8AddressCheckpoint = null;
+    }
     const stopVersionAtEntry = stopRequestVersion;
     if ((options.resumeAfterCheckoutReload && stopRequested)
       || await isAutofillSessionCancelled(sessionId)
@@ -4018,6 +4081,7 @@
       return;
     }
     const staticCards = Array.isArray(cards) ? cards.filter(Boolean) : [];
+    window.__safAutoFillSessionId = sessionId;
     const lazyCards = options.lazyCards === true || staticCards.length === 0;
     const requestedTotal = lazyCards ? options.cardLimit : (options.cardLimit || staticCards.length);
     const totalCards = lazyCards
@@ -4336,6 +4400,8 @@
         armedFillCycleId = fillCycleId;
       }
 
+      if (options.multiTab) await reportMultiTabAddressReady(sessionId, addressResponse);
+
       // Do not advance to the next card unless this card reached submit.
       if (iframeError) {
         fillResultPending = false;
@@ -4502,7 +4568,8 @@
             totalCards,
             nextIndex: i + 1,
             checkoutUrl,
-            sessionId
+            sessionId,
+            multiTab: options.multiTab === true
           });
           if (queuedForReload) return;
         }
@@ -4529,7 +4596,8 @@
             totalCards,
             nextIndex: i + 1,
             checkoutUrl,
-            sessionId
+            sessionId,
+            multiTab: options.multiTab === true
           });
           if (queuedForReload) return;
         }
@@ -4549,7 +4617,8 @@
           totalCards,
           nextIndex: i + 1,
           checkoutUrl,
-          sessionId
+          sessionId,
+          multiTab: options.multiTab === true
         });
         if (queuedForReload) return;
         abortedByError = true;
@@ -5018,6 +5087,7 @@
         cardLimit: pendingCardLimit,
         startIndex: pendingStartIndex,
         resumeAfterCheckoutReload: cmd.resumeAfterCheckoutReload,
+        multiTab: cmd.multiTab === true,
         allowPlusCheckout: cmd.allowPlusCheckout
       });
       return;
@@ -5081,6 +5151,7 @@
       isOfferUnavailableResult,
       findOfferUnavailableDialog,
       findReadySubscriptionButton,
+      reportMultiTabAddressReady,
       acquireMultiTabSubmitTurn,
       releaseMultiTabSubmitTurn,
       looksLikeFailureText,

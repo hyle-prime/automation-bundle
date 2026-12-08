@@ -1,8 +1,10 @@
 (() => {
   'use strict';
   const STORAGE_KEY = '_safMultiTabF8Workflow';
+  const PROTECTION_KEY = '_safMultiTabF8Protection';
   const ALARM_NAME = 'saf-multi-tab-f8-monitor';
   const SCAN_INTERVAL_MS = 5000;
+  const ROTATION_INTERVAL_MS = 2000;
   const LEASE_RECOVERY_MS = 30000;
   function isSuccessUrl(value) {
     try {
@@ -56,6 +58,60 @@
     const pendingStarts = new Map();
     let ownedTabs = new Set();
     let scanInFlight = null, eventTimer = null, lastSavedState = null, alarmReady = false;
+    let rotationTimer = null, rotationInFlight = null, lastRotationAt = 0, lastRotatedTabId = null;
+    let protectionJournal = null;
+    const protectionWarnings = new Set(), probeFailures = new Map(), lastRecoveryAt = new Map();
+    const discardedDuringRun = new Set();
+    async function loadProtection() {
+      if (!protectionJournal) protectionJournal = (await storage.get(PROTECTION_KEY))[PROTECTION_KEY] || {};
+      return protectionJournal;
+    }
+    async function saveProtection() {
+      try {
+        if (Object.keys(protectionJournal).length) await storage.set({ [PROTECTION_KEY]: protectionJournal });
+        else await storage.remove(PROTECTION_KEY);
+      } catch (error) { protectionJournal = null; throw error; }
+    }
+    async function protectTabs(run, tabs) {
+      const journal = await loadProtection();
+      for (const tab of tabs) {
+        if (cancelRequested) return;
+        if (typeof tab.autoDiscardable !== 'boolean') continue;
+        const key = String(tab.id);
+        if (!journal[key] || journal[key].runId !== run.id) {
+          journal[key] = { runId: run.id, original: journal[key]?.original ?? tab.autoDiscardable };
+          // Persist the original setting before changing browser state.
+          await saveProtection();
+        }
+        if (tab.autoDiscardable && !cancelRequested) {
+          try { await chrome.tabs.update(tab.id, { autoDiscardable: false }); }
+          catch (_) {
+            if (!protectionWarnings.has(tab.id)) {
+              protectionWarnings.add(tab.id);
+              await report(run, 'Chưa bảo vệ được tab khỏi tự giải phóng; sẽ thử lại.', 'error', tab.id);
+            }
+          }
+        }
+      }
+    }
+    async function restoreProtection() {
+      const journal = await loadProtection();
+      let changed = false, complete = true;
+      if (!Object.keys(journal).length) return true;
+      let tabs;
+      try { tabs = await chrome.tabs.query({}); } catch (_) { return false; }
+      for (const [key, entry] of Object.entries(journal)) {
+        try {
+          const tab = tabs.find(candidate => candidate.id === Number(key));
+          if (tab && tab.autoDiscardable === false && entry.original === true) {
+            await chrome.tabs.update(tab.id, { autoDiscardable: true });
+          }
+          delete journal[key]; changed = true;
+        } catch (_) { complete = false; }
+      }
+      if (changed) await saveProtection();
+      return complete;
+    }
     function stateSignature(run) {
       const { updatedAt, ...state } = run;
       return JSON.stringify(state);
@@ -63,7 +119,7 @@
     async function activateTab(tabId) {
       // Read authoritative state; never cache foreground ownership across scans.
       const tab = await chrome.tabs.get(tabId);
-      if (!tab.active) await chrome.tabs.update(tabId, { active: true });
+      if (!tab.active || tab.frozen || tab.discarded) await chrome.tabs.update(tabId, { active: true });
     }
     function normalizeRun(run) {
       if (!run) return null;
@@ -72,6 +128,8 @@
       run.readyTabs = run.readyTabs || {};
       run.sessionIds = run.sessionIds || {};
       run.attempts = run.attempts || {};
+      run.addressReady = run.addressReady || {};
+      run.initializingTabId = Number.isInteger(run.initializingTabId) ? run.initializingTabId : null;
       return run;
     }
     function queue(task) {
@@ -115,6 +173,52 @@
       timer = setTimeout(() => resume().catch(() => {}), delay);
       timer?.unref?.();
     }
+    function scheduleRotation() {
+      if (rotationTimer !== null || cancelRequested) return;
+      rotationTimer = setTimeout(() => {
+        rotationTimer = null;
+        rotateTabs().catch(() => {});
+      }, ROTATION_INTERVAL_MS);
+      rotationTimer?.unref?.();
+    }
+    function rotateTabs() {
+      if (rotationInFlight) return rotationInFlight;
+      const rotation = queue(async () => {
+        const run = await read();
+        if (!run || cancelRequested) return { ok: false, code: 'no_active_rotation' };
+        try {
+          if (run.phase === 'CLOSING' || run.submitLease || run.readyQueue.length
+            || run.initializingTabId || run.dispatchingTabId) {
+            return { ok: true, code: 'rotation_yielded' };
+          }
+          if (Date.now() - lastRotationAt < ROTATION_INTERVAL_MS) return { ok: true, code: 'rotation_not_due' };
+          const tabs = await chrome.tabs.query({});
+          const candidates = run.tabIds.map(id => tabs.find(tab => tab.id === id))
+            .filter(tab => tab && isCheckoutUrl(tab.url) && run.acknowledged.includes(tab.id)
+              && run.sessionIds[String(tab.id)]
+              && run.addressReady[String(tab.id)] === run.sessionIds[String(tab.id)]);
+          const winner = candidates.find(tab => isSuccessUrl(tab.url));
+          if (winner) return finishSuccess(run, winner);
+          if (candidates.length < 2) return { ok: true, code: 'rotation_not_needed' };
+          if (!(await active(run))) return { ok: false, code: 'cancelled' };
+          const previous = candidates.findIndex(tab => tab.id === lastRotatedTabId);
+          const singleWindow = new Set(candidates.map(tab => tab.windowId)).size === 1;
+          const index = !singleWindow && previous >= 0 ? previous : candidates.findIndex(tab => tab.active);
+          const next = candidates[(index + 1) % candidates.length];
+          lastRotationAt = Date.now();
+          await activateTab(next.id);
+          lastRotatedTabId = next.id;
+          return { ok: true, code: 'tab_rotated', tabId: next.id };
+        } catch (error) {
+          await recover(error);
+          return { ok: false, code: 'rotation_failed' };
+        } finally {
+          if (!cancelRequested && (await read())?.id === run.id) scheduleRotation();
+        }
+      });
+      rotationInFlight = rotation.finally(() => { rotationInFlight = null; });
+      return rotationInFlight;
+    }
     async function ensureAlarm() {
       if (alarmReady) return;
       if (chrome.alarms?.create && !(await chrome.alarms.get(ALARM_NAME))) {
@@ -125,10 +229,16 @@
     async function clear(run) {
       clearTimeout(timer); timer = null;
       clearTimeout(eventTimer); eventTimer = null;
+      clearTimeout(rotationTimer); rotationTimer = null; lastRotationAt = 0;
+      lastRotatedTabId = null;
       lastSavedState = null; alarmReady = false;
+      const restored = await restoreProtection();
       if ((await read())?.id === run.id) await storage.remove(STORAGE_KEY);
       await chrome.alarms?.clear(ALARM_NAME);
       ownedTabs.clear();
+      probeFailures.clear(); lastRecoveryAt.clear();
+      protectionWarnings.clear(); discardedDuringRun.clear();
+      if (!restored) { await ensureAlarm(); wake(); }
     }
     async function stopTabs(tabIds, sessionIds) {
       for (const tabId of tabIds) {
@@ -150,6 +260,8 @@
       delete run.sessionIds[String(tabId)];
       delete run.attempts[String(tabId)];
       delete run.readyTabs[String(tabId)];
+      delete run.addressReady[String(tabId)];
+      if (run.initializingTabId === tabId) run.initializingTabId = null;
       await save(run);
       await report(run, reason, 'running', run.anchorTabId);
     }
@@ -181,6 +293,7 @@
     }
     async function inspect(run, tab) {
       if (isSuccessUrl(tab.url)) return { success: true };
+      if (tab.frozen || tab.discarded || tab.status === 'loading') return { unavailable: true };
       try {
         const results = await bounded(() => chrome.scripting.executeScript({
           target: { tabId: tab.id, frameIds: [0] }, func: readPageState
@@ -206,7 +319,17 @@
       return sender?.id === chrome.runtime.id && Number.isInteger(tabId)
         && (!Number.isInteger(sender.frameId) || sender.frameId === 0)
         && run.tabIds.includes(tabId)
+        && typeof message.sessionId === 'string' && message.sessionId.length > 0
         && run.sessionIds[String(tabId)] === message.sessionId;
+    }
+    async function resumeInitializingTab(run) {
+      if (run.submitLease || !Number.isInteger(run.initializingTabId)) return false;
+      const id = run.initializingTabId;
+      if (run.sessionIds[String(id)] && run.addressReady[String(id)] === run.sessionIds[String(id)]) return false;
+      const tab = await chrome.tabs.get(id).catch(() => null);
+      if (!tab) return false;
+      await activateTab(id);
+      return true;
     }
     async function grantNextSubmit(run) {
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
@@ -217,7 +340,7 @@
           await save(run);
         } else {
           await activateTab(tab.id);
-          if (run.submitLease.phase === 'granted') {
+          if (run.submitLease.phase === 'granted' && !run.submitLease.needsResultVerification) {
             await tell(tab.id, { action: 'SAF_MULTI_F8_SUBMIT_GRANT',
               sessionId: run.submitLease.sessionId, token: run.submitLease.token });
           }
@@ -241,17 +364,30 @@
         return { ok: true, code: response?.ok ? 'submit_granted' : 'grant_pending', tabId: entry.tabId };
       }
       await save(run);
+      await resumeInitializingTab(run);
       return { ok: true, code: 'no_ready_submit' };
     }
     async function handleSubmitMessage(message, sender) {
       return queue(async () => {
         const run = await read();
         if (!run) return { ok: false, code: 'no_active_workflow' };
+        if (message.action === 'SAF_MULTI_F8_ADDRESS_READY') {
+          if (!validSender(run, sender, message) || message.postalCodeVerified !== true
+            || message.provinceVerified !== true) return { ok: false, code: 'address_checkpoint_rejected' };
+          run.addressReady[String(sender.tab.id)] = message.sessionId;
+          await save(run);
+          wake(0);
+          return { ok: true, code: 'address_ready' };
+        }
         if (!validSender(run, sender, message)
           || !/^[0-9a-f-]{36}$/i.test(String(message.token || ''))) {
           return { ok: false, code: 'sender_rejected' };
         }
         const tabId = sender.tab.id;
+        if (run.submitLease?.tabId === tabId && run.submitLease.needsResultVerification
+          && message.action !== 'SAF_MULTI_F8_SUBMIT_RESULT') {
+          return { ok: false, code: 'result_verification_required' };
+        }
         if (message.action === 'SAF_MULTI_F8_SUBMIT_READY') {
           if (!run.readyQueue.some(item => item.tabId === tabId && item.token === message.token)) {
             run.readyQueue.push({ tabId, sessionId: message.sessionId,
@@ -282,7 +418,7 @@
           run.readyQueue = run.readyQueue.filter(item => item.token !== message.token);
           delete run.readyTabs[String(tabId)];
           await save(run);
-          await grantNextSubmit(run);
+          if (!await resumeInitializingTab(run)) await grantNextSubmit(run);
           wake();
           return { ok: true, code: 'lease_released' };
         }
@@ -292,6 +428,7 @@
             run.readyQueue = run.readyQueue.filter(item => item.tabId !== tabId);
             await save(run);
             await closeOne(run, tabId, 'Đã đóng tab có lỗi ไม่สามารถใช้ข้อเสนอนี้ได้.');
+            if (!await resumeInitializingTab(run)) await grantNextSubmit(run);
           } else if (message.status === 'success') {
             lease.phase = 'waiting_success_url';
             lease.resultAt = Date.now();
@@ -302,7 +439,7 @@
             run.readyQueue = run.readyQueue.filter(item => item.token !== message.token);
             delete run.readyTabs[String(tabId)];
             await save(run);
-            await grantNextSubmit(run);
+            if (!await resumeInitializingTab(run)) await grantNextSubmit(run);
           }
           wake();
           return { ok: true, code: 'result_received' };
@@ -318,6 +455,8 @@
       const sessionId = run.sessionIds[tabKey];
       run.attempts[tabKey] = (run.attempts[tabKey] || 0) + 1;
       run.dispatchingTabId = tab.id;
+      run.initializingTabId = tab.id;
+      delete run.addressReady[tabKey];
       run.dispatchStartedAt = Date.now();
       run.nextDispatchAt = Date.now() + SCAN_INTERVAL_MS;
       await save(run);
@@ -397,11 +536,32 @@
         }
         return finishSuccess(run, winnerTab);
       }
+      await protectTabs(run, tabs);
       const states = await Promise.all(tabs.map(tab => inspect(run, tab)));
       for (let index = 0; index < tabs.length; index++) {
         const tab = tabs[index];
         if (!(await active(run))) return { ok: false, code: 'cancelled' };
         const state = states[index];
+        if (state?.addressReady === true && typeof state.sessionId === 'string'
+          && state.sessionId === run.sessionIds[String(tab.id)]) {
+          run.addressReady[String(tab.id)] = state.sessionId;
+        }
+        probeFailures.set(tab.id, state?.unavailable ? (probeFailures.get(tab.id) || 0) + 1 : 0);
+        if (tab.discarded || discardedDuringRun.has(tab.id)) {
+          discardedDuringRun.delete(tab.id);
+          if (run.submitLease?.tabId === tab.id) {
+            if (!run.submitLease.needsResultVerification) {
+              run.submitLease.needsResultVerification = true;
+              await report(run, 'Tab có lượt submit đã bị giải phóng; giữ lượt để xác minh kết quả.', 'error', tab.id);
+            }
+          } else {
+            run.acknowledged = run.acknowledged.filter(id => id !== tab.id);
+            run.readyQueue = run.readyQueue.filter(item => item.tabId !== tab.id);
+            delete run.sessionIds[String(tab.id)];
+            delete run.readyTabs[String(tab.id)];
+            delete run.addressReady[String(tab.id)];
+          }
+        }
         if (state?.offerUnavailable) {
           await closeOne(run, tab.id, 'Đã đóng tab có lỗi ไม่สามารถใช้ข้อเสนอนี้ได้.');
           continue;
@@ -417,7 +577,8 @@
         const leaseOwnsTab = run.submitLease?.tabId === tab.id;
         const leaseAge = leaseOwnsTab
           ? Date.now() - Number(run.submitLease.dispatchedAt || run.submitLease.grantedAt || 0) : 0;
-        if (leaseOwnsTab && state?.ok && !state.autofillRunning && !state.waitingForResult
+        if (leaseOwnsTab && !run.submitLease.needsResultVerification
+          && state?.ok && !state.autofillRunning && !state.waitingForResult
           && leaseAge >= LEASE_RECOVERY_MS) {
           const staleToken = run.submitLease.token;
           run.submitLease = null;
@@ -431,6 +592,7 @@
           run.readyQueue = run.readyQueue.filter(item => item.tabId !== tab.id);
           delete run.readyTabs[String(tab.id)];
           delete run.sessionIds[String(tab.id)];
+          delete run.addressReady[String(tab.id)];
           run.nextDispatchAt = Math.min(run.nextDispatchAt || Date.now(), Date.now() + SCAN_INTERVAL_MS);
           await report(run, 'F8 trên tab này đã dừng trước khi có kết quả; sẽ khởi động lại.', 'error', tab.id);
         }
@@ -442,35 +604,47 @@
       }
       if (run.dispatchingTabId && !pendingStarts.has(run.dispatchingTabId)) run.dispatchingTabId = null;
       await save(run);
-      const next = refreshed.find(tab => !run.acknowledged.includes(tab.id));
-      if (next && !run.dispatchingTabId && Date.now() >= run.nextDispatchAt) {
+      if (run.initializingTabId && (!refreshed.some(tab => tab.id === run.initializingTabId)
+        || (run.sessionIds[String(run.initializingTabId)]
+          && run.addressReady[String(run.initializingTabId)] === run.sessionIds[String(run.initializingTabId)]))) {
+        run.initializingTabId = null;
+        await save(run);
+      }
+      if (!run.initializingTabId) {
+        // Adopt an in-flight initializer from a worker/release that had not yet
+        // persisted this gate. An F8 acknowledgement is not address evidence.
+        const unfinished = refreshed.find(tab => {
+          const session = run.sessionIds[String(tab.id)];
+          const index = tabs.findIndex(item => item.id === tab.id);
+          return session && run.acknowledged.includes(tab.id) && states[index]?.autofillRunning
+            && run.addressReady[String(tab.id)] !== session;
+        });
+        if (unfinished) { run.initializingTabId = unfinished.id; await save(run); }
+      }
+      const pending = refreshed.filter(tab => !run.acknowledged.includes(tab.id));
+      const next = pending.find(tab => (!run.initializingTabId || tab.id === run.initializingTabId)
+        && tab.status === 'complete' && !tab.frozen && !tab.discarded);
+      if (next && !run.submitLease && !run.readyQueue.length && !run.dispatchingTabId && Date.now() >= run.nextDispatchAt) {
         await launchStart(run, next);
       } else if (run.phase !== 'MONITOR') {
-        if (!next) {
+        if (!pending.length && !run.initializingTabId) {
           run.phase = 'MONITOR';
           await save(run);
-          await report(run, 'Tất cả tab đã nhận Ctrl+Shift+F8; tiếp tục quét mỗi 5 giây.');
+          await report(run, 'Tất cả tab đã xác nhận postal code và จังหวัด; tiếp tục theo dõi nền.');
         }
       }
       await grantNextSubmit(run);
       const latestRun = await read();
-      if (latestRun && !latestRun.submitLease && !latestRun.readyQueue.length
-        && !latestRun.dispatchingTabId && refreshed.length) {
-        const candidates = refreshed.filter(tab => {
-          const index = tabs.findIndex(item => item.id === tab.id);
-          const state = index >= 0 ? states[index] : null;
-          return state?.autofillRunning && !state?.waitingForResult;
-        });
-        const preferred = candidates.filter(tab => {
-          const index = tabs.findIndex(item => item.id === tab.id);
-          return index >= 0 && states[index]?.subscribeReady;
-        });
-        const pool = preferred.length ? preferred : candidates;
-        if (pool.length) {
-          const selected = pool[(latestRun.scanIndex || 0) % pool.length];
-          await activateTab(selected.id);
-          latestRun.scanIndex = (latestRun.scanIndex || 0) + 1;
-          await save(latestRun);
+      if (latestRun && !latestRun.dispatchingTabId) {
+        // Healthy background tabs do not need foreground rotation. Recover only
+        // a suspended/unresponsive page, without stealing an active submit turn.
+        const candidate = refreshed.find(tab => (!latestRun.submitLease || latestRun.submitLease.tabId === tab.id)
+          && (!latestRun.initializingTabId || latestRun.initializingTabId === tab.id)
+          && (tab.frozen || tab.discarded || (tab.status === 'complete' && probeFailures.get(tab.id) >= 2))
+          && Date.now() - (lastRecoveryAt.get(tab.id) || 0) >= LEASE_RECOVERY_MS);
+        if (candidate) {
+          lastRecoveryAt.set(candidate.id, Date.now());
+          await activateTab(candidate.id);
         }
       }
       wake();
@@ -481,8 +655,15 @@
       if (scanInFlight) return scanInFlight;
       const scan = queue(async () => {
         const run = await read();
-        if (!run) { clearTimeout(timer); await chrome.alarms?.clear(ALARM_NAME); return; }
+        if (!run) {
+          clearTimeout(timer);
+          clearTimeout(rotationTimer); rotationTimer = null;
+          if (!await restoreProtection()) { await ensureAlarm(); wake(); }
+          else { await chrome.alarms?.clear(ALARM_NAME); alarmReady = false; }
+          return;
+        }
         await ensureAlarm();
+        scheduleRotation();
         try { return await pump(run); }
         catch (error) {
           await recover(error);
@@ -493,8 +674,12 @@
       return scanInFlight;
     }
     function handleTabUpdated(tabId, changeInfo = {}) {
-      if (!changeInfo.url && !changeInfo.status) return Promise.resolve();
+      if (!changeInfo.url && !changeInfo.status && typeof changeInfo.frozen !== 'boolean'
+        && typeof changeInfo.discarded !== 'boolean' && changeInfo.autoDiscardable !== true) return Promise.resolve();
       if (ownedTabs.size && !ownedTabs.has(tabId)) return Promise.resolve();
+      // Preserve a short-lived discard even if the user restores the tab before
+      // the debounced scan reads tabs.get().
+      if (changeInfo.discarded === true) discardedDuringRun.add(tabId);
       // Debounce only page lifecycle events. Submit grant/result messages remain
       // immediate on the serialized queue; the 5-second fallback stays intact.
       if (eventTimer === null) {
@@ -515,6 +700,7 @@
           const existing = await read();
           if (existing) {
             cancelRequested = false;
+            scheduleRotation();
             await pump(existing);
             return { ok: true, code: 'already_running', runId: existing.id, tabCount: existing.tabIds.length };
           }
@@ -527,8 +713,9 @@
             tabIds: allTabs.map(tab => tab.id), acknowledged: [], sessionIds: {}, attempts: {},
             readyTabs: {}, phase: 'DISPATCH', nextDispatchAt: 0, startedAt: Date.now(), winnerTabId: null,
             dispatchingTabId: null, dispatchStartedAt: 0, scanIndex: 0,
-            readyQueue: [], submitLease: null };
+            readyQueue: [], submitLease: null, initializingTabId: null, addressReady: {} };
           await save(run); await ensureAlarm();
+          scheduleRotation();
           await report(run, 'Bắt đầu gửi Ctrl+Shift+F8 lần lượt đến ' + run.tabIds.length + ' tab checkout.');
           await pump(run);
           return { ok: true, code: 'started', runId: run.id, tabCount: run.tabIds.length };
@@ -558,6 +745,8 @@
         delete run.sessionIds[String(tabId)];
         delete run.attempts[String(tabId)];
         delete run.readyTabs[String(tabId)];
+        delete run.addressReady[String(tabId)];
+        if (run.initializingTabId === tabId) run.initializingTabId = null;
         if (!run.tabIds.length) {
           await clear(run); await report(run, 'Không còn tab checkout nào để theo dõi.', 'error');
           return;
@@ -565,11 +754,12 @@
         await save(run); wake(0);
       });
     }
-    return Object.freeze({ start, cancel, resume, getActive: read, handleSubmitMessage,
+    return Object.freeze({ start, cancel, resume, rotateTabs, getActive: read, handleSubmitMessage,
       handleTabUpdated,
       handleTabRemoved: handleRemoved, handleAlarm: alarm => alarm.name === ALARM_NAME ? resume() : Promise.resolve() });
   }
   globalThis.__SAF_MULTI_TAB_F8_FACTORY__ = Object.freeze({
-    create, isCheckoutUrl, isSuccessUrl, STORAGE_KEY, ALARM_NAME, SCAN_INTERVAL_MS, LEASE_RECOVERY_MS
+    create, isCheckoutUrl, isSuccessUrl, STORAGE_KEY, PROTECTION_KEY, ALARM_NAME,
+    SCAN_INTERVAL_MS, ROTATION_INTERVAL_MS, LEASE_RECOVERY_MS
   });
 })();

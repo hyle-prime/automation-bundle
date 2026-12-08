@@ -1950,7 +1950,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if ([
-    'SAF_MULTI_F8_SUBMIT_READY', 'SAF_MULTI_F8_SUBMIT_DISPATCHED',
+    'SAF_MULTI_F8_ADDRESS_READY', 'SAF_MULTI_F8_SUBMIT_READY', 'SAF_MULTI_F8_SUBMIT_DISPATCHED',
     'SAF_MULTI_F8_SUBMIT_ABORT', 'SAF_MULTI_F8_SUBMIT_RESULT'
   ].includes(message?.action)) {
     if (!MULTI_TAB_F8_BACKGROUND) {
