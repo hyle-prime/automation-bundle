@@ -306,6 +306,11 @@ if ([string]::IsNullOrWhiteSpace($env:APPDATA) -or [string]::IsNullOrWhiteSpace(
 }
 if ([string]::IsNullOrWhiteSpace($MigrationPackage)) {
     $MigrationPackage = Join-Path $layout.Root 'migration\private-state.saf'
+    if (!(Test-Path -LiteralPath $MigrationPackage -PathType Leaf)) {
+        Write-Step 'Prepare encrypted transfer state from GitHub'
+        . (Join-Path $PSScriptRoot 'GitHubTransfer.Common.ps1')
+        $MigrationPackage = Initialize-GitHubTransferState -BundleRoot $layout.Root
+    }
 }
 
 Write-Step 'Validate encrypted private state before changing this machine'

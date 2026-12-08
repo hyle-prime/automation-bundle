@@ -1,9 +1,9 @@
 CAI ĐẶT AUTOMATION BUNDLE TRÊN MÁY WINDOWS MỚI
 Cập nhật: 2026-12-08
 
-1. Giải nén toàn bộ ZIP vào một thư mục có đường dẫn ngắn. Không chạy trực tiếp từ trong ZIP.
+1. Tải mã tại https://github.com/hyle-prime/automation-bundle bằng Code / Download ZIP hoặc git clone; giải nén toàn bộ vào thư mục có đường dẫn ngắn. Không chạy trực tiếp từ trong ZIP.
 2. Nháy đúp INSTALL-ON-NEW-MACHINE.cmd.
-3. Nhập mật khẩu transfer khi PowerShell hỏi. Mật khẩu không được lưu trong bundle.
+3. Nếu mã chưa có trạng thái, bộ cài tự tải private-state.saf đã mã hóa từ GitHub và kiểm tra SHA-256. Nhập mật khẩu transfer khi PowerShell hỏi. Mật khẩu không được lưu trong bundle.
 4. Bộ cài tự kiểm tra/cài Node.js, Python và GoLogin; tạo môi trường Python riêng cho module mới theo requirements-registration.txt.
 5. Khi GoLogin mở:
    - Đăng nhập và hoàn tất xác minh email nếu được hỏi.
@@ -20,7 +20,7 @@ KIỂM TRA
 LƯU Ý
 - Không đổi vị trí thư mục bundle sau khi cài. Nếu đã di chuyển, đóng Chrome/GoLogin/Orbita và chạy lại INSTALL-ON-NEW-MACHINE.cmd để tạo lại manifest/Registry theo đường dẫn mới.
 - Bản v17 cập nhật mã nguồn đến ngày 2026-12-08, gồm chức năng nhiều tab và bộ sinh dữ liệu Thái mới, ChatGPT Login Helper 0.1.185 và Uzebekistan 1.0.81. Trạng thái riêng tư, key, Student/Outlook và thông tin OAuth có sẵn được đưa vào private-state.saf đã mã hóa; nhập mật khẩu transfer cũ khi cài để khôi phục. Không chia sẻ mật khẩu hoặc key trong chat.
-- Khi tải từ GitHub, mở https://github.com/hyle-prime/automation-bundle/releases/latest và chọn ZIP AutomationBundle-Transfer trong Assets. Code / Download ZIP chỉ tải mã nguồn và không có trạng thái riêng tư để chuyển máy. Repository và ZIP mã hóa được chủ sở hữu chọn công khai; giữ mật khẩu transfer riêng, không đưa mật khẩu vào GitHub.
+- Code / Download ZIP hoặc git clone đều dùng được với INSTALL-ON-NEW-MACHINE.cmd; bộ cài sẽ lấy trạng thái mã hóa riêng. Repository và trạng thái mã hóa được chủ sở hữu chọn công khai; giữ mật khẩu transfer riêng, không đưa mật khẩu vào GitHub.
 - Tính năng GPM cần cài và đăng nhập ứng dụng GPM riêng trên máy mới, bật Local API và cấu hình đúng cổng trong Operator. Bộ cài này không cài GPM.
 - Extension GoLogin Student Workspace là thành phần riêng: xem README trong gologin-ui-automation\extensions\gologin-student-workspace-v1.0.0 để cài Queue Bridge. PDF Bridge là dịch vụ riêng, không được bundle tự cài hoặc cấp quyền.
 - Dữ liệu link_result.txt được khôi phục vào Link_pay trong bundle. Ứng dụng Link_pay độc lập và trạng thái học của nó không nằm trong gói này.
