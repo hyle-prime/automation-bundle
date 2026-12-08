@@ -14,6 +14,7 @@ function fixture() {
   let clickResult = { ok: true }, listenerAvailable = true, injectionFails = false;
   let createFails = false, createLosesResponse = false, otherActive = false, clickGate = null;
   const stored = {}, alarms = new Map(), timers = new Map();
+  const summaryStates = new Map();
   const tabs = new Map([[11, { id: 11, windowId: 7, url: 'https://chatgpt.com/', status: 'complete' }]]);
   const calls = { messages: [], updates: [], creates: [], clicks: [], reports: [], injections: [], grades: 0 };
   const chrome = {
@@ -50,6 +51,7 @@ function fixture() {
     scripting: { async executeScript(details) {
       calls.injections.push(details);
       if (injectionFails) throw new Error('fixture injection failure');
+      if (details.func) return [{ frameId: 0, result: { state: summaryStates.get(details.target.tabId) || 'ready' } }];
       listenerAvailable = true;
       return [];
     } }
@@ -73,7 +75,7 @@ function fixture() {
   const current = () => stored[factory.STORAGE_KEY];
   const sender = (tabId = current().tabId) => ({ id: chrome.runtime.id, frameId: 0, tab: { id: tabId }, url: tabs.get(tabId)?.url });
   return {
-    tabs, stored, alarms, calls, timers, factory, current,
+    tabs, stored, alarms, calls, timers, factory, current, summaryStates,
     get workflow() { return workflow; },
     start: () => workflow.start({ id: 11 }),
     async pricing() {
@@ -146,6 +148,180 @@ test('timeout retries indefinitely in the same tab until checkout completes', as
   await f.cancel();
 });
 
+test('a completed tab reloading keeps its slot, including across a worker restart', async () => {
+  const f = fixture(); await f.start(); await f.ready(checkout(1));
+  Object.assign(f.tabs.get(11), { status: 'loading', pendingUrl: checkout(1) });
+  await f.ready(checkout(2));
+  assert.equal(f.current().tabId, 11, 'repair the still-open first slot');
+  assert.equal(f.calls.creates.length, 1, 'a loading tab must never free a slot');
+  f.restart(); await f.workflow.resume();
+  assert.equal(f.current().tabId, 11);
+  assert.equal(f.calls.creates.length, 1);
+  delete f.tabs.get(11).pendingUrl;
+  await f.ready(checkout(1));
+  for (let i = 3; i <= 6; i++) await f.ready(checkout(i));
+  assert.equal(await f.workflow.getActive(), null);
+  assert.equal(f.calls.creates.length, 5);
+  assert.equal(f.tabs.size, 6);
+});
+
+test('a previously completed tab navigating elsewhere is repaired without an extra tab', async () => {
+  const f = fixture(); await f.start(); await f.ready(checkout(1));
+  f.tabs.get(11).url = 'https://chatgpt.com/#pricing';
+  await f.ready(checkout(2));
+  assert.equal(f.current().tabId, 11);
+  assert.equal(f.calls.creates.length, 1);
+  f.advance(f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
+  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  assert.equal(f.calls.updates.at(-1).tabId, 11);
+  assert.equal(f.calls.creates.length, 1);
+  await f.cancel();
+});
+
+test('pre-existing checkout tabs in the same window are verified and reused toward six', async () => {
+  const f = fixture();
+  for (const id of [31, 32]) f.tabs.set(id, { id, windowId: 7, url: checkout(id), status: 'complete' });
+  await f.start(); await f.ready(checkout(1));
+  assert.equal(f.current().tabId, 31);
+  await f.workflow.resume();
+  assert.equal(f.current().tabId, 32);
+  await f.workflow.resume();
+  assert.equal(f.calls.creates.length, 1);
+  for (let i = 4; i <= 6; i++) await f.ready(checkout(i));
+  assert.equal(await f.workflow.getActive(), null);
+  assert.equal(f.calls.creates.length, 3);
+  assert.equal(f.tabs.size, 6);
+});
+
+test('starting with six checkouts creates no additional tab or pricing navigation', async () => {
+  const f = fixture(); f.tabs.get(11).url = checkout(11);
+  for (let id = 31; id <= 35; id++) f.tabs.set(id, { id, windowId: 7, url: checkout(id), status: 'complete' });
+  await f.start();
+  for (let i = 0; i < 5; i++) await f.workflow.resume();
+  assert.equal(await f.workflow.getActive(), null);
+  assert.equal(f.tabs.size, 6);
+  assert.equal(f.calls.creates.length, 0);
+  assert.equal(f.calls.updates.length, 0);
+});
+
+test('a checkout opened by the page during a batch is reused rather than ignored', async () => {
+  const f = fixture(); await f.start(); await f.ready(checkout(1));
+  f.tabs.set(31, { id: 31, windowId: 7, url: checkout(31), status: 'complete' });
+  await f.ready(checkout(2));
+  assert.equal(f.current().tabId, 31);
+  assert.equal(f.calls.creates.length, 1);
+  await f.workflow.resume();
+  for (let i = 4; i <= 6; i++) await f.ready(checkout(i));
+  assert.equal(await f.workflow.getActive(), null);
+  assert.equal(f.calls.creates.length, 4);
+  assert.equal(f.tabs.size, 6);
+});
+
+test('checkout summary retry waits on the same tab and survives wakeups and restart', async () => {
+  const f = fixture(); await f.start();
+  f.summaryStates.set(11, 'retry_dispatched');
+  await f.ready(checkout(1));
+  assert.equal(f.current().state, 'WAIT_SUMMARY_RETRY');
+  assert.equal(f.current().completed.length, 0);
+  f.summaryStates.set(11, 'retry_pending');
+  await Promise.all(Array.from({ length: 10 }, () => f.workflow.resume()));
+  f.restart(); await f.workflow.resume();
+  assert.equal(f.current().tabId, 11);
+  assert.equal(f.calls.creates.length, 0);
+  f.summaryStates.delete(11); await f.workflow.resume();
+  assert.equal(f.current().completed.length, 1);
+  assert.equal(f.calls.creates.length, 1);
+  await f.cancel();
+});
+
+test('summary error at #pricing retries before checkout navigation, including after restart', async () => {
+  const f = fixture(); await f.start(); await f.pricing(); await f.click();
+  const offers = f.calls.messages.filter(message => message.action === 'SAF_GRADED_WAIT_OFFER').length;
+  f.summaryStates.set(11, 'retry_dispatched');
+  await f.workflow.resume();
+  assert.equal(f.current().state, 'WAIT_SUMMARY_RETRY');
+  assert.equal(f.calls.injections.at(-1).args[0], 'https://chatgpt.com/#pricing');
+  assert.equal(f.current().completed.length, 0);
+  assert.equal(f.calls.creates.length, 0);
+  f.summaryStates.set(11, 'retry_pending');
+  f.restart(); await f.workflow.resume();
+  assert.equal(f.current().tabId, 11);
+  f.summaryStates.delete(11); await f.workflow.resume();
+  assert.equal(f.calls.creates.length, 0, 'vanished alert on pricing is not a loaded checkout');
+  assert.equal(f.calls.messages.filter(message => message.action === 'SAF_GRADED_WAIT_OFFER').length, offers);
+  await f.ready(checkout(1));
+  assert.equal(f.current().completed.length, 1);
+  assert.equal(f.calls.creates.length, 1);
+  await f.cancel();
+});
+
+test('pricing summary error is checked before starting the free-offer click loop', async () => {
+  const f = fixture(); await f.start(); f.summaryStates.set(11, 'retry_dispatched');
+  await f.pricing();
+  assert.equal(f.current().state, 'WAIT_SUMMARY_RETRY');
+  assert.equal(f.calls.messages.some(message => message.action === 'SAF_GRADED_WAIT_OFFER'), false);
+  assert.equal(f.calls.creates.length, 0);
+  await f.cancel();
+});
+
+test('a delayed pricing error is detected by polling without a navigation event', async () => {
+  const f = fixture(); await f.start(); await f.pricing(); await f.click();
+  f.advance(12000); f.summaryStates.set(11, 'retry_dispatched');
+  await f.workflow.resume();
+  assert.equal(f.current().state, 'WAIT_SUMMARY_RETRY');
+  assert.equal(f.calls.injections.at(-1).target.tabId, 11);
+  await f.cancel();
+});
+
+test('persistent pricing error respects backoff and retries on the same tab', async () => {
+  const f = fixture(); await f.start(); await f.pricing(); await f.click();
+  f.summaryStates.set(11, 'retry_pending'); await f.workflow.resume();
+  f.advance(f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
+  assert.equal(f.current().state, 'RETRY');
+  await f.workflow.resume();
+  assert.equal(f.calls.injections.at(-1).args[2], false);
+  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  assert.equal(f.current().state, 'WAIT_OFFER');
+  assert.equal(f.calls.updates.at(-1).tabId, 11);
+  assert.equal(f.calls.creates.length, 0);
+  await f.cancel();
+});
+
+test('persistent summary failure eventually restarts pricing in the same tab', async () => {
+  const f = fixture(); await f.start();
+  f.summaryStates.set(11, 'retry_pending'); await f.ready(checkout(1));
+  f.advance(f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
+  assert.equal(f.current().state, 'RETRY');
+  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  assert.equal(f.current().state, 'WAIT_OFFER');
+  assert.equal(f.calls.updates.at(-1).tabId, 11);
+  assert.equal(f.calls.updates.at(-1).url, 'https://chatgpt.com/#pricing');
+  assert.equal(f.calls.creates.length, 0);
+  assert.equal(f.calls.injections.at(-1).args[2], false, 'do not dispatch a retry during backoff');
+  await f.cancel();
+});
+
+test('failed DOM inspection cannot count an unverified checkout as loaded', async () => {
+  const f = fixture(); await f.start(); f.setInjectionFails(true);
+  await f.ready(checkout(1));
+  assert.equal(f.current().completed.length, 0);
+  assert.equal(f.calls.creates.length, 0);
+  f.setInjectionFails(false); await f.workflow.resume();
+  assert.equal(f.calls.creates.length, 1);
+  await f.cancel();
+});
+
+test('an active F8 in an adopted checkout is left alone past the retry deadline', async () => {
+  const f = fixture(); await f.start();
+  f.summaryStates.set(11, 'other_workflow_running'); await f.ready(checkout(1));
+  const updates = f.calls.updates.length;
+  f.advance(10 * f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
+  assert.equal(f.calls.updates.length, updates);
+  assert.equal(f.current().tabId, 11);
+  assert.equal(f.calls.creates.length, 0);
+  await f.cancel();
+});
+
 test('page failures and injection failures retry rather than abandon the batch', async () => {
   const f = fixture(); await f.start(); f.setListener(false); f.setInjectionFails(true);
   await f.pricing();
@@ -181,6 +357,21 @@ test('a lost create response reuses the reserved new tab', async () => {
   assert.equal(f.current().tabId, 12);
   assert.equal(f.tabs.get(11).url, checkout(1));
   await f.cancel();
+});
+
+test('a lost create response is adopted before repairing a reloading completed tab', async () => {
+  const f = fixture(); await f.start(); f.loseCreateResponse(); await f.ready(checkout(1));
+  f.tabs.get(11).status = 'loading';
+  f.restart(); f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  assert.equal(f.current().tabId, 12, 'do not orphan the already-created reservation');
+  assert.equal(f.calls.creates.length, 1);
+  await f.ready(checkout(2));
+  assert.equal(f.current().tabId, 11);
+  await f.ready(checkout(1));
+  for (let i = 3; i <= 6; i++) await f.ready(checkout(i));
+  assert.equal(await f.workflow.getActive(), null);
+  assert.equal(f.calls.creates.length, 5);
+  assert.equal(f.tabs.size, 6);
 });
 
 test('tab creation failures never navigate the successful previous checkout', async () => {

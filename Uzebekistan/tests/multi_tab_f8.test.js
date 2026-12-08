@@ -8,19 +8,20 @@ const { webcrypto } = require('node:crypto');
 const source = fs.readFileSync(path.resolve(__dirname, '..', 'multi-tab-f8-background.js'), 'utf8');
 const oaics = n => 'https://chatgpt.com/checkout/openai_llc/oaics_' + String(n).padStart(32, 'a');
 
-function fixture(count = 3) {
+function fixture(count = 3, moduleSource = source) {
   let now = 100000, timerId = 0;
   const stored = {}, alarms = new Map(), timers = new Map(), states = new Map();
   const tabs = new Map(Array.from({ length: count }, (_, i) => [i + 1, {
     id: i + 1, windowId: 7, index: i, url: oaics(i + 1), status: 'complete'
   }]));
-  const calls = { starts: [], messages: [], removes: [], reports: [], injections: [], activations: [] };
+  const calls = { starts: [], messages: [], removes: [], reports: [], injections: [], activations: [], writes: 0 };
   const startResults = new Map();
   let startGate = null;
   const chrome = {
+    runtime: { id: 'fixture-extension' },
     storage: { session: {
       async get(key) { return { [key]: stored[key] ? JSON.parse(JSON.stringify(stored[key])) : undefined }; },
-      async set(values) { Object.assign(stored, JSON.parse(JSON.stringify(values))); },
+      async set(values) { calls.writes++; Object.assign(stored, JSON.parse(JSON.stringify(values))); },
       async remove(key) { delete stored[key]; }
     } },
     alarms: { async get(key) { return alarms.get(key); },
@@ -30,6 +31,9 @@ function fixture(count = 3) {
       async get(id) { if (!tabs.has(id)) throw new Error('closed'); return { ...tabs.get(id) }; },
       async update(id, changes) {
         calls.activations.push(id);
+        if (changes.active) {
+          for (const tab of tabs.values()) if (tab.windowId === tabs.get(id).windowId) tab.active = false;
+        }
         tabs.set(id, { ...tabs.get(id), ...changes });
         return { ...tabs.get(id) };
       },
@@ -55,7 +59,7 @@ function fixture(count = 3) {
     setTimeout(fn, ms) { const id = ++timerId; timers.set(id, { fn, ms }); return id; },
     clearTimeout(id) { timers.delete(id); }
   });
-  vm.runInContext(source, context);
+  vm.runInContext(moduleSource, context);
   const factory = context.__SAF_MULTI_TAB_F8_FACTORY__;
   const deps = {
     report: async (...args) => calls.reports.push(args),
@@ -63,7 +67,13 @@ function fixture(count = 3) {
       calls.starts.push({ tab: { ...tab }, options: { ...options } });
       if (startGate) await startGate;
       const values = startResults.get(tab.id);
-      return values?.length ? values.shift() : { ok: true };
+      const result = values?.length ? values.shift() : { ok: true };
+      if (result?.ok) states.set(tab.id, {
+        ok: true, offerUnavailable: false, subscribeReady: false,
+        waitingForResult: false, autofillRunning: true,
+        ...(states.get(tab.id) || {})
+      });
+      return result;
     }
   };
   let workflow = factory.create(deps);
@@ -79,6 +89,10 @@ function fixture(count = 3) {
     setStartGate(gate) { startGate = gate; },
     restart() { timers.clear(); workflow = factory.create(deps); },
     cancel(id = 1) { return workflow.cancel(id); }
+    ,submit(action, tabId, sessionId, token, fields = {}) {
+      return workflow.handleSubmitMessage({ action, sessionId, token, ...fields },
+        { id: 'fixture-extension', frameId: 0, tab: { id: tabId } });
+    }
   };
 }
 test('dispatches exact F8 path sequentially at five-second intervals and confirms every tab', async () => {
@@ -95,6 +109,33 @@ test('dispatches exact F8 path sequentially at five-second intervals and confirm
   assert.equal((await f.active()).phase, 'MONITOR');
   assert.deepEqual((await f.active()).acknowledged, [1, 2, 3]);
 });
+test('one hundred simultaneous scan requests share one scan', async () => {
+  const f = fixture(6);
+  await f.start(); await f.resume();
+  const before = f.calls.injections.length;
+  await Promise.all(Array.from({ length: 100 }, () => f.workflow.resume()));
+  assert.equal(f.calls.injections.length - before, 6);
+  await f.cancel();
+});
+test('irrelevant and unrelated tab updates do not trigger a scan; load events are coalesced', async () => {
+  const f = fixture(6); await f.start(); await f.resume();
+  const before = f.calls.injections.length;
+  const originalTimers = f.timers.size;
+  for (let i = 0; i < 100; i++) {
+    await f.workflow.handleTabUpdated(1, { title: 'Loading' });
+    await f.workflow.handleTabUpdated(99, { status: 'complete' });
+  }
+  assert.equal(f.calls.injections.length, before);
+  assert.equal(f.timers.size, originalTimers);
+  await Promise.all(Array.from({ length: 100 }, () => f.workflow.handleTabUpdated(1, { status: 'complete' })));
+  const events = Array.from(f.timers.values()).filter(timer => timer.ms === 100);
+  assert.equal(events.length, 1);
+  events[0].fn();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.calls.injections.length - before, 6);
+  await f.cancel();
+});
+module.exports = { fixture };
 test('a failed F8 acknowledgement retries the same tab until it succeeds', async () => {
   const f = fixture(2); f.setStartResults(1, [{ ok: false, error: 'temporary' }, { ok: true }]);
   await f.start(); await f.resume();
@@ -117,7 +158,8 @@ test('continuous scans close offer errors before and after F8 acknowledgement', 
   assert.equal(f.tabs.has(1), true);
 });
 test('ready subscribe controls remain open and are reported once', async () => {
-  const f = fixture(1); f.setState(1, { ok: true, offerUnavailable: false, subscribeReady: true });
+  const f = fixture(1); f.setState(1, { ok: true, offerUnavailable: false,
+    subscribeReady: true, autofillRunning: true, waitingForResult: false });
   await f.start(); await f.resume(); f.advance(5000); await f.resume();
   assert.equal(f.tabs.has(1), true);
   assert.equal(f.calls.removes.length, 0);
@@ -183,6 +225,81 @@ test('runtime wiring invokes the same captured F8 path and packages the coordina
   assert.match(sync, /'multi-tab-f8-background\.js'/);
   assert.equal(Object.values(manifest.commands).filter(command => command.suggested_key).length, 4);
   assert.match(fs.readFileSync(path.resolve(__dirname, '..', 'content.js'), 'utf8'), /Digit5[\s\S]*?SAF_MULTI_F8_START/);
+});
+test('F8 readiness, not a visually enabled button, owns the active submit tab until result', async () => {
+  const f = fixture(3); await f.start(); await f.resume();
+  f.advance(5000); await f.resume();
+  f.advance(5000); await f.resume();
+  const run = await f.active();
+  const token2 = '22222222-2222-4222-8222-222222222222';
+  const token1 = '11111111-1111-4111-8111-111111111111';
+  // Tab 2 says its button looks ready, but only tab 1 reaches F8's pre-click boundary.
+  f.setState(2, { ok: true, subscribeReady: true, autofillRunning: true });
+  assert.equal((await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], token1)).granted, true);
+  assert.equal((await f.submit('SAF_MULTI_F8_SUBMIT_READY', 2, run.sessionIds['2'], token2)).granted, false);
+  assert.equal((await f.active()).submitLease.tabId, 1);
+  await f.resume();
+  assert.equal(f.calls.activations.at(-1), 1, 'the current submit lease stays active');
+  await f.submit('SAF_MULTI_F8_SUBMIT_DISPATCHED', 1, run.sessionIds['1'], token1);
+  await f.resume();
+  assert.equal(f.calls.activations.at(-1), 1, 'waiting for result keeps tab 1 active');
+  await f.submit('SAF_MULTI_F8_SUBMIT_RESULT', 1, run.sessionIds['1'], token1, { status: 'error' });
+  assert.equal((await f.active()).submitLease.tabId, 2);
+  assert.equal(f.calls.activations.at(-1), 2);
+  await f.cancel();
+});
+test('ready tabs queue in arrival order and a rerender releases the turn without a click', async () => {
+  const f = fixture(2); await f.start(); await f.resume();
+  f.advance(5000); await f.resume();
+  const run = await f.active();
+  const first = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const second = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 2, run.sessionIds['2'], second);
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], first);
+  assert.equal((await f.active()).submitLease.tabId, 2);
+  await f.submit('SAF_MULTI_F8_SUBMIT_ABORT', 2, run.sessionIds['2'], second, { reason: 'rerendered' });
+  assert.equal((await f.active()).submitLease.tabId, 1);
+  assert.equal(f.calls.messages.some(call => call.message.action === 'SAF_MULTI_F8_SUBMIT_GRANT'
+    && call.id === 1), true);
+  await f.cancel();
+});
+test('before F8 requests submit, ready-looking tabs are prioritized but never treated as granted', async () => {
+  const f = fixture(3); await f.start(); await f.resume();
+  f.advance(5000); await f.resume(); f.advance(5000); await f.resume();
+  f.setState(1, { ok: true, autofillRunning: true, subscribeReady: false, waitingForResult: false });
+  f.setState(2, { ok: true, autofillRunning: true, subscribeReady: true, waitingForResult: false });
+  f.setState(3, { ok: true, autofillRunning: true, subscribeReady: false, waitingForResult: false });
+  f.advance(5000); await f.resume();
+  assert.equal(f.calls.activations.at(-1), 2);
+  assert.equal((await f.active()).submitLease, null);
+  assert.deepEqual((await f.active()).readyQueue, []);
+});
+test('an acknowledged F8 that stops before submit is automatically started again', async () => {
+  const f = fixture(1); await f.start(); await f.resume();
+  assert.deepEqual((await f.active()).acknowledged, [1]);
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+    subscribeReady: true, offerUnavailable: false });
+  f.advance(5000); await f.resume();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.calls.starts.length, 2);
+  assert.notEqual(f.calls.starts[0].options.sessionId, f.calls.starts[1].options.sessionId);
+  assert.ok(f.calls.reports.some(([text]) => /đã dừng trước khi có kết quả/.test(text)));
+  await f.cancel();
+});
+test('an orphaned granted turn recovers after grace and grants the next ready tab', async () => {
+  const f = fixture(2); await f.start(); await f.resume();
+  f.advance(5000); await f.resume();
+  const run = await f.active();
+  const first = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+  const second = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], first);
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 2, run.sessionIds['2'], second);
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false });
+  f.advance(f.factory.LEASE_RECOVERY_MS);
+  await f.resume();
+  assert.equal((await f.active()).submitLease.tabId, 2);
+  assert.ok(f.calls.reports.some(([text]) => /Lượt submit cũ/.test(text)));
+  await f.cancel();
 });
 test('activation includes ChatGPT cs_live checkouts and starts without a manual resume', async () => {
   const f = fixture(1);

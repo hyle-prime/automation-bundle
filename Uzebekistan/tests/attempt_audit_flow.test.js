@@ -83,3 +83,23 @@ test('plain imported card sends null routing fields through started and result',
   }
   assert.equal(page.calls.submits, 1);
 });
+
+test('multi-tab F8 reports ready, dispatched and result in order', async () => {
+  const page = createHarness({ deferPendingCheck: true, exerciseAttemptLifecycle: true,
+    submitResult: failure, runtimeHandler(message) {
+      if (message.action === 'SAF_MULTI_F8_SUBMIT_READY') return { ok: true, granted: true };
+      if (message.action === 'SAF_RECORD_ATTEMPT_STARTED') return { ok: true, attemptId: ID };
+      return { ok: true, attemptId: ID };
+    }
+  });
+  await page.api.runAutoFill({}, [card], {}, { sessionId: 'multi-f8-result-order', multiTab: true });
+  const actions = page.calls.runtimeMessages.map(message => message.action).filter(Boolean);
+  const ready = actions.indexOf('SAF_MULTI_F8_SUBMIT_READY');
+  const started = actions.indexOf('SAF_RECORD_ATTEMPT_STARTED');
+  const dispatched = actions.indexOf('SAF_MULTI_F8_SUBMIT_DISPATCHED');
+  const result = actions.indexOf('SAF_MULTI_F8_SUBMIT_RESULT');
+  assert.ok(ready >= 0 && ready < started && started < dispatched && dispatched < result, actions.join(','));
+  const resultMessage = page.calls.runtimeMessages[result];
+  assert.equal(resultMessage.status, 'error');
+  assert.equal(resultMessage.offerUnavailable, false);
+});

@@ -65,3 +65,29 @@ test('the exact offer-unavailable dialog is reported to the profile coordinator'
   assert.match(state.offerMessage, /ไม่สามารถใช้ข้อเสนอนี้ได้/);
   assert.equal(state.subscribeReady, false);
 });
+test('F8 waits for an explicit submit grant before it can continue', async () => {
+  const page = createHarness({ deferPendingCheck: true, runtimeHandler(message) {
+    if (message.action === 'SAF_MULTI_F8_SUBMIT_READY') return { ok: true, code: 'queued', granted: false };
+    return { ok: true };
+  } });
+  const pending = page.api.acquireMultiTabSubmitTurn('multi-f8-submit-fixture');
+  const deadline = Date.now() + 1000;
+  while (!page.calls.runtimeMessages.some(message =>
+    message.action === 'SAF_MULTI_F8_SUBMIT_READY') && Date.now() < deadline) {
+    await Promise.resolve();
+  }
+  const ready = page.calls.runtimeMessages.find(message => message.action === 'SAF_MULTI_F8_SUBMIT_READY');
+  assert.ok(ready);
+  let settled = false;
+  void pending.then(() => { settled = true; });
+  await Promise.resolve();
+  assert.equal(settled, false, 'F8 must remain paused before its grant');
+  let grantReply;
+  page.calls.runtimeListeners[0]({
+    action: 'SAF_MULTI_F8_SUBMIT_GRANT', sessionId: ready.sessionId, token: ready.token
+  }, {}, response => { grantReply = response; });
+  assert.equal(grantReply.ok, true);
+  const turn = await pending;
+  assert.equal(turn.token, ready.token);
+  assert.equal(turn.sessionId, ready.sessionId);
+});

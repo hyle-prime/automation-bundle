@@ -34,6 +34,54 @@
       return hosted ? { identifier: hosted.sessionId, url: url.href } : null;
     } catch (_) { return null; }
   }
+  // Runs in the extension's isolated world. Only the supplied summary error
+  // permits a click; never target a payment form's submit button.
+  function inspectCheckoutSummary(expectedUrl, runId, allowClick, deadline) {
+    if (location.href !== expectedUrl || document.readyState !== 'complete') return { state: 'page_changed' };
+    if (Date.now() > deadline) return { state: 'inspection_expired' };
+    if (globalThis.__stripeAutoFillRunning) return { state: 'other_workflow_running' };
+    const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
+    const visible = element => {
+      const style = getComputedStyle(element), rect = element.getBoundingClientRect();
+      return element.isConnected && rect.width > 0 && rect.height > 0
+        && style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) !== 0;
+    };
+    const cards = Array.from(document.querySelectorAll(
+      '[data-testid="checkout-summary-column"] [data-checkout-part="summary-card"]'));
+    const alerts = cards.flatMap(card => Array.from(card.querySelectorAll('[role="alert"]')))
+      .filter(visible);
+    const matches = alerts.filter(alert => normalize(alert.textContent)
+      === 'ไม่สามารถดำเนินการชำระเงินให้เสร็จสิ้นได้ โปรดลองอีกครั้ง');
+    const previous = globalThis.__safCheckoutSummaryRetry;
+    if (!alerts.length) {
+      // A vanished alert can be an intermediate loading state, not completion.
+      if (previous?.runId === runId && Date.now() - previous.at < 5000) return { state: 'retry_pending' };
+      globalThis.__safCheckoutSummaryRetry = null;
+      return { state: 'ready' };
+    }
+    if (matches.length !== 1 || alerts.length !== 1) return { state: 'summary_error_unrecognized' };
+    const alert = matches[0], container = alert.parentElement;
+    const buttons = Array.from(container?.querySelectorAll('button[type="button"]') || [])
+      .filter(button => visible(button) && normalize(button.textContent) === 'ลองใหม่');
+    if (buttons.length !== 1) return { state: 'retry_target_unavailable' };
+    const button = buttons[0];
+    if (previous?.runId === runId && previous.button === button && previous.alert === alert) {
+      return { state: 'retry_pending' }; // Also covers a lost executeScript response.
+    }
+    if (!allowClick) return { state: 'retry_pending' };
+    if (button.disabled || button.getAttribute('aria-disabled') === 'true'
+      || button.getAttribute('aria-busy') === 'true' || button.closest('[inert], [aria-disabled="true"]')) {
+      return { state: 'retry_target_unavailable' };
+    }
+    button.scrollIntoView({ block: 'center', inline: 'nearest' });
+    const rect = button.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    if (hit !== button && !button.contains(hit)) return { state: 'retry_target_obscured' };
+    // Save before dispatch so concurrent wakeups cannot click the same render twice.
+    globalThis.__safCheckoutSummaryRetry = { runId, button, alert, at: Date.now() };
+    button.click();
+    return { state: 'retry_dispatched' };
+  }
   function create(deps) {
     const storage = chrome.storage.session;
     let serial = Promise.resolve(), startInFlight = false, cancelRequested = false, timer = null;
@@ -127,29 +175,59 @@
         return { ok: true, code: 'waiting_offer' };
       } catch (error) { return retry(run, error?.message || 'Không mở được pricing'); }
     }
-    async function pruneCompleted(run) {
-      const kept = [];
-      for (const item of run.completed) {
-        let tab = null;
-        try { tab = await chrome.tabs.get(item.tabId); } catch (_) {}
-        if (tab?.status === 'complete' && !tab.pendingUrl
-          && checkoutIdentity(tab.url)?.identifier === item.identifier) kept.push(item);
-      }
-      run.completed = kept;
+    function pruneCompleted(run, tabs) {
+      // Loading, pending navigation and URL changes do not free a physical slot.
+      // Only an authoritative tab inventory (or onRemoved) can release it.
+      const present = new Set(tabs.map(tab => tab.id)), seen = new Set();
+      run.completed = run.completed.filter(item => {
+        if (!present.has(item.tabId) || seen.has(item.tabId)) return false;
+        seen.add(item.tabId);
+        return true;
+      });
     }
     async function nextTab(run) {
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       if (Date.now() < (run.retryAt || 0)) { wake(); return { ok: true, code: 'waiting_tab_retry' }; }
       try {
+        const tabs = await chrome.tabs.query({});
+        pruneCompleted(run, tabs);
+        const reserved = run.pendingMarker
+          ? tabs.filter(tab => tab.url === run.pendingMarker || tab.pendingUrl === run.pendingMarker) : [];
+        if (reserved.length > 1) throw new Error('Có nhiều tab trùng reservation');
+        const unfinished = !reserved.length && run.completed.find(item => {
+          const tab = tabs.find(candidate => candidate.id === item.tabId);
+          return tab.status !== 'complete' || tab.pendingUrl
+            || checkoutIdentity(tab.url)?.identifier !== item.identifier;
+        });
+        if (unfinished) {
+          // Repair this existing slot instead of allocating a seventh tab.
+          const next = { ...run, tabId: unfinished.tabId, state: 'WAIT_CHECKOUT',
+            completed: run.completed.filter(item => item.tabId !== unfinished.tabId),
+            pendingMarker: '', retryAt: 0, attemptId: crypto.randomUUID(), stepStartedAt: Date.now() };
+          await save(next);
+          wake();
+          return { ok: true, code: 'rechecking_existing_tab' };
+        }
+        if (!reserved.length && run.completed.length >= TARGET_COUNT) {
+          await stop(run, 'Đã mở đủ 6 tab checkout và tất cả đã tải xong.', 'done');
+          return { ok: true, code: 'batch_complete', completedCount: TARGET_COUNT };
+        }
+        const existing = !reserved.length && tabs.find(tab => tab.windowId === run.windowId
+          && !run.completed.some(item => item.tabId === tab.id) && checkoutIdentity(tab.url));
+        if (existing) {
+          // Reuse an existing checkout, including one opened by the page itself.
+          const next = { ...run, tabId: existing.id, state: 'WAIT_CHECKOUT', pendingMarker: '',
+            retryAt: 0, attempt: 0, attemptId: crypto.randomUUID(), stepStartedAt: Date.now() };
+          await save(next);
+          wake();
+          return { ok: true, code: 'rechecking_existing_tab' };
+        }
         // Reserve a unique blank URL before create(). A lost response or worker
         // restart adopts this tab instead of creating a duplicate.
         if (!run.pendingMarker) {
           run.pendingMarker = 'about:blank#saf-checkout-batch-' + crypto.randomUUID();
           await save(run);
         }
-        const tabs = await chrome.tabs.query(Number.isInteger(run.windowId) ? { windowId: run.windowId } : {});
-        const reserved = tabs.filter(tab => tab.url === run.pendingMarker || tab.pendingUrl === run.pendingMarker);
-        if (reserved.length > 1) throw new Error('Có nhiều tab trùng reservation');
         if (!(await active(run))) return { ok: false, code: 'cancelled' };
         const created = reserved[0] || await chrome.tabs.create({ url: run.pendingMarker, active: true,
           ...(Number.isInteger(run.windowId) ? { windowId: run.windowId } : {}) });
@@ -169,7 +247,6 @@
       }
     }
     async function complete(run, tab, checkout) {
-      await pruneCompleted(run);
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       if (!run.completed.some(item => item.tabId === tab.id)) {
         run.completed.push({ tabId: tab.id, identifier: checkout.identifier, url: checkout.url });
@@ -181,11 +258,49 @@
       await tell(tab.id, { action: 'SAF_GRADED_SHOW_DONE', identifier: checkout.identifier });
       await report(run, 'Đã tải xong checkout ' + run.completed.length + '/6.');
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
-      if (run.completed.length >= TARGET_COUNT) {
-        await stop(run, 'Đã mở đủ 6 tab checkout và tất cả đã tải xong.', 'done');
-        return { ok: true, code: 'batch_complete', completedCount: TARGET_COUNT };
-      }
       return nextTab(run);
+    }
+    async function checkLoadedPage(run, tab, checkout) {
+      let state = 'inspection_unavailable';
+      try {
+        const results = await bounded(() => chrome.scripting.executeScript({
+          target: { tabId: tab.id }, func: inspectCheckoutSummary,
+          args: [tab.url, run.id, run.state !== 'RETRY', Date.now() + 10000]
+        }));
+        state = results?.find(result => result.frameId === 0)?.result?.state || state;
+      } catch (_) {}
+      if (!(await active(run))) return { ok: false, code: 'cancelled' };
+      // Re-read after DOM inspection/click: the tab may already have navigated.
+      const current = await chrome.tabs.get(tab.id);
+      if (state === 'ready' && current.url === tab.url && current.status === 'complete' && !current.pendingUrl) {
+        if (checkout) return complete(run, current, checkout);
+        // Pricing can render the checkout error without changing its URL.
+        // Clearing that error still does not establish a checkout identity.
+        if (run.state !== 'WAIT_SUMMARY_RETRY') return null;
+      }
+      // The existing guarded offer finder can still recover a missing pricing
+      // probe. A checkout must always pass inspection before being counted.
+      if (!checkout && state === 'inspection_unavailable' && run.state !== 'WAIT_SUMMARY_RETRY') return null;
+      if (state === 'other_workflow_running') {
+        wake(RETRY_DELAY_MS);
+        return { ok: true, code: state };
+      }
+      if (run.state === 'RETRY') {
+        if (Date.now() >= run.retryAt) return beginAttempt(run);
+        wake(RETRY_DELAY_MS);
+        return { ok: true, code: 'waiting_retry' };
+      }
+      if (run.state !== 'WAIT_SUMMARY_RETRY') {
+        Object.assign(run, { state: 'WAIT_SUMMARY_RETRY', stepStartedAt: Date.now() });
+        await save(run);
+        await tell(run.tabId, { action: 'SAF_GRADED_CLEANUP', runId: run.id });
+        await report(run, state === 'retry_dispatched'
+          ? 'Checkout báo lỗi tải; đã bấm ลองใหม่ và đang chờ trên tab này.'
+          : 'Đang chờ checkout tải lại trên tab này: ' + state + '.');
+      }
+      if (Date.now() - run.stepStartedAt >= STEP_TIMEOUT_MS) return retry(run, 'Checkout chưa khôi phục sau khi tải lại');
+      wake(RETRY_DELAY_MS);
+      return { ok: true, code: state };
     }
     async function waitOffer(run, tab) {
       const message = { action: 'SAF_GRADED_WAIT_OFFER', runId: run.id, attemptId: run.attemptId };
@@ -211,12 +326,6 @@
         return { ok: false, code: 'cancelled' };
       }
       if (run.version === 2 && run.state === 'CREATE_TAB') {
-        await pruneCompleted(run);
-        await save(run);
-        if (run.completed.length >= TARGET_COUNT) {
-          await stop(run, 'Đã mở đủ 6 tab checkout và tất cả đã tải xong.');
-          return { ok: true, code: 'batch_complete', completedCount: TARGET_COUNT };
-        }
         return nextTab(run);
       }
       let tab;
@@ -230,7 +339,10 @@
         await save(run);
       }
       const checkout = checkoutIdentity(tab.url);
-      if (checkout && tab.status === 'complete' && !tab.pendingUrl) return complete(run, tab, checkout);
+      if ((checkout || isPricingUrl(tab.url)) && tab.status === 'complete' && !tab.pendingUrl) {
+        const result = await checkLoadedPage(run, tab, checkout);
+        if (result) return result;
+      }
       if (run.state === 'RETRY') {
         if (checkout && tab.status === 'loading' && Date.now() - run.stepStartedAt < STEP_TIMEOUT_MS) {
           wake(); return { ok: true, code: 'waiting_checkout_load' };
@@ -269,12 +381,13 @@
             error: 'Quy trình Ctrl+Shift+8 đang chạy trong tab này.' };
           cancelRequested = false;
           const run = { id: 'checkout-batch-' + crypto.randomUUID(), version: 2, rootTabId: current.id,
-            tabId: current.id, windowId: current.windowId, state: 'RETRY', completed: [], attempt: 0,
+            tabId: current.id, windowId: current.windowId, state: 'WAIT_CHECKOUT', completed: [], attempt: 0,
             retryAt: 0, pendingMarker: '', source: String(options.source || 'shortcut'),
             startedAt: Date.now(), stepStartedAt: Date.now() };
           await save(run);
           await ensureAlarm();
-          await beginAttempt(run);
+          if (checkoutIdentity(current.url)) await pump(run);
+          else await beginAttempt(run);
           return { ok: true, code: 'started', runId: run.id };
         });
       } finally { startInFlight = false; }

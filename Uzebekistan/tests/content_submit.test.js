@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { webcrypto } = require('node:crypto');
 
 const CONTENT_PATH = path.resolve(__dirname, '..', 'content.js');
 
@@ -211,6 +212,7 @@ function createHarness(options = {}) {
   };
   const context = vm.createContext({
     __SAF_ENABLE_TEST_HOOKS__: true,
+    crypto: webcrypto,
     chrome: {
       runtime: {
         onMessage: {
@@ -335,13 +337,17 @@ function createHarness(options = {}) {
           responses, expectedTypes, missingFrameTypes: [], timedOut: false };
       };
       clickSubmit = async (_config, _cycleId, beforeSubmit) => {
+        let lifecycle = null;
         if (${options.exerciseAttemptLifecycle === true} && __submitAttempt.ok && beforeSubmit) {
-          try { await beforeSubmit(); }
+          try {
+            lifecycle = await beforeSubmit();
+            await lifecycle?.onDispatched?.();
+          }
           catch (error) { return { ok: false, reason: 'attempt-log-failed', message: error.message, fatal: true }; }
         }
         __runCalls.submits += 1;
         if (__useSubmitMonitoring) startSubmitMonitoring(activeFillCycleId);
-        return __submitAttempt;
+        return { ...__submitAttempt, submitTurn: lifecycle?.turn || null };
       };
       waitForSubmitResult = async () => {
         if (__resultUrl) window.location.href = __resultUrl;

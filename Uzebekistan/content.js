@@ -33,6 +33,7 @@
   let activeClearCycleId = 0;
   let activeInspectCycleId = 0;
   let armedFillCycleId = 0;
+  let pendingMultiTabSubmitTurn = null;
   let knownAuxiliaryIframes = new WeakSet();
   let popupChallengeDetectedAt = 0;
   let popupChallengeMessage = '';
@@ -820,6 +821,64 @@
       autofillRunning: window.__stripeAutoFillRunning === true,
       waitingForResult: submitResultPending, sessionId: window.__safAutoFillSessionId || null };
   };
+
+  async function sendMultiTabSubmitMessage(action, turn, fields = {}) {
+    if (!turn) return { ok: true, code: 'not_multi_tab' };
+    return chrome.runtime.sendMessage({
+      action, sessionId: turn.sessionId, token: turn.token, ...fields
+    });
+  }
+
+  async function acquireMultiTabSubmitTurn(sessionId) {
+    if (!sessionId) throw new Error('Missing multi-tab submit session.');
+    if (pendingMultiTabSubmitTurn) throw new Error('A submit turn is already pending in this tab.');
+    const turn = { sessionId, token: crypto.randomUUID() };
+    let resolveTurn;
+    let rejectTurn;
+    const granted = new Promise((resolve, reject) => {
+      resolveTurn = resolve;
+      rejectTurn = reject;
+    });
+    pendingMultiTabSubmitTurn = { ...turn, resolve: resolveTurn, reject: rejectTurn };
+    while (pendingMultiTabSubmitTurn?.token === turn.token && !stopRequested) {
+      try {
+        const response = await sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_READY', turn);
+        if (!response?.ok) {
+          if (['no_active_workflow', 'sender_rejected'].includes(response?.code)) {
+            throw new Error(response?.code || 'Submit coordinator rejected this tab.');
+          }
+        } else if (response.granted) {
+          pendingMultiTabSubmitTurn?.resolve(turn);
+        }
+      } catch (error) {
+        if (/no_active_workflow|sender_rejected/.test(String(error?.message || error))) {
+          pendingMultiTabSubmitTurn = null;
+          rejectTurn(error);
+          throw error;
+        }
+      }
+      if (pendingMultiTabSubmitTurn?.token !== turn.token || stopRequested) break;
+      const completed = await Promise.race([
+        granted.then(() => true),
+        sleep(1000).then(() => false)
+      ]);
+      if (completed) break;
+    }
+    if (stopRequested) {
+      const error = new Error('Run stopped while waiting for submit turn.');
+      pendingMultiTabSubmitTurn = null;
+      rejectTurn(error);
+      throw error;
+    }
+    const result = await granted;
+    if (pendingMultiTabSubmitTurn?.token === turn.token) pendingMultiTabSubmitTurn = null;
+    return result;
+  }
+
+  async function releaseMultiTabSubmitTurn(turn, reason) {
+    if (!turn) return;
+    await sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_ABORT', turn, { reason }).catch(() => {});
+  }
 
   function shouldAcceptAsyncIframeError(message, cycleId = 0) {
     const normalized = normalizeText(message);
@@ -3605,6 +3664,12 @@
     const maxAttempts = 3;
     const readyDeadline = Date.now() + submitReadyTimeoutMs;
     let lastReason = 'not-found';
+    let submitLifecycle = null;
+    const abortLifecycle = async (reason) => {
+      const lifecycle = submitLifecycle;
+      submitLifecycle = null;
+      try { await lifecycle?.onAborted?.(reason); } catch (_) {}
+    };
 
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       const remainingReadyWaitMs = Math.max(0, readyDeadline - Date.now());
@@ -3693,25 +3758,31 @@
 
       if (typeof beforeSubmit === 'function') {
         try {
-          await beforeSubmit();
+          submitLifecycle = await beforeSubmit() || null;
         } catch (error) {
           return { ok: false, reason: 'attempt-log-failed', message: error?.message || String(error), fatal: true, attempts: attempt };
         }
         const stoppedAfterWriteAhead = await blockSubmitForCancelledSession();
-        if (stoppedAfterWriteAhead) return { ...stoppedAfterWriteAhead, attempts: attempt };
+        if (stoppedAfterWriteAhead) {
+          await abortLifecycle('stopped');
+          return { ...stoppedAfterWriteAhead, attempts: attempt };
+        }
         const offerAfterWriteAhead = findOfferUnavailableDialog();
         if (offerAfterWriteAhead) {
+          await abortLifecycle('offer_unavailable');
           return { ok: false, reason: 'offer_unavailable', message: offerAfterWriteAhead.message, fatal: true, attempts: attempt };
         }
         const refreshedAfterWriteAhead = refreshReadySubmitButton(submitBtn);
         if (!refreshedAfterWriteAhead.button || refreshedAfterWriteAhead.rerendered) {
           lastReason = refreshedAfterWriteAhead.reason || 'rerendered';
+          await abortLifecycle(lastReason);
           continue;
         }
         submitBtn = refreshedAfterWriteAhead.button;
         const postWriteBlockReason = getSubmitBlockReason(submitBtn);
         if (postWriteBlockReason) {
           lastReason = postWriteBlockReason;
+          await abortLifecycle(lastReason);
           continue;
         }
       }
@@ -3735,6 +3806,7 @@
         submitResultPending = false;
         activeSubmitFillCycleId = 0;
         lastReason = 'click-not-dispatched';
+        await abortLifecycle(lastReason);
         log(`Submit attempt ${attempt}/${maxAttempts}: click event not observed${clickResult.error ? ` (${clickResult.error})` : ''}`);
         logSubmitCandidateSnapshot(lastReason);
         return { ok: false, reason: lastReason, fatal: true, attempts: attempt };
@@ -3742,7 +3814,8 @@
 
       armedFillCycleId = 0;
       log('✓ Submit click event dispatched');
-      return { ok: true, attempts: attempt };
+      try { await submitLifecycle?.onDispatched?.(); } catch (_) {}
+      return { ok: true, attempts: attempt, submitTurn: submitLifecycle?.turn || null };
     }
 
     return { ok: false, reason: lastReason, fatal: true, attempts: maxAttempts };
@@ -4287,13 +4360,26 @@
         break;
       }
       let attemptId = '';
+      let multiTabTurn = null;
       const submitAttempt = await clickSubmit(config, fillCycleId, async () => {
-        const started = await recordAttemptStarted(card, sessionId, i + 1);
-        attemptId = started.attemptId;
-        const preview = { ...lastCardPreview, attemptId };
-        await chrome.storage.local.set({ _autoFillProgress: preview });
-        updateCardPreview(preview);
+        const turn = options.multiTab ? await acquireMultiTabSubmitTurn(sessionId) : null;
+        try {
+          const started = await recordAttemptStarted(card, sessionId, i + 1);
+          attemptId = started.attemptId;
+          const preview = { ...lastCardPreview, attemptId };
+          await chrome.storage.local.set({ _autoFillProgress: preview });
+          updateCardPreview(preview);
+          return {
+            turn,
+            onAborted: reason => releaseMultiTabSubmitTurn(turn, reason),
+            onDispatched: () => sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_DISPATCHED', turn)
+          };
+        } catch (error) {
+          await releaseMultiTabSubmitTurn(turn, 'attempt_log_failed');
+          throw error;
+        }
       });
+      multiTabTurn = submitAttempt.submitTurn || null;
       if (!submitAttempt.ok) {
         if (submitAttempt.reason === 'stopped') {
           log('Run stopped before submit click');
@@ -4321,6 +4407,12 @@
       sendStatus(`⏳ [${i + 1}/${totalCards}] ${label} — chờ kết quả...`, 'running');
       updateCardPreview({ ...buildCardPreview(card, i + 1, totalCards, 'running', 'Waiting', 'Awaiting checkout result', billingInfo), attemptId });
       const result = await waitForSubmitResult(submitResultTimeoutMs);
+      if (multiTabTurn) {
+        await sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_RESULT', multiTabTurn, {
+          status: result?.status || 'unknown',
+          offerUnavailable: isOfferUnavailableResult(result)
+        }).catch(() => {});
+      }
 
       log(`Result: ${(JSON.stringify(result) || 'null').substring(0, 300)}`);
 
@@ -4772,8 +4864,19 @@
       sendResponse(window.__safMultiF8Inspect());
       return;
     }
+    if (msg.action === 'SAF_MULTI_F8_SUBMIT_GRANT') {
+      const waiter = pendingMultiTabSubmitTurn;
+      const accepted = waiter && waiter.sessionId === msg.sessionId && waiter.token === msg.token;
+      if (accepted) waiter.resolve({ sessionId: waiter.sessionId, token: waiter.token });
+      sendResponse({ ok: Boolean(accepted) });
+      return;
+    }
     if (msg.action === 'STOP_AUTOFILL') {
       stopRequested = true;
+      if (pendingMultiTabSubmitTurn) {
+        pendingMultiTabSubmitTurn.reject(new Error('Run stopped while waiting for submit turn.'));
+        pendingMultiTabSubmitTurn = null;
+      }
       stopRequestVersion += 1;
       if (!submitResultPending) armedFillCycleId = 0;
       persistStatusHistory('Stop requested', 'error', { source: 'content' });
@@ -4978,6 +5081,8 @@
       isOfferUnavailableResult,
       findOfferUnavailableDialog,
       findReadySubscriptionButton,
+      acquireMultiTabSubmitTurn,
+      releaseMultiTabSubmitTurn,
       looksLikeFailureText,
       looksLikeSubmitAction,
       dismissBrowserSavePromptOnce,

@@ -1949,6 +1949,18 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .catch(error => sendResponse({ ok: false, code: 'multi_f8_error', error: error.message || String(error) }));
     return true;
   }
+  if ([
+    'SAF_MULTI_F8_SUBMIT_READY', 'SAF_MULTI_F8_SUBMIT_DISPATCHED',
+    'SAF_MULTI_F8_SUBMIT_ABORT', 'SAF_MULTI_F8_SUBMIT_RESULT'
+  ].includes(message?.action)) {
+    if (!MULTI_TAB_F8_BACKGROUND) {
+      sendResponse({ ok: false, code: 'multi_f8_unavailable' });
+      return false;
+    }
+    MULTI_TAB_F8_BACKGROUND.handleSubmitMessage(message, sender).then(sendResponse)
+      .catch(error => sendResponse({ ok: false, code: 'multi_f8_error', error: error.message || String(error) }));
+    return true;
+  }
   if (message?.action === 'SAF_GRADED_START') {
     console.info('[SAF GRADED] Start requested via extension message.');
     if (!GRADED_CHECKOUT_BACKGROUND || !PLUS_CHECKOUT_BACKGROUND) {
@@ -2214,8 +2226,8 @@ if (GRADED_CHECKOUT_BACKGROUND && chrome.tabs?.onUpdated?.addListener) {
   });
 }
 if (MULTI_TAB_F8_BACKGROUND && chrome.tabs?.onUpdated?.addListener) {
-  chrome.tabs.onUpdated.addListener((tabId) => {
-    MULTI_TAB_F8_BACKGROUND.handleTabUpdated(tabId).catch(() => {});
+  chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+    MULTI_TAB_F8_BACKGROUND.handleTabUpdated(tabId, changeInfo).catch(() => {});
   });
 }
 
