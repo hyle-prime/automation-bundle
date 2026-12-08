@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.parliament.gov.sg/mps/list-of-current-mps",
+  "observed_on": "2026-10-21",
+  "rows": [
+    {
+      "source_row_id": 1,
+      "full_label": "Mr Abdul Muhaimin Abdul Malik",
+      "name": "Abdul Muhaimin Abdul Malik",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/abdul-muhaimin-bin-abdul-malik"
+    },
+    {
+      "source_row_id": 2,
+      "full_label": "Mr Alex Yam Ziming",
+      "name": "Alex Yam Ziming",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/alex-yam-ziming"
+    },
+    {
+      "source_row_id": 3,
+      "full_label": "Mr Alex Yeo",
+      "name": "Alex Yeo",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/alex-yeo-sheng-chye"
+    },
+    {
+      "source_row_id": 4,
+      "full_label": "Mr Alvin Tan",
+      "name": "Alvin Tan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/alvin-tan-sheng-hui"
+    },
+    {
+      "source_row_id": 5,
+      "full_label": "Mr Ang Wei Neng",
+      "name": "Ang Wei Neng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/ang-wei-neng"
+    },
+    {
+      "source_row_id": 6,
+      "full_label": "Mr Azhar Othman",
+      "name": "Azhar Othman",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/azhar-othman"
+    },
+    {
+      "source_row_id": 7,
+      "full_label": "Mr Baey Yam Keng",
+      "name": "Baey Yam Keng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/baey-yam-keng"
+    },
+    {
+      "source_row_id": 8,
+      "full_label": "Mr Cai Yinzhou",
+      "name": "Cai Yinzhou",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/cai-yinzhou"
+    },
+    {
+      "source_row_id": 9,
+      "full_label": "Ms Cassandra Lee",
+      "name": "Cassandra Lee",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/cassandra-lee-shi-wee"
+    },
+    {
+      "source_row_id": 10,
+      "full_label": "Mr Chan Chun Sing",
+      "name": "Chan Chun Sing",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/chan-chun-sing"
+    },
+    {
+      "source_row_id": 11,
+      "full_label": "Dr Charlene Chen",
+      "name": "Charlene Chen",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/charlene-chan"
+    },
+    {
+      "source_row_id": 12,
+      "full_label": "Mr Chee Hong Tat",
+      "name": "Chee Hong Tat",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/chee-hong-tat"
+    },
+    {
+      "source_row_id": 13,
+      "full_label": "Dr Choo Pei Ling",
+      "name": "Choo Pei Ling",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/choo-pei-ling"
+    },
+    {
+      "source_row_id": 14,
+      "full_label": "Mr Christopher de Souza",
+      "name": "Christopher de Souza",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/christopher-de-souza"
+    },
+    {
+      "source_row_id": 15,
+      "full_label": "Mr Chua Kheng Wee Louis",
+      "name": "Chua Kheng Wee Louis",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/louis-chua-kheng-wee"
+    },
+    {
+      "source_row_id": 16,
+      "full_label": "Mr Darryl David",
+      "name": "Darryl David",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/darryl-david"
+    },
+    {
+      "source_row_id": 17,
+      "full_label": "Mr David Hoe",
+      "name": "David Hoe",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/david-hoe-tech-chye"
+    },
+    {
+      "source_row_id": 18,
+      "full_label": "Mr David Neo",
+      "name": "David Neo",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/david-neo"
+    },
+    {
+      "source_row_id": 19,
+      "full_label": "Ms Denise Phua Lay Peng",
+      "name": "Denise Phua Lay Peng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/denise-phua-lay-peng"
+    },
+    {
+      "source_row_id": 20,
+      "full_label": "Mr Dennis Tan Lip Fong",
+      "name": "Dennis Tan Lip Fong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/dennis-tan-lip-fong"
+    },
+    {
+      "source_row_id": 21,
+      "full_label": "Mr Desmond Choo",
+      "name": "Desmond Choo",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/desmond-choo"
+    },
+    {
+      "source_row_id": 22,
+      "full_label": "Mr Desmond Lee",
+      "name": "Desmond Lee",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/desmond-lee"
+    },
+    {
+      "source_row_id": 23,
+      "full_label": "Mr Desmond Tan",
+      "name": "Desmond Tan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/desmond-tan-kok-ming"
+    },
+    {
+      "source_row_id": 24,
+      "full_label": "Ms Diana Pang Li Yen",
+      "name": "Diana Pang Li Yen",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/diana-pang-li-yen"
+    },
+    {
+      "source_row_id": 25,
+      "full_label": "Mr Dinesh Vasu Dash",
+      "name": "Dinesh Vasu Dash",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/dinesh-vasu-dash"
+    },
+    {
+      "source_row_id": 26,
+      "full_label": "Mr Edward Chia Bing Hui",
+      "name": "Edward Chia Bing Hui",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/edward-chia-bing-hui"
+    },
+    {
+      "source_row_id": 27,
+      "full_label": "Mr Edwin Tong Chun Fai",
+      "name": "Edwin Tong Chun Fai",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/edwin-tong-chun-fai"
+    },
+    {
+      "source_row_id": 28,
+      "full_label": "Ms Eileen Chong Pei Shan",
+      "name": "Eileen Chong Pei Shan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/eileen-chong-pei-shan"
+    },
+    {
+      "source_row_id": 29,
+      "full_label": "Ms Elysa Chen",
+      "name": "Elysa Chen",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/elysa-chen"
+    },
+    {
+      "source_row_id": 30,
+      "full_label": "Mr Eric Chua",
+      "name": "Eric Chua",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/eric-chua-swee-leong"
+    },
+    {
+      "source_row_id": 31,
+      "full_label": "Mr Fadli Fawzi",
+      "name": "Fadli Fawzi",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/muhammad-fadli-bin-mohammed-fawzi"
+    },
+    {
+      "source_row_id": 32,
+      "full_label": "Mr Foo Cexiang",
+      "name": "Foo Cexiang",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/foo-cexiang"
+    },
+    {
+      "source_row_id": 33,
+      "full_label": "Mr Gabriel Lam",
+      "name": "Gabriel Lam",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/gabriel-lam"
+    },
+    {
+      "source_row_id": 34,
+      "full_label": "Mr Gan Kim Yong",
+      "name": "Gan Kim Yong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/gan-kim-yong"
+    },
+    {
+      "source_row_id": 35,
+      "full_label": "Ms Gan Siow Huang",
+      "name": "Gan Siow Huang",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/gan-siow-huang"
+    },
+    {
+      "source_row_id": 36,
+      "full_label": "Mr Gerald Giam Yean Song",
+      "name": "Gerald Giam Yean Song",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/gerald-giam-yean-song"
+    },
+    {
+      "source_row_id": 37,
+      "full_label": "Ms Gho Sze Kee",
+      "name": "Gho Sze Kee",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/gho-sze-kee"
+    },
+    {
+      "source_row_id": 38,
+      "full_label": "Ms Goh Hanyan",
+      "name": "Goh Hanyan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/goh-han-yan"
+    },
+    {
+      "source_row_id": 39,
+      "full_label": "Mr Goh Pei Ming",
+      "name": "Goh Pei Ming",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/goh-pei-ming"
+    },
+    {
+      "source_row_id": 40,
+      "full_label": "Ms Grace Fu Hai Yien",
+      "name": "Grace Fu Hai Yien",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/grace-fu-hai-yien"
+    },
+    {
+      "source_row_id": 41,
+      "full_label": "Dr Hamid Razak",
+      "name": "Hamid Razak",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/hamid-razak"
+    },
+    {
+      "source_row_id": 42,
+      "full_label": "Ms Hany Soh",
+      "name": "Hany Soh",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/hany-soh-hui-bin"
+    },
+    {
+      "source_row_id": 43,
+      "full_label": "Dr Haresh Singaraju",
+      "name": "Haresh Singaraju",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/haresh-singaraju"
+    },
+    {
+      "source_row_id": 44,
+      "full_label": "Ms Hazlina Abdul Halim",
+      "name": "Hazlina Abdul Halim",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/hazlina-binte-abdul-halim"
+    },
+    {
+      "source_row_id": 45,
+      "full_label": "Ms He Ting Ru",
+      "name": "He Ting Ru",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/he-ting-ru"
+    },
+    {
+      "source_row_id": 46,
+      "full_label": "Ms Indranee Rajah",
+      "name": "Indranee Rajah",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/indranee-rajah"
+    },
+    {
+      "source_row_id": 47,
+      "full_label": "Mr Jackson Lam",
+      "name": "Jackson Lam",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/jackson-lam-weiliang"
+    },
+    {
+      "source_row_id": 48,
+      "full_label": "Assoc Prof Jamus Jerome Lim",
+      "name": "Jamus Jerome Lim",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/jamus-jerome-lim-chee-wui"
+    },
+    {
+      "source_row_id": 49,
+      "full_label": "Dr Janil Puthucheary",
+      "name": "Janil Puthucheary",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/janil-puthucheary"
+    },
+    {
+      "source_row_id": 50,
+      "full_label": "Ms Jasmin Lau",
+      "name": "Jasmin Lau",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/jasmin-lau"
+    },
+    {
+      "source_row_id": 51,
+      "full_label": "Mr Jeffrey Siow",
+      "name": "Jeffrey Siow",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/jeffrey-siow"
+    },
+    {
+      "source_row_id": 52,
+      "full_label": "Ms Jessica Tan Soon Neo",
+      "name": "Jessica Tan Soon Neo",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/jessica-tan-soon-neo"
+    },
+    {
+      "source_row_id": 53,
+      "full_label": "Ms Joan Pereira",
+      "name": "Joan Pereira",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/joan-pereira"
+    },
+    {
+      "source_row_id": 54,
+      "full_label": "Mrs Josephine Teo",
+      "name": "Josephine Teo",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/josephine-teo"
+    },
+    {
+      "source_row_id": 55,
+      "full_label": "Mr K Shanmugam",
+      "name": "K Shanmugam",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/k-shanmugam"
+    },
+    {
+      "source_row_id": 56,
+      "full_label": "Assoc Prof Kenneth Goh",
+      "name": "Kenneth Goh",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/kenneth-goh"
+    },
+    {
+      "source_row_id": 57,
+      "full_label": "Prof Kenneth Poon",
+      "name": "Kenneth Poon",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/kenneth-poon"
+    },
+    {
+      "source_row_id": 58,
+      "full_label": "Mr Kenneth Tiong",
+      "name": "Kenneth Tiong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/kenneth-tiong-boon-kiat"
+    },
+    {
+      "source_row_id": 59,
+      "full_label": "Dr Koh Poh Koon",
+      "name": "Koh Poh Koon",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/koh-poh-koon"
+    },
+    {
+      "source_row_id": 60,
+      "full_label": "Ms Kuah Boon Theng",
+      "name": "Kuah Boon Theng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/kuah-boon-theng"
+    },
+    {
+      "source_row_id": 61,
+      "full_label": "Mr Kwek Hian Chuan Henry",
+      "name": "Kwek Hian Chuan Henry",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/kwek-hian-chuan-henry"
+    },
+    {
+      "source_row_id": 62,
+      "full_label": "Mr Lawrence Wong",
+      "name": "Lawrence Wong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/lawrence-wong"
+    },
+    {
+      "source_row_id": 63,
+      "full_label": "Mr Lee Hong Chuang BBM",
+      "name": "Lee Hong Chuang BBM",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/lee-hong-chuang"
+    },
+    {
+      "source_row_id": 64,
+      "full_label": "Mr Lee Hsien Loong",
+      "name": "Lee Hsien Loong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/lee-hsien-loong"
+    },
+    {
+      "source_row_id": 65,
+      "full_label": "Ms Lee Hui Ying",
+      "name": "Lee Hui Ying",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/lee-hui-ying"
+    },
+    {
+      "source_row_id": 66,
+      "full_label": "Mr Liang Eng Hwa",
+      "name": "Liang Eng Hwa",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/liang-eng-hwa"
+    },
+    {
+      "source_row_id": 67,
+      "full_label": "Mr Low Wu Yang Andre",
+      "name": "Low Wu Yang Andre",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/andre-low-wu-yang"
+    },
+    {
+      "source_row_id": 68,
+      "full_label": "Ms Low Yen Ling",
+      "name": "Low Yen Ling",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/low-yen-ling"
+    },
+    {
+      "source_row_id": 69,
+      "full_label": "Ms Mariam Jaafar",
+      "name": "Mariam Jaafar",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/mariam-jaafar"
+    },
+    {
+      "source_row_id": 70,
+      "full_label": "Mr Mark Lee",
+      "name": "Mark Lee",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/mark-lee-kean-phi"
+    },
+    {
+      "source_row_id": 71,
+      "full_label": "Mr Masagos Zulkifli Bin Masagos Mohamad",
+      "name": "Masagos Zulkifli Bin Masagos Mohamad",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/masagos-zulkifli-bin-masagos-mohamad"
+    },
+    {
+      "source_row_id": 72,
+      "full_label": "Mr Melvin Yong Yik Chye",
+      "name": "Melvin Yong Yik Chye",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/melvin-yong-yik-chye"
+    },
+    {
+      "source_row_id": 73,
+      "full_label": "Mr Murali Pillai",
+      "name": "Murali Pillai",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/murali-pillai"
+    },
+    {
+      "source_row_id": 74,
+      "full_label": "Ms Nadia Ahmad Samdin",
+      "name": "Nadia Ahmad Samdin",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/nadia-ahmad-samdin"
+    },
+    {
+      "source_row_id": 75,
+      "full_label": "Dr Neo Kok Beng",
+      "name": "Neo Kok Beng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/neo-kok-beng"
+    },
+    {
+      "source_row_id": 76,
+      "full_label": "Mr Ng Chee Meng",
+      "name": "Ng Chee Meng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/ng-chee-meng"
+    },
+    {
+      "source_row_id": 77,
+      "full_label": "Mr Ng Shi Xuan",
+      "name": "Ng Shi Xuan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/ng-shi-xuan"
+    },
+    {
+      "source_row_id": 78,
+      "full_label": "Mr Ong Ye Kung",
+      "name": "Ong Ye Kung",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/ong-ye-kung"
+    },
+    {
+      "source_row_id": 79,
+      "full_label": "Mr Patrick Tay Teck Guan",
+      "name": "Patrick Tay Teck Guan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/patrick-tay-teck-guan"
+    },
+    {
+      "source_row_id": 80,
+      "full_label": "Ms Poh Li San",
+      "name": "Poh Li San",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/poh-li-san"
+    },
+    {
+      "source_row_id": 81,
+      "full_label": "Mr Pritam Singh",
+      "name": "Pritam Singh",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/pritam-singh"
+    },
+    {
+      "source_row_id": 82,
+      "full_label": "Miss Rachel Ong",
+      "name": "Rachel Ong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/rachel-ong-sin-yen"
+    },
+    {
+      "source_row_id": 83,
+      "full_label": "Ms Rahayu Mahzam",
+      "name": "Rahayu Mahzam",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/rahayu-mahzam"
+    },
+    {
+      "source_row_id": 84,
+      "full_label": "Mr Saktiandi Supaat",
+      "name": "Saktiandi Supaat",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/saktiandi-supaat"
+    },
+    {
+      "source_row_id": 85,
+      "full_label": "Mr Sanjeev Kumar Tiwari",
+      "name": "Sanjeev Kumar Tiwari",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/sanjeev-kumar-tiwari"
+    },
+    {
+      "source_row_id": 86,
+      "full_label": "Mr Seah Kian Peng",
+      "name": "Seah Kian Peng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/seah-kian-peng"
+    },
+    {
+      "source_row_id": 87,
+      "full_label": "Mr Sharael Taha",
+      "name": "Sharael Taha",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/sharael-taha"
+    },
+    {
+      "source_row_id": 88,
+      "full_label": "Mr Shawn Huang Wei Zhong",
+      "name": "Shawn Huang Wei Zhong",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/shawn-huang-wei-zhong"
+    },
+    {
+      "source_row_id": 89,
+      "full_label": "Mr Shawn Loh",
+      "name": "Shawn Loh",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/shawn-loh-shou-en"
+    },
+    {
+      "source_row_id": 90,
+      "full_label": "Ms Sim Ann",
+      "name": "Sim Ann",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/sim-ann"
+    },
+    {
+      "source_row_id": 91,
+      "full_label": "Ms Sun Xueling",
+      "name": "Sun Xueling",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/sun-xueling"
+    },
+    {
+      "source_row_id": 92,
+      "full_label": "Dr Syed Harun Alhabsyi",
+      "name": "Syed Harun Alhabsyi",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/syed-harun-alhabsyi"
+    },
+    {
+      "source_row_id": 93,
+      "full_label": "Ms Sylvia Lim",
+      "name": "Sylvia Lim",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/sylvia-lim"
+    },
+    {
+      "source_row_id": 94,
+      "full_label": "Mr Tan Kiat How",
+      "name": "Tan Kiat How",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/tan-kiat-how"
+    },
+    {
+      "source_row_id": 95,
+      "full_label": "Dr Tan See Leng",
+      "name": "Tan See Leng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/tan-see-leng"
+    },
+    {
+      "source_row_id": 96,
+      "full_label": "Assoc Prof Terence Ho",
+      "name": "Terence Ho",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/terence-ho"
+    },
+    {
+      "source_row_id": 97,
+      "full_label": "Ms Tin Pei Ling",
+      "name": "Tin Pei Ling",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/tin-pei-ling"
+    },
+    {
+      "source_row_id": 98,
+      "full_label": "Ms Valerie Lee",
+      "name": "Valerie Lee",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/valerie-lee"
+    },
+    {
+      "source_row_id": 99,
+      "full_label": "Mr Victor Lye",
+      "name": "Victor Lye",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/victor-lye"
+    },
+    {
+      "source_row_id": 100,
+      "full_label": "Mr Vikram Nair",
+      "name": "Vikram Nair",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/vikram-nair"
+    },
+    {
+      "source_row_id": 101,
+      "full_label": "Dr Vivian Balakrishnan",
+      "name": "Vivian Balakrishnan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/vivian-balakrishnan"
+    },
+    {
+      "source_row_id": 102,
+      "full_label": "Dr Wan Rizal",
+      "name": "Wan Rizal",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/wan-rizal"
+    },
+    {
+      "source_row_id": 103,
+      "full_label": "Mr Xie Yao Quan",
+      "name": "Xie Yao Quan",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/xie-yao-quan"
+    },
+    {
+      "source_row_id": 104,
+      "full_label": "Ms Yeo Wan Ling",
+      "name": "Yeo Wan Ling",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/yeo-wan-ling"
+    },
+    {
+      "source_row_id": 105,
+      "full_label": "Mr Yip Hon Weng",
+      "name": "Yip Hon Weng",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/yip-hon-weng"
+    },
+    {
+      "source_row_id": 106,
+      "full_label": "Mr Zaqy Mohamad",
+      "name": "Zaqy Mohamad",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/zaqy-mohamad"
+    },
+    {
+      "source_row_id": 107,
+      "full_label": "Mr Zhulkarnain Abdul Rahim",
+      "name": "Zhulkarnain Abdul Rahim",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps/mp/details/zhulkarnain-abdul-rahim"
+    }
+  ]
+}

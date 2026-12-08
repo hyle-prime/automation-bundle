@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Operator Student Verification Helper",
+  "version": "0.1.0",
+  "description": "Fills a selected authorized student record on the official verification form. Never submits or retries automatically.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://chatgpt.com/*", "https://services.sheerid.com/*", "https://my.sheerid.com/*", "https://verify.sheerid.com/*"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [{ "matches": ["https://services.sheerid.com/*", "https://my.sheerid.com/*", "https://verify.sheerid.com/*"], "all_frames": true, "js": ["content.js"] }]
+}

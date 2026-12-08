@@ -1,0 +1,1443 @@
+{
+  "schema_version": 1,
+  "version": "uzbek-office-reference-v1",
+  "language": "uz-Latn",
+  "orthography_profile": "uzbek_latin_apostrophes_v1",
+  "name_groups": [
+    {
+      "group_id": "female_form",
+      "given_names": [
+        "Aziza",
+        "Barno",
+        "Dilbarxon",
+        "Dildora",
+        "Dilnoza",
+        "Dilorom",
+        "Dilrabo",
+        "Emma",
+        "Galiya",
+        "Gavxar",
+        "Gulchexra",
+        "Guldana",
+        "Guljan",
+        "Gulnoraxon",
+        "Gulrux",
+        "Gulshana",
+        "Guzal",
+        "Iba",
+        "Irina",
+        "Madina",
+        "Manzura",
+        "Mavluda",
+        "Mavludaxon",
+        "Moxira",
+        "Muqaddas",
+        "Muqaddasxon",
+        "Nadira",
+        "Nargiza",
+        "Nazira",
+        "Nigora",
+        "Nodira",
+        "Noiba",
+        "Odinaxon",
+        "Olga",
+        "Oydin",
+        "Qizilgul",
+        "Raʼno",
+        "Sapargul",
+        "Sayyara",
+        "Sayyora",
+        "Sevara",
+        "Shaxnoza",
+        "Shoira",
+        "Umida",
+        "Vasila",
+        "Xilola",
+        "Yekaterina",
+        "Yelena",
+        "Yulduzoy",
+        "Zebiniso",
+        "Zulayho",
+        "Zuxra"
+      ],
+      "family_names": [
+        "Abdullayeva",
+        "Abduvoxidova",
+        "Adxamjonova",
+        "Agzamova",
+        "Akramova",
+        "Aminova",
+        "Aslonova",
+        "Astanakulova",
+        "Avezdurdiyeva",
+        "Axmedova",
+        "Azizova",
+        "Baratova",
+        "Berdiyeva",
+        "Borisova",
+        "Djanibekova",
+        "Fayziyeva",
+        "Ibragimova",
+        "Imamova",
+        "Inoyatova",
+        "Joldasova",
+        "Jumayeva",
+        "Jurayeva",
+        "Kamalova",
+        "Kosimova",
+        "Litvinova",
+        "Lutfullayeva",
+        "Mamadiyorova",
+        "Mamadjanova",
+        "Mirgaziyeva",
+        "Muxtorova",
+        "Narizova",
+        "Olimova",
+        "Otaxonova",
+        "Radjabova",
+        "Rahmonova",
+        "Rashidova",
+        "Raxmonova",
+        "Rayxanova",
+        "Salimova",
+        "Salomova",
+        "Samiyeva",
+        "Shadiyeva",
+        "Smesova",
+        "Tajibayeva",
+        "Tokareva",
+        "Ubaydullayeva",
+        "Urazaliyeva",
+        "Utemuratova",
+        "Xalbayeva",
+        "Xalmuratova",
+        "Xodjayeva",
+        "Xolmaxmatova",
+        "Xudoyarova",
+        "Yusupova"
+      ],
+      "observed_pairs": [
+        [
+          "Aziza",
+          "Aminova"
+        ],
+        [
+          "Barno",
+          "Berdiyeva"
+        ],
+        [
+          "Dilbarxon",
+          "Mamadjanova"
+        ],
+        [
+          "Dildora",
+          "Kamalova"
+        ],
+        [
+          "Dilnoza",
+          "Azizova"
+        ],
+        [
+          "Dilorom",
+          "Fayziyeva"
+        ],
+        [
+          "Dilrabo",
+          "Xalbayeva"
+        ],
+        [
+          "Emma",
+          "Aslonova"
+        ],
+        [
+          "Galiya",
+          "Rayxanova"
+        ],
+        [
+          "Gavxar",
+          "Olimova"
+        ],
+        [
+          "Gulchexra",
+          "Jurayeva"
+        ],
+        [
+          "Gulchexra",
+          "Tajibayeva"
+        ],
+        [
+          "Guldana",
+          "Avezdurdiyeva"
+        ],
+        [
+          "Guljan",
+          "Xalmuratova"
+        ],
+        [
+          "Gulnoraxon",
+          "Abduvoxidova"
+        ],
+        [
+          "Gulrux",
+          "Agzamova"
+        ],
+        [
+          "Gulshana",
+          "Xudoyarova"
+        ],
+        [
+          "Guzal",
+          "Samiyeva"
+        ],
+        [
+          "Iba",
+          "Narizova"
+        ],
+        [
+          "Irina",
+          "Tokareva"
+        ],
+        [
+          "Madina",
+          "Baratova"
+        ],
+        [
+          "Manzura",
+          "Salimova"
+        ],
+        [
+          "Mavluda",
+          "Ibragimova"
+        ],
+        [
+          "Mavludaxon",
+          "Adxamjonova"
+        ],
+        [
+          "Mavludaxon",
+          "Xodjayeva"
+        ],
+        [
+          "Moxira",
+          "Xodjayeva"
+        ],
+        [
+          "Muqaddas",
+          "Urazaliyeva"
+        ],
+        [
+          "Muqaddasxon",
+          "Axmedova"
+        ],
+        [
+          "Nadira",
+          "Rashidova"
+        ],
+        [
+          "Nargiza",
+          "Salomova"
+        ],
+        [
+          "Nazira",
+          "Muxtorova"
+        ],
+        [
+          "Nigora",
+          "Lutfullayeva"
+        ],
+        [
+          "Nodira",
+          "Djanibekova"
+        ],
+        [
+          "Noiba",
+          "Inoyatova"
+        ],
+        [
+          "Odinaxon",
+          "Otaxonova"
+        ],
+        [
+          "Olga",
+          "Litvinova"
+        ],
+        [
+          "Oydin",
+          "Abdullayeva"
+        ],
+        [
+          "Qizilgul",
+          "Kosimova"
+        ],
+        [
+          "Raʼno",
+          "Astanakulova"
+        ],
+        [
+          "Sapargul",
+          "Utemuratova"
+        ],
+        [
+          "Sayyara",
+          "Imamova"
+        ],
+        [
+          "Sayyora",
+          "Jumayeva"
+        ],
+        [
+          "Sevara",
+          "Ubaydullayeva"
+        ],
+        [
+          "Shaxnoza",
+          "Joldasova"
+        ],
+        [
+          "Shaxnoza",
+          "Xolmaxmatova"
+        ],
+        [
+          "Shoira",
+          "Radjabova"
+        ],
+        [
+          "Umida",
+          "Raxmonova"
+        ],
+        [
+          "Vasila",
+          "Fayziyeva"
+        ],
+        [
+          "Xilola",
+          "Yusupova"
+        ],
+        [
+          "Yekaterina",
+          "Smesova"
+        ],
+        [
+          "Yelena",
+          "Borisova"
+        ],
+        [
+          "Yulduzoy",
+          "Mamadiyorova"
+        ],
+        [
+          "Zebiniso",
+          "Rahmonova"
+        ],
+        [
+          "Zulayho",
+          "Akramova"
+        ],
+        [
+          "Zuxra",
+          "Mirgaziyeva"
+        ],
+        [
+          "Zuxra",
+          "Shadiyeva"
+        ]
+      ],
+      "source_row_ids": [
+        2,
+        26,
+        41,
+        58,
+        72,
+        83,
+        85,
+        87,
+        89,
+        102,
+        108,
+        115,
+        116,
+        137,
+        140,
+        143,
+        151,
+        158,
+        172,
+        173,
+        174,
+        199,
+        207,
+        209,
+        211,
+        214,
+        218,
+        219,
+        222,
+        223,
+        228,
+        232,
+        242,
+        244,
+        245,
+        246,
+        248,
+        249,
+        251,
+        261,
+        262,
+        265,
+        267,
+        268,
+        277,
+        278,
+        279,
+        281,
+        284,
+        286,
+        287,
+        292,
+        293,
+        295,
+        297,
+        298
+      ]
+    },
+    {
+      "group_id": "male_form",
+      "given_names": [
+        "Abdulhakim",
+        "Abdullo",
+        "Abdumurod",
+        "Abdurahmon",
+        "Abdushukur",
+        "Adham",
+        "Adhambek",
+        "Adilbek",
+        "Akmal",
+        "Aktam",
+        "Alisher",
+        "Anvarjon",
+        "Anvarxon",
+        "Atxam",
+        "Axmad",
+        "Azamat",
+        "Batir",
+        "Baxadir",
+        "Baxitbay",
+        "Baxodir",
+        "Baxodirjon",
+        "Baxtiyar",
+        "Baxtiyor",
+        "Behzod",
+        "Bekmirza",
+        "Bobur",
+        "Boriy",
+        "Botirali",
+        "Davletmurat",
+        "Dilmurad",
+        "Dilmurod",
+        "Dilshod",
+        "Diyor",
+        "Doniyor",
+        "Durbek",
+        "Ergash",
+        "Erkin",
+        "Farxod",
+        "Firdavs",
+        "Gʻayratjon",
+        "Ikromjon",
+        "Ilhom",
+        "Ilxomjan",
+        "Imomnazar",
+        "Iqboljon",
+        "Jahongir",
+        "Jamol",
+        "Jamshid",
+        "Jasur",
+        "Jasurbek",
+        "Javlon",
+        "Jaxongir",
+        "Jumanazar",
+        "Kozimjon",
+        "Maqsudbek",
+        "Mardonbek",
+        "Marufjon",
+        "Maxsud",
+        "Mirjalol",
+        "Muxammad",
+        "Nariman",
+        "Navruzbek",
+        "Nodir",
+        "Nodirbek",
+        "Nuriddin",
+        "Odiljon",
+        "Olim",
+        "Otabek",
+        "Oybek",
+        "Ravshan",
+        "Raxim",
+        "Raxmatillo",
+        "Riskul",
+        "Ruslan",
+        "Sardor",
+        "Sarvarbek",
+        "Saydullo",
+        "Sayfullo",
+        "Sharofiddin",
+        "Sherzod",
+        "Shokirjon",
+        "Shuxrat",
+        "Toxir",
+        "Tuychi",
+        "Ulugʻbek",
+        "Umid",
+        "Ummatqul",
+        "Valiqul",
+        "Vilol",
+        "Xayrillo",
+        "Xurram",
+        "Xurshid",
+        "Xusan",
+        "Xushvaqt",
+        "Zafar",
+        "Ziyodbek",
+        "Zokirjon",
+        "Zuhriddin"
+      ],
+      "family_names": [
+        "Abdizoirov",
+        "Abdullayev",
+        "Abduraimov",
+        "Achilov",
+        "Aldamuratov",
+        "Alixanov",
+        "Anyozov",
+        "Artiqov",
+        "Aslonov",
+        "Axmedov",
+        "Azimov",
+        "Bazarov",
+        "Bekmurodov",
+        "Bobomullayev",
+        "Bozorov",
+        "Davronov",
+        "Djumamuratov",
+        "Elmurodov",
+        "Eshboyev",
+        "Eshmurzayev",
+        "Fazilov",
+        "Gapporov",
+        "Iminov",
+        "Inoyatov",
+        "Ismailov",
+        "Ismoilov",
+        "Jabborov",
+        "Jumayev",
+        "Kalmuratov",
+        "Karimov",
+        "Kayumov",
+        "Mamadaliyev",
+        "Mamajonov",
+        "Mamatov",
+        "Mamatxonov",
+        "Mamutov",
+        "Maniyazov",
+        "Mavlonov",
+        "Mirzaaliyev",
+        "Murodov",
+        "Musurmonov",
+        "Muxammedov",
+        "Nazarov",
+        "Nazirkulov",
+        "Nurmatov",
+        "Nurxojayev",
+        "Otajonov",
+        "Otamuratov",
+        "Palvanov",
+        "Pardayev",
+        "Pulatov",
+        "Qodirov",
+        "Quldoshev",
+        "Qulmatov",
+        "Qurbonazarov",
+        "Qurbonboyev",
+        "Qutlimuratov",
+        "Raximov",
+        "Raxmanov",
+        "Sabirov",
+        "Sadirbekov",
+        "Saidov",
+        "Sharafutdinov",
+        "Sharipov",
+        "Shermatov",
+        "Shirinov",
+        "Shodiyev",
+        "Shodmonov",
+        "Shukurov",
+        "Siddiqov",
+        "Soatov",
+        "Sultonov",
+        "Temirov",
+        "Tilavoldiyev",
+        "Tojiyev",
+        "Toshmuratov",
+        "Toshturdiyev",
+        "Toʻxtamurodov",
+        "Tursunov",
+        "Tuxtashev",
+        "Tuychiyev",
+        "Umarov",
+        "Urunov",
+        "Valiyev",
+        "Xaitov",
+        "Xakimov",
+        "Xamrakulov",
+        "Xamzayev",
+        "Xayitov",
+        "Xojiboyev",
+        "Xudayberdiyev",
+        "Xudaykulov",
+        "Xusanov",
+        "Yakubov",
+        "Yakubxodjayev",
+        "Yarqulov",
+        "Yokubov",
+        "Yoʻldoshev",
+        "Yuldashev",
+        "Yunusov",
+        "Yusupov",
+        "Zaxidov",
+        "Zayniyev",
+        "Zoxidov"
+      ],
+      "observed_pairs": [
+        [
+          "Abdulhakim",
+          "Eshboyev"
+        ],
+        [
+          "Abdullo",
+          "Aslonov"
+        ],
+        [
+          "Abdumurod",
+          "Bobomullayev"
+        ],
+        [
+          "Abdurahmon",
+          "Xayitov"
+        ],
+        [
+          "Abdushukur",
+          "Xamzayev"
+        ],
+        [
+          "Adham",
+          "Shodmonov"
+        ],
+        [
+          "Adhambek",
+          "Ismailov"
+        ],
+        [
+          "Adilbek",
+          "Sadirbekov"
+        ],
+        [
+          "Akmal",
+          "Saidov"
+        ],
+        [
+          "Aktam",
+          "Xaitov"
+        ],
+        [
+          "Alisher",
+          "Qodirov"
+        ],
+        [
+          "Anvarjon",
+          "Nurmatov"
+        ],
+        [
+          "Anvarxon",
+          "Temirov"
+        ],
+        [
+          "Atxam",
+          "Nazirkulov"
+        ],
+        [
+          "Axmad",
+          "Soatov"
+        ],
+        [
+          "Azamat",
+          "Pardayev"
+        ],
+        [
+          "Batir",
+          "Xamrakulov"
+        ],
+        [
+          "Baxadir",
+          "Xojiboyev"
+        ],
+        [
+          "Baxitbay",
+          "Aldamuratov"
+        ],
+        [
+          "Baxodir",
+          "Abduraimov"
+        ],
+        [
+          "Baxodirjon",
+          "Mamatxonov"
+        ],
+        [
+          "Baxtiyar",
+          "Maniyazov"
+        ],
+        [
+          "Baxtiyor",
+          "Artiqov"
+        ],
+        [
+          "Baxtiyor",
+          "Pulatov"
+        ],
+        [
+          "Behzod",
+          "Toʻxtamurodov"
+        ],
+        [
+          "Bekmirza",
+          "Eshmurzayev"
+        ],
+        [
+          "Bobur",
+          "Bekmurodov"
+        ],
+        [
+          "Boriy",
+          "Alixanov"
+        ],
+        [
+          "Botirali",
+          "Shodiyev"
+        ],
+        [
+          "Davletmurat",
+          "Qutlimuratov"
+        ],
+        [
+          "Dilmurad",
+          "Nurxojayev"
+        ],
+        [
+          "Dilmurod",
+          "Artiqov"
+        ],
+        [
+          "Dilmurod",
+          "Ismailov"
+        ],
+        [
+          "Dilmurod",
+          "Urunov"
+        ],
+        [
+          "Dilshod",
+          "Xudaykulov"
+        ],
+        [
+          "Dilshod",
+          "Yoʻldoshev"
+        ],
+        [
+          "Diyor",
+          "Xusanov"
+        ],
+        [
+          "Doniyor",
+          "Quldoshev"
+        ],
+        [
+          "Durbek",
+          "Axmedov"
+        ],
+        [
+          "Ergash",
+          "Murodov"
+        ],
+        [
+          "Erkin",
+          "Zaxidov"
+        ],
+        [
+          "Farxod",
+          "Zayniyev"
+        ],
+        [
+          "Firdavs",
+          "Sharipov"
+        ],
+        [
+          "Gʻayratjon",
+          "Xusanov"
+        ],
+        [
+          "Ikromjon",
+          "Ismoilov"
+        ],
+        [
+          "Ilhom",
+          "Abdullayev"
+        ],
+        [
+          "Ilxomjan",
+          "Kalmuratov"
+        ],
+        [
+          "Imomnazar",
+          "Tursunov"
+        ],
+        [
+          "Iqboljon",
+          "Mirzaaliyev"
+        ],
+        [
+          "Jahongir",
+          "Shirinov"
+        ],
+        [
+          "Jamol",
+          "Achilov"
+        ],
+        [
+          "Jamshid",
+          "Karimov"
+        ],
+        [
+          "Jamshid",
+          "Kayumov"
+        ],
+        [
+          "Jasur",
+          "Jumayev"
+        ],
+        [
+          "Jasurbek",
+          "Shodiyev"
+        ],
+        [
+          "Jasurbek",
+          "Toshturdiyev"
+        ],
+        [
+          "Javlon",
+          "Abdullayev"
+        ],
+        [
+          "Jaxongir",
+          "Mamajonov"
+        ],
+        [
+          "Jaxongir",
+          "Xakimov"
+        ],
+        [
+          "Jumanazar",
+          "Otajonov"
+        ],
+        [
+          "Kozimjon",
+          "Tojiyev"
+        ],
+        [
+          "Maqsudbek",
+          "Qurbonboyev"
+        ],
+        [
+          "Mardonbek",
+          "Anyozov"
+        ],
+        [
+          "Marufjon",
+          "Raxmanov"
+        ],
+        [
+          "Maxsud",
+          "Muxammedov"
+        ],
+        [
+          "Mirjalol",
+          "Davronov"
+        ],
+        [
+          "Muxammad",
+          "Valiyev"
+        ],
+        [
+          "Nariman",
+          "Umarov"
+        ],
+        [
+          "Navruzbek",
+          "Yusupov"
+        ],
+        [
+          "Nodir",
+          "Jumayev"
+        ],
+        [
+          "Nodirbek",
+          "Tilavoldiyev"
+        ],
+        [
+          "Nuriddin",
+          "Ismoilov"
+        ],
+        [
+          "Nuriddin",
+          "Jabborov"
+        ],
+        [
+          "Nuriddin",
+          "Sultonov"
+        ],
+        [
+          "Odiljon",
+          "Iminov"
+        ],
+        [
+          "Odiljon",
+          "Mamadaliyev"
+        ],
+        [
+          "Odiljon",
+          "Tojiyev"
+        ],
+        [
+          "Olim",
+          "Qurbonazarov"
+        ],
+        [
+          "Otabek",
+          "Musurmonov"
+        ],
+        [
+          "Oybek",
+          "Otamuratov"
+        ],
+        [
+          "Oybek",
+          "Raximov"
+        ],
+        [
+          "Oybek",
+          "Yuldashev"
+        ],
+        [
+          "Ravshan",
+          "Fazilov"
+        ],
+        [
+          "Ravshan",
+          "Mamutov"
+        ],
+        [
+          "Raxim",
+          "Xakimov"
+        ],
+        [
+          "Raxmatillo",
+          "Shukurov"
+        ],
+        [
+          "Riskul",
+          "Siddiqov"
+        ],
+        [
+          "Ruslan",
+          "Djumamuratov"
+        ],
+        [
+          "Ruslan",
+          "Sabirov"
+        ],
+        [
+          "Sardor",
+          "Abdullayev"
+        ],
+        [
+          "Sarvarbek",
+          "Ismoilov"
+        ],
+        [
+          "Sarvarbek",
+          "Mamatov"
+        ],
+        [
+          "Saydullo",
+          "Azimov"
+        ],
+        [
+          "Sayfullo",
+          "Bozorov"
+        ],
+        [
+          "Sharofiddin",
+          "Nazarov"
+        ],
+        [
+          "Sherzod",
+          "Qulmatov"
+        ],
+        [
+          "Sherzod",
+          "Tuxtashev"
+        ],
+        [
+          "Shokirjon",
+          "Axmedov"
+        ],
+        [
+          "Shuxrat",
+          "Sharafutdinov"
+        ],
+        [
+          "Shuxrat",
+          "Tuychiyev"
+        ],
+        [
+          "Shuxrat",
+          "Yakubov"
+        ],
+        [
+          "Toxir",
+          "Palvanov"
+        ],
+        [
+          "Tuychi",
+          "Yokubov"
+        ],
+        [
+          "Ulugʻbek",
+          "Inoyatov"
+        ],
+        [
+          "Ulugʻbek",
+          "Shermatov"
+        ],
+        [
+          "Umid",
+          "Yakubxodjayev"
+        ],
+        [
+          "Ummatqul",
+          "Toshmuratov"
+        ],
+        [
+          "Valiqul",
+          "Elmurodov"
+        ],
+        [
+          "Vilol",
+          "Bazarov"
+        ],
+        [
+          "Xayrillo",
+          "Gapporov"
+        ],
+        [
+          "Xurram",
+          "Musurmonov"
+        ],
+        [
+          "Xurshid",
+          "Abdizoirov"
+        ],
+        [
+          "Xusan",
+          "Yarqulov"
+        ],
+        [
+          "Xushvaqt",
+          "Xayitov"
+        ],
+        [
+          "Zafar",
+          "Xudayberdiyev"
+        ],
+        [
+          "Ziyodbek",
+          "Yunusov"
+        ],
+        [
+          "Zokirjon",
+          "Zoxidov"
+        ],
+        [
+          "Zuhriddin",
+          "Mavlonov"
+        ]
+      ],
+      "source_row_ids": [
+        3,
+        4,
+        5,
+        25,
+        27,
+        29,
+        42,
+        52,
+        64,
+        65,
+        66,
+        69,
+        70,
+        76,
+        79,
+        90,
+        93,
+        94,
+        109,
+        111,
+        114,
+        129,
+        145,
+        148,
+        152,
+        154,
+        160,
+        164,
+        165,
+        166,
+        167,
+        168,
+        171,
+        183,
+        188,
+        191,
+        192,
+        200,
+        206,
+        208,
+        210,
+        212,
+        213,
+        215,
+        216,
+        217,
+        220,
+        224,
+        225,
+        226,
+        227,
+        229,
+        231,
+        233,
+        234,
+        236,
+        237,
+        238,
+        239,
+        240,
+        247,
+        253,
+        256,
+        257,
+        258,
+        259,
+        263,
+        264,
+        266,
+        269,
+        270,
+        271,
+        273,
+        274,
+        276,
+        280,
+        282,
+        283,
+        285,
+        288,
+        289,
+        291,
+        294,
+        296,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029,
+        10030,
+        10031,
+        10032,
+        10033,
+        10034
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "location_code": "000001",
+      "region": "Toshkent shahri",
+      "city": "Toshkent shahri",
+      "address2": "M.Ulugʻbek tumani",
+      "address2_role": "district_reference",
+      "street": "Katta Darxon 2-tor koʻchasi",
+      "postcode": "100000",
+      "reference_house": "5",
+      "source_row_id": 1
+    },
+    {
+      "location_code": "000002",
+      "region": "Samarqand viloyati",
+      "city": "Samarqand shahri",
+      "address2": "Samarqand shahri",
+      "address2_role": "city_reference",
+      "street": "Nabiyev koʻchasi",
+      "postcode": "140161",
+      "reference_house": "3",
+      "source_row_id": 9
+    },
+    {
+      "location_code": "000003",
+      "region": "Surxondaryo viloyati",
+      "city": "Termiz shahri",
+      "address2": "Termiz shahri",
+      "address2_role": "city_reference",
+      "street": "Olmazor koʻchasi",
+      "postcode": "190100",
+      "reference_house": "42",
+      "source_row_id": 10
+    },
+    {
+      "location_code": "000004",
+      "region": "Fargʻona viloyati",
+      "city": "Fargʻona shahri",
+      "address2": "Fargʻona shahri",
+      "address2_role": "city_reference",
+      "street": "Aeroport koʻchasi",
+      "postcode": "150100",
+      "reference_house": "1",
+      "source_row_id": 13
+    },
+    {
+      "location_code": "000005",
+      "region": "Toshkent shahri",
+      "city": "Toshkent shahri",
+      "address2": "Toshkent shahri",
+      "address2_role": "city_reference",
+      "street": "Glinka koʻchasi",
+      "postcode": "100000",
+      "reference_house": "25",
+      "source_row_id": 14
+    },
+    {
+      "location_code": "000006",
+      "region": "Qoraqalpogʻiston Respublikasi",
+      "city": "Qoʻngʻirot shahri",
+      "address2": "Qoʻngʻirot shahri",
+      "address2_role": "city_reference",
+      "street": "Oʻzbekiston koʻchasi",
+      "postcode": "230600",
+      "reference_house": "156",
+      "source_row_id": 21
+    },
+    {
+      "location_code": "000007",
+      "region": "Qashqadaryo viloyati",
+      "city": "Qarshi shahri",
+      "address2": "Qarshi shahri",
+      "address2_role": "city_reference",
+      "street": "Xonobod koʻchasi",
+      "postcode": "180119",
+      "reference_house": "23",
+      "source_row_id": 25
+    },
+    {
+      "location_code": "000008",
+      "region": "Navoiy viloyati",
+      "city": "Navoiy shahri",
+      "address2": "Guliston qoʻrgʻoni",
+      "address2_role": "source_locality_reference",
+      "street": "Navroʻz koʻchasi",
+      "postcode": "210100",
+      "reference_house": "29",
+      "source_row_id": 26
+    },
+    {
+      "location_code": "000009",
+      "region": "Xorazm viloyati",
+      "city": "Urganch shahri",
+      "address2": "Urganch shahri",
+      "address2_role": "city_reference",
+      "street": "Xiva shohkoʻchasi",
+      "postcode": "221000",
+      "reference_house": "10",
+      "source_row_id": 32
+    }
+  ],
+  "excluded_name_rows": [
+    {
+      "source_row_id": 141,
+      "reason": "Explicit first/last API fields appear reversed; quarantine, do not swap automatically."
+    },
+    {
+      "source_row_id": 254,
+      "reason": "Source form lacks the g-apostrophe present in Ulugʻbek; pending language/source review, no automatic correction."
+    },
+    {
+      "source_row_id": 38,
+      "reason": "Outside the conservative family/patronymic morphology groups; not a claim the name is invalid."
+    },
+    {
+      "source_row_id": 37,
+      "reason": "Outside the conservative family/patronymic morphology groups; not a claim the name is invalid."
+    },
+    {
+      "source_row_id": 241,
+      "reason": "Mixed script, multiword role, or non-single-token name; not silently transliterated."
+    }
+  ],
+  "excluded_location_rows": [
+    {
+      "source_row_id": 2,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 3,
+      "reason": "Same Andijon street/premise has incompatible postcode in row22; no arbitrary choice."
+    },
+    {
+      "source_row_id": 4,
+      "reason": "Same Kogon reference premise has incompatible postcode in row19 and mixed-script variant."
+    },
+    {
+      "source_row_id": 5,
+      "reason": "Coordinate consistency unclear in source; not used to claim a Jizzax postal scope."
+    },
+    {
+      "source_row_id": 6,
+      "reason": "Same Qarshi street/premise has incompatible postcode in row17; no arbitrary choice."
+    },
+    {
+      "source_row_id": 7,
+      "reason": "Street spelling Navruz vs Navroʻz differs from row26; use the intact clearer row26 only."
+    },
+    {
+      "source_row_id": 8,
+      "reason": "Reduced source wording/typography; outside curated street rendering fixture, not a city-wide rejection."
+    },
+    {
+      "source_row_id": 11,
+      "reason": "Coordinate and postcode inconsistency in source; quarantine pending authoritative reference."
+    },
+    {
+      "source_row_id": 12,
+      "reason": "Street wording shox vs shoh differs from row32; use intact row32, no silent replacement."
+    },
+    {
+      "source_row_id": 15,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 16,
+      "reason": "Malformed source place spellings and coordinate inconsistency; no silent spelling repair."
+    },
+    {
+      "source_row_id": 17,
+      "reason": "Conflicting postcode for the same Qarshi reference premise as row6."
+    },
+    {
+      "source_row_id": 18,
+      "reason": "Same Qoʻqon reference premise has incompatible postcode in row31."
+    },
+    {
+      "source_row_id": 19,
+      "reason": "Same Kogon reference premise as row4 has a different postcode and mixed Cyrillic/Latin city."
+    },
+    {
+      "source_row_id": 20,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 22,
+      "reason": "Conflicting postcode for the same Andijon reference premise as row3."
+    },
+    {
+      "source_row_id": 23,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 24,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 27,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 28,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 29,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 30,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 31,
+      "reason": "Conflicting postcode for the same Qoʻqon reference premise as row18."
+    },
+    {
+      "source_row_id": 33,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    },
+    {
+      "source_row_id": 34,
+      "reason": "Missing postcode or duplicate office reference; no new source relationship inferred."
+    }
+  ],
+  "limitations": [
+    "Factual tokens from public official Uzbek-language records, not a licensed national personal-name corpus or human language review.",
+    "O/G apostrophes are normalized contextually to U+02BB; other in-word tutuq marks to U+02BC. No missing marks or source typos are repaired.",
+    "Morphology groups follow source family/patronymic forms only, not verified sex, ethnicity or population proportions.",
+    "Given+family recombinations are synthetic and may coincide with an unknown real person; observed source pairs are excluded.",
+    "Region/city labels use Uzbek nominal forms; Toshkent city is distinct from Toshkent region, even when an office serves that region.",
+    "Source postcodes refer only to observed offices; synthetic house/unit ranges and deliverability are not verified.",
+    "Address2 retains available source district/locality, or explicitly reduced city context; no mahalla or road relationship is invented.",
+    "Nine curated street-office references in eight cities/regions; not nationwide coverage. Source retrieved date is not an effective date."
+  ]
+}

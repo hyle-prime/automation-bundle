@@ -1,0 +1,2309 @@
+{
+  "source_date": "2026-09-25",
+  "postal_source": "https://www.pakpost.gov.pk/postcodes.php",
+  "name_source": "https://www.na.gov.pk/en/all_members.php",
+  "name_profile": "synthetic_three_component_masculine_v1",
+  "given_names": [
+    "Aamer",
+    "Aamir",
+    "Abdullah",
+    "Adil",
+    "Afzal",
+    "Ahmad",
+    "Ahmed",
+    "Ahsan",
+    "Aijaz",
+    "Alam",
+    "Aleem",
+    "Ali",
+    "Ameer",
+    "Amin",
+    "Amir",
+    "Amjad",
+    "Ammar",
+    "Anjum",
+    "Anwar",
+    "Aqeel",
+    "Arshad",
+    "Asad",
+    "Asghar",
+    "Asif",
+    "Aslam",
+    "Attaullah",
+    "Atteeq",
+    "Aurangzeb",
+    "Awais",
+    "Awn",
+    "Azhar",
+    "Babar",
+    "Badar",
+    "Bashir",
+    "Bilal",
+    "Bilawal",
+    "Changaze",
+    "Daniyal",
+    "Danyal",
+    "Dawar",
+    "Faisal",
+    "Farhan",
+    "Farooq",
+    "Fateh",
+    "Fazal",
+    "Ghaffar",
+    "Gohar",
+    "Gul",
+    "Gushtasap",
+    "Haider",
+    "Hakeem",
+    "Hameed",
+    "Hamza",
+    "Hanif",
+    "Hassaan",
+    "Hayat",
+    "Hussain",
+    "Ibrar",
+    "Ijaz",
+    "Ilyas",
+    "Iqbal",
+    "Irfan",
+    "Islam",
+    "Jamal",
+    "Jan",
+    "Javaid",
+    "Jawed",
+    "Junaid",
+    "Kamal",
+    "Khalid",
+    "Khurram",
+    "Khurshed",
+    "Khushal",
+    "Mehboob",
+    "Mehmood",
+    "Miqdad",
+    "Misbah",
+    "Moazzam",
+    "Mobeen",
+    "Mohammad",
+    "Moin",
+    "Mubarak",
+    "Mueen",
+    "Muhammad",
+    "Mujahid",
+    "Mukhtar",
+    "Munawar",
+    "Nadeem",
+    "Nasim",
+    "Nasir",
+    "Nauman",
+    "Nawaz",
+    "Nazir",
+    "Nisar",
+    "Noor",
+    "Pullain",
+    "Qadir",
+    "Qaiser",
+    "Qayyum",
+    "Rafiq",
+    "Rasheed",
+    "Raza",
+    "Rehman",
+    "Riaz",
+    "Saad",
+    "Saddique",
+    "Sadiq",
+    "Sajid",
+    "Salahuddin",
+    "Saleem",
+    "Sattar",
+    "Shabbir",
+    "Shafqat",
+    "Shaharyar",
+    "Shahbaz",
+    "Shahid",
+    "Shahram",
+    "Shahzad",
+    "Shahzada",
+    "Shamsher",
+    "Shehryar",
+    "Sher",
+    "Sohail",
+    "Talal",
+    "Tariq",
+    "Umair",
+    "Umar",
+    "Usama",
+    "Usman",
+    "Waqas",
+    "Waseem",
+    "Yousaf",
+    "Zahoor",
+    "Zubair",
+    "Zulfiqar"
+  ],
+  "final_components": [
+    "Abbas",
+    "Abbasi",
+    "Achakzai",
+    "Afridi",
+    "Afzal",
+    "Ahmad",
+    "Ahmed",
+    "Akbar",
+    "Akram",
+    "Ali",
+    "Anwer",
+    "Arbab",
+    "Arif",
+    "Atif",
+    "Awaisi",
+    "Ayub",
+    "Bachani",
+    "Badini",
+    "Baloch",
+    "Bazai",
+    "Behan",
+    "Bhatti",
+    "Bhugio",
+    "Bosal",
+    "Chaudhary",
+    "Chaudhry",
+    "Chishti",
+    "Choudhary",
+    "Chudhary",
+    "Daha",
+    "Ellahi",
+    "Farooq",
+    "Fatyana",
+    "Ghumman",
+    "Hamza",
+    "Harraj",
+    "Hussain",
+    "Idrees",
+    "Iftikhar",
+    "Iqbal",
+    "Jadoon",
+    "Jakhar",
+    "Jakhrani",
+    "Jamali",
+    "Junejo",
+    "Kakar",
+    "Kanju",
+    "Kayani",
+    "Khan",
+    "Khichi",
+    "Kundi",
+    "Laleka",
+    "Leghari",
+    "Lund",
+    "Magsi",
+    "Mahar",
+    "Malik",
+    "Maneka",
+    "Manj",
+    "Mastikhel",
+    "Mazari",
+    "Mehdi",
+    "Mela",
+    "Memon",
+    "Muhammad",
+    "Muqam",
+    "Nahra",
+    "Niazi",
+    "Numan",
+    "Patel",
+    "Pervaiz",
+    "Pirzada",
+    "Qadir",
+    "Qaiser",
+    "Qureshi",
+    "Rehman",
+    "Sabir",
+    "Sahi",
+    "Saqlain",
+    "Sarfraz",
+    "Shah",
+    "Shaikh",
+    "Sharif",
+    "Sheikh",
+    "Siddiqui",
+    "Sultan",
+    "Tarar",
+    "Tufail",
+    "Usman",
+    "Vankwani",
+    "Virk",
+    "Vohra",
+    "Waraich",
+    "Watto",
+    "Wattoo",
+    "Zahid",
+    "Zardari",
+    "Zeb"
+  ],
+  "name_evidence": [
+    "Amjad Ali Khan",
+    "Saleem Rehman",
+    "Sohail Sultan",
+    "Muhammad Bashir Khan",
+    "Mehboob Shah",
+    "Mubarak Zeb",
+    "Junaid Akbar",
+    "Gohar Ali Khan",
+    "Amir Muqam",
+    "Muhammad Idrees",
+    "Muhammad Nawaz Khan",
+    "Shahzada Muhammad Gushtasap Khan",
+    "Ali Asghar Khan",
+    "Ali Khan Jadoon",
+    "Babar Nawaz Khan",
+    "Asad Qaiser",
+    "Shahram Khan",
+    "Mujahid Ali",
+    "Muhammad Atif",
+    "Ali Muhammad Khan",
+    "Fazal Muhammad Khan",
+    "Sajid Khan",
+    "Muhammad Iqbal Khan",
+    "Noor Alam Khan",
+    "Arbab Amir Ayub",
+    "Sher Ali Arbab",
+    "Asif Khan",
+    "Zulfiqar Ali",
+    "Shehryar Khan Afridi",
+    "Yousaf Khan",
+    "Hameed Hussain",
+    "Shahid Ahmed",
+    "Nasim Ali shah",
+    "Misbah Uddin",
+    "Sher Afzal Khan",
+    "Zubair Khan",
+    "Dawar Khan Kundi",
+    "Faisal Amin Khan",
+    "Fateh Ullah Khan",
+    "Anjum Aqeel Khan",
+    "Tariq Fazal Chudhary",
+    "Aqeel Malik",
+    "Ibrar Ahmed",
+    "Muhammad Hanif Abbasi",
+    "Danyal Chaudhary",
+    "Bilal Azhar Kayani",
+    "Mohammad Ilyas Choudhary",
+    "Hussain Ellahi",
+    "Bilal Farooq Tarar",
+    "Nasir Iqbal Bosal",
+    "Ali Zahid",
+    "Muhammad Aslam Ghumman",
+    "Ahsan Iqbal Chaudhary",
+    "Muhammad Mobeen Arif",
+    "Zulfiqar Ahmad",
+    "Shahid Usman",
+    "Azhar Qayyum Nahra",
+    "Mukhtar Ahmad Malik",
+    "Usama Ahmed Mela",
+    "Shafqat Abbas",
+    "Zulfiqar Ali Bhatti",
+    "Muhammad Miqdad Ali Khan",
+    "Gul Asghar Khan",
+    "Muhammad Jamal Ahsan Khan",
+    "Umair Khan Niazi",
+    "Sana Ullah Khan Mastikhel",
+    "Ghulam Muhammad",
+    "Qaiser Ahmed Sheikh",
+    "Ali Afzal Sahi",
+    "Muhammad Bilal Badar Chaudhry",
+    "Muhammad Saad Ullah",
+    "Umar Farooq",
+    "Nisar Ahmed",
+    "Changaze Ahmad Khan",
+    "Muhammad Ali Sarfraz",
+    "Daniyal Ahmed",
+    "Usama Hamza",
+    "M Junaid Anwar Chaudhry",
+    "Mohammad Riaz Fatyana",
+    "Waqas Akram",
+    "Muhammad Ameer Sultan",
+    "Muhammad Arshad Sahi",
+    "Ahmad Atteeq Anwer",
+    "Khurram Shahzad Virk",
+    "Khurram Munawar Manj",
+    "Abdul Aleem Khan",
+    "Muhammad Hamza Shahbaz Sharif",
+    "Ali Pervaiz",
+    "Waseem Qadir",
+    "Muhammad Afzal",
+    "Attaullah Tarar",
+    "Mohammad Awn Saqlain",
+    "Muhammad Numan",
+    "Saad Waseem Sheikh",
+    "Rasheed Ahmad Khan",
+    "Nadeem Abbas",
+    "Riaz Ul Haq",
+    "Muhammad Mueen Wattoo",
+    "Ahmad Raza Maneka",
+    "Usman Ali",
+    "Muhammad Tufail",
+    "Muhammad Raza Hayat Harraj",
+    "Muhammad Khan Daha",
+    "Zahoor Hussain Qureshi",
+    "Abdul Rehman Khan Kanju",
+    "Khan Muhammad Saddique Khan Baloch",
+    "Sajid Mehdi",
+    "Aurangzeb Khan Khichi",
+    "Muhammad Abdul Ghaffar Watto",
+    "Alam Dad Laleka",
+    "Muhammad Ijaz Ul Haq",
+    "Muhammad Usman Awaisi",
+    "Javaid Iqbal Waraich",
+    "Muhammad Azhar Khan Leghari",
+    "Muhammad Moazzam Ali Khan",
+    "Aamir Talal Khan",
+    "Muhammad Shabbir Ali Qureshi",
+    "Awais Haider Jakhar",
+    "Abdul Qadir Khan",
+    "Mehmood Qadir Khan",
+    "Ammar Ahmad Khan Leghari",
+    "Shamsher Ali Mazari",
+    "Aijaz Hussain Jakhrani",
+    "Ali Jan Mazari",
+    "Muhammad Shaharyar Khan Mahar",
+    "Bilawal Bhutto Zardari",
+    "Nazir Ahmed Bhugio",
+    "Khurshed Ahmed Junejo",
+    "Khalid Ahmed Khan Lund",
+    "Ali Gohar Khan Mahar",
+    "Nauman Islam Shaikh",
+    "Zulfiqar Ali Behan",
+    "Salahuddin Junejo",
+    "Zulfiqar Sattar Bachani",
+    "Sadiq Ali Memon",
+    "Irfan Ali Leghari",
+    "Rafiq Ahmed Jamali",
+    "Abdul Hakeem Baloch",
+    "Muhammad Jawed Hanif Khan",
+    "Muhammad Moin Aamer Pirzada",
+    "Hassaan Sabir",
+    "Asad Alam Niazi",
+    "Sadiq Iftikhar",
+    "Arshad Abdullah Vohra",
+    "Abdul Qadir Patel",
+    "Ahmed Saleem Siddiqui",
+    "Farhan Chishti",
+    "Khushal Khan Kakar",
+    "Khalid Hussain Magsi",
+    "Jam Kamal Khan",
+    "Pullain Baloch",
+    "Mohammad Usman Badini",
+    "Adil Khan Bazai",
+    "Mehmood Khan Achakzai",
+    "James Iqbal",
+    "Ramesh Kumar Vankwani"
+  ],
+  "locations": [
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Abbottabad",
+      "locality": "ABBOTTABAD GPO",
+      "postcode": "22010",
+      "source_row": [
+        "ABBOTTABAD GPO",
+        "22010",
+        "Abbottabad GPO",
+        "Khyber Pakhtunkhwa",
+        "22011"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "ASKARI 14, RAWALPINDI",
+      "postcode": "46604",
+      "source_row": [
+        "ASKARI 14, RAWALPINDI",
+        "46604",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46605"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Attock",
+      "locality": "ATTOCK GPO",
+      "postcode": "43600",
+      "source_row": [
+        "ATTOCK GPO",
+        "43600",
+        "Attock GPO",
+        "Punjab",
+        "43601"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Bagh",
+      "locality": "BAGH GPO",
+      "postcode": "12500",
+      "source_row": [
+        "BAGH GPO",
+        "12500",
+        "Bagh GPO",
+        "Azad Kashmir",
+        "12501"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Bahawal Nagar",
+      "locality": "BAHAWAL NAGAR GPO",
+      "postcode": "62300",
+      "source_row": [
+        "BAHAWAL NAGAR GPO",
+        "62300",
+        "Bahawal Nagar GPO",
+        "Punjab",
+        "62301"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Bahawalpur",
+      "locality": "BAHAWALPUR GPO",
+      "postcode": "63100",
+      "source_row": [
+        "BAHAWALPUR GPO",
+        "63100",
+        "Bahawalpur GPO",
+        "Punjab",
+        "63101"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Bannu",
+      "locality": "BANNU GPO",
+      "postcode": "28100",
+      "source_row": [
+        "BANNU GPO",
+        "28100",
+        "Bannu GPO",
+        "Khyber Pakhtunkhwa",
+        "28101"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Batkhela",
+      "locality": "BATKHELA GPO",
+      "postcode": "23020",
+      "source_row": [
+        "BATKHELA GPO",
+        "23020",
+        "Batkhela GPO",
+        "Khyber Pakhtunkhwa",
+        "23021"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Bhakkar",
+      "locality": "BHAKKAR GPO",
+      "postcode": "30000",
+      "source_row": [
+        "BHAKKAR GPO",
+        "30000",
+        "Bhakkar GPO",
+        "Punjab",
+        "30001"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Bhimber",
+      "locality": "BHIMBER GPO",
+      "postcode": "10040",
+      "source_row": [
+        "BHIMBER GPO",
+        "10040",
+        "Bhimber GPO",
+        "Azad Kashmir",
+        "10041"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Chakwal",
+      "locality": "CHAKWAL GPO",
+      "postcode": "48800",
+      "source_row": [
+        "CHAKWAL GPO",
+        "48800",
+        "Chakwal GPO",
+        "Punjab",
+        "48801"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Charsadda",
+      "locality": "CHARSADDA GPO",
+      "postcode": "24420",
+      "source_row": [
+        "CHARSADDA GPO",
+        "24420",
+        "Charsadda GPO",
+        "Khyber Pakhtunkhwa",
+        "24421"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Chitral",
+      "locality": "CHITRAL GPO",
+      "postcode": "17200",
+      "source_row": [
+        "CHITRAL GPO",
+        "17200",
+        "Chitral GPO",
+        "Khyber Pakhtunkhwa",
+        "17201"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Dadu",
+      "locality": "DADU GPO",
+      "postcode": "76200",
+      "source_row": [
+        "DADU GPO",
+        "76200",
+        "Dadu GPO",
+        "Sindh",
+        "76201"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Dera Ghazi Khan",
+      "locality": "DERA GHAZI KHAN GPO",
+      "postcode": "32200",
+      "source_row": [
+        "DERA GHAZI KHAN GPO",
+        "32200",
+        "Dera Ghazi Khan GPO",
+        "Punjab",
+        "32201"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Dera Ismail Khan",
+      "locality": "DERA ISMAIL KHAN GPO",
+      "postcode": "29050",
+      "source_row": [
+        "DERA ISMAIL KHAN GPO",
+        "29050",
+        "Dera Ismail Khan GPO",
+        "Khyber Pakhtunkhwa",
+        "29051"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Faisalabad",
+      "locality": "FAISALABAD GPO",
+      "postcode": "38000",
+      "source_row": [
+        "FAISALABAD GPO",
+        "38000",
+        "Faisalabad GPO",
+        "Punjab",
+        "38001"
+      ]
+    },
+    {
+      "region": "Gilgit Baltistan",
+      "city": "Gilgit",
+      "locality": "GILGIT GPO",
+      "postcode": "15100",
+      "source_row": [
+        "GILGIT GPO",
+        "15100",
+        "Gilgit GPO",
+        "Gilgit Baltistan",
+        "15101"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Gujar Khan",
+      "locality": "GUJAR KHAN GPO",
+      "postcode": "47850",
+      "source_row": [
+        "GUJAR KHAN GPO",
+        "47850",
+        "Gujar Khan GPO",
+        "Punjab",
+        "47851"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Gujranwala",
+      "locality": "GUJRANWALA GPO",
+      "postcode": "52250",
+      "source_row": [
+        "GUJRANWALA GPO",
+        "52250",
+        "Gujranwala GPO",
+        "Punjab",
+        "52251"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Gujrat",
+      "locality": "GUJRAT GPO",
+      "postcode": "50700",
+      "source_row": [
+        "GUJRAT GPO",
+        "50700",
+        "Gujrat GPO",
+        "Punjab",
+        "50701"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Haripur",
+      "locality": "HARIPUR GPO",
+      "postcode": "22620",
+      "source_row": [
+        "HARIPUR GPO",
+        "22620",
+        "Haripur GPO",
+        "Khyber Pakhtunkhwa",
+        "22621"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Hyderabad",
+      "locality": "HYDERABAD CANTT.",
+      "postcode": "71110",
+      "source_row": [
+        "HYDERABAD CANTT.",
+        "71110",
+        "Hyderabad GPO",
+        "Sindh",
+        "71111"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Hyderabad",
+      "locality": "HYDERABAD CITY",
+      "postcode": "71500",
+      "source_row": [
+        "HYDERABAD CITY",
+        "71500",
+        "Hyderabad GPO",
+        "Sindh",
+        "71501"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Hyderabad",
+      "locality": "HYDERABAD GPO",
+      "postcode": "71000",
+      "source_row": [
+        "HYDERABAD GPO",
+        "71000",
+        "Hyderabad GPO",
+        "Sindh",
+        "71001"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD DHA PHASE-II",
+      "postcode": "45730",
+      "source_row": [
+        "ISLAMABAD DHA PHASE-II",
+        "45730",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45731"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD F-7 MARKAZ",
+      "postcode": "44210",
+      "source_row": [
+        "ISLAMABAD F-7 MARKAZ",
+        "44210",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44211"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD F-8 MARKAZ",
+      "postcode": "44220",
+      "source_row": [
+        "ISLAMABAD F-8 MARKAZ",
+        "44220",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44221"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD G-10 MARKAZ",
+      "postcode": "44100",
+      "source_row": [
+        "ISLAMABAD G-10 MARKAZ",
+        "44100",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44101"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD G-15 SECTOR",
+      "postcode": "44150",
+      "source_row": [
+        "ISLAMABAD G-15 SECTOR",
+        "44150",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44151"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD G-8/MARKAZ",
+      "postcode": "44080",
+      "source_row": [
+        "ISLAMABAD G-8/MARKAZ",
+        "44080",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44081"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD G-9/MARKAZ",
+      "postcode": "44090",
+      "source_row": [
+        "ISLAMABAD G-9/MARKAZ",
+        "44090",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44091"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD GPO",
+      "postcode": "44000",
+      "source_row": [
+        "ISLAMABAD GPO",
+        "44000",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44001"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD I-10/MARKAZ",
+      "postcode": "44800",
+      "source_row": [
+        "ISLAMABAD I-10/MARKAZ",
+        "44800",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44801"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD I-8/4",
+      "postcode": "44790",
+      "source_row": [
+        "ISLAMABAD I-8/4",
+        "44790",
+        "Islamabad GPO",
+        "Federal Capital",
+        "44791"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "ISLAMABAD, MODEL TOWN HUMAK",
+      "postcode": "45700",
+      "source_row": [
+        "ISLAMABAD, MODEL TOWN HUMAK",
+        "45700",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45701"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Jacobabad",
+      "locality": "JACOBABAD GPO",
+      "postcode": "79000",
+      "source_row": [
+        "JACOBABAD GPO",
+        "79000",
+        "Jacobabad GPO",
+        "Sindh",
+        "79001"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "JAGIOT, ISLAMABAD",
+      "postcode": "45610",
+      "source_row": [
+        "JAGIOT, ISLAMABAD",
+        "45610",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45611"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Jhang",
+      "locality": "JHANG GPO",
+      "postcode": "35200",
+      "source_row": [
+        "JHANG GPO",
+        "35200",
+        "Jhang GPO",
+        "Punjab",
+        "35201"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Jhelum",
+      "locality": "JHELUM GPO",
+      "postcode": "49600",
+      "source_row": [
+        "JHELUM GPO",
+        "49600",
+        "Jhelum GPO",
+        "Punjab",
+        "49601"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Kahuta",
+      "locality": "KAHUTA GPO",
+      "postcode": "47330",
+      "source_row": [
+        "KAHUTA GPO",
+        "47330",
+        "Kahuta GPO",
+        "Punjab",
+        "47331"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Kamalia",
+      "locality": "KAMALIA GPO",
+      "postcode": "36350",
+      "source_row": [
+        "KAMALIA GPO",
+        "36350",
+        "T.T Singh GPO",
+        "Punjab",
+        "36351"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI ALHYDRI GPO",
+      "postcode": "74700",
+      "source_row": [
+        "KARACHI ALHYDRI GPO",
+        "74700",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "74701"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI BALDIA TOWN",
+      "postcode": "75760",
+      "source_row": [
+        "KARACHI BALDIA TOWN",
+        "75760",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "75761"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI CITY GPO",
+      "postcode": "74000",
+      "source_row": [
+        "KARACHI CITY GPO",
+        "74000",
+        "Karachi City GPO",
+        "Sindh",
+        "74001"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI CLIFTON",
+      "postcode": "75600",
+      "source_row": [
+        "KARACHI CLIFTON",
+        "75600",
+        "Karachi GPO",
+        "Sindh",
+        "75601"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI DEFENCE HOUSING SOCIETY",
+      "postcode": "75500",
+      "source_row": [
+        "KARACHI DEFENCE HOUSING SOCIETY",
+        "75500",
+        "Karachi Saddar GPO",
+        "Sindh",
+        "75501"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI FEDERAL B AREA",
+      "postcode": "75950",
+      "source_row": [
+        "KARACHI FEDERAL B AREA",
+        "75950",
+        "New Town GPO",
+        "Sindh",
+        "75951"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI GPO",
+      "postcode": "74200",
+      "source_row": [
+        "KARACHI GPO",
+        "74200",
+        "Karachi GPO",
+        "Sindh",
+        "74201"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI GULISTAN-E-JOUHAR (KP-2023)",
+      "postcode": "75290",
+      "source_row": [
+        "KARACHI GULISTAN-E-JOUHAR (KP-2023)",
+        "75290",
+        "New Town GPO",
+        "Sindh",
+        "75291"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI GULSHAN-E-IQBAL",
+      "postcode": "75300",
+      "source_row": [
+        "KARACHI GULSHAN-E-IQBAL",
+        "75300",
+        "New Town GPO",
+        "Sindh",
+        "75301"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI GULSHAN-E-JAMAL",
+      "postcode": "75260",
+      "source_row": [
+        "KARACHI GULSHAN-E-JAMAL",
+        "75260",
+        "New Town GPO",
+        "Sindh",
+        "75261"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI GULZAR-E-HIJRI",
+      "postcode": "75330",
+      "source_row": [
+        "KARACHI GULZAR-E-HIJRI",
+        "75330",
+        "New Town GPO",
+        "Sindh",
+        "75331"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI LIAQATABAD",
+      "postcode": "75900",
+      "source_row": [
+        "KARACHI LIAQATABAD",
+        "75900",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "75901"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI LYARI",
+      "postcode": "75660",
+      "source_row": [
+        "KARACHI LYARI",
+        "75660",
+        "Karachi City GPO",
+        "Sindh",
+        "75661"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI MANGHOPIR",
+      "postcode": "75890",
+      "source_row": [
+        "KARACHI MANGHOPIR",
+        "75890",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "75891"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI METROVILLE",
+      "postcode": "75840",
+      "source_row": [
+        "KARACHI METROVILLE",
+        "75840",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "75841"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI MOSAMIAT CHOWRANGI",
+      "postcode": "75280",
+      "source_row": [
+        "KARACHI MOSAMIAT CHOWRANGI",
+        "75280",
+        "New Town GPO",
+        "Sindh",
+        "75281"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI NAZIMABAD",
+      "postcode": "74600",
+      "source_row": [
+        "KARACHI NAZIMABAD",
+        "74600",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "74601"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI P.E.C.H.S BI-2",
+      "postcode": "75400",
+      "source_row": [
+        "KARACHI P.E.C.H.S BI-2",
+        "75400",
+        "New Town GPO",
+        "Sindh",
+        "75401"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI SADDAR GPO",
+      "postcode": "74400",
+      "source_row": [
+        "KARACHI SADDAR GPO",
+        "74400",
+        "Karachi Saddar GPO",
+        "Sindh",
+        "74401"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "KARACHI SHER SHAH COLONY",
+      "postcode": "75730",
+      "source_row": [
+        "KARACHI SHER SHAH COLONY",
+        "75730",
+        "Karachi City GPO",
+        "Sindh",
+        "75731"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Karak",
+      "locality": "KARAK GPO",
+      "postcode": "27200",
+      "source_row": [
+        "KARAK GPO",
+        "27200",
+        "Karak GPO",
+        "Khyber Pakhtunkhwa",
+        "27201"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Kasur",
+      "locality": "KASUR GPO",
+      "postcode": "55050",
+      "source_row": [
+        "KASUR GPO",
+        "55050",
+        "Kasur GPO",
+        "Punjab",
+        "55051"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Khair Pur",
+      "locality": "KHAIR PUR GPO",
+      "postcode": "66020",
+      "source_row": [
+        "KHAIR PUR GPO",
+        "66020",
+        "Khairpur GPO",
+        "Sindh",
+        "66021"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Khanewal",
+      "locality": "KHANEWAL GPO",
+      "postcode": "58150",
+      "source_row": [
+        "KHANEWAL GPO",
+        "58150",
+        "Khanewal GPO",
+        "Punjab",
+        "58151"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Khushab",
+      "locality": "KHUSHAB GPO",
+      "postcode": "41000",
+      "source_row": [
+        "KHUSHAB GPO",
+        "41000",
+        "Khushab GPO",
+        "Punjab",
+        "41001"
+      ]
+    },
+    {
+      "region": "Balochistan",
+      "city": "Khuzdar",
+      "locality": "KHUZDAR GPO",
+      "postcode": "89100",
+      "source_row": [
+        "KHUZDAR GPO",
+        "89100",
+        "Khuzdar GPO",
+        "Balochistan",
+        "89101"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "KIRPA, ISLAMABAD",
+      "postcode": "45640",
+      "source_row": [
+        "KIRPA, ISLAMABAD",
+        "45640",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45641"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Kohat",
+      "locality": "KOHAT GPO",
+      "postcode": "26000",
+      "source_row": [
+        "KOHAT GPO",
+        "26000",
+        "Kohat GPO",
+        "Khyber Pakhtunkhwa",
+        "26001"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Kotli",
+      "locality": "KOTLI GPO (AK)",
+      "postcode": "11100",
+      "source_row": [
+        "KOTLI GPO (AK)",
+        "11100",
+        "Kotli GPO",
+        "Azad Kashmir",
+        "11101"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "KURI, ISLAMABAD",
+      "postcode": "45570",
+      "source_row": [
+        "KURI, ISLAMABAD",
+        "45570",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45571"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE ALLAMA IQBAL TOWN",
+      "postcode": "54570",
+      "source_row": [
+        "LAHORE ALLAMA IQBAL TOWN",
+        "54570",
+        "Lahore GPO",
+        "Punjab",
+        "54571"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE AWAN COLONEY",
+      "postcode": "54780",
+      "source_row": [
+        "LAHORE AWAN COLONEY",
+        "54780",
+        "Lahore GPO",
+        "Punjab",
+        "54781"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE BAGHBANPURA",
+      "postcode": "54920",
+      "source_row": [
+        "LAHORE BAGHBANPURA",
+        "54920",
+        "Lahore GPO",
+        "Punjab",
+        "54921"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE BAHRIA TOWN",
+      "postcode": "53720",
+      "source_row": [
+        "LAHORE BAHRIA TOWN",
+        "53720",
+        "Lahore GPO",
+        "Punjab",
+        "53721"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE BATA PUR",
+      "postcode": "53400",
+      "source_row": [
+        "LAHORE BATA PUR",
+        "53400",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "53401"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE CANTT. GPO",
+      "postcode": "54810",
+      "source_row": [
+        "LAHORE CANTT. GPO",
+        "54810",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54811"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE DEFENCE HOUSING SOICETY",
+      "postcode": "54792",
+      "source_row": [
+        "LAHORE DEFENCE HOUSING SOICETY",
+        "54792",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54793"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE E.M.E Society P.O",
+      "postcode": "53710",
+      "source_row": [
+        "LAHORE E.M.E Society P.O",
+        "53710",
+        "Lahore GPO",
+        "Punjab",
+        "53711"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE GPO",
+      "postcode": "54000",
+      "source_row": [
+        "LAHORE GPO",
+        "54000",
+        "Lahore GPO",
+        "Punjab",
+        "54001"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE GULBERG COLONY",
+      "postcode": "54660",
+      "source_row": [
+        "LAHORE GULBERG COLONY",
+        "54660",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54661"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE HARBANS PURA",
+      "postcode": "54850",
+      "source_row": [
+        "LAHORE HARBANS PURA",
+        "54850",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54851"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE ISMAIL NAGAR",
+      "postcode": "54760",
+      "source_row": [
+        "LAHORE ISMAIL NAGAR",
+        "54760",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54761"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE JOHAR TOWN",
+      "postcode": "54782",
+      "source_row": [
+        "LAHORE JOHAR TOWN",
+        "54782",
+        "Lahore Cantt. GPO",
+        "Punjab",
+        "54783"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE KAHNA NAU",
+      "postcode": "53100",
+      "source_row": [
+        "LAHORE KAHNA NAU",
+        "53100",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "53101"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE MODEL TOWN",
+      "postcode": "54700",
+      "source_row": [
+        "LAHORE MODEL TOWN",
+        "54700",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54701"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE NISHTAR TOWN",
+      "postcode": "54762",
+      "source_row": [
+        "LAHORE NISHTAR TOWN",
+        "54762",
+        "Lahore Cantt. GPO",
+        "Punjab",
+        "54763"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE TAJPURA",
+      "postcode": "54870",
+      "source_row": [
+        "LAHORE TAJPURA",
+        "54870",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54871"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "LAHORE TOWNSHIP SECTOR A-1",
+      "postcode": "54770",
+      "source_row": [
+        "LAHORE TOWNSHIP SECTOR A-1",
+        "54770",
+        "Lahore Cantt GPO",
+        "Punjab",
+        "54771"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Lakki Marwat",
+      "locality": "LAKKI MARWAT GPO",
+      "postcode": "28420",
+      "source_row": [
+        "LAKKI MARWAT GPO",
+        "28420",
+        "Lakki Marwat GPO",
+        "Khyber Pakhtunkhwa",
+        "28421"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Larkana",
+      "locality": "LARKANA GPO",
+      "postcode": "77150",
+      "source_row": [
+        "LARKANA GPO",
+        "77150",
+        "Larkana GPO",
+        "Sindh",
+        "77151"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Layyah",
+      "locality": "LAYYAH GPO",
+      "postcode": "31200",
+      "source_row": [
+        "LAYYAH GPO",
+        "31200",
+        "Layyah GPO",
+        "Punjab",
+        "31201"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "LOHI BHER, ISLAMABAD",
+      "postcode": "45710",
+      "source_row": [
+        "LOHI BHER, ISLAMABAD",
+        "45710",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45711"
+      ]
+    },
+    {
+      "region": "Balochistan",
+      "city": "Loralai",
+      "locality": "LORALAI GPO",
+      "postcode": "84800",
+      "source_row": [
+        "LORALAI GPO",
+        "84800",
+        "Loralai GPO",
+        "Balochistan",
+        "84801"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "MALPUR, ISLAMABAD",
+      "postcode": "45520",
+      "source_row": [
+        "MALPUR, ISLAMABAD",
+        "45520",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45521"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Mandi Bahauddin",
+      "locality": "MANDI BAHAUDDIN GPO",
+      "postcode": "50400",
+      "source_row": [
+        "MANDI BAHAUDDIN GPO",
+        "50400",
+        "Mandi Bahauddin GPO",
+        "Punjab",
+        "50401"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Mansehra",
+      "locality": "MANSEHRA GPO",
+      "postcode": "21300",
+      "source_row": [
+        "MANSEHRA GPO",
+        "21300",
+        "Mansehra GPO",
+        "Khyber Pakhtunkhwa",
+        "21301"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "MARA JAFFAR, ISLAMABAD",
+      "postcode": "45250",
+      "source_row": [
+        "MARA JAFFAR, ISLAMABAD",
+        "45250",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45251"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Mardan",
+      "locality": "MARDAN GPO",
+      "postcode": "23200",
+      "source_row": [
+        "MARDAN GPO",
+        "23200",
+        "Mardan GPO",
+        "Khyber Pakhtunkhwa",
+        "23201"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Mianwali",
+      "locality": "MIANWALI GPO",
+      "postcode": "42200",
+      "source_row": [
+        "MIANWALI GPO",
+        "42200",
+        "Mianwali GPO",
+        "Punjab",
+        "42201"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Mirpur",
+      "locality": "MIRPUR GPO",
+      "postcode": "10250",
+      "source_row": [
+        "MIRPUR GPO",
+        "10250",
+        "Mirpur GPO",
+        "Azad Kashmir",
+        "10251"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Mirpur Khas",
+      "locality": "MIRPUR KHAS GPO",
+      "postcode": "69000",
+      "source_row": [
+        "MIRPUR KHAS GPO",
+        "69000",
+        "Mirpur Khas GPO",
+        "Sindh",
+        "69001"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Multan",
+      "locality": "MULTAN GPO",
+      "postcode": "60000",
+      "source_row": [
+        "MULTAN GPO",
+        "60000",
+        "Multan GPO",
+        "Punjab",
+        "60001"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Murree",
+      "locality": "MURREE GPO",
+      "postcode": "47150",
+      "source_row": [
+        "MURREE GPO",
+        "47150",
+        "Murree GPO",
+        "Punjab",
+        "47151"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Muzaffarabad",
+      "locality": "MUZAFFARABAD GPO",
+      "postcode": "13100",
+      "source_row": [
+        "MUZAFFARABAD GPO",
+        "13100",
+        "Muzaffarabad GPO",
+        "Azad Kashmir",
+        "13101"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Muzaffargarh",
+      "locality": "MUZAFFARGARH GPO",
+      "postcode": "34200",
+      "source_row": [
+        "MUZAFFARGARH GPO",
+        "34200",
+        "Muzaffargarh GPO",
+        "Punjab",
+        "34201"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Narowal",
+      "locality": "NAROWAL GPO",
+      "postcode": "51600",
+      "source_row": [
+        "NAROWAL GPO",
+        "51600",
+        "Narowal GPO",
+        "Punjab",
+        "51601"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Nawabshah",
+      "locality": "NAWABSHAH GPO",
+      "postcode": "67450",
+      "source_row": [
+        "NAWABSHAH GPO",
+        "67450",
+        "Nawabshah GPO",
+        "Sindh",
+        "67451"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "NEW KARACHI",
+      "postcode": "75850",
+      "source_row": [
+        "NEW KARACHI",
+        "75850",
+        "Karachi Alhydri GPO",
+        "Sindh",
+        "75851"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "NILORE, ISLAMABAD",
+      "postcode": "45650",
+      "source_row": [
+        "NILORE, ISLAMABAD",
+        "45650",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45651"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "NOORPUR SHAHAN, ISLAMABAD",
+      "postcode": "45300",
+      "source_row": [
+        "NOORPUR SHAHAN, ISLAMABAD",
+        "45300",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45301"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Nowshera",
+      "locality": "NOWSHERA GPO",
+      "postcode": "24100",
+      "source_row": [
+        "NOWSHERA GPO",
+        "24100",
+        "Nowshera GPO",
+        "Khyber Pakhtunkhwa",
+        "24101"
+      ]
+    },
+    {
+      "region": "Balochistan",
+      "city": "Nushki",
+      "locality": "NUSHKI GPO",
+      "postcode": "95200",
+      "source_row": [
+        "NUSHKI GPO",
+        "95200",
+        "Nushki GPO",
+        "Balochistan",
+        "95201"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Okara",
+      "locality": "OKARA GPO",
+      "postcode": "56300",
+      "source_row": [
+        "OKARA GPO",
+        "56300",
+        "Okara GPO",
+        "Punjab",
+        "56301"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Palandri",
+      "locality": "PALANDRI GPO",
+      "postcode": "12010",
+      "source_row": [
+        "PALANDRI GPO",
+        "12010",
+        "Palandri GPO",
+        "Azad Kashmir",
+        "12011"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Peshawar",
+      "locality": "PESHAWAR GPO",
+      "postcode": "25000",
+      "source_row": [
+        "PESHAWAR GPO",
+        "25000",
+        "Peshawar GPO",
+        "Khyber Pakhtunkhwa",
+        "25001"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Qila Sheikhupura",
+      "locality": "QILA SHEIKHUPURA GPO",
+      "postcode": "39350",
+      "source_row": [
+        "QILA SHEIKHUPURA GPO",
+        "39350",
+        "Qila Sheikhupura GPO",
+        "Punjab",
+        "39351"
+      ]
+    },
+    {
+      "region": "Balochistan",
+      "city": "Quetta",
+      "locality": "QUETTA GPO",
+      "postcode": "87300",
+      "source_row": [
+        "QUETTA GPO",
+        "87300",
+        "Quetta GPO",
+        "Balochistan",
+        "87301"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Karachi",
+      "locality": "RAFA-E-AAM SOCIETY KARACHI",
+      "postcode": "75210",
+      "source_row": [
+        "RAFA-E-AAM SOCIETY KARACHI",
+        "75210",
+        "Korangi GPO",
+        "Sindh",
+        "75211"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rahimyar Khan",
+      "locality": "RAHIMYAR KHAN GPO",
+      "postcode": "64200",
+      "source_row": [
+        "RAHIMYAR KHAN GPO",
+        "64200",
+        "Rahimyar Khan GPO",
+        "Punjab",
+        "64201"
+      ]
+    },
+    {
+      "region": "Federal Capital",
+      "city": "Islamabad",
+      "locality": "RAWAL TOWN, ISLAMABAD",
+      "postcode": "45510",
+      "source_row": [
+        "RAWAL TOWN, ISLAMABAD",
+        "45510",
+        "Islamabad GPO",
+        "Federal Capital",
+        "45511"
+      ]
+    },
+    {
+      "region": "Azad Kashmir",
+      "city": "Rawalakot",
+      "locality": "RAWALKOT GPO",
+      "postcode": "12350",
+      "source_row": [
+        "RAWALKOT GPO",
+        "12350",
+        "Rawalakot GPO",
+        "Azad Kashmir",
+        "12351"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI ADYALA ROAD",
+      "postcode": "46606",
+      "source_row": [
+        "RAWALPINDI ADYALA ROAD",
+        "46606",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46607"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI BAHRIA TOWN (PHASE 1, 2, 3, 4)",
+      "postcode": "46220",
+      "source_row": [
+        "RAWALPINDI BAHRIA TOWN (PHASE 1, 2, 3, 4)",
+        "46220",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46221"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI CHAK JALAL DIN",
+      "postcode": "46520",
+      "source_row": [
+        "RAWALPINDI CHAK JALAL DIN",
+        "46520",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46521"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI FIZAIA COLONY",
+      "postcode": "46330",
+      "source_row": [
+        "RAWALPINDI FIZAIA COLONY",
+        "46330",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46331"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI GPO",
+      "postcode": "46000",
+      "source_row": [
+        "RAWALPINDI GPO",
+        "46000",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46001"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI GULZAR-E-QUAID",
+      "postcode": "46222",
+      "source_row": [
+        "RAWALPINDI GULZAR-E-QUAID",
+        "46222",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46223"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI JUDICIAL TOWN",
+      "postcode": "46310",
+      "source_row": [
+        "RAWALPINDI JUDICIAL TOWN",
+        "46310",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46311"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI KOHINOOR COLONY",
+      "postcode": "46070",
+      "source_row": [
+        "RAWALPINDI KOHINOOR COLONY",
+        "46070",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46071"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI MOMIN PURA",
+      "postcode": "46010",
+      "source_row": [
+        "RAWALPINDI MOMIN PURA",
+        "46010",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46011"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI PIR WADHAI",
+      "postcode": "46350",
+      "source_row": [
+        "RAWALPINDI PIR WADHAI",
+        "46350",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46351"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI RAJA TOWN",
+      "postcode": "46320",
+      "source_row": [
+        "RAWALPINDI RAJA TOWN",
+        "46320",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46321"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI ASGHAR MALL",
+      "postcode": "46040",
+      "source_row": [
+        "RAWALPINDI ASGHAR MALL",
+        "46040",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46041"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI SAIDPUR ROAD",
+      "postcode": "46030",
+      "source_row": [
+        "RAWALPINDI SAIDPUR ROAD",
+        "46030",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46031"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI ALLAMA IQBAL COLONY",
+      "postcode": "46050",
+      "source_row": [
+        "RAWALPINDI ALLAMA IQBAL COLONY",
+        "46050",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46051"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI SATELLITE TOWN",
+      "postcode": "46300",
+      "source_row": [
+        "RAWALPINDI SATELLITE TOWN",
+        "46300",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46301"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI URDU BAZAR",
+      "postcode": "46020",
+      "source_row": [
+        "RAWALPINDI URDU BAZAR",
+        "46020",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46021"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Rawalpindi",
+      "locality": "RAWALPINDI WESTRIDGE",
+      "postcode": "46060",
+      "source_row": [
+        "RAWALPINDI WESTRIDGE",
+        "46060",
+        "Rawalpindi GPO",
+        "Punjab",
+        "46061"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Lahore",
+      "locality": "RIVER VIEW, LAHORE",
+      "postcode": "54784",
+      "source_row": [
+        "RIVER VIEW, LAHORE",
+        "54784",
+        "Lahore GPO",
+        "Punjab",
+        "54785"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Sahiwal",
+      "locality": "SAHIWAL GPO",
+      "postcode": "57000",
+      "source_row": [
+        "SAHIWAL GPO",
+        "57000",
+        "Sahiwal GPO",
+        "Punjab",
+        "57001"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "city": "Saidu Sharif",
+      "locality": "SAIDU SHARIF GPO",
+      "postcode": "19200",
+      "source_row": [
+        "SAIDU SHARIF GPO",
+        "19200",
+        "Saidu Sharif GPO",
+        "Khyber Pakhtunkhwa",
+        "19201"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "city": "Sanghar",
+      "locality": "SANGHAR GPO",
+      "postcode": "68100",
+      "source_row": [
+        "SANGHAR GPO",
+        "68100",
+        "Sanghar GPO",
+        "Sindh",
+        "68101"
+      ]
+    },
+    {
+      "region": "Punjab",
+      "city": "Sargodha",
+      "locality": "SARGODHA GPO",
+      "postcode": "40100",
+      "source_row": [
+        "SARGODHA GPO",
+        "40100",
+        "Sargodha GPO",
+        "Punjab",
+        "40101"
+      ]
+    },
+    {
+      "region": "Balochistan",
+      "city": "Quetta",
+      "locality": "SATELLITE TOWN QUETTA",
+      "postcode": "87500",
+      "source_row": [
+        "SATELLITE TOWN QUETTA",
+        "87500",
+        "Quetta GPO",
+        "Balochistan",
+        "87501"
+      ]
+    }
+  ],
+  "excluded_given_components": [
+    "Bhutto",
+    "Dad",
+    "Kumar",
+    "James",
+    "Ramesh",
+    "Sana"
+  ]
+}

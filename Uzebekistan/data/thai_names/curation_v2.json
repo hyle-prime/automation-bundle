@@ -1,0 +1,1350 @@
+{
+  "schema_version": 2,
+  "version": "thai_name_curation_v2",
+  "filter_profile": "thai_cluster_syntax_v1",
+  "previous_curation_sha256": "5d5d11790e2afc1a2e2a923cf3d957241a1c9fe36c4f32f4fe75255928baa2d9",
+  "decisions": [
+    {
+      "token": "ณัฐชานางสาว",
+      "role": "given_name",
+      "decision": "quarantine_pending_language_review",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 1616,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng chuỗi danh xưng นางสาว",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธรรมนูนางสาว",
+      "role": "given_name",
+      "decision": "quarantine_pending_language_review",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2342,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng chuỗi danh xưng นางสาว",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "มนูนางสาว",
+      "role": "given_name",
+      "decision": "quarantine_pending_language_review",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4339,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng chuỗi danh xưng นางสาว",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "มิ่งขวันางสาว",
+      "role": "given_name",
+      "decision": "quarantine_pending_language_review",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 3165,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng chuỗi danh xưng นางสาว",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ศรันางสาว",
+      "role": "given_name",
+      "decision": "quarantine_pending_language_review",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5398,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng chuỗi danh xưng นางสาว",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "กรกนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 51,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        },
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 28,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "กษิดิ์เดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 183,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "กิตติธันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 256,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        },
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 293,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "คงกฤนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 491,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "คมกรินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 537,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "คมกฤนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 540,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "จตุรบงกนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 638,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "จักรกรินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 687,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "จักรกฤนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 692,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "จิตรานุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 572,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "จีรนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 628,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ชมพูนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 787,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ชัญญานุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 837,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ชัยธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 1171,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ดาวีนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 1750,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ทนายเสือธนพล",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 1935,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên bắt đầu bằng từ chỉ nghề ทนาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2379,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธวินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2382,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธัญธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2402,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธัญภิภันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 1473,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธีรันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2538,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ธีร์ธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2471,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "นพวินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2604,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "นพเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2591,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "นลธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2686,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "นวกรินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2688,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "นายณัฐ",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 1762,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên bắt đầu bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "นีราพลันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 2900,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "บงกนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 1935,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "บุณยานุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 1998,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ประเวนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 3297,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ปรียานุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 2193,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ปวีณ์นุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 2210,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ปิยนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 2298,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "พรเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 3658,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "พลเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 3718,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "พันธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 3812,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ภาณุเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4143,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ภูรินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4258,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ภูวเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4275,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "มณีนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 3039,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "มาโนนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4414,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "รณกฤนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4606,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "รวินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4633,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "วรนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 3592,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "วรวินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4981,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "วรเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4927,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "วีรเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5289,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ศักดิ์ธันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5431,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ศิวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5525,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "ศุภนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 4077,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สกุลเพ็นาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 4110,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สรสินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5772,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สหรานาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5809,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สาโรนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5913,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สิทธิเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 5949,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6123,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สุภรานาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6163,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "สุรนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 4531,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อธิรานาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6504,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อนวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6514,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อภิเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6602,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อรณินาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 4766,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อรนุนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 4777,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อัคคเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "female_names_th.txt",
+          "source_line": 4829,
+          "source_sha256": "9d97b9074f7cf48b4eb3afa6bef131c58cf033ad7ff4a7e37b7c523b9402e17d",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/female_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อัครเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6732,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อัศม์เดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6826,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "อิทธิรานาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 6954,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "เดโนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 1808,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "เปรมธวันาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 3501,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "เรืองเดนาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 4792,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "เอกรานาย",
+      "role": "given_name",
+      "decision": "needs_source_check",
+      "sources": [
+        {
+          "source_asset": "male_names_th.txt",
+          "source_line": 7063,
+          "source_sha256": "35218d2bc890510717ab1e1bb753f0ff8e63a9d25c16f2bfffe02c947ccf875e",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/male_names_th.txt"
+        }
+      ],
+      "reason": "Tên kết thúc bằng นาย",
+      "observed_on": "2026-12-05",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    },
+    {
+      "token": "หาเเก้ว",
+      "role": "family_name",
+      "decision": "quarantine_pending_language_review",
+      "sources": [
+        {
+          "source_asset": "family_names_th.txt",
+          "source_line": 9088,
+          "source_sha256": "365271ff81320514bc7a127f03783260820cae762963222eabcf562f657405a8",
+          "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/family_names_th.txt"
+        }
+      ],
+      "reason": "Two consecutive U+0E40 leading vowels; spelling requires review. Do not replace with U+0E41 or claim a corrected surname is verified.",
+      "observed_on": "2026-09-30",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    }
+  ],
+  "limitations": [
+    "Exact source-entry decisions; no blanket นาย substring rejection.",
+    "No replacement spellings or native-language approvals. Original corpora and v1 decisions remain byte-frozen."
+  ]
+}

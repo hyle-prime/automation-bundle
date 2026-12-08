@@ -1,0 +1,48 @@
+Singapore synthetic fixture generator — attribution and evidence scope
+
+Contains information from HDB Branches (GEOJSON), accessed on 2026-10-21
+from Housing & Development Board via data.gov.sg:
+https://data.gov.sg/datasets/d_3535361f967e8005dc44b4ce4d2c5276/view
+Made available under the Singapore Open Data Licence version 1.0:
+https://data.gov.sg/open-data-licence
+This application is not endorsed by HDB, data.gov.sg or the Singapore Government.
+Only block/street/building/postcode/reference-unit facts are retained locally;
+contact fields, map coordinates and agency logos are omitted from the fixture.
+Source dataset scope: HDB branch premises, not nationwide residential coverage.
+
+Public factual name labels: Parliament of Singapore, List of Current MPs,
+accessed on 2026-10-21:
+https://www.parliament.gov.sg/mps/list-of-current-mps
+The retained labels/URLs document the source of intact naming components.
+No contacts/photos are included. No claim that the website is a CC/open-license
+name corpus or that broader republication rights were verified. Curated roles
+are local test decisions, not an official annotation or native review.
+
+Address format reference: Universal Postal Union, Singapore addressing guide,
+July 2009:
+https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sgpEn.pdf
+The guide informs six-digit postcode and #floor-unit syntax. It is not used
+as a current national delivery database. No source PDF is redistributed here.
+
+Language reference: Constitution of the Republic of Singapore, Article 153A:
+https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-
+English is the selected en-SG profile, one of four official languages.
+
+Unit profile synthetic_unit_format_grid_v1 is a bounded format-test domain,
+not verified building geometry, unit existence or deliverability. House/block,
+street, building and postcode tuples are retained from the chosen source;
+postal codes are never generated independently. Source reference units are
+excluded from the test domain when numerically equivalent. Name combinations
+are synthetic, using only intact curated components, with observed source
+identities excluded. The limited name shapes are not a population model.
+
+language_reviewed=false; legal_name_verified=false;
+postal_delivery_verified=false; floor_count_verified=false;
+unit_exists_verified=false. No human-native certificate has been provided.
+Checksums pin bytes and do not certify truth, timeliness, effective dates or
+independent source lineage. No claim of nationwide verified Singapore data.
+
+Deduplication is within one batch; equal seed+sources+profile is reproducible.
+Default shared output files are UZBEKISTAN.txt and address_pattern_log.txt;
+development never overwrites the active pair. Staging/backup/rollback protect
+ordinary tested IO failures, not process crashes or concurrent consumption.

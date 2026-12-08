@@ -1,0 +1,40 @@
+CAI ĐẶT AUTOMATION BUNDLE TRÊN MÁY WINDOWS MỚI
+Cập nhật: 2026-12-08
+
+1. Giải nén toàn bộ ZIP vào một thư mục có đường dẫn ngắn. Không chạy trực tiếp từ trong ZIP.
+2. Nháy đúp INSTALL-ON-NEW-MACHINE.cmd.
+3. Nhập mật khẩu transfer khi PowerShell hỏi. Mật khẩu không được lưu trong bundle.
+4. Bộ cài tự kiểm tra/cài Node.js, Python và GoLogin; tạo môi trường Python riêng cho module mới theo requirements-registration.txt.
+5. Khi GoLogin mở:
+   - Đăng nhập và hoàn tất xác minh email nếu được hỏi.
+   - Đợi danh sách profile hiện đầy đủ và Orbita tải xong.
+   - Nếu đây là lần đầu trên máy, Run một profile đang có hai extension, đợi cửa sổ Orbita mở xong, sau đó Stop profile và đợi đồng bộ xong.
+   - Quay lại PowerShell và nhấn Enter khi không còn profile browser nào đang chạy.
+6. Chờ đến khi thấy "Installation completed successfully".
+7. Về sau mở bằng shortcut "Automation Bundle" trên Desktop.
+
+KIỂM TRA
+- Chạy scripts\doctor.ps1 để kiểm tra file, dependency, extension ID, native messaging và Registry.
+- Chạy scripts\doctor.ps1 -Runtime khi Automation Bundle đang mở để kiểm tra chkrr, GoLogin CDP và ChatGPT bridge.
+
+LƯU Ý
+- Không đổi vị trí thư mục bundle sau khi cài. Nếu đã di chuyển, đóng Chrome/GoLogin/Orbita và chạy lại INSTALL-ON-NEW-MACHINE.cmd để tạo lại manifest/Registry theo đường dẫn mới.
+- Bản v17 cập nhật mã nguồn đến ngày 2026-12-08, gồm chức năng nhiều tab và bộ sinh dữ liệu Thái mới, ChatGPT Login Helper 0.1.185 và Uzebekistan 1.0.81. Trạng thái riêng tư, key, Student/Outlook và thông tin OAuth có sẵn được đưa vào private-state.saf đã mã hóa; nhập mật khẩu transfer cũ khi cài để khôi phục. Không chia sẻ mật khẩu hoặc key trong chat.
+- Khi tải từ GitHub, mở https://github.com/hyle-prime/automation-bundle/releases/latest và chọn ZIP AutomationBundle-Transfer trong Assets. Code / Download ZIP chỉ tải mã nguồn và không có trạng thái riêng tư để chuyển máy. Repository và ZIP mã hóa được chủ sở hữu chọn công khai; giữ mật khẩu transfer riêng, không đưa mật khẩu vào GitHub.
+- Tính năng GPM cần cài và đăng nhập ứng dụng GPM riêng trên máy mới, bật Local API và cấu hình đúng cổng trong Operator. Bộ cài này không cài GPM.
+- Extension GoLogin Student Workspace là thành phần riêng: xem README trong gologin-ui-automation\extensions\gologin-student-workspace-v1.0.0 để cài Queue Bridge. PDF Bridge là dịch vụ riêng, không được bundle tự cài hoặc cấp quyền.
+- Dữ liệu link_result.txt được khôi phục vào Link_pay trong bundle. Ứng dụng Link_pay độc lập và trạng thái học của nó không nằm trong gói này.
+- Tạo gói chuyển sạch mới bằng CREATE-TRANSFER-PACKAGE.cmd; gói này loại secret plaintext, node_modules, build output và log.
+- Hai extension phải giữ nguyên ID:
+  Uzebekistan: oeiofggfobphplhofdknonobekddbpgm
+  ChatGPT Login Helper: mkgohmbhiedjbkcaakpmfkpoffonapeb
+
+CÁC SỬA LỖI ĐÃ ĐƯA VÀO BUNDLE
+- SHA-256 không còn phụ thuộc Get-FileHash.
+- Xác minh chữ ký installer không còn phụ thuộc module Microsoft.PowerShell.Security.
+- Test migration không còn phụ thuộc ConvertTo-SecureString.
+- Retry bộ cài sẽ nạp lại PATH để không cài lại Node/Python đã có.
+- Đồng bộ extension gồm các tệp runtime mới của Uzbekistan và ChatGPT Helper, bao gồm graded checkout và Student Helper.
+- Đồng bộ extension nay nâng cấp cả các bản Uzebekistan dùng ID cũ (1.0.1-1.0.27), không chỉ ID hiện tại. Điều này ngăn profile GoLogin trên máy mới vô tình chạy mã checkout cũ và báo kết quả khác máy hiện tại.
+- Mỗi lần chạy start.bat, bundle kiểm tra/đồng bộ lại extension trước khi mở automation. Phải đóng toàn bộ cửa sổ profile GoLogin để việc nâng cấp diễn ra an toàn.
+- UZBEKISTAN.py dùng đường dẫn theo vị trí bundle; không còn phụ thuộc C:\New_folder của máy cũ.

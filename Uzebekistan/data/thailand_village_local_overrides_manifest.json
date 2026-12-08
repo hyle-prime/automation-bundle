@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "asset": "thailand_village_local_overrides.json",
+  "asset_sha256": "677627cee30de7d0d8da8f44f951096e1ba0bbffe5d73812023fda345fe5d780",
+  "retrieved_on": "2026-09-07",
+  "review_status": "cross_checked_against_source_snapshot",
+  "reviewed_source": {
+    "publisher": "เทศบาลตำบลเขาทะลุ",
+    "url": "https://www.kaotalu.go.th/front/menu/1006/1001",
+    "scope": "Current village and moo list for Tambon Khao Thalu (860710); page access checked on retrieved_on."
+  },
+  "source_snapshot_asset": "khao_thalu_village_source_2026-09-07.json",
+  "source_snapshot_sha256": "930904b67ab890cf81cbcd7031399373b1d1cb3222a919066f679f0f58ddaf48",
+  "reviewed_relations": [
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 1,
+      "canonical_name": "บ้านกลาง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 2,
+      "canonical_name": "บ้านล่าง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 3,
+      "canonical_name": "บ้านห้วยกลาง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 4,
+      "canonical_name": "บ้านถ้ำน้ำลอด"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 5,
+      "canonical_name": "บ้านช่องบอน"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 6,
+      "canonical_name": "บ้านโพธิ์ทอง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 7,
+      "canonical_name": "บ้านบนดอย"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 8,
+      "canonical_name": "บ้านเขาหลัก"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 9,
+      "canonical_name": "บ้านห้วยทับทอง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 10,
+      "canonical_name": "บ้านเขาใหญ่พัฒนา"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 11,
+      "canonical_name": "บ้านน้ำทิพย์"
+    }
+  ],
+  "limitations": [
+    "Only these reviewed relations receive local_cross_checked evidence.",
+    "Source variants preserve labels from the GISTDA snapshot; they are not locally verified aliases.",
+    "Review manifests are trusted configuration. Updating their hashes requires renewed source review, not automatic approval of arbitrary files.",
+    "The factual excerpt records the observation on retrieved_on, not an effective date or continuous validation."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dryRun": true,
+  "defaults": {
+    "os": "Windows 10",
+    "language": "en-US",
+    "resolution": "1920x1080",
+    "dns": "8.8.8.8",
+    "startUrl": "https://example.com",
+    "launchArgs": ["--disable-notifications"],
+    "bookmarks": ["Example::https://example.com"]
+  }
+}

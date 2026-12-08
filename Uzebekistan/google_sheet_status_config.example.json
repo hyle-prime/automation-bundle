@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "webAppUrl": "REPLACE_WITH_APPS_SCRIPT_WEB_APP_URL",
+  "sharedSecret": "REPLACE_WITH_SHARED_SECRET",
+  "timeoutSeconds": 10,
+  "maxRetries": 2,
+  "retryDelaysMs": [500, 1500]
+}

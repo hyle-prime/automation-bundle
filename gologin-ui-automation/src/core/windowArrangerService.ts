@@ -1,0 +1,402 @@
+import { execFile } from "node:child_process";
+import { access } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { promisify } from "node:util";
+import type {
+  WindowArrangeMonitor,
+  WindowArrangeOptions,
+  WindowArrangeRectangle,
+  WindowArrangeResult
+} from "./types.js";
+
+const execFileAsync = promisify(execFile);
+
+const ARRANGER_SCRIPT = "arrange-orbita-gui.ps1";
+const ARRANGER_LAUNCHER = "Open Window Arranger.vbs";
+
+export interface WindowProfilePlacementSlot extends WindowArrangeRectangle {
+  profileName: string;
+  index: number;
+}
+
+export interface WindowProfilePlacementPlan {
+  columns: number;
+  rows: number;
+  monitor: WindowArrangeMonitor;
+  slots: WindowProfilePlacementSlot[];
+}
+
+export interface WindowProfilePlacementOutcome extends WindowProfilePlacementSlot {
+  placed: boolean;
+  hwnd?: string;
+  title?: string;
+  firstPlacedAtMs?: number;
+  actual?: WindowArrangeRectangle;
+  target?: WindowArrangeRectangle;
+  sizeConstrained?: boolean;
+  moveCount?: number;
+}
+
+export interface WindowProfilePlacementResult {
+  ok: boolean;
+  elapsedMs: number;
+  stableForMs: number;
+  slots: WindowProfilePlacementOutcome[];
+}
+export function resolveWindowArrangerDir(projectRoot = process.cwd(), configuredPath?: string): string {
+  const bundleRoot = resolve(projectRoot, "..");
+  return resolve(bundleRoot, configuredPath?.trim() || join("Uzebekistan", "window-arranger"));
+}
+
+function arrangerDir(): string {
+  return resolveWindowArrangerDir(process.cwd(), process.env.WINDOW_ARRANGER_DIR);
+}
+
+async function requirePath(path: string, label: string): Promise<string> {
+  await access(path);
+  return path;
+}
+
+function intOption(value: unknown, label: string, min: number, max: number): number {
+  const number = Number(value);
+  if (!Number.isInteger(number) || number < min || number > max) {
+    throw new Error(`${label} must be an integer between ${min} and ${max}.`);
+  }
+  return number;
+}
+
+function normalizeOptions(input: Partial<WindowArrangeOptions> = {}): WindowArrangeOptions {
+  return {
+    keyword: String(input.keyword ?? "").trim(),
+    columns: intOption(input.columns ?? 3, "Columns", 1, 12),
+    autoColumns: input.autoColumns ?? false,
+    maxPrimary: intOption(input.maxPrimary ?? 6, "Max primary windows", 1, 200),
+    gap: intOption(input.gap ?? 0, "Gap", 0, 120),
+    marginLeft: intOption(input.marginLeft ?? 0, "Left margin", 0, 800),
+    marginTop: intOption(input.marginTop ?? 0, "Top margin", 0, 800),
+    marginRight: intOption(input.marginRight ?? 0, "Right margin", 0, 800),
+    marginBottom: intOption(input.marginBottom ?? 0, "Bottom margin", 0, 800),
+    sort: input.sort ?? true,
+    restore: input.restore ?? true,
+    timeoutMs: intOption(input.timeoutMs ?? 30000, "Timeout", 1000, 120000)
+  };
+}
+
+function parseResult(stdout: string): WindowArrangeResult {
+  const output = stdout.trim();
+  if (!output) throw new Error("Window arranger returned no output.");
+  try {
+    return JSON.parse(output) as WindowArrangeResult;
+  } catch (error) {
+    return {
+      ok: false,
+      mode: "Scan",
+      keyword: "",
+      columns: 0,
+      maxPrimary: 0,
+      debugLogPath: "",
+      summary: { windowCount: 0, primaryCount: 0, secondaryCount: 0, movedCount: 0, skippedCount: 0 },
+      monitors: [],
+      windows: [],
+      movedWindows: [],
+      error: error instanceof Error ? error.message : String(error),
+      rawOutput: output
+    };
+  }
+}
+
+export function calculateWindowProfilePlacementPlan(
+  profileNames: string[],
+  columns: number,
+  monitors: WindowArrangeMonitor[],
+  gap = 0
+): WindowProfilePlacementPlan {
+  const normalizedColumns = intOption(columns, "Columns", 1, 12);
+  const normalizedGap = intOption(gap, "Gap", 0, 120);
+  if (!profileNames.length) throw new Error("At least one profile is required for a window placement plan.");
+  if (new Set(profileNames).size !== profileNames.length) {
+    throw new Error("Window placement profile names must be unique.");
+  }
+  const monitor = monitors.find((candidate) => candidate.primary) ?? monitors[0];
+  if (!monitor) throw new Error("No display working area was available for window placement.");
+  const rows = Math.ceil(profileNames.length / normalizedColumns);
+  const { left, top, width, height } = monitor.workingArea;
+  const cellWidth = Math.floor((width - ((normalizedColumns - 1) * normalizedGap)) / normalizedColumns);
+  const cellHeight = Math.floor((height - ((rows - 1) * normalizedGap)) / rows);
+  if (cellWidth < 1 || cellHeight < 1) throw new Error("Calculated window placement cells are invalid.");
+  return {
+    columns: normalizedColumns,
+    rows,
+    monitor,
+    slots: profileNames.map((profileName, index) => {
+      const row = Math.floor(index / normalizedColumns);
+      const column = index % normalizedColumns;
+      return {
+        profileName,
+        index,
+        left: left + (column * (cellWidth + normalizedGap)),
+        top: top + (row * (cellHeight + normalizedGap)),
+        width: cellWidth,
+        height: cellHeight
+      };
+    })
+  };
+}
+
+export function placementWatcherScript(planBase64: string, timeoutMs: number, stableForMs: number, streamPlaced = false): string {
+  return [
+    "$ErrorActionPreference = 'Stop'",
+    "Add-Type -TypeDefinition @'",
+    "using System;",
+    "using System.Runtime.InteropServices;",
+    "public static class GlaRegistrationWindowPlacement {",
+    "  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }",
+    "  [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X; public int Y; }",
+    "  [StructLayout(LayoutKind.Sequential)] public struct MINMAXINFO { public POINT Reserved; public POINT MaxSize; public POINT MaxPosition; public POINT MinTrackSize; public POINT MaxTrackSize; }",
+    "  [DllImport(\"user32.dll\", SetLastError=true)] public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, IntPtr wParam, ref MINMAXINFO info, uint flags, uint timeout, out IntPtr result);",
+    "  [DllImport(\"user32.dll\", SetLastError=true)] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int width, int height, uint flags);",
+    "  [DllImport(\"user32.dll\")] public static extern bool ShowWindow(IntPtr hWnd, int command);",
+    "  [DllImport(\"user32.dll\")] public static extern bool IsIconic(IntPtr hWnd);",
+    "  [DllImport(\"user32.dll\")] public static extern bool IsZoomed(IntPtr hWnd);",
+    "  [DllImport(\"user32.dll\", SetLastError=true)] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);",
+    "}",
+    "'@ | Out-Null",
+    `$plan = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${planBase64}')) | ConvertFrom-Json`,
+    `$timeoutMs = ${timeoutMs}`,
+    `$requiredStableMs = ${stableForMs}`,
+    "$clock = [Diagnostics.Stopwatch]::StartNew()",
+    "$firstPlaced = @{}",
+    "$targets = @{}; $moves = @{}",
+    "$slotStable = @{}; $announced = @{}",
+    `$streamPlaced = $${streamPlaced ? "true" : "false"}`,
+    "$stableSince = $null",
+    "function Read-GlaRect([IntPtr]$handle) {",
+    "  $rect = New-Object GlaRegistrationWindowPlacement+RECT",
+    "  if (-not [GlaRegistrationWindowPlacement]::GetWindowRect($handle, [ref]$rect)) { return $null }",
+    "  return [pscustomobject]@{ left = $rect.Left; top = $rect.Top; width = $rect.Right - $rect.Left; height = $rect.Bottom - $rect.Top }",
+    "}",
+    "function Get-GlaTarget($slot, [IntPtr]$handle) {",
+    "  $key = [string]$handle",
+    "  if ($targets.ContainsKey($key)) { return $targets[$key] }",
+    "  $info = New-Object GlaRegistrationWindowPlacement+MINMAXINFO; $result = [IntPtr]::Zero",
+    "  $queried = [GlaRegistrationWindowPlacement]::SendMessageTimeout($handle, 0x24, [IntPtr]::Zero, [ref]$info, 2, 200, [ref]$result)",
+    "  if ($queried -eq [IntPtr]::Zero) { return $slot }",
+    "  $width = [Math]::Max([int]$slot.width, $info.MinTrackSize.X); $height = [Math]::Max([int]$slot.height, $info.MinTrackSize.Y)",
+    // Browser windows can also cap their dimensions below the display work area.
+    // Zero maximums mean unspecified; inconsistent limits cannot reduce the minimum.
+    "  if ($info.MaxTrackSize.X -gt 0 -and $info.MaxTrackSize.X -ge $info.MinTrackSize.X) { $width = [Math]::Min($width, $info.MaxTrackSize.X) }",
+    "  if ($info.MaxTrackSize.Y -gt 0 -and $info.MaxTrackSize.Y -ge $info.MinTrackSize.Y) { $height = [Math]::Min($height, $info.MaxTrackSize.Y) }",
+    "  $target = [pscustomobject]@{ left = [int]$slot.left; top = [int]$slot.top; width = $width; height = $height }",
+    "  $targets[$key] = $target; return $target",
+    "}",
+    "function Test-GlaRect($actual, $target) {",
+    "  return $actual -and $actual.left -eq $target.left -and $actual.top -eq $target.top -and $actual.width -eq $target.width -and $actual.height -eq $target.height",
+    "}",
+    "while ($clock.ElapsedMilliseconds -lt $timeoutMs) {",
+    "  $processes = @(Get-Process -Name chrome -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })",
+    "  $allReady = $true",
+    "  foreach ($slot in @($plan.slots)) {",
+    "    $prefix = [string]$slot.profileName + ' - '",
+    "    $matches = @($processes | Where-Object { $_.MainWindowTitle.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })",
+    "    if ($matches.Count -ne 1) { $slotStable.Remove([string]$slot.profileName); $allReady = $false; continue }",
+    "    $process = $matches[0]",
+    "    $handle = [IntPtr]$process.MainWindowHandle",
+    // Once login has been released, do not move its live window again.
+    "    if ($streamPlaced -and $announced[[string]$slot.profileName] -eq [string]$handle) { continue }",
+    "    if ([GlaRegistrationWindowPlacement]::IsIconic($handle) -or [GlaRegistrationWindowPlacement]::IsZoomed($handle)) { [void][GlaRegistrationWindowPlacement]::ShowWindow($handle, 9) }",
+    "    $target = Get-GlaTarget $slot $handle",
+    "    $actual = Read-GlaRect $handle",
+    "    $exact = Test-GlaRect $actual $target",
+    "    if (-not $exact) {",
+    // SWP_NOACTIVATE | SWP_NOZORDER: arranging normal windows must not steal input focus.
+    "      $moved = [GlaRegistrationWindowPlacement]::SetWindowPos($handle, [IntPtr]::Zero, $target.left, $target.top, $target.width, $target.height, 0x14)",
+    "      $moves[[string]$slot.profileName] = 1 + [int]$moves[[string]$slot.profileName]",
+    "      Start-Sleep -Milliseconds 20",
+    "      $actual = Read-GlaRect $handle",
+    "      $exact = $moved -and (Test-GlaRect $actual $target)",
+    // Limits may hydrate after the browser's initial window is created. Requery
+    // them after a clamped resize instead of retrying an impossible cached size.
+    "      if ($moved -and $actual -and -not $exact) {",
+    "        $targets.Remove([string]$handle)",
+    "        $target = Get-GlaTarget $slot $handle",
+    "        $exact = Test-GlaRect $actual $target",
+    "      }",
+    "    }",
+    "    if (-not $exact) { $slotStable.Remove([string]$slot.profileName); $allReady = $false; continue }",
+    "    if (-not $firstPlaced.ContainsKey([string]$slot.profileName)) { $firstPlaced[[string]$slot.profileName] = [int]$clock.ElapsedMilliseconds }",
+    "    $key = [string]$slot.profileName; $identity = [string]$handle",
+    "    if (-not $slotStable.ContainsKey($key) -or $slotStable[$key].handle -ne $identity) { $slotStable[$key] = @{ handle = $identity; since = [int]$clock.ElapsedMilliseconds } }",
+    "    if ($streamPlaced -and ($clock.ElapsedMilliseconds - $slotStable[$key].since) -ge $requiredStableMs -and $announced[$key] -ne $identity) {",
+    "      $announced[$key] = $identity",
+    "      [Console]::Out.WriteLine('GLA_PLACED:' + (@{ profileName = $key; placed = $true } | ConvertTo-Json -Compress)); [Console]::Out.Flush()",
+    "    }",
+    "  }",
+    "  if ($allReady) {",
+    "    if ($null -eq $stableSince) { $stableSince = [int]$clock.ElapsedMilliseconds }",
+    "    if (($clock.ElapsedMilliseconds - $stableSince) -ge $requiredStableMs) { break }",
+    "  } else { $stableSince = $null }",
+    "  Start-Sleep -Milliseconds 75",
+    "}",
+    "$processes = @(Get-Process -Name chrome -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })",
+    "$outcomes = foreach ($slot in @($plan.slots)) {",
+    "  $prefix = [string]$slot.profileName + ' - '",
+    "  $matches = @($processes | Where-Object { $_.MainWindowTitle.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })",
+    "  $actual = $null; $target = $null; $hwnd = $null; $title = $null; $placed = $false; $constrained = $false",
+    "  if ($matches.Count -eq 1) {",
+    "    $process = $matches[0]; $hwnd = ('0x{0:X}' -f [Int64]$process.MainWindowHandle); $title = $process.MainWindowTitle",
+    "    $actual = Read-GlaRect ([IntPtr]$process.MainWindowHandle)",
+    "    $target = Get-GlaTarget $slot ([IntPtr]$process.MainWindowHandle)",
+    "    $placed = Test-GlaRect $actual $target",
+    "    $constrained = $target.width -ne [int]$slot.width -or $target.height -ne [int]$slot.height",
+    "  }",
+    "  [pscustomobject]@{ profileName = [string]$slot.profileName; index = [int]$slot.index; left = [int]$slot.left; top = [int]$slot.top; width = [int]$slot.width; height = [int]$slot.height; placed = [bool]$placed; hwnd = $hwnd; title = $title; firstPlacedAtMs = $firstPlaced[[string]$slot.profileName]; actual = $actual; target = $target; sizeConstrained = $constrained; moveCount = [int]$moves[[string]$slot.profileName] }",
+    "}",
+    "$stableElapsed = if ($null -eq $stableSince) { 0 } else { [Math]::Max(0, [int]$clock.ElapsedMilliseconds - [int]$stableSince) }",
+    "$result = [pscustomobject]@{ ok = @($outcomes | Where-Object { -not $_.placed }).Count -eq 0; elapsedMs = [int]$clock.ElapsedMilliseconds; stableForMs = [int]$stableElapsed; slots = @($outcomes) }",
+    "$result | ConvertTo-Json -Compress -Depth 6"
+  ].join("\r\n");
+}
+
+export async function watchAndPlaceProfileWindows(
+  plan: WindowProfilePlacementPlan,
+  options: { timeoutMs?: number; stableForMs?: number; signal?: AbortSignal; onPlaced?: (profileName: string) => void } = {}
+): Promise<WindowProfilePlacementResult> {
+  const timeoutMs = intOption(options.timeoutMs ?? 45_000, "Placement timeout", 1_000, 120_000);
+  const stableForMs = intOption(options.stableForMs ?? 1_500, "Placement stability", 100, 10_000);
+  const planBase64 = Buffer.from(JSON.stringify({ slots: plan.slots }), "utf8").toString("base64");
+  const encodedCommand = Buffer.from(
+    placementWatcherScript(planBase64, timeoutMs, stableForMs, Boolean(options.onPlaced)),
+    "utf16le"
+  ).toString("base64");
+  const execution = execFileAsync("powershell.exe", [
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-STA",
+    "-EncodedCommand",
+    encodedCommand
+  ], {
+    windowsHide: true,
+    timeout: timeoutMs + 5_000,
+    maxBuffer: 1024 * 1024 * 4,
+    signal: options.signal
+  });
+  let buffered = "";
+  const announced = new Set<string>();
+  let progressError: unknown;
+  const consume = (line: string) => {
+    if (!line.startsWith("GLA_PLACED:")) return;
+    try {
+      const event = JSON.parse(line.slice("GLA_PLACED:".length));
+      if (event.placed !== true || !plan.slots.some(slot => slot.profileName === event.profileName)) throw new Error("Unexpected window placement progress identity");
+      if (announced.has(event.profileName)) return;
+      announced.add(event.profileName);
+      options.onPlaced?.(event.profileName);
+    } catch (error) { progressError ??= error; }
+  };
+  execution.child.stdout?.on("data", (chunk: Buffer | string) => {
+    buffered += chunk.toString();
+    const lines = buffered.split(/\r?\n/);
+    buffered = lines.pop() ?? "";
+    for (const line of lines) consume(line);
+  });
+  const { stdout } = await execution;
+  if (buffered) consume(buffered);
+  if (progressError) throw progressError;
+  const output = stdout.trim().split(/\r?\n/).filter(line => !line.startsWith("GLA_PLACED:")).join("\n");
+  if (!output) throw new Error("Registration window placement watcher returned no output.");
+  return JSON.parse(output) as WindowProfilePlacementResult;
+}
+
+async function runArranger(mode: "Scan" | "Arrange", input?: Partial<WindowArrangeOptions>): Promise<WindowArrangeResult> {
+  const options = normalizeOptions(input);
+  const scriptPath = await requirePath(join(arrangerDir(), ARRANGER_SCRIPT), "Window arranger script");
+  const keyword = options.keyword;
+  const args = [
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-STA",
+    "-File",
+    scriptPath,
+    "-Mode",
+    mode,
+    "-Keyword",
+    keyword,
+    "-Columns",
+    String(options.columns),
+    "-MaxPrimary",
+    String(options.maxPrimary),
+    "-Gap",
+    String(options.gap),
+    "-MarginLeft",
+    String(options.marginLeft),
+    "-MarginTop",
+    String(options.marginTop),
+    "-MarginRight",
+    String(options.marginRight),
+    "-MarginBottom",
+    String(options.marginBottom),
+    "-Json"
+  ];
+
+  if (!options.sort) args.push("-NoSort");
+  if (!options.restore) args.push("-NoRestore");
+  if (options.autoColumns) args.push("-AutoColumns");
+
+  try {
+    const { stdout, stderr } = await execFileAsync("powershell.exe", args, {
+      windowsHide: true,
+      timeout: options.timeoutMs,
+      maxBuffer: 1024 * 1024 * 4
+    });
+    const result = parseResult(stdout);
+    if (!result.ok) throw new Error(result.error ?? "Window arranger failed.");
+    if (stderr.trim()) result.rawOutput = stderr.trim();
+    return result;
+  } catch (error) {
+    const processError = error as Error & { stdout?: string; stderr?: string };
+    if (processError.stdout) {
+      const result = parseResult(processError.stdout);
+      throw new Error(result.error ?? processError.stderr ?? processError.message);
+    }
+    throw error;
+  }
+}
+
+export function scanWindowProfiles(options?: Partial<WindowArrangeOptions>): Promise<WindowArrangeResult> {
+  return runArranger("Scan", options);
+}
+
+export function arrangeWindowProfiles(options?: Partial<WindowArrangeOptions>): Promise<WindowArrangeResult> {
+  return runArranger("Arrange", options);
+}
+
+export function arrangeScannedWindowProfiles(
+  scan: WindowArrangeResult,
+  options?: Partial<WindowArrangeOptions>
+): Promise<WindowArrangeResult> {
+  const count = scan.summary.windowCount || scan.windows.length;
+  if (count < 1) return Promise.resolve(scan);
+  return arrangeWindowProfiles({
+    ...options,
+    keyword: options?.keyword ?? "",
+    autoColumns: true,
+    maxPrimary: options?.maxPrimary ?? Math.min(200, count)
+  });
+}
+
+export async function autoArrangeWindowProfiles(options?: Partial<WindowArrangeOptions>): Promise<WindowArrangeResult> {
+  return arrangeWindowProfiles({
+    ...options,
+    keyword: options?.keyword ?? "",
+    autoColumns: true,
+    maxPrimary: options?.maxPrimary ?? 200
+  });
+}
+
+export async function openWindowArranger(): Promise<{ ok: true; launcherPath: string }> {
+  const launcherPath = await requirePath(join(arrangerDir(), ARRANGER_LAUNCHER), "Window arranger launcher");
+  await execFileAsync("wscript.exe", [launcherPath], { windowsHide: true, timeout: 5000 });
+  return { ok: true, launcherPath };
+}

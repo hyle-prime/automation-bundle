@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+  "observed_on": "2026-10-02",
+  "source_updated_on": "2026-01-09",
+  "scope": "listed_office_address_postcode_not_postal_route_master",
+  "rows": [
+    {
+      "source_row_id": 1,
+      "office_region_label": "Markaziy apparat",
+      "address": "Toshkent sh., M.Ulug‘bek tumani, Katta Darxon 2-tor ko‘chasi, 5-uy",
+      "postcode": "100000"
+    },
+    {
+      "source_row_id": 2,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Qoraqalpog‘iston Respublikasi hududiy bo‘limi",
+      "address": "Nukus,Xojeli shassesi",
+      "postcode": "230115"
+    },
+    {
+      "source_row_id": 3,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Andijon viloyati hududiy bo‘limi",
+      "address": "Andijon, A.Yuldashev ko'chasi 30-uy",
+      "postcode": "170103"
+    },
+    {
+      "source_row_id": 4,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Buxoro viloyati hududiy bo‘limi",
+      "address": "Buxoro viloyati, Kogon, ko'ch. Zebiniso, 2-uy",
+      "postcode": "200708"
+    },
+    {
+      "source_row_id": 5,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Jizzax viloyati hududiy bo‘limi",
+      "address": "Jizzax, Paxtakor ko'chasi 10-uy",
+      "postcode": "130908"
+    },
+    {
+      "source_row_id": 6,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Qashqadaryo viloyati hududiy bo‘limi",
+      "address": "Qarshi, O‘zbekiston ko‘chasi, 8-uy",
+      "postcode": "180108"
+    },
+    {
+      "source_row_id": 7,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Navoiy viloyati hududiy bo‘limi",
+      "address": "Navoiy, Navruz kochasi 29-uy",
+      "postcode": "210100"
+    },
+    {
+      "source_row_id": 8,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Namangan viloyati hududiy bo‘limi",
+      "address": "Namangan, Sanoat kochasi 19-uy",
+      "postcode": "160100"
+    },
+    {
+      "source_row_id": 9,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Samarqand viloyati hududiy bo‘limi",
+      "address": "Samarqand, Nabiyev ko'chasi 3-uy",
+      "postcode": "140161"
+    },
+    {
+      "source_row_id": 10,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Surxondaryo viloyati hududiy bo‘limi",
+      "address": "Termiz shahri,Olmazor ko'chasi 42-uy",
+      "postcode": "190100"
+    },
+    {
+      "source_row_id": 11,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Sirdaryo viloyati hududiy bo‘limi",
+      "address": "Guliston shahri toshkent ko'chasi 12-uy",
+      "postcode": "180120"
+    },
+    {
+      "source_row_id": 12,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Xorazm viloyati hududiy bo‘limi",
+      "address": "Xorazm viloyati, Urganch shahri, Xiva shox ko‘chasi 10-uy",
+      "postcode": "221000"
+    },
+    {
+      "source_row_id": 13,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Farg’ona viloyati hududiy bo‘limi",
+      "address": "Farg‘ona viloyati Farg‘ona shahar Aeroport ko‘chasi 1-uy",
+      "postcode": "150100"
+    },
+    {
+      "source_row_id": 14,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Toshkent shahar hududiy bo‘limi",
+      "address": "Toshkent shahri, Glinka ko‘chasi 25-uy",
+      "postcode": "100000"
+    },
+    {
+      "source_row_id": 15,
+      "office_region_label": "Yo‘l-qurilish ishlarini nazorat qilish Toshkent viloyati hududiy bo‘limi",
+      "address": "Toshkent shahri, Glinka ko‘chasi 25-uy",
+      "postcode": "100000"
+    },
+    {
+      "source_row_id": 16,
+      "office_region_label": "Temir yo‘l transportida nazorat Qoraqalpog‘iston Respublikasi hududiy bo‘limi",
+      "address": "Respublika Qoragalpjg`ston. Qo`ngrot sh. O`zbekiston ko`chasi, 76",
+      "postcode": "230600"
+    },
+    {
+      "source_row_id": 17,
+      "office_region_label": "Temir yo‘l transportida nazorat Qashqadaryo viloyati hududiy bo‘limi",
+      "address": "Qarshi sh., O’zbekiston ko`chasi, 8.",
+      "postcode": "180100"
+    },
+    {
+      "source_row_id": 18,
+      "office_region_label": "Temir yo‘l transportida nazorat Farg‘ona viloyati hududiy bo‘limi",
+      "address": "Farg'ona vil. Qo`qon shahar, Shohruhobod ko`chasi, 11-uy",
+      "postcode": "150708"
+    },
+    {
+      "source_row_id": 19,
+      "office_region_label": "Temir yo‘l transportida nazorat Buxoro viloyati hududiy bo‘limi",
+      "address": "Buxoro viloyati, Коgоn sh., Zebiniso ko`chasi 2-uy",
+      "postcode": "200700"
+    },
+    {
+      "source_row_id": 20,
+      "office_region_label": "Temir yo‘l transportida nazorat Toshkent shahar hududiy bo‘limi",
+      "address": "Toshkent sh., M.Ulug‘bek tumani, Katta Darxon 2-tor ko‘chasi, 5-uy",
+      "postcode": "100000"
+    },
+    {
+      "source_row_id": 21,
+      "office_region_label": "Avtomobil transportida nazorat Qoraqalpog’iston Respublikasi hududiy bo’limi",
+      "address": "Qo‘ng‘irot shahri, O‘zbekiston koʻchasi, 156-uy",
+      "postcode": "230600"
+    },
+    {
+      "source_row_id": 22,
+      "office_region_label": "Avtomobil transportida nazorat Andijon viloyati hududiy bo‘lim",
+      "address": "Andijon shahri, A.Yuldashev ko‘chasi, 30-uy",
+      "postcode": "170119"
+    },
+    {
+      "source_row_id": 23,
+      "office_region_label": "Avtomobil transportida nazorat Buxoro viloyati hududiy bo‘limi",
+      "address": "Buxoro shahri, A.G‘ijduvoniy ko‘chasi, 272-uy",
+      "postcode": "200126"
+    },
+    {
+      "source_row_id": 24,
+      "office_region_label": "Avtomobil transportida nazorat Jizzax viloyati hududiy bo‘limi",
+      "address": "Jizzax shahri, Madaniyat mahallasi, Paxtakor ko‘chasi 10-uy",
+      "postcode": "-"
+    },
+    {
+      "source_row_id": 25,
+      "office_region_label": "Avtomobil transportida nazorat Qashqadaryo viloyati hududiy bo‘limi",
+      "address": "Qarshi shahri, Xonobod ko‘chasi, 23-uy",
+      "postcode": "180119"
+    },
+    {
+      "source_row_id": 26,
+      "office_region_label": "Avtomobil transportida nazorat Navoiy viloyati hududiy bo‘limi",
+      "address": "Navoiy viloyati, Navoiy shahri, Guliston qo‘rg‘oni, Navro‘z ko‘chasi, 29-uy",
+      "postcode": "210100"
+    },
+    {
+      "source_row_id": 27,
+      "office_region_label": "Avtomobil transportida nazorat Namangan viloyati hududiy bo‘limi",
+      "address": "Наманганская область, город Наманган, улица Нодима Намангани, 20",
+      "postcode": "-"
+    },
+    {
+      "source_row_id": 28,
+      "office_region_label": "Avtomobil transportida nazorat Samarqand viloyati hududiy bo‘limiSamarqand yo'l qurilish ishlarini nazorat qilish",
+      "address": "Samarqand viloyati, Samarqand shahri, Amir Temur ko‘chasi, 69-uy",
+      "postcode": "-"
+    },
+    {
+      "source_row_id": 29,
+      "office_region_label": "Avtomobil transportida nazorat Surxondaryo viloyati hududiy bo‘limi",
+      "address": "Surxondaryo viloyati, Termiz shahri, Taraqqiyot ko‘chasi, 42-uy",
+      "postcode": "-"
+    },
+    {
+      "source_row_id": 30,
+      "office_region_label": "Avtomobil transportida nazorat Sirdaryo viloyati hududiy bo‘limi",
+      "address": "Guliston shahri, Qahramonlar xiyoboni ko‘chasi, 1-uy",
+      "postcode": "-"
+    },
+    {
+      "source_row_id": 31,
+      "office_region_label": "Avtomobil transportida nazorat Farg‘ona viloyati hududiy bo‘limi",
+      "address": "Farg‘ona viloyati, Qo‘qon shahri, Shohruhobod koʻchasi, 11-uy",
+      "postcode": "100000"
+    },
+    {
+      "source_row_id": 32,
+      "office_region_label": "Avtomobil transportida nazorat Xorazm viloyati hududiy bo‘limi",
+      "address": "Xorazm viloyati, Urganch shahri, Xiva shohko‘chasi, 10-uy",
+      "postcode": "221000"
+    },
+    {
+      "source_row_id": 33,
+      "office_region_label": "Avtomobil transportida nazorat Toshkent shahar hududiy bo‘limi",
+      "address": "Toshkent shahri, Glinka ko‘chasi, 25-uy",
+      "postcode": "100000"
+    },
+    {
+      "source_row_id": 34,
+      "office_region_label": "Avtomobil transportida nazorat Toshkent viloyati hududiy bo‘limi",
+      "address": "Toshkent shahri, Glinka ko‘chasi, 25-uy",
+      "postcode": "100000"
+    }
+  ]
+}

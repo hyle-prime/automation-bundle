@@ -1,0 +1,17 @@
+{
+  "generator_version": "thai-synthetic-v7",
+  "source_sha256": "daae8f261678b1795571c7b100c5b6aa6420e6a8229673d421ec572c981d0d32",
+  "count": 1000,
+  "seed": 20261110,
+  "address_profile": "detailed",
+  "bad_label_keys": [
+    [
+      "610704",
+      5
+    ]
+  ],
+  "files": {
+    "provenance.jsonl": "2f61c59fed7129d179ac2df6b32a44e917dfb7809dcddd3a39dc608e891452a6",
+    "queue.txt": "635a7ad3d8e1da1c7c4c734dcb941b410277283921a2048cf230db73c9c4bf85"
+  }
+}

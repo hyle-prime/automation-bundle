@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "name": "Uzebekistan v1.0.81",
+  "version": "1.0.81",
+  "version_name": "v1.0.81",
+  "description": "Auto-fill Stripe Checkout with a new card and billing profile after each submit result",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "webNavigation",
+    "alarms",
+    "clipboardWrite",
+    "offscreen",
+    "privacy",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Uzebekistan v1.0.81"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "saf-import-cards": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+6"
+      },
+      "description": "Import one card from results.txt"
+    },
+    "saf-import-data": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+7"
+      },
+      "description": "Import data"
+    },
+    "saf-start": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+8"
+      },
+      "description": "Open Plus hosted checkout"
+    },
+    "saf-graded-checkout": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+9"
+      },
+      "description": "Open six checkout tabs sequentially and retry unfinished tabs"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "plus-checkout-shared.js",
+        "plus-checkout-content.js",
+        "timing-config.js",
+        "timing-utils.js",
+        "billing-trusted-client.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://js.stripe.com/*"
+      ],
+      "js": [
+        "timing-config.js",
+        "timing-utils.js",
+        "billing-trusted-client.js",
+        "iframe-filler.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmpSyZ9BTfniljIYPMlIIKdmWkDz7dYXLx7CyHRNVYoPMzjjnLOs54yC1y+PtjfrWbiBFIuZvN1cwQTqTsBqJbBtzcjsMvfA39G+zLGTO0uHqfhJj/ot7wPTs3S3cRkLqpWtyyrwX7M3k4Z+m25kOsd8+8E7L8HFoSlW8+pRAsasYPqUqj0Sh8ejiP4S6EG7b/K0S+jQTRkz3WnEXAaEGy37bNQ3zZofVaShwf26xT/QXh60W/QJEvN3nkXTL2nbXSjVTm7Ly5If4hBnqoPBODEpjDPFF53tqUjsub9aS4JnJuUl/eXXW84TxjMDrv+uKUhtv1ym6X02YwxpEbQmZGwIDAQAB"
+}

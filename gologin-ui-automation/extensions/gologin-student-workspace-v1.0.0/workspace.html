@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GoLogin Student Workspace</title><link rel="icon" href="icons/icon32.png"><link rel="stylesheet" href="workspace.css"><script type="module" src="workspace.js"></script></head>
+<body>
+  <header class="top"><span class="brand"><img src="icons/icon48.png" width="36" height="36" alt=""><span>GoLogin <strong>Student Workspace</strong></span></span><span class="version">v1.0.0 · Dữ liệu riêng theo profile</span><button id="open-tab" class="secondary" hidden>Mở trong tab</button></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">KHÔNG GIAN LÀM VIỆC</p><h1>Từng bộ dữ liệu. Một nơi quản lý.</h1><p class="muted">Copy thông tin, tạo PDF và chuyển sang bộ tiếp theo khi bạn đã hoàn tất.</p></div><span id="phase" class="phase">Đang khởi động…</span></div>
+    <div class="connections" aria-label="Trạng thái kết nối"><span><i id="queue-dot"></i>Queue Bridge <b id="queue-status">Chưa kết nối</b></span><span><i id="pdf-dot"></i>PDF Bridge <b id="pdf-status">Chưa kiểm tra</b></span><span class="extension-id">Extension ID: <code id="extension-id">—</code></span></div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="error" class="error" role="alert" hidden><strong id="error-title"></strong><p id="error-text"></p><button id="retry" class="secondary">Kết nối lại Queue Bridge</button></div>
+    <div class="layout">
+      <section class="panel data-panel" aria-labelledby="record-heading">
+        <div class="panel-head"><div><p class="eyebrow">DỮ LIỆU HIỆN TẠI</p><h2 id="record-heading">Bộ sinh viên <span id="record-id" class="record-id">—</span></h2></div><button id="copy-six" class="secondary" disabled>Copy 6 dòng</button></div>
+        <div id="empty" class="empty" hidden><span class="empty-mark" aria-hidden="true">✓</span><h3>Đã hết dữ liệu</h3><p>Không còn bộ khả dụng trong hàng đợi.</p><button id="refresh-empty" class="secondary">Kiểm tra lại</button></div>
+        <div id="fields" class="fields"></div>
+        <div id="placeholder" class="placeholder">Đang kết nối hàng đợi…</div>
+        <div class="actions"><button id="generate" class="primary" disabled>GENERATE PDF</button><button id="complete" class="complete" disabled>HOÀN TẤT BỘ HIỆN TẠI</button></div>
+        <div id="runtime-check" class="runtime-check small" role="status"><span id="runtime-message">Đang kiểm tra chế độ nhận 2 PDF…</span><button id="reload-extension" class="secondary" hidden>Nạp lại extension</button></div>
+        <p id="generation-feedback" class="generation-feedback small" role="status" aria-live="polite" hidden></p>
+        <p id="source-feedback" class="generation-feedback small" role="status" aria-live="polite" hidden></p>
+        <p class="action-hint">Generate có thể dùng nhiều lần cho cùng một bộ. Chỉ Hoàn tất mới chuyển dữ liệu.</p>
+      </section>
+      <section class="panel pdf-panel" aria-labelledby="pdf-heading">
+        <div class="panel-head"><div><p class="eyebrow">TÀI LIỆU</p><h2 id="pdf-heading">PDF đã tạo</h2></div><span id="pdf-count" class="count">0</span></div>
+        <p class="muted small">Số PDF của bộ hiện tại: <strong id="current-pdf-count">0</strong>. Mỗi lượt thành công thêm 2 file.</p>
+        <div id="upload-selection" class="upload-selection" hidden>
+          <p class="small muted">Đánh dấu Transcript, Enrollment Verification hoặc cả hai trong cùng một lượt tạo.</p>
+          <button id="place-selected" class="primary" disabled>Đưa file đã chọn lên trang (0)</button>
+          <p id="selected-file-count" class="small muted" aria-live="polite">Chưa chọn file.</p>
+          <p id="selected-attachment-feedback" class="attachment-feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div id="pdf-list" aria-live="polite"></div>
+        <button id="toggle-history" class="history" aria-expanded="false">Xem file cũ</button>
+        <p class="small muted">Chọn 1 hoặc 2 PDF rồi bấm <strong>Đưa file đã chọn lên trang</strong>. Trên thẻ nổi, bấm <strong>Chọn ô tải lên</strong> rồi bấm ô upload của website một lần. Chọn cả hai cần ô cho phép nhiều file. Trang có thể tự tải lên khi nhận; extension không bấm Submit. Muốn kéo thả: dùng <strong>Lưu &amp; mở thư mục</strong> rồi kéo file thật vào trang.</p>
+      </section>
+    </div>
+    <footer><span>Chỉ chuyển PDF sang trang khi bạn chủ động chọn Đưa lên trang</span><span>Student Queue Bridge + PDF Bridge</span></footer>
+  </main>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description"><form method="dialog"><p class="eyebrow">XÁC NHẬN HOÀN TẤT</p><h2 id="confirm-title">Chuyển sang bộ tiếp theo?</h2><p id="confirm-description">Bộ <strong id="confirm-record"></strong> sẽ bị xóa vĩnh viễn khỏi hàng đợi. Các PDF đã tạo không bị xóa.</p><div class="dialog-actions"><button value="cancel" autofocus class="secondary">Quay lại</button><button id="confirm-complete" value="confirm" class="danger">Xóa bộ &amp; nhận bộ tiếp</button></div></form></dialog>
+</body></html>

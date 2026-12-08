@@ -1,0 +1,1 @@
+{"name":"gologin-student-workspace","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/extension.test.mjs tests/pdf-pair.test.mjs"}}

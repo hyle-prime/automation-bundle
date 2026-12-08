@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.kaotalu.go.th/front/menu/1006/1001",
+  "retrieved_on": "2026-09-07",
+  "extraction": "Reviewed transcription of the village-number/name table in the สภาพทั่วไป section; factual excerpt, not a full HTML capture.",
+  "scope": "Tambon Khao Thalu, Amphoe Sawi, Chumphon, code 860710. Only moo 1 through 11 are supported by this excerpt.",
+  "relations": [
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 1,
+      "canonical_name": "บ้านกลาง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 2,
+      "canonical_name": "บ้านล่าง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 3,
+      "canonical_name": "บ้านห้วยกลาง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 4,
+      "canonical_name": "บ้านถ้ำน้ำลอด"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 5,
+      "canonical_name": "บ้านช่องบอน"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 6,
+      "canonical_name": "บ้านโพธิ์ทอง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 7,
+      "canonical_name": "บ้านบนดอย"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 8,
+      "canonical_name": "บ้านเขาหลัก"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 9,
+      "canonical_name": "บ้านห้วยทับทอง"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 10,
+      "canonical_name": "บ้านเขาใหญ่พัฒนา"
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 11,
+      "canonical_name": "บ้านน้ำทิพย์"
+    }
+  ]
+}

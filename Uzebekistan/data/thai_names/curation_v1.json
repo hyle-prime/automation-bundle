@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "version": "thai_name_quarantine_v1",
+  "filter_profile": "thai_cluster_syntax_v1",
+  "decisions": [
+    {
+      "token": "หาเเก้ว",
+      "source_asset": "family_names_th.txt",
+      "source_line": 9088,
+      "source_sha256": "365271ff81320514bc7a127f03783260820cae762963222eabcf562f657405a8",
+      "source_url": "https://raw.githubusercontent.com/korkeatw/thai-names-corpus/0d407b4c829b407d7df4f71791f4e2faf56a2cb5/family_names_th.txt",
+      "observed_on": "2026-09-30",
+      "decision": "quarantine_pending_language_review",
+      "reason": "Two consecutive U+0E40 leading vowels; spelling requires review. Do not replace with U+0E41 or claim a corrected surname is verified.",
+      "evidence": "audit_gen_thai_2026-09-30.txt A02; byte and code-point inspection of the pinned source line",
+      "language_reviewed": false,
+      "legal_name_verified": false
+    }
+  ],
+  "limitations": [
+    "Cluster syntax is not comprehensive Thai spelling or language certification.",
+    "No source token bytes are changed and no replacement token is approved.",
+    "The observed_on date records the local decision, not legal validity or a corpus effective date."
+  ]
+}

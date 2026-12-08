@@ -1,0 +1,10 @@
+{
+  "dryRun": true,
+  "stopOnError": false,
+  "profiles": ["profile-001", "profile-002"],
+  "actions": {
+    "folder": "Test",
+    "addTags": ["batch1"],
+    "removeExtensions": ["Avira"]
+  }
+}

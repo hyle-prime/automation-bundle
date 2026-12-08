@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Login Helper",
+  "version": "0.1.185",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoqLrO8lyUJuCto0UW/uWSYTUC/v7avp5O/lvymK6q+2u4aMT6r8ZmJonbVj0LVILAuMocGQOhVlR5pBx/raB7OlJQ91RUdHuDnAhz3vzaA1CwQHXyEc+Y7W/B/mrzqc7+9YLxJC9u+1QIRnyGN8h9kxteYwgCaSb1O2pAcaTZwKQppOsrK1VeO82iNvA9dmPH4TokB2QzVcUP1f9MIG1LEyHNWdR8AYnNm1tK8CbV95+tcihnH8WQBqkSvdfLWsboWT40roGQaUWSgtuolyYYS8ZfKvrQrRjGp0fIN4dhhTovVkDiGKN1Tf8NPrmPZtJ+nDzv+MzzMVFpDfqF+e6uQIDAQAB",
+  "description": "Local-only ChatGPT login and registration helper for owned workflows.",
+  "permissions": ["storage", "nativeMessaging", "tabs", "debugger", "webNavigation"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://auth.openai.com/*",
+    "https://services.sheerid.com/*",
+    "https://my.sheerid.com/*",
+    "https://verify.sheerid.com/*"
+  ],
+  "background": {
+    "service_worker": "service_worker_20261130_native_pipeline.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://auth.openai.com/*"
+      ],
+      "js": ["input_diagnostic.js", "content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://chatgpt.com/*", "https://services.sheerid.com/*", "https://my.sheerid.com/*", "https://verify.sheerid.com/*"],
+      "js": ["student_content.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://services.sheerid.com/*", "https://my.sheerid.com/*", "https://verify.sheerid.com/*"],
+      "js": ["student_observer.js"],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "start-student-verification": {
+      "suggested_key": { "default": "Ctrl+Shift+3" },
+      "description": "Start the selected authorized student verification"
+    }
+  },
+  "action": { "default_popup": "student_popup.html" }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-09-07",
+  "source": {
+    "publisher": "เทศบาลตำบลเขาทะลุ",
+    "url": "https://www.kaotalu.go.th/front/menu/1006/1001",
+    "scope": "Current village and moo list for Tambon Khao Thalu (860710); page access checked on retrieved_on."
+  },
+  "relations": [
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 1,
+      "canonical_name": "บ้านกลาง",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 2,
+      "canonical_name": "บ้านล่าง",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 3,
+      "canonical_name": "บ้านห้วยกลาง",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 4,
+      "canonical_name": "บ้านถ้ำน้ำลอด",
+      "source_variants": ["บ้านถ้ำน้ำลอดน้อย"]
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 5,
+      "canonical_name": "บ้านช่องบอน",
+      "source_variants": ["บ้านช่องบอน (ปลายคลองน้ำทุน)"]
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 6,
+      "canonical_name": "บ้านโพธิ์ทอง",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 7,
+      "canonical_name": "บ้านบนดอย",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 8,
+      "canonical_name": "บ้านเขาหลัก",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 9,
+      "canonical_name": "บ้านห้วยทับทอง",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 10,
+      "canonical_name": "บ้านเขาใหญ่พัฒนา",
+      "aliases": []
+    },
+    {
+      "subdistrict_code": "860710",
+      "moo_number": 11,
+      "canonical_name": "บ้านน้ำทิพย์",
+      "aliases": []
+    }
+  ]
+}

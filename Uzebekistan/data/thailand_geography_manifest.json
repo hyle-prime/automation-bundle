@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "asset": "thailand_geography.json",
+  "asset_sha256": "04169f87d7b7a21b0a5e14f05b7fe16bab22e7bd9ee5340a7517c6170156f113",
+  "retrieved_on": "2026-09-07",
+  "source": {
+    "url": "https://raw.githubusercontent.com/thailand-geography-data/thailand-geography-json/b8b3fb91c7df1129ff5b43cb46f7fcffadd2156b/src/geography.json",
+    "repository": "thailand-geography-data/thailand-geography-json",
+    "commit": "b8b3fb91c7df1129ff5b43cb46f7fcffadd2156b",
+    "publisher": "Joe Takara and contributors",
+    "license": "MIT",
+    "license_url": "https://github.com/thailand-geography-data/thailand-geography-json/blob/b8b3fb91c7df1129ff5b43cb46f7fcffadd2156b/LICENSE"
+  },
+  "source_sha256": "04169f87d7b7a21b0a5e14f05b7fe16bab22e7bd9ee5340a7517c6170156f113",
+  "record_count": 7436,
+  "build_rules": [
+    "Byte-for-byte upstream snapshot; no local changes to geography.json.",
+    "English display corrections are applied only by the generator."
+  ],
+  "limitations": [
+    "One postal mapping per subdistrict; not a route/village/house delivery validation database.",
+    "Pinned hash protects this reviewed version from accidental changes; it does not establish postal authority.",
+    "retrieved_on is the date of byte comparison; original local download date and field effective dates are unknown."
+  ]
+}

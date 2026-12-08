@@ -1,0 +1,41 @@
+{
+  "asset": "thailand_villages.json",
+  "asset_sha256": "6c46f81c5a665dd0e003be7d3f775f5ce7652ecd4be44bb5bf7e96a9f93751ee",
+  "build_rules": [
+    "Keep only rows whose province, district, and subdistrict codes and Thai names exactly match the local geography catalog.",
+    "Keep only one unambiguous (subdistrict_code, moo_number) relation after source-name conflicts are excluded.",
+    "Exclude every subdistrict+moo key that has conflicting village names in the source.",
+    "Do not infer missing villages, moo numbers, roads, alleys, projects, or individual house existence."
+  ],
+  "conflicted_subdistrict_moo_keys_excluded": 3280,
+  "limitations": [
+    "The source layer is an offline snapshot and may be incomplete or older than local administrative changes.",
+    "Coverage excludes relations that were missing, conflicted, or failed exact administrative matching.",
+    "A retained village relation supports only the source-snapshot label and moo relation; it does not verify a generated house number or postal delivery.",
+    "Some source labels are only หมู่/หมู่ที่ plus a number, optionally prefixed by บ้าน. They are classified at load time as number_only_label and are not rendered as a village name.",
+    "Snapshot labels are not globally asserted to be current canonical names. Locally cross-checked canonical names are maintained separately."
+  ],
+  "post_load_local_overrides": {
+    "asset": "thailand_village_local_overrides.json",
+    "manifest": "thailand_village_local_overrides_manifest.json",
+    "scope": "Reviewed moo names for Tambon Khao Thalu (860710). Old snapshot labels are source_variants, not locally verified aliases. The separate manifest pins the override and the reviewed factual source excerpt."
+  },
+  "record_count": 55872,
+  "rejected_row_counts": {
+    "administrative_name_mismatch": 1133,
+    "invalid_village_name": 350,
+    "moo_out_of_range": 3734,
+    "subdistrict_absent_from_current_catalog": 60
+  },
+  "retrieved_on": "2026-09-07",
+  "schema_version": 1,
+  "source": {
+    "publisher": "Geo-Informatics and Space Technology Development Agency (GISTDA)",
+    "query": "where=1=1; fields=PV_CODE,PV_TN,AP_CODE,AP_TN,TB_CODE,TB_TN,VILL_CODE,VILL_TN,VILL_IDN; returnGeometry=false",
+    "service": "ตำแหน่งหมู่บ้าน (MapServer layer 1)",
+    "url": "https://gistdaportal.gistda.or.th/arcgis/rest/services/%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%87/MapServer/1"
+  },
+  "source_feature_count": 67948,
+  "source_sha256": "5e5353810e66e3f00340ea4cbbf23fc72fef4e1c7645914141be99140b751689",
+  "subdistrict_count": 6699
+}

@@ -1,0 +1,1 @@
+Synthetic v5 consecutive segment copied unchanged from the isolated 2026-09-30 audit roundtrip. Includes the now quarantined surname. Tests legacy syntax/evidence only; never rewrites the active queue.

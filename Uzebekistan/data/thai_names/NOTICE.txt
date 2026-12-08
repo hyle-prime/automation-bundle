@@ -1,0 +1,240 @@
+Cấu hình hiện tại — khôi phục địa chỉ đa dạng toàn quốc (2026-12-08)
+=================================================================
+Entrypoint gen_thai.py dùng lại nguyên bộ sinh V11 trên toàn bộ catalog.
+Đã bỏ giới hạn 71160; không thay postal hay địa danh nguồn. Mỗi record lấy
+Province/City/Address 2/Postal từ cùng dòng catalog và được semantic validation.
+coverage_first mặc định phủ 77 tỉnh, 928 huyện/quận, 7.436 xã/phường ở lô 10.000.
+Giữ nguyên cấu hình tên V11 và các profile địa chỉ/số, 7 dòng UTF-8, tên file mặc định.
+Các module V11/V12 giữ byte. Public reader vẫn nhận queue V12 từng chỉ 71160,
+cùng V11/V10/V9/V8/legacy. V12 chỉ giữ làm reader lịch sử, không là mặc định.
+Xem THAI_CURRENT_README.md. Các đoạn V12/V11 bên dưới là ghi chú lịch sử.
+
+Phiên bản hiện tại V12 — chỉ postal 71160 (2026-12-08)
+=====================================================
+Bộ sinh mới chỉ chọn dòng catalog có postal_code == "71160". Không thay
+postal của địa danh khác. Catalog hiện có 4 mã xã 710301,710302,710305,710308,
+đều thuộc tỉnh กาญจนบุรี, huyện บ่อพลอย. Province/City/Address 2/Postal vẫn
+đến từ cùng dòng catalog. coverage_first nay phủ luân phiên trong 4 địa danh,
+không còn mục tiêu phủ 77 tỉnh của phiên bản toàn quốc lịch sử.
+Cấu hình tên V11 giữ nguyên: 50% tên ba từ, các layout 2250/2250/500 khi count 10000,
+ưu tiên thành phần nguồn dài và chống trùng họ tên trong lô. Địa chỉ vẫn 7 dòng,
+Country Thailand, UZBEKISTAN.txt và address_pattern_log.txt. Không thêm chế độ
+đổi postal cho lần sửa này. Thiếu địa danh 71160 thì báo lỗi trước khi ghi.
+V12 có fingerprint nguồn/config/phạm vi mới; module V11 và reader lịch sử
+được giữ byte để đọc queue cũ. --check-only không sửa file đích.
+Xem THAI_V12_README.md. Các đoạn V11/V10/V9 bên dưới là lịch sử.
+
+Phiên bản hiện tại V11 — 2026-12-07
+===================================
+Mặc định vẫn 50% tên có 3 từ. Nhóm này gồm cả ba cấu trúc đã chọn:
+danh xưng + tên riêng + họ; tên riêng + tên đệm + họ; tên riêng + họ hai từ.
+Với 10.000 bản, quota tương ứng 2.250 / 2.250 / 500, cộng 5.000 tên hai từ.
+Rounding: n3=floor(N*p/100), compound=n3//10, title=(n3-compound)//2,
+middle=n3-compound-title. Đây là chính sách mô phỏng, không phải tỷ lệ dân số.
+Danh xưng นาย/นางสาว tách thành field title trong provenance, chỉ có tại
+layout title_given_family. Nó được thêm ở đầu dòng họ tên theo yêu cầu test;
+không bị coi là given_name hoặc additional_name. Phân loại male/female
+trong corpus chỉ phục vụ chọn danh xưng cho bản giả lập, không xác minh giới tính.
+Tên đệm có field additional_name và vai trò riêng: token tên nguồn được gán
+cho vai trò tên đệm giả lập, không tuyên bố là tên đệm đăng ký của người thật.
+Họ hai cụm giữ nguyên nguồn, không ghép/cắt. Không thay checksum corpus.
+Phong cách distinctive ưu tiên token nguồn dài trước trong từng chu kỳ,
+xáo trộn ổn định giữa token cùng độ dài. Không suy ra tên hiếm ngoài đời.
+Kho họ đơn được chia sẻ giữa các layout để tăng đa dạng họ. Chống trùng cả
+chuỗi hiển thị và identity_name bỏ danh xưng trong phạm vi một lô.
+Không cam kết không trùng giữa những lần chạy khác seed; cùng seed vẫn tái lập.
+V10 và thai_name_schedule_v10.py, thai_language_review_v10.py giữ nguyên byte.
+V11 có fingerprint và hồ sơ duyệt riêng, mặc định pending. Các mục chưa
+được người bản ngữ duyệt vẫn chưa được duyệt; không tự nâng evidence.
+Hợp đồng 7 dòng, Thailand, UZBEKISTAN.txt, address_pattern_log.txt, natural,
+coverage_first, numeric-style thai, City=huyện/quận đều được giữ.
+Xem THAI_V11_README.md. Các đoạn V10/V9 bên dưới là lịch sử.
+
+Phiên bản hiện tại V10 — bổ sung ngày 2026-12-06
+================================================
+Mặc định --three-token-percent 50: 50% họ tên có 3 từ, 50% có 2 từ.
+Tên 3 từ = một tên riêng nguồn + nguyên họ nguồn gồm hai cụm (9 họ ณ ...).
+Không thêm tên đệm, không ghép nhiều họ. additional_name vẫn rỗng.
+Dùng --three-token-percent 0 để chỉ sinh tên hai từ; 100 để chỉ ba từ.
+Số tên ba từ = floor(count * percent / 100). Các lịch họ riêng được xáo
+trộn theo chu kỳ; tên riêng vẫn dùng chu kỳ chung. Tổ hợp họ tên không trùng.
+Kho họ hai cụm chỉ có 9 mục nên lặp nhiều hơn. Ngưỡng Unicode áp lên cả họ
+nguyên vẹn, kể cả khoảng trắng; 9 họ có độ dài 5–11, nên ngưỡng 14 phải đi
+kèm --three-token-percent 0. Code không tự kéo dài hoặc cắt họ cho đủ ngưỡng.
+Giữ 7 dòng, Thailand, UZBEKISTAN.txt, address_pattern_log.txt, natural,
+coverage_first, chữ số Thái, ngưỡng họ mặc định 1. City vẫn là huyện/quận.
+Curation và dữ liệu gốc không thay đổi. Chưa có duyệt bản ngữ thực tế.
+V10 dùng fingerprint mới và thai_language_review_v10.py. Các module V9 và
+thai_language_review.py được giữ byte để semantic=True đọc được queue V9.
+Xem THAI_V10_README.md ở thư mục gốc. Các ghi chú V9 dưới đây là lịch sử;
+quy tắc chỉ nhận phần trăm 0 thuộc V9, không phải hành vi V10 hiện tại.
+
+Thai name corpus attribution
+
+Source: Thai Male and Female Names Corpus
+Repository: https://github.com/korkeatw/thai-names-corpus
+Pinned commit: 0d407b4c829b407d7df4f71791f4e2faf56a2cb5
+
+First version compiled by Korkeat Wannapat (@korkeatw).
+The 2019-10-10 update includes separated given names and family names from
+the General Election 2019 candidate dataset, contributed by Arthit
+Suriyawongkul (@bact).
+
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The three source text files are cached byte-for-byte from the pinned commit.
+Current public generator: thai-synthetic-v9 (2026-12-05)
+
+Defaults: --count 10000 --address-profile natural --location-policy coverage_first
+--numeric-style thai --surname-min-codepoints 1 --three-token-percent 0.
+The default files remain exactly UZBEKISTAN.txt and address_pattern_log.txt.
+--output and --provenance-output may override them.
+Each record is exactly seven consecutive UTF-8 lines: Thailand; full name;
+province; City (amphoe/khet district); Address 1; Address 2 (tambon/khwaeng
+only); five ASCII postal digits. No header, blank separator, or field labels.
+Full name is one source given-name token, one ASCII space, one intact source
+surname token. Nine multi-component source surnames are outside this pool.
+
+curation_v2.json retains the v1 quarantine for หาเเก้ว and adds exactly five
+source-identified given-name quarantines. It retains 72 specific given names
+as needs_source_check, including นายณัฐ and ทนายเสือธนพล. Containing นาย
+is not a rejection rule; ธนายุทธ remains eligible. No name is respelled.
+The pinned original text files and curation_v1.json remain unchanged.
+Measured eligible pools: 11832 given names; 9805 single-token surnames.
+Threshold 14 is an optional long-surname TEST configuration (435 surnames),
+not the default. Length is NFC Unicode codepoints, separate from consonants,
+syllables and space-separated components. The existing consonant filter is
+retained without imposing a 10-codepoint cap. No legal-name certification.
+
+Address model thai-address-components-v9.0 separates stable synthetic site
+components from natural/compact/detailed presentation. Natural mixes direct
+house numbers and เลขที่; compact starts with the number and uses หมู่;
+detailed starts บ้านเลขที่ and keeps source village detail when displayable.
+All profiles keep building/room identity, structured Moo when available and
+road/soi components. No invented Moo where source relations are unavailable.
+Address 2 contains only the source subdistrict, แขวง in Bangkok, ตำบล elsewhere.
+District/province are already lines 4/3, never copied into Address 1.
+House slash branches and room hyphens survive digit conversion; postal stays
+ASCII. Semantic identity is independent of profile and digit representation.
+
+The 180 road names in data/thai_illustrative_roads_v1.json are illustrative
+Thai phrases for synthetic tests, not a geocoded road catalog or native review.
+Village display v2 has exact source decisions for 23 repeated บ้านบ้าน labels
+(hidden pending source check), five whitespace normalizations and one matching
+embedded Moo removal. Raw labels/source IDs/subdistrict/Moo remain traceable.
+Only matching parenthetical Moo numbers are removed; other notes remain.
+Mismatched embedded Moo is flagged and hidden; the source relation is retained.
+
+Legacy thai_legacy.py and V8 modules are byte-frozen. The public validator
+selects V9, V8.3/V8.4 or legacy v5/v6/v7 semantics by stored generator/model
+version, preserving original fingerprints and supporting consecutive suffixes.
+New source and policy files are protected against output-path overwrite.
+Staging and rollback preserve the queue/provenance pair on ordinary I/O errors;
+two filesystem replacements are not crash-atomic or a concurrent-consumer lock.
+--check-only never writes either target. Native review is optional and starts
+pending, bound to exact strings/configuration/sources. No real native-language
+approval has been supplied. See LONG_ADDRESS_PROFILE.md and NATIVE_LANGUAGE_REVIEW.md.
+
+Historical v7 and earlier notes (not the current public defaults)
+==============================================================
+The following describes frozen historical generator profiles. Commands or
+references to gen_thai.py in these historical notes refer to that old version.
+Use thai_legacy.py for historical semantics, not for new production queues.
+
+gen_thai.py emits exactly two components: one intact given-name token, one
+ASCII space, and one intact source surname token. additional_name is empty.
+Profile: synthetic_two_component_long_source_surname_v1 (thai-synthetic-v7).
+Default --surname-min-codepoints 14 filters the curated single-token source
+surnames to at least 14 Unicode codepoints after NFC, with at most 10 Thai
+consonants. These are separate measurements: codepoints are not graphemes,
+syllables, or a legal minimum length. Long surnames are a chosen synthetic
+test profile, not a requirement for every Thai legal name. Official ordinary
+surname consonant limit and exceptions: Thai BORA,
+https://stat.bora.dopa.go.th/callcenter1548/name1.htm (checked 2026-10-09).
+No exception is applied to exceed the ordinary limit in this generator.
+No surname is extended, concatenated, respelled, or made by joining source
+components. No source given name is substituted into the surname pool.
+
+After current curation/filtering, the default pool has 435 eligible surnames;
+threshold 16 leaves 75, threshold 18 leaves 7, and threshold 20 leaves none.
+These are measured source counts, not hardcoded algorithm requirements.
+Raising the threshold reduces diversity and increases unavoidable surname
+repetition. An empty pool or insufficient K*M-O distinct pair capacity is an
+error before publishing; there is no fallback to short surnames. A bounded
+64-attempt schedule repair may also fail when balanced cycles are infeasible.
+Each role uses shuffled complete pool cycles before repeating, with balanced
+floor/ceil frequencies. Full names are unique within the batch and the two
+tokens differ. --three-token-percent is deprecated: only 0 is accepted for
+new generation. Historical v6 percentages remain readable under frozen v6
+config/profile/evidence semantics, using the full curated surname pool;
+v5 uses its separately frozen syntax/pool. Neither historical profile can
+publish a new batch. No migration of existing queues is performed.
+
+Output remains labelled synthetic_consistent in provenance. Combinations are
+not registered identities or population estimates. Syntax filtering is not
+comprehensive Thai orthographic certification. syntax_valid does not imply
+language_reviewed or legal_name_verified; both flags remain false. Ordered
+used-name-pool hashes, threshold, length metric, curation/source identity and
+config are bound to the v7 context/batch fingerprint.
+
+The separately pinned curation_v1.json records a quarantine decision for the
+surname หาเเก้ว (family_names_th.txt line 9088, two consecutive U+0E40).
+It is not corrected to หาแก้ว, and no replacement spelling is approved.
+The source text checksums remain unchanged. Cluster syntax v1 also rejects
+misordered combining marks; rare names are not rejected for dictionary absence.
+Accepted pools are measured after filtering, not treated as source-certified
+spellings. The v5 reader uses its frozen source pool/syntax only for v5 queues;
+v5/v6 readers cannot be used to publish new historical batches.
+
+Default geography policy: coverage_first, with province and district prefixes,
+then unused subdistrict codes, repeating only after a complete catalog cycle.
+The optional mueang_quota policy retains the old exact 50% test quota and can
+reduce coverage. Mueang is an administrative grouping, not verified urbanity.
+Available source Moo relations always use V1 in the new address profile. Each
+subdistrict uses shuffled village cycles and commits only accepted records.
+Absent village relations mean detail-source unknown, not absence of villages.
+Source Moo detail still does not verify house existence or delivery completeness.
+
+House bins 1-299/300-999/1000-2999/3000-5999 use test weights
+65%/30%/4.5%/0.5%; the x/y branch weight is 14%. Where Moo detail is absent,
+H1/B1 weights are 85%/15%. Sites remain the synthetic 2-6 floor, 4-12 unit model.
+No new road/soi source or nationwide language/postal review is asserted.
+Administrative evidence remains versioned_reference_match; postal evidence
+remains subdistrict_catalog_match_not_delivery_verified (one mapping per
+subdistrict). Retrieved dates and checksums are not effective dates or proof
+of authoritative/current/independent lineage. Local village review remains
+limited to the 11 pinned Khao Thalu relations; source_variants are not aliases.
+
+Names and address keys are deduplicated within a batch. No cross-batch ledger
+is maintained. Equal seed+configuration+sources reproduces the same batch.
+Sidecars retain schema 2 consumer keys and add v7 configuration, original count,
+two-token role counts, surname threshold/pool hashes, curation and evidence flags; seven payload lines stay unchanged.
+Consumed v5/v6/v7 suffixes are validated under their own profile without imposing
+original whole-batch quotas on the remainder. Writers stage and verify both
+files and preserve rescue backups for ordinary IO failures. Two replacements
+are not a crash-atomic or concurrent-consumer transaction.
+
+Native-language review is a separate optional gate, documented in
+NATIVE_LANGUAGE_REVIEW.md. --export-native-review exports every used token,
+full-name combination, location label and address line of an exact complete
+batch as pending; it never writes a queue. --require-native-review together
+with --native-review and --native-review-sha256 blocks check/save until every
+item has a user-pinned human-native decision and a separately hashed local
+evidence file. Token review does not certify full-name combinations. No actual
+native-language decision has been supplied as part of this implementation.
+The gate verifies bytes, scope and attestation fields, not reviewer identity,
+authorship, legal names or deliverability. Decisions remain in a separate
+certificate; original v5/v6 provenance and its unreviewed generator-stage flags
+are not retroactively relabelled. Corrections are suggestions, never automatic
+edits to pinned corpus/catalog/curation or a way to release quarantined tokens.
+
+Address rendering extension: detailed_admin_context_v1, selected by the new
+default --address-profile detailed. Both address lines include catalog-backed
+Tambon/Khwaeng, Amphoe/Khet and province context; Address 1 retains the existing
+house/Moo/building pattern and complete labels. This is an explicit expanded
+test representation, not native-language or delivery certification. Compact
+rendering and stored v5/v6 fingerprints remain supported without migration.
+The detailed configuration has a distinct context/batch fingerprint and needs
+its own native-review packet. No new source relation, street/soi, alias, house
+range or building geometry is introduced. See LONG_ADDRESS_PROFILE.md.

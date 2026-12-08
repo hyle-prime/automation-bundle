@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "GoLogin Student Workspace",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Workspace cục bộ: hàng đợi sinh viên theo profile và PDF qua Native Messaging.",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "downloads",
+    "clipboardWrite",
+    "tabs",
+    "sidePanel",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Mở Student Workspace bên cạnh trang"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'self'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5cTvVP2ItKkGbNquRaV6EU84u7cwaTdlajZnLQBxuGWhE60JzgoSNai6ApaYo/9Pwg0tzur+YcVHQB0rYSdIHmCR1aY1cLGrTN/ga0IlbsELQzlLCL0MaQpZ1eRifI2kKFRLtpDWxcfiwjJUH1u2+LJxLj+ziNMM90MRgSNTlpz8oqA7orIaJYLji4GFD9Qnt7cS99/3x39K1bmRDh+SoPOr3TguLnyxuyD/U+5bpwVoEWNou3abNlPGao5Ze67W5q9Zvktc8dVPhBd2Bs23kUIyxzGfKPE80i7dsYXhiM/srGjDFwm6UBPdRpZ6sltB5/SdfCFEzzoacIx3GSeV1QIDAQAB",
+  "side_panel": {
+    "default_path": "workspace.html?view=sidepanel"
+  }
+}

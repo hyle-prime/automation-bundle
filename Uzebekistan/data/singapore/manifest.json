@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "version": "singapore-reference-fixture-v1",
+  "retrieved_on": "2026-10-21",
+  "assets": {
+    "names_source.json": {
+      "sha256": "cf9345544f410d5ba7bffc94284b20ac7809cda0dcf8655fb1cc6d787999068a",
+      "bytes": 22519
+    },
+    "address_source.json": {
+      "sha256": "f2603c6f456108bf69a744d05197ec61b2e2ad4ede8597756bf9268ffdbbb8db",
+      "bytes": 4596
+    },
+    "catalogue.json": {
+      "sha256": "d666a51729bdaf095480a6a8f15d123e8c8d4b8ef5305452e9b807a9dedab68d",
+      "bytes": 15718
+    }
+  },
+  "sources": [
+    {
+      "id": "parliament_displayed_names",
+      "url": "https://www.parliament.gov.sg/mps/list-of-current-mps",
+      "raw_sha256": "085237f2bc683e41e87a491d40921a7a9433faa95c109d12755b3e5127e567f5",
+      "scope": "Public MP name labels only; titles excluded in curated role decisions. No contact details.",
+      "license": "Public factual name extraction; no claim of open corpus or broader republication rights."
+    },
+    {
+      "id": "hdb_branches",
+      "url": "https://data.gov.sg/datasets/d_3535361f967e8005dc44b4ce4d2c5276/view",
+      "dataset_id": "d_3535361f967e8005dc44b4ce4d2c5276",
+      "raw_sha256": "d6f49eb78d18fb72af73f21e5cd72b04796facf108b09d1675fad7d560a1cfa7",
+      "raw_bytes": 13135,
+      "download_method": "Official public Download GEOJSON UI; full 21-feature file.",
+      "data_from": "2025-10",
+      "page_updated_on": "2026-10-15",
+      "scope": "Source HDB branch premises, not national residential coverage or delivery verification of synthetic units.",
+      "license": "Singapore Open Data Licence 1.0",
+      "license_url": "https://data.gov.sg/open-data-licence"
+    },
+    {
+      "id": "address_format",
+      "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sgpEn.pdf",
+      "document_date": "2009-07",
+      "scope": "Six-digit postcode and #floor-unit format; not a current delivery database."
+    },
+    {
+      "id": "language",
+      "url": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-",
+      "scope": "English is one of four official languages, not a claim of a unique Singapore language."
+    }
+  ],
+  "language_reviewed": false,
+  "legal_name_verified": false,
+  "postal_delivery_verified": false
+}

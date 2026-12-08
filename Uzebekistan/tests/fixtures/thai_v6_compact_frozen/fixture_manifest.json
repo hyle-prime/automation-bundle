@@ -1,0 +1,13 @@
+{
+  "created_before_v7_change": "2026-10-09",
+  "source_generator_version": "thai-synthetic-v6",
+  "source_generator_sha256": "4d464340d54f74b32f5f2e62c40b88a4b40a4aeae6435f24e4a4afe3808e6ec5",
+  "seed": 20261009,
+  "count": 24,
+  "three_token_percent": "50",
+  "address_profile": "compact",
+  "files": {
+    "queue.txt": "4f54234df118d534b475dfa326ad2da090447626bb10f0c58be3d1a9487ed64f",
+    "provenance.jsonl": "773c4edc2d83d063062f39664d899347b97ff273e203a442bd23fa2eb525cefd"
+  }
+}

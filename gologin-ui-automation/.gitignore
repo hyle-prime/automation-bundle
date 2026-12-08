@@ -1,0 +1,13 @@
+node_modules/
+dist/
+logs/
+artifacts/
+.env
+.env.local
+*.local.json
+test.txt
+*.secrets.txt
+*.credentials.txt
+python/.venv/
+**/__pycache__/
+*.py[cod]

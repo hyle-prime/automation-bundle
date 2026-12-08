@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "version": "thai-village-display-v2",
+  "decisions": [
+    {
+      "source_id": "80170107",
+      "subdistrict_code": "801701",
+      "moo_number": 7,
+      "raw_source_label": "บ้านควนประ  (ไร่ยาว)",
+      "action": "normalize_whitespace",
+      "reason": "Hai hoặc nhiều khoảng trắng liên tiếp"
+    },
+    {
+      "source_id": "80170105",
+      "subdistrict_code": "801701",
+      "moo_number": 5,
+      "raw_source_label": "บ้านคอกช้าง  (ยูงงาม)",
+      "action": "normalize_whitespace",
+      "reason": "Hai hoặc nhiều khoảng trắng liên tiếp"
+    },
+    {
+      "source_id": "43050102",
+      "subdistrict_code": "430501",
+      "moo_number": 2,
+      "raw_source_label": "บ้านจอมนาง  ส.",
+      "action": "normalize_whitespace",
+      "reason": "Hai hoặc nhiều khoảng trắng liên tiếp"
+    },
+    {
+      "source_id": "80180109",
+      "subdistrict_code": "801801",
+      "moo_number": 9,
+      "raw_source_label": "บ้านถ้ำทอง  (หน้าถ้ำ)",
+      "action": "normalize_whitespace",
+      "reason": "Hai hoặc nhiều khoảng trắng liên tiếp"
+    },
+    {
+      "source_id": "80160701",
+      "subdistrict_code": "801607",
+      "moo_number": 1,
+      "raw_source_label": "บ้านบางนบ  (ปากพรุ)",
+      "action": "normalize_whitespace",
+      "reason": "Hai hoặc nhiều khoảng trắng liên tiếp"
+    },
+    {
+      "source_id": "72050202",
+      "subdistrict_code": "720502",
+      "moo_number": 2,
+      "raw_source_label": "บ้านบ้านกร่าง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "77030508",
+      "subdistrict_code": "770305",
+      "moo_number": 8,
+      "raw_source_label": "บ้านบ้านคอกม้า",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "64070603",
+      "subdistrict_code": "640706",
+      "moo_number": 3,
+      "raw_source_label": "บ้านบ้านจั่น",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "38040401",
+      "subdistrict_code": "380404",
+      "moo_number": 1,
+      "raw_source_label": "บ้านบ้านต้อง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "57140303",
+      "subdistrict_code": "571403",
+      "moo_number": 3,
+      "raw_source_label": "บ้านบ้านทุ่ง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "31010813",
+      "subdistrict_code": "310108",
+      "moo_number": 13,
+      "raw_source_label": "บ้านบ้านทุ่งสว่าง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "62070311",
+      "subdistrict_code": "620703",
+      "moo_number": 11,
+      "raw_source_label": "บ้านบ้านบึงม่วง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "56080507",
+      "subdistrict_code": "560805",
+      "moo_number": 7,
+      "raw_source_label": "บ้านบ้านปัว",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "19020802",
+      "subdistrict_code": "190208",
+      "moo_number": 2,
+      "raw_source_label": "บ้านบ้านป่าเหนือ",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "41110802",
+      "subdistrict_code": "411108",
+      "moo_number": 2,
+      "raw_source_label": "บ้านบ้านผึ้ง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "14110108",
+      "subdistrict_code": "141101",
+      "moo_number": 8,
+      "raw_source_label": "บ้านบ้านสร้าง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "36070110",
+      "subdistrict_code": "360701",
+      "moo_number": 10,
+      "raw_source_label": "บ้านบ้านหลุง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "40110107",
+      "subdistrict_code": "401101",
+      "moo_number": 7,
+      "raw_source_label": "บ้านบ้านหัวขัว",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "50020405",
+      "subdistrict_code": "500204",
+      "moo_number": 5,
+      "raw_source_label": "บ้านบ้านฮ่อน",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "26040604",
+      "subdistrict_code": "260406",
+      "moo_number": 4,
+      "raw_source_label": "บ้านบ้านเกาะล่าง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "36070408",
+      "subdistrict_code": "360704",
+      "moo_number": 8,
+      "raw_source_label": "บ้านบ้านเก่า",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "18050109",
+      "subdistrict_code": "180501",
+      "moo_number": 9,
+      "raw_source_label": "บ้านบ้านแขก (โคกหม้อ)",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "50020604",
+      "subdistrict_code": "500206",
+      "moo_number": 4,
+      "raw_source_label": "บ้านบ้านแปะ",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "70080803",
+      "subdistrict_code": "700808",
+      "moo_number": 3,
+      "raw_source_label": "บ้านบ้านโป่ง",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "82020102",
+      "subdistrict_code": "820201",
+      "moo_number": 2,
+      "raw_source_label": "บ้านบ้านใหญ่",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "76051504",
+      "subdistrict_code": "760515",
+      "moo_number": 4,
+      "raw_source_label": "บ้านบ้านใหม่",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "94031104",
+      "subdistrict_code": "940311",
+      "moo_number": 4,
+      "raw_source_label": "บ้านบ้านใหม่ (ทุ่งโพธิ์)",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "90060703",
+      "subdistrict_code": "900607",
+      "moo_number": 3,
+      "raw_source_label": "บ้านบ้านไร่ - บ้านนา",
+      "action": "suppress_pending_source_check",
+      "reason": "Hai tiền tố บ้าน liên tiếp"
+    },
+    {
+      "source_id": "13060112",
+      "subdistrict_code": "130601",
+      "moo_number": 12,
+      "raw_source_label": "บ้านสามัคคี (หมู่ที่ 12)",
+      "action": "remove_matching_embedded_moo",
+      "reason": "Tên làng chứa sẵn cụm หมู่ที่ trong khi địa chỉ đã có số Moo"
+    }
+  ]
+}

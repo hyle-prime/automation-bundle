@@ -1,0 +1,44 @@
+{
+  "asset": "thailand_admin_reference.json",
+  "asset_sha256": "1ec77d5b9de76a2701b9209acb44ce20d8dc7d319811f99c3280b4bf61044ac4",
+  "build_rules": [
+    "Retain only Thai administrative names and parent code relationships.",
+    "Omit postal codes so this versioned code/name snapshot does not assert delivery-level postal validity.",
+    "Require an exact code-set match with the local geography catalog during build."
+  ],
+  "limitations": [
+    "This is an offline code/name reference, not a postal delivery database.",
+    "The upstream source is version-pinned but is not a live government validation service.",
+    "A separate repository and checksum do not by themselves prove independent data lineage from the local geography catalog."
+  ],
+  "lineage": {
+    "assessment": "Use this asset as a versioned code/name match. Do not label it independent verification without field-level provenance from an authoritative source.",
+    "field_origin": "Thai province, district, and subdistrict names with parent administrative codes from the pinned upstream CSV files; postal codes intentionally excluded.",
+    "local_transform": "The local asset retains the pinned code/name values and one documented spelling correction below."
+  },
+  "local_corrections": [
+    {
+      "reason": "The spelling is corroborated by the GISTDA village layer at the same administrative code.",
+      "reference_name_th": "ธงชัยเหนือ",
+      "source_name_th": "ธงชัยหนือ",
+      "subdistrict_code": "301417"
+    }
+  ],
+  "retrieved_on": "2026-09-07",
+  "schema_version": 1,
+  "source": {
+    "commit": "5c611f8cd92691bdc62d7492983480516b00500d",
+    "files": {
+      "districts": "data/v1.0.0/thailand-adm2-districts-v1.0.0.csv",
+      "provinces": "data/v1.0.0/thailand-adm1-provinces-v1.0.0.csv",
+      "subdistricts": "data/v1.0.0/thailand-adm3-subdistricts-v1.0.0.csv"
+    },
+    "repository": "DevelopedbyWill/thailand-canonical-admin-names",
+    "url": "https://github.com/DevelopedbyWill/thailand-canonical-admin-names"
+  },
+  "source_sha256": {
+    "thai-adm1-v1.0.0.csv": "e1e7174036e29d263c9da861bd3ad872fa147502bba610c21ab02b3666f931b6",
+    "thai-adm2-v1.0.0.csv": "27ca29615a118d68b5b546468e3240bcf455abc10c79955a420287748306eee4",
+    "thai-adm3-v1.0.0.csv": "f3879e962310af3336811e838ea9d10eae723c268b43bdaa22a2a586f6c2f44b"
+  }
+}

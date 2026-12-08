@@ -1,0 +1,1378 @@
+{
+  "schema_version": 1,
+  "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+  "request_headers": {
+    "Accept-Language": "uz",
+    "Accept": "application/json"
+  },
+  "additional_source_urls": [
+    "https://gov.uz/oz/uztn/sections/view/48465"
+  ],
+  "observed_on": "2026-10-02",
+  "rows": [
+    {
+      "source_row_id": 89,
+      "full_name": "Akramova Zulayho Abdurazoqovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zulayho",
+      "raw_family_name": "Akramova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 218,
+      "full_name": "Azizova Dilnoza Zahidxonovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dilnoza",
+      "raw_family_name": "Azizova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 276,
+      "full_name": "Artiqov Dilmurod Raxmatillayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dilmurod",
+      "raw_family_name": "Artiqov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 137,
+      "full_name": "Adxamjonova Mavludaxon Xamzayevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Mavludaxon",
+      "raw_family_name": "Adxamjonova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 248,
+      "full_name": "Aminova Aziza Marksovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Aziza",
+      "raw_family_name": "Aminova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 41,
+      "full_name": "Aslonova Emma Sergeyevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Emma",
+      "raw_family_name": "Aslonova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 219,
+      "full_name": "Axmedova Muqaddasxon Tursunovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Muqaddasxon",
+      "raw_family_name": "Axmedova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 264,
+      "full_name": "Axmedov Shokirjon Abduxalilovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Shokirjon",
+      "raw_family_name": "Axmedov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 261,
+      "full_name": "Astanakulova Raʼno Xursanovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Raʼno",
+      "raw_family_name": "Astanakulova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 209,
+      "full_name": "Avezdurdiyeva Guldana Xaldurdiyevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Guldana",
+      "raw_family_name": "Avezdurdiyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 263,
+      "full_name": "Alixanov Boriy Batirovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Boriy",
+      "raw_family_name": "Alixanov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 278,
+      "full_name": "Abduvoxidova Gulnoraxon Abdug‘aniyevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Gulnoraxon",
+      "raw_family_name": "Abduvoxidova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 200,
+      "full_name": "Aldamuratov Baxitbay Umirzaqovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Baxitbay",
+      "raw_family_name": "Aldamuratov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 183,
+      "full_name": "Abdullayev Ilhom Zoirovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ilhom",
+      "raw_family_name": "Abdullayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 283,
+      "full_name": "Azimov Saydullo Neʼmatillayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Saydullo",
+      "raw_family_name": "Azimov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 87,
+      "full_name": "Agzamova Gulrux Anvarovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Gulrux",
+      "raw_family_name": "Agzamova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 212,
+      "full_name": "Artiqov Baxtiyor Maxkamovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Baxtiyor",
+      "raw_family_name": "Artiqov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 238,
+      "full_name": "Abdullayev Javlon Murodjonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Javlon",
+      "raw_family_name": "Abdullayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 274,
+      "full_name": "Achilov Jamol Alisherovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Jamol",
+      "raw_family_name": "Achilov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 5,
+      "full_name": "Axmedov Durbek Kudratillayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Durbek",
+      "raw_family_name": "Axmedov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 116,
+      "full_name": "Abdullayeva Oydin Utamuradovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Oydin",
+      "raw_family_name": "Abdullayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 227,
+      "full_name": "Aslonov Abdullo Ubaydulloyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Abdullo",
+      "raw_family_name": "Aslonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 26,
+      "full_name": "Baratova Madina Xasanovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Madina",
+      "raw_family_name": "Baratova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 277,
+      "full_name": "Berdiyeva Barno Saitnazarovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Barno",
+      "raw_family_name": "Berdiyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 115,
+      "full_name": "Borisova Yelena Mixaylovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Yelena",
+      "raw_family_name": "Borisova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 90,
+      "full_name": "Bekmurodov Bobur Mansurovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Bobur",
+      "raw_family_name": "Bekmurodov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 42,
+      "full_name": "Djumamuratov Ruslan Tanatarovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ruslan",
+      "raw_family_name": "Djumamuratov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 58,
+      "full_name": "Djanibekova Nodira Abdusalomovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nodira",
+      "raw_family_name": "Djanibekova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 141,
+      "full_name": "Davron Aripov Raximovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Aripov",
+      "raw_family_name": "Davron",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 76,
+      "full_name": "Eshmurzayev Bekmirza Xoshimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Bekmirza",
+      "raw_family_name": "Eshmurzayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 257,
+      "full_name": "Eshboyev Abdulhakim To‘laganovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Abdulhakim",
+      "raw_family_name": "Eshboyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 270,
+      "full_name": "Fazilov Ravshan Abdulxayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ravshan",
+      "raw_family_name": "Fazilov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 279,
+      "full_name": "Fayziyeva Vasila Solixovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Vasila",
+      "raw_family_name": "Fayziyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 72,
+      "full_name": "Fayziyeva Dilorom Xusnitdinovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dilorom",
+      "raw_family_name": "Fayziyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 64,
+      "full_name": "Gapporov Xayrillo Lutpillayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Xayrillo",
+      "raw_family_name": "Gapporov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 145,
+      "full_name": "Ismailov Dilmurod Maxmudovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dilmurod",
+      "raw_family_name": "Ismailov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 265,
+      "full_name": "Inoyatova Noiba Tolipovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Noiba",
+      "raw_family_name": "Inoyatova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 266,
+      "full_name": "Ismailov Adhambek Baxramovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Adhambek",
+      "raw_family_name": "Ismailov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 160,
+      "full_name": "Inoyatov Ulug'bek Ilyasovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ulug'bek",
+      "raw_family_name": "Inoyatov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 281,
+      "full_name": "Imamova Sayyara Yakubbayevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sayyara",
+      "raw_family_name": "Imamova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 199,
+      "full_name": "Ibragimova Mavluda Qaxramonovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Mavluda",
+      "raw_family_name": "Ibragimova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 237,
+      "full_name": "Iminov Odiljon Karimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Odiljon",
+      "raw_family_name": "Iminov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 168,
+      "full_name": "Ismoilov Nuriddin Mo'ydinxonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nuriddin",
+      "raw_family_name": "Ismoilov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 240,
+      "full_name": "Jabborov Nuriddin Muhiddinovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nuriddin",
+      "raw_family_name": "Jabborov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 292,
+      "full_name": "Jurayeva Gulchexra Muxammadjonovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Gulchexra",
+      "raw_family_name": "Jurayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 251,
+      "full_name": "Joldasova Shaxnoza Batirovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Shaxnoza",
+      "raw_family_name": "Joldasova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 214,
+      "full_name": "Jumayeva Sayyora Orziyevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sayyora",
+      "raw_family_name": "Jumayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 208,
+      "full_name": "Jumayev Jasur Alimboyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Jasur",
+      "raw_family_name": "Jumayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 94,
+      "full_name": "Jumayev Nodir Xosiyatovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nodir",
+      "raw_family_name": "Jumayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 143,
+      "full_name": "Kosimova Qizilgul Ermatovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Qizilgul",
+      "raw_family_name": "Kosimova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 254,
+      "full_name": "Kabulov Ulugbek Baxtiyorjon o‘g‘li",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ulugbek",
+      "raw_family_name": "Kabulov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 38,
+      "full_name": "Kompolshik Yelena Аleksandrovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Yelena",
+      "raw_family_name": "Kompolshik",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 246,
+      "full_name": "Kamalova Dildora Gayratovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dildora",
+      "raw_family_name": "Kamalova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 298,
+      "full_name": "Lutfullayeva Nigora Xabibullayevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nigora",
+      "raw_family_name": "Lutfullayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 140,
+      "full_name": "Litvinova Olga Ivanovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Olga",
+      "raw_family_name": "Litvinova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 285,
+      "full_name": "Mamadaliyev Odiljon Toirovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Odiljon",
+      "raw_family_name": "Mamadaliyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 222,
+      "full_name": "Mirgaziyeva Zuxra Turayevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zuxra",
+      "raw_family_name": "Mirgaziyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 83,
+      "full_name": "Mamadjanova Dilbarxon Raxmatovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dilbarxon",
+      "raw_family_name": "Mamadjanova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 220,
+      "full_name": "Mamatxonov Baxodirjon Mulajon o‘g‘li",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Baxodirjon",
+      "raw_family_name": "Mamatxonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 293,
+      "full_name": "Mamadiyorova Yulduzoy Karshiyevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Yulduzoy",
+      "raw_family_name": "Mamadiyorova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 216,
+      "full_name": "Muxammedov Maxsud Murodovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Maxsud",
+      "raw_family_name": "Muxammedov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 224,
+      "full_name": "Musurmonov Otabek Sobirjon o‘g‘li",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Otabek",
+      "raw_family_name": "Musurmonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 111,
+      "full_name": "Mirzaaliyev Iqboljon Mirzakarimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Iqboljon",
+      "raw_family_name": "Mirzaaliyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 129,
+      "full_name": "Mamajonov Jaxongir Dehqonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Jaxongir",
+      "raw_family_name": "Mamajonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 188,
+      "full_name": "Maniyazov Baxtiyar Kamilovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Baxtiyar",
+      "raw_family_name": "Maniyazov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 215,
+      "full_name": "Mavlonov Zuhriddin Erkinovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zuhriddin",
+      "raw_family_name": "Mavlonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 244,
+      "full_name": "Muxtorova Nazira Abdusattarovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nazira",
+      "raw_family_name": "Muxtorova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 79,
+      "full_name": "Mamutov Ravshan Aminaddinovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ravshan",
+      "raw_family_name": "Mamutov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 93,
+      "full_name": "Nazirkulov Atxam Axatkulovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Atxam",
+      "raw_family_name": "Nazirkulov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 269,
+      "full_name": "Nurmatov Anvarjon Abdulxamidovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Anvarjon",
+      "raw_family_name": "Nurmatov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 245,
+      "full_name": "Narizova Iba Kushjanovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Iba",
+      "raw_family_name": "Narizova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 4,
+      "full_name": "Nazarov Sharofiddin Xakimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sharofiddin",
+      "raw_family_name": "Nazarov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 164,
+      "full_name": "Otajonov Jumanazar Ozodovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Jumanazar",
+      "raw_family_name": "Otajonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 217,
+      "full_name": "Otamuratov Oybek Baxtiyorovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Oybek",
+      "raw_family_name": "Otamuratov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 85,
+      "full_name": "Otaxonova Odinaxon Inomovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Odinaxon",
+      "raw_family_name": "Otaxonova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 228,
+      "full_name": "Olimova Gavxar Dusbekovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Gavxar",
+      "raw_family_name": "Olimova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 37,
+      "full_name": "Pak Viktor Nikolayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Viktor",
+      "raw_family_name": "Pak",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 271,
+      "full_name": "Palvanov Toxir Marksovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Toxir",
+      "raw_family_name": "Palvanov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 229,
+      "full_name": "Pardayev Azamat Kenjaboyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Azamat",
+      "raw_family_name": "Pardayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 291,
+      "full_name": "Pulatov Baxtiyor Alimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Baxtiyor",
+      "raw_family_name": "Pulatov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 27,
+      "full_name": "Qulmatov Sherzod Doʼstmuradovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sherzod",
+      "raw_family_name": "Qulmatov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 165,
+      "full_name": "Qodirov Alisher Keldiyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Alisher",
+      "raw_family_name": "Qodirov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 241,
+      "full_name": "Qurbоnov Firdavs Qobiljonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Firdavs",
+      "raw_family_name": "Qurbоnov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 25,
+      "full_name": "Qurbonboyev Maqsudbek Kamilovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Maqsudbek",
+      "raw_family_name": "Qurbonboyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 102,
+      "full_name": "Raxmonova Umida Erkinovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Umida",
+      "raw_family_name": "Raxmonova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 284,
+      "full_name": "Radjabova Shoira Nurmatovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Shoira",
+      "raw_family_name": "Radjabova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 267,
+      "full_name": "Rayxanova Galiya Yeleubayevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Galiya",
+      "raw_family_name": "Rayxanova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 226,
+      "full_name": "Raxmanov Marufjon Maxmudjonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Marufjon",
+      "raw_family_name": "Raxmanov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 294,
+      "full_name": "Raximov Oybek Raimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Oybek",
+      "raw_family_name": "Raximov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 223,
+      "full_name": "Rashidova Nadira Ilxamovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nadira",
+      "raw_family_name": "Rashidova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 297,
+      "full_name": "Rahmonova Zebiniso Po‘latovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zebiniso",
+      "raw_family_name": "Rahmonova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 65,
+      "full_name": "Sultonov Nuriddin Abduxamidovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nuriddin",
+      "raw_family_name": "Sultonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 167,
+      "full_name": "Saidov Akmal Xolmatovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Akmal",
+      "raw_family_name": "Saidov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 256,
+      "full_name": "Shodiyev Botirali Danaboyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Botirali",
+      "raw_family_name": "Shodiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 273,
+      "full_name": "Shukurov Raxmatillo Mirzatillayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Raxmatillo",
+      "raw_family_name": "Shukurov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 268,
+      "full_name": "Samiyeva Guzal Muxitdinovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Guzal",
+      "raw_family_name": "Samiyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 192,
+      "full_name": "Sharafutdinov Shuxrat Xursanovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Shuxrat",
+      "raw_family_name": "Sharafutdinov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 29,
+      "full_name": "Sharipov Firdavs Xolnazarovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Firdavs",
+      "raw_family_name": "Sharipov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 242,
+      "full_name": "Salimova Manzura Alimovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Manzura",
+      "raw_family_name": "Salimova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 154,
+      "full_name": "Shodmonov Adham Hursanboyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Adham",
+      "raw_family_name": "Shodmonov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 207,
+      "full_name": "Salomova Nargiza Turdimurodovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nargiza",
+      "raw_family_name": "Salomova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 225,
+      "full_name": "Siddiqov Riskul Ergashboyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Riskul",
+      "raw_family_name": "Siddiqov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 151,
+      "full_name": "Shadiyeva Zuxra Tursunovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zuxra",
+      "raw_family_name": "Shadiyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 259,
+      "full_name": "Shodiyev Jasurbek Mamarayimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Jasurbek",
+      "raw_family_name": "Shodiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 232,
+      "full_name": "Smesova Yekaterina Aleksandrovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Yekaterina",
+      "raw_family_name": "Smesova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 231,
+      "full_name": "Sabirov Ruslan Jumanazarovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ruslan",
+      "raw_family_name": "Sabirov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 239,
+      "full_name": "Shermatov Ulug‘bek Ubaydullayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ulug‘bek",
+      "raw_family_name": "Shermatov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 114,
+      "full_name": "Shirinov Jahongir Jabbarovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Jahongir",
+      "raw_family_name": "Shirinov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 70,
+      "full_name": "Tojiyev Odiljon Fotihjon o'g'li",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Odiljon",
+      "raw_family_name": "Tojiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 286,
+      "full_name": "Tajibayeva Gulchexra Sadriddinovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Gulchexra",
+      "raw_family_name": "Tajibayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 52,
+      "full_name": "Tojiyev Kozimjon O‘ktamovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Kozimjon",
+      "raw_family_name": "Tojiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 66,
+      "full_name": "Temirov Anvarxon Abdulazizxanovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Anvarxon",
+      "raw_family_name": "Temirov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 287,
+      "full_name": "Tokareva Irina Aleksandrovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Irina",
+      "raw_family_name": "Tokareva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 247,
+      "full_name": "To‘xtamurodov Behzod Toir o‘g‘li",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Behzod",
+      "raw_family_name": "To‘xtamurodov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 233,
+      "full_name": "Tursunov Imomnazar Egamberdiyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Imomnazar",
+      "raw_family_name": "Tursunov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 148,
+      "full_name": "Tuxtashev Sherzod Azimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sherzod",
+      "raw_family_name": "Tuxtashev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 3,
+      "full_name": "Tilavoldiyev Nodirbek Xakimovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nodirbek",
+      "raw_family_name": "Tilavoldiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 174,
+      "full_name": "Urazaliyeva Muqaddas O‘ktamovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Muqaddas",
+      "raw_family_name": "Urazaliyeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 234,
+      "full_name": "Umarov Nariman Madjitovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Nariman",
+      "raw_family_name": "Umarov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 211,
+      "full_name": "Ubaydullayeva Sevara Abdullayevna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sevara",
+      "raw_family_name": "Ubaydullayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 262,
+      "full_name": "Utemuratova Sapargul Shamshetovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Sapargul",
+      "raw_family_name": "Utemuratova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 171,
+      "full_name": "Valiyev Muxammad Sheralievich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Muxammad",
+      "raw_family_name": "Valiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 166,
+      "full_name": "Xaitov Aktam Axmadovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Aktam",
+      "raw_family_name": "Xaitov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 191,
+      "full_name": "Xudayberdiyev Zafar Raximovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zafar",
+      "raw_family_name": "Xudayberdiyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 253,
+      "full_name": "Xusanov Diyor Sheraliyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Diyor",
+      "raw_family_name": "Xusanov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 249,
+      "full_name": "Xalmuratova Guljan Pirjanovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Guljan",
+      "raw_family_name": "Xalmuratova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 172,
+      "full_name": "Xudoyarova Gulshana Berdinazarovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Gulshana",
+      "raw_family_name": "Xudoyarova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 236,
+      "full_name": "Xamzayev Abdushukur Xudoykulovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Abdushukur",
+      "raw_family_name": "Xamzayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 173,
+      "full_name": "Xolmaxmatova Shaxnoza Baxtiyor qizi",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Shaxnoza",
+      "raw_family_name": "Xolmaxmatova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 296,
+      "full_name": "Xayitov Xushvaqt Saparbayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Xushvaqt",
+      "raw_family_name": "Xayitov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 158,
+      "full_name": "Xodjayeva Moxira Mirzaxmadovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Moxira",
+      "raw_family_name": "Xodjayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 206,
+      "full_name": "Xakimov Raxim Rasuljonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Raxim",
+      "raw_family_name": "Xakimov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 2,
+      "full_name": "Xodjayeva Mavludaxon Islamovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Mavludaxon",
+      "raw_family_name": "Xodjayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 108,
+      "full_name": "Xalbayeva Dilrabo Djurabekovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Dilrabo",
+      "raw_family_name": "Xalbayeva",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 295,
+      "full_name": "Yusupova Xilola Karimjanovna",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Xilola",
+      "raw_family_name": "Yusupova",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 152,
+      "full_name": "Yusupov Navruzbek Mukimjonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Navruzbek",
+      "raw_family_name": "Yusupov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 280,
+      "full_name": "Yokubov Tuychi Abduraxmonovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Tuychi",
+      "raw_family_name": "Yokubov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 289,
+      "full_name": "Yakubxodjayev Umid Anvarxodjayevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Umid",
+      "raw_family_name": "Yakubxodjayev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 282,
+      "full_name": "Yakubov Shuxrat Ummataliyevich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Shuxrat",
+      "raw_family_name": "Yakubov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 210,
+      "full_name": "Yarqulov Xusan Muxtarovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Xusan",
+      "raw_family_name": "Yarqulov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 258,
+      "full_name": "Yuldashev Oybek Baxodir o‘g‘li",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Oybek",
+      "raw_family_name": "Yuldashev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 288,
+      "full_name": "Yunusov Ziyodbek Alisherovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Ziyodbek",
+      "raw_family_name": "Yunusov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 213,
+      "full_name": "Zoxidov Zokirjon Tuxtasinovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Zokirjon",
+      "raw_family_name": "Zoxidov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 109,
+      "full_name": "Zaxidov Erkin Agzamovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Erkin",
+      "raw_family_name": "Zaxidov",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 69,
+      "full_name": "Zayniyev Farxod Nuritdinovich",
+      "source_url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "raw_given_name": "Farxod",
+      "raw_family_name": "Zayniyev",
+      "role_evidence": "explicit_first_name_last_name_fields"
+    },
+    {
+      "source_row_id": 10001,
+      "full_name": "Karimov Jamshid Abduhamidovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10002,
+      "full_name": "Qutlimuratov Davletmurat Baymuratovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10003,
+      "full_name": "Quldoshev Doniyor Kimsanovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10004,
+      "full_name": "Davronov Mirjalol Mustafoyevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10005,
+      "full_name": "Kayumov Jamshid Jabborqulovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10006,
+      "full_name": "Abdullayev Sardor Abdusoatovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10007,
+      "full_name": "Elmurodov Valiqul Qaxxorovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10008,
+      "full_name": "Ismoilov Ikromjon Usmonjonovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10009,
+      "full_name": "Musurmonov Xurram Tillayevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10010,
+      "full_name": "Xayitov Abdurahmon Xurramovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10011,
+      "full_name": "Toshmuratov Ummatqul Saidqulovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10012,
+      "full_name": "Ismoilov Sarvarbek Nazarboyevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10013,
+      "full_name": "Yo‘ldoshev Dilshod Sodiqovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10014,
+      "full_name": "Xamrakulov Batir Ravshanovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10015,
+      "full_name": "Xusanov G‘ayratjon Odiljonovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10016,
+      "full_name": "Kalmuratov Ilxomjan Nuratdinovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10017,
+      "full_name": "Qurbonazarov Olim Mahmudovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10018,
+      "full_name": "Xojiboyev Baxadir Turginbayevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10019,
+      "full_name": "Bozorov Sayfullo Shodiyevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10020,
+      "full_name": "Nurxojayev Dilmurad Nabiyevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10021,
+      "full_name": "Sadirbekov Adilbek Nurkebayevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10022,
+      "full_name": "Mamatov Sarvarbek Ulug'bekovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10023,
+      "full_name": "Bazarov Vilol Sadilloyevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10024,
+      "full_name": "Bobomullayev Abdumurod Fayzullayevich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10025,
+      "full_name": "Toshturdiyev Jasurbek Aliqulovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10026,
+      "full_name": "Urunov Dilmurod Normurodovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10027,
+      "full_name": "Abduraimov Baxodir Ibragimjanovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10028,
+      "full_name": "Murodov Ergash Murodovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10029,
+      "full_name": "Abdizoirov Xurshid Nizom o'g'li",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10030,
+      "full_name": "Tuychiyev Shuxrat Nuruddinovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10031,
+      "full_name": "Xakimov Jaxongir Shaxobidin o'g'li",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10032,
+      "full_name": "Anyozov Mardonbek Matchonovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10033,
+      "full_name": "Xudaykulov Dilshod Savetovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    },
+    {
+      "source_row_id": 10034,
+      "full_name": "Soatov Axmad Turg'unovich",
+      "source_url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "role_evidence": "family_given_patronymic_office_head_column"
+    }
+  ]
+}

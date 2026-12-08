@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "language": "en-SG",
+  "name_profile": "source_whole_english_and_romanised_chinese_components_v1",
+  "name_curation_version": "sg_displayed_name_roles_v1",
+  "name_scope": "limited_romanised_chinese_name_shapes_not_all_singapore_communities",
+  "role_decisions": [
+    {
+      "source_row_id": 2,
+      "english_given": "Alex",
+      "family": "Yam",
+      "romanised_given": "Ziming"
+    },
+    {
+      "source_row_id": 19,
+      "english_given": "Denise",
+      "family": "Phua",
+      "romanised_given": "Lay Peng"
+    },
+    {
+      "source_row_id": 20,
+      "english_given": "Dennis",
+      "family": "Tan",
+      "romanised_given": "Lip Fong"
+    },
+    {
+      "source_row_id": 24,
+      "english_given": "Diana",
+      "family": "Pang",
+      "romanised_given": "Li Yen"
+    },
+    {
+      "source_row_id": 26,
+      "english_given": "Edward",
+      "family": "Chia",
+      "romanised_given": "Bing Hui"
+    },
+    {
+      "source_row_id": 27,
+      "english_given": "Edwin",
+      "family": "Tong",
+      "romanised_given": "Chun Fai"
+    },
+    {
+      "source_row_id": 28,
+      "english_given": "Eileen",
+      "family": "Chong",
+      "romanised_given": "Pei Shan"
+    },
+    {
+      "source_row_id": 36,
+      "english_given": "Gerald",
+      "family": "Giam",
+      "romanised_given": "Yean Song"
+    },
+    {
+      "source_row_id": 40,
+      "english_given": "Grace",
+      "family": "Fu",
+      "romanised_given": "Hai Yien"
+    },
+    {
+      "source_row_id": 52,
+      "english_given": "Jessica",
+      "family": "Tan",
+      "romanised_given": "Soon Neo"
+    },
+    {
+      "source_row_id": 72,
+      "english_given": "Melvin",
+      "family": "Yong",
+      "romanised_given": "Yik Chye"
+    },
+    {
+      "source_row_id": 79,
+      "english_given": "Patrick",
+      "family": "Tay",
+      "romanised_given": "Teck Guan"
+    },
+    {
+      "source_row_id": 88,
+      "english_given": "Shawn",
+      "family": "Huang",
+      "romanised_given": "Wei Zhong"
+    },
+    {
+      "source_row_id": 15,
+      "english_given": "Louis",
+      "family": "Chua",
+      "romanised_given": "Kheng Wee"
+    },
+    {
+      "source_row_id": 61,
+      "english_given": "Henry",
+      "family": "Kwek",
+      "romanised_given": "Hian Chuan"
+    },
+    {
+      "source_row_id": 67,
+      "english_given": "Andre",
+      "family": "Low",
+      "romanised_given": "Wu Yang"
+    },
+    {
+      "source_row_id": 3,
+      "english_given": "Alex",
+      "family": "Yeo",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 4,
+      "english_given": "Alvin",
+      "family": "Tan",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 9,
+      "english_given": "Cassandra",
+      "family": "Lee",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 11,
+      "english_given": "Charlene",
+      "family": "Chen",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 17,
+      "english_given": "David",
+      "family": "Hoe",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 18,
+      "english_given": "David",
+      "family": "Neo",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 21,
+      "english_given": "Desmond",
+      "family": "Choo",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 22,
+      "english_given": "Desmond",
+      "family": "Lee",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 23,
+      "english_given": "Desmond",
+      "family": "Tan",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 29,
+      "english_given": "Elysa",
+      "family": "Chen",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 30,
+      "english_given": "Eric",
+      "family": "Chua",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 33,
+      "english_given": "Gabriel",
+      "family": "Lam",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 42,
+      "english_given": "Hany",
+      "family": "Soh",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 47,
+      "english_given": "Jackson",
+      "family": "Lam",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 50,
+      "english_given": "Jasmin",
+      "family": "Lau",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 51,
+      "english_given": "Jeffrey",
+      "family": "Siow",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 54,
+      "english_given": "Josephine",
+      "family": "Teo",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 56,
+      "english_given": "Kenneth",
+      "family": "Goh",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 57,
+      "english_given": "Kenneth",
+      "family": "Poon",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 58,
+      "english_given": "Kenneth",
+      "family": "Tiong",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 62,
+      "english_given": "Lawrence",
+      "family": "Wong",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 70,
+      "english_given": "Mark",
+      "family": "Lee",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 82,
+      "english_given": "Rachel",
+      "family": "Ong",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 93,
+      "english_given": "Sylvia",
+      "family": "Lim",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 96,
+      "english_given": "Terence",
+      "family": "Ho",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 98,
+      "english_given": "Valerie",
+      "family": "Lee",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 99,
+      "english_given": "Victor",
+      "family": "Lye",
+      "romanised_given": null
+    },
+    {
+      "source_row_id": 5,
+      "english_given": null,
+      "family": "Ang",
+      "romanised_given": "Wei Neng"
+    },
+    {
+      "source_row_id": 7,
+      "english_given": null,
+      "family": "Baey",
+      "romanised_given": "Yam Keng"
+    },
+    {
+      "source_row_id": 8,
+      "english_given": null,
+      "family": "Cai",
+      "romanised_given": "Yinzhou"
+    },
+    {
+      "source_row_id": 10,
+      "english_given": null,
+      "family": "Chan",
+      "romanised_given": "Chun Sing"
+    },
+    {
+      "source_row_id": 12,
+      "english_given": null,
+      "family": "Chee",
+      "romanised_given": "Hong Tat"
+    },
+    {
+      "source_row_id": 13,
+      "english_given": null,
+      "family": "Choo",
+      "romanised_given": "Pei Ling"
+    },
+    {
+      "source_row_id": 32,
+      "english_given": null,
+      "family": "Foo",
+      "romanised_given": "Cexiang"
+    },
+    {
+      "source_row_id": 34,
+      "english_given": null,
+      "family": "Gan",
+      "romanised_given": "Kim Yong"
+    },
+    {
+      "source_row_id": 35,
+      "english_given": null,
+      "family": "Gan",
+      "romanised_given": "Siow Huang"
+    },
+    {
+      "source_row_id": 37,
+      "english_given": null,
+      "family": "Gho",
+      "romanised_given": "Sze Kee"
+    },
+    {
+      "source_row_id": 38,
+      "english_given": null,
+      "family": "Goh",
+      "romanised_given": "Hanyan"
+    },
+    {
+      "source_row_id": 39,
+      "english_given": null,
+      "family": "Goh",
+      "romanised_given": "Pei Ming"
+    },
+    {
+      "source_row_id": 45,
+      "english_given": null,
+      "family": "He",
+      "romanised_given": "Ting Ru"
+    },
+    {
+      "source_row_id": 59,
+      "english_given": null,
+      "family": "Koh",
+      "romanised_given": "Poh Koon"
+    },
+    {
+      "source_row_id": 60,
+      "english_given": null,
+      "family": "Kuah",
+      "romanised_given": "Boon Theng"
+    },
+    {
+      "source_row_id": 64,
+      "english_given": null,
+      "family": "Lee",
+      "romanised_given": "Hsien Loong"
+    },
+    {
+      "source_row_id": 65,
+      "english_given": null,
+      "family": "Lee",
+      "romanised_given": "Hui Ying"
+    },
+    {
+      "source_row_id": 66,
+      "english_given": null,
+      "family": "Liang",
+      "romanised_given": "Eng Hwa"
+    },
+    {
+      "source_row_id": 68,
+      "english_given": null,
+      "family": "Low",
+      "romanised_given": "Yen Ling"
+    },
+    {
+      "source_row_id": 75,
+      "english_given": null,
+      "family": "Neo",
+      "romanised_given": "Kok Beng"
+    },
+    {
+      "source_row_id": 76,
+      "english_given": null,
+      "family": "Ng",
+      "romanised_given": "Chee Meng"
+    },
+    {
+      "source_row_id": 77,
+      "english_given": null,
+      "family": "Ng",
+      "romanised_given": "Shi Xuan"
+    },
+    {
+      "source_row_id": 78,
+      "english_given": null,
+      "family": "Ong",
+      "romanised_given": "Ye Kung"
+    },
+    {
+      "source_row_id": 80,
+      "english_given": null,
+      "family": "Poh",
+      "romanised_given": "Li San"
+    },
+    {
+      "source_row_id": 86,
+      "english_given": null,
+      "family": "Seah",
+      "romanised_given": "Kian Peng"
+    },
+    {
+      "source_row_id": 90,
+      "english_given": null,
+      "family": "Sim",
+      "romanised_given": "Ann"
+    },
+    {
+      "source_row_id": 91,
+      "english_given": null,
+      "family": "Sun",
+      "romanised_given": "Xueling"
+    },
+    {
+      "source_row_id": 94,
+      "english_given": null,
+      "family": "Tan",
+      "romanised_given": "Kiat How"
+    },
+    {
+      "source_row_id": 95,
+      "english_given": null,
+      "family": "Tan",
+      "romanised_given": "See Leng"
+    },
+    {
+      "source_row_id": 97,
+      "english_given": null,
+      "family": "Tin",
+      "romanised_given": "Pei Ling"
+    },
+    {
+      "source_row_id": 103,
+      "english_given": null,
+      "family": "Xie",
+      "romanised_given": "Yao Quan"
+    },
+    {
+      "source_row_id": 104,
+      "english_given": null,
+      "family": "Yeo",
+      "romanised_given": "Wan Ling"
+    },
+    {
+      "source_row_id": 105,
+      "english_given": null,
+      "family": "Yip",
+      "romanised_given": "Hon Weng"
+    }
+  ],
+  "excluded_name_source_row_ids": [
+    1,
+    6,
+    14,
+    16,
+    25,
+    31,
+    41,
+    43,
+    44,
+    46,
+    48,
+    49,
+    53,
+    55,
+    63,
+    69,
+    71,
+    73,
+    74,
+    81,
+    83,
+    84,
+    85,
+    87,
+    89,
+    92,
+    100,
+    101,
+    102,
+    106,
+    107
+  ],
+  "unit_profile": "synthetic_unit_format_grid_v1",
+  "unit_floor_values": [
+    1,
+    8
+  ],
+  "unit_number_values": [
+    1,
+    16
+  ],
+  "locations": [
+    {
+      "location_code": "000001",
+      "source_row_id": 3201,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "53",
+      "street": "Ang Mo Kio Avenue 3",
+      "building_name": "AMK Hub",
+      "postcode": "569933"
+    },
+    {
+      "location_code": "000002",
+      "source_row_id": 3202,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "201A",
+      "street": "Bedok North Street 1",
+      "building_name": null,
+      "postcode": "461201"
+    },
+    {
+      "location_code": "000003",
+      "source_row_id": 3203,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "512",
+      "street": "Bishan Street 13",
+      "building_name": null,
+      "postcode": "570512"
+    },
+    {
+      "location_code": "000004",
+      "source_row_id": 3204,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "630",
+      "street": "Bukit Batok Central",
+      "building_name": null,
+      "postcode": "650630"
+    },
+    {
+      "location_code": "000005",
+      "source_row_id": 3205,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "166",
+      "street": "Bukit Merah Central",
+      "building_name": null,
+      "postcode": "150166"
+    },
+    {
+      "location_code": "000006",
+      "source_row_id": 3206,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "422A",
+      "street": "Fajar Road",
+      "building_name": null,
+      "postcode": "671422"
+    },
+    {
+      "location_code": "000007",
+      "source_row_id": 3207,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "309",
+      "street": "Choa Chu Kang Avenue 4",
+      "building_name": "Choa Chu Kang Centre",
+      "postcode": "680309"
+    },
+    {
+      "location_code": "000008",
+      "source_row_id": 3208,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "453",
+      "street": "Clementi Avenue 3",
+      "building_name": null,
+      "postcode": "120453"
+    },
+    {
+      "location_code": "000009",
+      "source_row_id": 3209,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "118",
+      "street": "Aljunied Avenue 2",
+      "building_name": null,
+      "postcode": "380118"
+    },
+    {
+      "location_code": "000010",
+      "source_row_id": 3210,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "255",
+      "street": "Jurong East Street 24",
+      "building_name": null,
+      "postcode": "600255"
+    },
+    {
+      "location_code": "000011",
+      "source_row_id": 3211,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "518A",
+      "street": "Jurong West Street 52",
+      "building_name": null,
+      "postcode": "641518"
+    },
+    {
+      "location_code": "000012",
+      "source_row_id": 3212,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "443",
+      "street": "Pasir Ris Drive 6",
+      "building_name": null,
+      "postcode": "510443"
+    },
+    {
+      "location_code": "000013",
+      "source_row_id": 3213,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "1",
+      "street": "Punggol Drive",
+      "building_name": "One Punggol",
+      "postcode": "828629"
+    },
+    {
+      "location_code": "000014",
+      "source_row_id": 3214,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "38A",
+      "street": "Margaret Drive",
+      "building_name": null,
+      "postcode": "142038"
+    },
+    {
+      "location_code": "000015",
+      "source_row_id": 3215,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "355",
+      "street": "Sembawang Way",
+      "building_name": null,
+      "postcode": "750355"
+    },
+    {
+      "location_code": "000016",
+      "source_row_id": 3216,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "118",
+      "street": "Rivervale Drive",
+      "building_name": "Rivervale Plaza",
+      "postcode": "540118"
+    },
+    {
+      "location_code": "000017",
+      "source_row_id": 3217,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "61",
+      "street": "Sims Drive",
+      "building_name": null,
+      "postcode": "380061"
+    },
+    {
+      "location_code": "000018",
+      "source_row_id": 3218,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "1",
+      "street": "Tampines Walk",
+      "building_name": "Our Tampines Hub",
+      "postcode": "528523"
+    },
+    {
+      "location_code": "000019",
+      "source_row_id": 3219,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "190",
+      "street": "Lorong 6 Toa Payoh",
+      "building_name": null,
+      "postcode": "310190"
+    },
+    {
+      "location_code": "000020",
+      "source_row_id": 3220,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "900",
+      "street": "South Woodlands Drive",
+      "building_name": "Woodlands Civic Centre",
+      "postcode": "730900"
+    },
+    {
+      "location_code": "000021",
+      "source_row_id": 3221,
+      "state": "Singapore",
+      "city": "Singapore",
+      "block": "934",
+      "street": "Yishun Central 1",
+      "building_name": null,
+      "postcode": "760934"
+    }
+  ]
+}

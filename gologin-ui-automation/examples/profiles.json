@@ -1,0 +1,35 @@
+{
+  "dryRun": true,
+  "stopOnError": false,
+  "batchSize": "auto",
+  "defaults": {
+    "os": "Windows",
+    "timezone": "auto",
+    "language": "en-US",
+    "resolution": "1920x1080",
+    "webrtc": "proxy",
+    "dns": "8.8.8.8"
+  },
+  "profiles": [
+    {
+      "name": "profile-001",
+      "folder": "Test",
+      "tags": ["batch1"],
+      "proxy": {
+        "type": "http",
+        "host": "1.2.3.4",
+        "port": 8000,
+        "username": "user1",
+        "password": "pass1"
+      },
+      "advanced": {
+        "timezone": "Asia/Bangkok",
+        "language": "en-US",
+        "resolution": "1920x1080",
+        "startUrl": "https://example.com",
+        "launchArgs": ["--disable-notifications"],
+        "dns": "8.8.8.8"
+      }
+    }
+  ]
+}

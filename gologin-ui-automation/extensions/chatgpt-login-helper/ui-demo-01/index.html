@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT Login Helper — Xác minh sinh viên</title>
+<style>
+/* Direction 01 — cream and terracotta, local fonts only. */
+:root{color-scheme:light;--bg:oklch(94.06% .01593 73.68);--canvas:var(--bg);--surface:oklch(98.46% .01238 75.37);--fg:oklch(30.02% .02566 46.22);--muted:oklch(52.43% .02865 53.32);--accent:oklch(53.91% .12320 38.21);--border:oklch(88.89% .02375 69.57);--success:#35734F;--warn:#8C591E;--font-display:'Avenir Next','Segoe UI',system-ui,sans-serif;--font-body:'Segoe UI',-apple-system,system-ui,sans-serif;--font-mono:Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}html{min-height:100%;background:var(--canvas)}body{margin:0;min-height:100svh;padding:32px 16px;display:grid;place-items:center;color:var(--fg);font:15px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,textarea:focus-visible{outline:3px solid var(--fg);outline-offset:3px}[hidden]{display:none!important}
+.popup{width:410px;max-width:100%;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 34px rgb(57 42 35 / .1)}.brand{display:flex;align-items:center;gap:13px;padding-bottom:17px;border-bottom:1px solid var(--border);font-size:16px;font-weight:600}.brand svg{width:28px;height:32px;color:var(--accent);flex:none}h1{font:600 29px/1.2 var(--font-display);letter-spacing:-.02em;margin:18px 0 12px}
+/* All status fields remain readable, including long request IDs. */
+.status{margin-bottom:17px;overflow-wrap:anywhere}.state{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:7px 11px;background:#F7E8CB;color:var(--warn);font-size:14px;font-weight:600}.state::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}.state.ready{background:#EAF0E6;color:var(--success)}.status-detail{font-size:13px;color:var(--muted);line-height:1.5;white-space:pre-wrap;margin-top:8px}
+.facts{border:1px solid var(--border);border-radius:9px;padding:0 12px;background:rgb(229 216 202 / .13)}.fact{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:43px;padding:8px 0}.fact+.fact{border-top:1px solid var(--border)}.fact-label{font-weight:600}.fact-value{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}kbd{display:inline-block;font:12px/1.5 var(--font-body);border-radius:6px;background:#EEDFD3;padding:4px 8px;color:var(--fg);white-space:nowrap}progress{width:100%;height:6px;margin:13px 0 0;accent-color:var(--accent)}.disclaimer{font-size:13px;line-height:1.6;color:var(--muted);margin:13px 0 15px}
+.actions{display:grid;grid-template-columns:1.55fr 1fr;gap:10px}.actions button{min-height:47px;padding:10px;border-radius:8px;border:1px solid var(--border);font-weight:600;letter-spacing:.02em;transition:background .15s,transform .15s}.actions button:active:not(:disabled),.copy:active{transform:translateY(1px)}#start{background:var(--accent);color:var(--surface);border-color:var(--accent);display:flex;gap:10px;align-items:center;justify-content:center}#start:hover:not(:disabled){background:#93442D}#start svg{width:15px;height:15px;flex:none}#cancel{background:#F3E7DC;color:var(--fg)}#cancel:hover:not(:disabled){background:#EAD9C9}
+/* Record follows the source's exact seven-line visibility condition. */
+.record{display:none;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}.record.visible{display:block}.record-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}h2{margin:0;font:600 20px/1.3 var(--font-display);letter-spacing:-.01em}.line-badge{padding:4px 10px;border-radius:7px;background:#F0E3D8;font-size:12px;font-weight:600}.record-label{display:block;margin:5px 0 9px;font-size:14px;font-weight:600}.record-field{display:flex;border:1px solid var(--border);border-radius:8px;background:rgb(229 216 202 / .12);overflow:hidden}.line-numbers{flex:none;padding:10px 0 10px 12px;margin:0;color:var(--muted);font:12px/21px Consolas,monospace;user-select:none}textarea{width:100%;min-width:0;height:168px;padding:10px 12px;color:var(--fg);background:transparent;border:0;resize:none;font:14px/21px Consolas,monospace;white-space:pre;overflow:auto}.record-footer{display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;margin-top:9px}.copy{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border:1px solid var(--border);border-radius:7px;padding:8px 12px;background:transparent;color:var(--fg);font-size:13px;font-weight:600;letter-spacing:.02em}.copy:hover{background:#F0E3D8}.copy svg{width:18px;height:18px}#copy-result{color:var(--success);font-size:12px}#copy-result.error{color:#963D31}
+@media(max-width:450px){body{padding:0;display:block}.popup{width:100%;min-height:100svh;border-radius:0;border:0;box-shadow:none;padding:22px 20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="popup" data-od-id="student-verification" aria-labelledby="popup-title">
+<header class="brand"><svg viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h13l7 7v21H4z"/><path d="M17 2v7h7M9 13h4m-4 8 4 4 7-8"/></svg><span>ChatGPT Login Helper</span></header>
+<h1 id="popup-title">Xác minh sinh viên</h1>
+<div id="status" class="status" role="status" aria-live="polite"><span class="state" id="state-label"></span><div class="status-detail" id="status-detail" hidden></div></div>
+<div class="facts"><div class="fact" id="shortcut"><span class="fact-label">Phím tắt</span><kbd id="shortcut-value"></kbd></div><div class="fact" id="flow-count"><span class="fact-label">Lượt chạy</span><span class="fact-value" id="flow-count-value"></span></div></div>
+<progress id="flow-progress" aria-label="Tiến độ lượt chạy" hidden></progress>
+<p class="disclaimer">Kết quả theo trang xác minh. Ưu đãi cần được xác nhận riêng.</p>
+<div class="actions"><button id="start" type="button"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.7a.8.8 0 0 1 1.2-.7l8 5.3a.8.8 0 0 1 0 1.4l-8 5.3A.8.8 0 0 1 4 13.3z"/></svg>Chạy xác minh</button><button id="cancel" type="button" disabled>Hủy tác vụ</button></div>
+<section class="record" id="record" data-od-id="active-record" aria-labelledby="record-title"><div class="record-heading"><h2 id="record-title">Khối bản ghi</h2><span class="line-badge">7 dòng</span></div><label class="record-label" for="record-text">7 dòng đang được sử dụng</label><div class="record-field"><pre class="line-numbers" aria-hidden="true">01
+02
+03
+04
+05
+06
+07</pre><textarea id="record-text" readonly spellcheck="false" aria-label="Bản ghi 7 dòng — dữ liệu minh họa đã được che"></textarea></div><div class="record-footer"><button class="copy" id="copy-record" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2" width="11" height="12" rx="2"/><path d="M13 14v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>Sao chép cả 7 dòng</button><span id="copy-result" role="status" aria-live="polite"></span></div></section>
+</main>
+<script>
+/* Offline preview fixture; no extension or network calls. */
+(() => {
+  const $ = id => document.getElementById(id);
+  let current;
+  const fixture = { state:'Sẵn sàng', message:'Dữ liệu minh họa. Thao tác chạy/hủy được mô phỏng.', shortcut:'Ctrl+Shift+3', flowRunCount:0, running:false, recordText:Array(7).fill('••••••••••').join('\n') };
+  function render(data) {
+    current = data;
+    $('shortcut-value').textContent = data?.shortcut || 'Chưa được cấp';
+    const count = Number.isInteger(data?.flowRunCount) ? data.flowRunCount : 0;
+    const limit = Number.isInteger(data?.flowRunLimit) ? data.flowRunLimit : undefined;
+    $('flow-count-value').textContent = `${count} / ${limit ?? 'chờ Operator'}`;
+    const progress = $('flow-progress');
+    if (limit) { progress.max = limit; progress.value = count; progress.hidden = false; }
+    else progress.hidden = true;
+    const state = data?.state || 'Không có kết nối';
+    $('state-label').textContent = state;
+    $('state-label').className = 'state' + (data?.running ? ' running' : state === 'Sẵn sàng' ? ' ready' : '');
+    const detail = [data?.command,data?.message,Number.isInteger(data?.documentUploadCount) ? `Upload tài liệu: ${data.documentUploadCount}/3` : undefined,typeof data?.documentRequestId === 'string' ? `PDF request_id: ${data.documentRequestId}` : undefined].filter(Boolean).join('\n');
+    $('status-detail').textContent = detail;
+    $('status-detail').hidden = !detail;
+    $('cancel').disabled = !data?.running;
+    $('start').disabled = !data || Boolean(data.running);
+    const record = typeof data?.recordText === 'string' && data.recordText.split('\n').length === 7 ? data.recordText : '';
+    if ($('record-text').value !== record) { $('copy-result').textContent = ''; $('copy-result').className = ''; }
+    $('record-text').value = record;
+    $('record').classList.toggle('visible',Boolean(record));
+  }
+  $('start').addEventListener('click',() => {
+    if (!current || current.running) return;
+    render({ ...current,running:true,state:'Đang chạy',message:'Đang mô phỏng chạy xác minh. Chọn Hủy tác vụ để dừng.' });
+  });
+  $('cancel').addEventListener('click',() => {
+    if (!current?.running) return;
+    render({ ...current,running:false,state:'Sẵn sàng',message:'Đã hủy tác vụ mô phỏng. Có thể chạy lại.' });
+  });
+  $('copy-record').addEventListener('click',async () => {
+    const field = $('record-text'); const result = $('copy-result');
+    if (!field.value) return;
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(field.value);
+      else {
+        const previousFocus = document.activeElement;
+        field.focus(); field.select();
+        const copied = document.execCommand('copy');
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+        if (!copied) throw new Error('Copy failed');
+      }
+      result.className = ''; result.textContent = 'Đã sao chép';
+    } catch { result.className = 'error'; result.textContent = 'Không sao chép được'; }
+  });
+  window.popupDemo = { render };
+  render(fixture);
+})();
+</script>
+</body>
+</html>

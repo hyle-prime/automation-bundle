@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>BIN Automation</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 440px;
+      background: #030303;
+      color: #F5F5F5;
+      font-family: 'Satoshi', system-ui, sans-serif;
+      font-size: 14px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      min-height: 550px;
+    }
+
+    /* Cinematic Vignette & Grain */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: #D4AF37;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+      box-shadow: 0 0 4px #D4AF37;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(11, 11, 11, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 1), inset 0 1px 0 rgba(247, 224, 138, 0.05);
+      backdrop-filter: blur(20px);
+    }
+
+    h1 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #F7E08A 0%, #D4AF37 45%, #B8901F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      padding-bottom: 20px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    h1 svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: url(#goldGradient);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .field-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .field-group.full {
+      grid-template-columns: 1fr;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label span {
+      font-size: 10px;
+      font-weight: 500;
+      color: #8A8A93;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, select {
+      background: #070707;
+      color: #E0E0E0;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: 'Satoshi', sans-serif;
+      width: 100%;
+      height: 48px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255,255,255,0.02);
+      appearance: none;
+    }
+    
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(212,175,55,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    input:hover, select:hover {
+      border-color: rgba(212, 175, 55, 0.15);
+    }
+
+    input:focus, select:focus {
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 12px rgba(212, 175, 55, 0.1);
+      color: #F7E08A;
+    }
+
+    input::placeholder {
+      color: #4A4A4A;
+      font-weight: 400;
+    }
+
+    select option {
+      background: #0D0D0D;
+      color: #D4AF37;
+      font-weight: 500;
+    }
+
+    .hint {
+      font-size: 10px;
+      color: #71717A;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+      margin: 24px 0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 16px;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: all 0.6s ease;
+    }
+    .btn:hover::after {
+      left: 100%;
+    }
+
+    #startBtn {
+      background: linear-gradient(135deg, #D4AF37, #C5A028);
+      color: #070707;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+    }
+    #startBtn:hover:not(:disabled) {
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.3);
+      transform: translateY(-2px);
+    }
+
+    #startPythonBtn {
+      background: #111111;
+      color: #D4AF37;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-top: 12px;
+    }
+    #startPythonBtn:hover:not(:disabled) {
+      background: #151515;
+      border-color: #D4AF37;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+    }
+    #startBtn svg { stroke: #070707; fill: #070707; }
+    #startPythonBtn svg { stroke: #D4AF37; fill: #D4AF37; }
+
+    #status {
+      margin-top: 20px;
+      font-size: 11px;
+      text-align: center;
+      min-height: 18px;
+      color: #A1A1AA;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    #status.ok  { color: #D4AF37; text-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
+    #status.err { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <!-- Background floaty particles -->
+  <div class="particle" style="top: 20%; left: 10%; width: 4px; height: 4px;"></div>
+  <div class="particle" style="top: 70%; left: 80%; width: 3px; height: 3px;"></div>
+  <div class="particle" style="top: 85%; left: 20%; width: 5px; height: 5px;"></div>
+  <div class="particle" style="top: 10%; left: 85%; width: 2px; height: 2px;"></div>
+
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E08A" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+  </svg>
+
+  <div class="card">
+    <h1>
+      <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      BIN AUTOMATION
+    </h1>
+
+  <div class="field-group full">
+    <label>
+      <span>BIN</span>
+      <input id="bin" type="text" placeholder="VD: 62628001" maxlength="16">
+    </label>
+  </div>
+
+  <div class="field-group">
+    <label>
+      <span>Tháng hết hạn</span>
+      <select id="month">
+        <option value="">Ngẫu nhiên</option>
+        <option value="01">01</option>
+        <option value="02">02</option>
+        <option value="03">03</option>
+        <option value="04">04</option>
+        <option value="05">05</option>
+        <option value="06">06</option>
+        <option value="07">07</option>
+        <option value="08">08</option>
+        <option value="09">09</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+      </select>
+    </label>
+    <label>
+      <span>Năm hết hạn</span>
+      <select id="year">
+        <option value="">Ngẫu nhiên</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+        <option value="2029">2029</option>
+        <option value="2030">2030</option>
+        <option value="2031">2031</option>
+        <option value="2032">2032</option>
+        <option value="2033">2033</option>
+        <option value="2034">2034</option>
+        <option value="2035">2035</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="field-group">
+    <label>
+      <span>CVV</span>
+      <input id="cvv" type="text" placeholder="Ngẫu nhiên" maxlength="4">
+    </label>
+    <label>
+      <span>Số lượng</span>
+      <input id="quantity" type="number" min="1" max="999" placeholder="300">
+    </label>
+  </div>
+
+  <hr class="divider">
+
+  <div class="field-group full">
+    <label>
+      <span>Số tab mở</span>
+      <input id="tabCount" type="number" min="1" max="20" placeholder="6">
+      <span class="hint">Mỗi tab tự động chạy một lần generate.</span>
+    </label>
+  </div>
+
+  <button id="startBtn" class="btn">
+    <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+    BẮT ĐẦU (TỪ WEBSITE)
+  </button>
+  <button id="startPythonBtn" class="btn">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+    TẠO TỪ PYTHON & TEST
+  </button>
+  <p id="status"></p>
+
+  </div> <!-- Close .card -->
+
+  <script src="popup.js"></script>
+</body>
+</html>

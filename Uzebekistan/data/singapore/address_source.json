@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "dataset_id": "d_3535361f967e8005dc44b4ce4d2c5276",
+  "observed_on": "2026-10-21",
+  "rows": [
+    {
+      "OBJECTID": 3201,
+      "BLOCK_NO": "53",
+      "STREET_NAME": "Ang Mo Kio Avenue 3",
+      "POSTAL_CODE": "569933",
+      "BUILDING_NAME": "AMK Hub",
+      "LEVEL_NO": "4",
+      "UNIT_NO": "2"
+    },
+    {
+      "OBJECTID": 3202,
+      "BLOCK_NO": "201A",
+      "STREET_NAME": "Bedok North Street 1",
+      "POSTAL_CODE": "461201",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "2",
+      "UNIT_NO": "563"
+    },
+    {
+      "OBJECTID": 3203,
+      "BLOCK_NO": "512",
+      "STREET_NAME": "Bishan Street 13",
+      "POSTAL_CODE": "570512",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "2",
+      "UNIT_NO": "524"
+    },
+    {
+      "OBJECTID": 3204,
+      "BLOCK_NO": "630",
+      "STREET_NAME": "Bukit Batok Central",
+      "POSTAL_CODE": "650630",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "1",
+      "UNIT_NO": "144"
+    },
+    {
+      "OBJECTID": 3205,
+      "BLOCK_NO": "166",
+      "STREET_NAME": "Bukit Merah Central",
+      "POSTAL_CODE": "150166",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "3",
+      "UNIT_NO": "3529A"
+    },
+    {
+      "OBJECTID": 3206,
+      "BLOCK_NO": "422A",
+      "STREET_NAME": "Fajar Road",
+      "POSTAL_CODE": "671422",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "7",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3207,
+      "BLOCK_NO": "309",
+      "STREET_NAME": "Choa Chu Kang Avenue 4",
+      "POSTAL_CODE": "680309",
+      "BUILDING_NAME": "Choa Chu Kang Centre",
+      "LEVEL_NO": "7",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3208,
+      "BLOCK_NO": "453",
+      "STREET_NAME": "Clementi Avenue 3",
+      "POSTAL_CODE": "120453",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "2",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3209,
+      "BLOCK_NO": "118",
+      "STREET_NAME": "Aljunied Avenue 2",
+      "POSTAL_CODE": "380118",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "3",
+      "UNIT_NO": "100"
+    },
+    {
+      "OBJECTID": 3210,
+      "BLOCK_NO": "255",
+      "STREET_NAME": "Jurong East Street 24",
+      "POSTAL_CODE": "600255",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "2",
+      "UNIT_NO": "303"
+    },
+    {
+      "OBJECTID": 3211,
+      "BLOCK_NO": "518A",
+      "STREET_NAME": "Jurong West Street 52",
+      "POSTAL_CODE": "641518",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "2",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3212,
+      "BLOCK_NO": "443",
+      "STREET_NAME": "Pasir Ris Drive 6",
+      "POSTAL_CODE": "510443",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "2",
+      "UNIT_NO": "02"
+    },
+    {
+      "OBJECTID": 3213,
+      "BLOCK_NO": "1",
+      "STREET_NAME": "Punggol Drive",
+      "POSTAL_CODE": "828629",
+      "BUILDING_NAME": "One Punggol",
+      "LEVEL_NO": "1",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3214,
+      "BLOCK_NO": "38A",
+      "STREET_NAME": "Margaret Drive",
+      "POSTAL_CODE": "142038",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "3",
+      "UNIT_NO": "21"
+    },
+    {
+      "OBJECTID": 3215,
+      "BLOCK_NO": "355",
+      "STREET_NAME": "Sembawang Way",
+      "POSTAL_CODE": "750355",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "3",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3216,
+      "BLOCK_NO": "118",
+      "STREET_NAME": "Rivervale Drive",
+      "POSTAL_CODE": "540118",
+      "BUILDING_NAME": "Rivervale Plaza",
+      "LEVEL_NO": "2",
+      "UNIT_NO": "01"
+    },
+    {
+      "OBJECTID": 3217,
+      "BLOCK_NO": "61",
+      "STREET_NAME": "Sims Drive",
+      "POSTAL_CODE": "380061",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "1",
+      "UNIT_NO": "130"
+    },
+    {
+      "OBJECTID": 3218,
+      "BLOCK_NO": "1",
+      "STREET_NAME": "Tampines Walk",
+      "POSTAL_CODE": "528523",
+      "BUILDING_NAME": "Our Tampines Hub",
+      "LEVEL_NO": "1",
+      "UNIT_NO": "21"
+    },
+    {
+      "OBJECTID": 3219,
+      "BLOCK_NO": "190",
+      "STREET_NAME": "Lorong 6 Toa Payoh",
+      "POSTAL_CODE": "310190",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "4",
+      "UNIT_NO": "510"
+    },
+    {
+      "OBJECTID": 3220,
+      "BLOCK_NO": "900",
+      "STREET_NAME": "South Woodlands Drive",
+      "POSTAL_CODE": "730900",
+      "BUILDING_NAME": "Woodlands Civic Centre",
+      "LEVEL_NO": "3",
+      "UNIT_NO": "01A"
+    },
+    {
+      "OBJECTID": 3221,
+      "BLOCK_NO": "934",
+      "STREET_NAME": "Yishun Central 1",
+      "POSTAL_CODE": "760934",
+      "BUILDING_NAME": null,
+      "LEVEL_NO": "3",
+      "UNIT_NO": "51"
+    }
+  ]
+}

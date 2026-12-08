@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "version": "uzbek-fixture-manifest-v1",
+  "observed_on": "2026-10-02",
+  "assets": {
+    "catalogue.json": {
+      "sha256": "91260e462a6e13de8dd4d9c426e0accb15752a0009e7663960d8dfb8f02c17bc",
+      "scope": "curated synthetic test pools and office-reference relationships"
+    },
+    "names_source.json": {
+      "sha256": "1e1f66918a6319e303cfe212a4b858ebd3acdf7dadcac24d58fc43fd578e7be8",
+      "scope": "minimal factual name observations, explicit source roles retained"
+    },
+    "postal_source.json": {
+      "sha256": "f0ee82a1b5007ad1d34bddb3ee90f076cd3875ead628b3e757d4265567a30f36",
+      "scope": "minimal office address/postcode facts, including quarantined rows"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://parliament.gov.uz/api/v1/structure/deputy/alphabetical/",
+      "title": "Public deputy alphabetical API, Uzbek Latin (Accept-Language: uz)",
+      "scope": "145 observed public personal-name records; only name fields extracted, no contacts or photos",
+      "retrieved_on": "2026-10-02",
+      "source_snapshot_sha256": "215c1a68b3306d90125e12951bc21bcbb7698be79f2035571fb44fc10ac5e1a7",
+      "attribution": "Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasi",
+      "reuse_limitations": "No open corpus license asserted; source page footer reserves rights; extracted individual factual name tokens for local synthetic testing."
+    },
+    {
+      "url": "https://gov.uz/oz/uztn/sections/view/48465",
+      "title": "Transport nazorati inspeksiyasining hududiy boʻlimlari",
+      "scope": "34 observed office rows, nine retained source street/area/postcode references; no postal route master",
+      "retrieved_on": "2026-10-02",
+      "source_updated_on": "2026-01-09",
+      "source_snapshot_sha256": "249f0074019e12eb3aca0e30e9559e8e6ab4e75900a305a621b42a4850c7d820",
+      "attribution": "Oʻzbekiston Respublikasi Transport vazirligi huzuridagi Transport nazorati inspeksiyasi",
+      "reuse_terms_url": "https://gov.uz/oz/uztn/pages/sayt-ma-lumotlaridan-foydalanish-shartlari",
+      "reuse_limitations": "Source reuse conditions reserve rights and require attribution; no CC/open-data license or independent redistribution permission asserted."
+    },
+    {
+      "url": "https://www.lex.uz/uz/acts/-112286",
+      "title": "Law 931-XII introducing Uzbek Latin alphabet, amended 1995 by Law 71-I",
+      "scope": "Alphabet evidence and explicit project Unicode convention; not comprehensive spelling certification",
+      "retrieved_on": "2026-10-02",
+      "source_snapshot_sha256": "4248e77f4f31e5cfcfb7f91f83a2006ce67f835882c3d459103b669241e72097"
+    }
+  ]
+}
