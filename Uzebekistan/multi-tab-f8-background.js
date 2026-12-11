@@ -129,6 +129,7 @@
       run.sessionIds = run.sessionIds || {};
       run.attempts = run.attempts || {};
       run.addressReady = run.addressReady || {};
+      run.haltedTabs = run.haltedTabs || {};
       run.initializingTabId = Number.isInteger(run.initializingTabId) ? run.initializingTabId : null;
       return run;
     }
@@ -194,7 +195,7 @@
           if (Date.now() - lastRotationAt < ROTATION_INTERVAL_MS) return { ok: true, code: 'rotation_not_due' };
           const tabs = await chrome.tabs.query({});
           const candidates = run.tabIds.map(id => tabs.find(tab => tab.id === id))
-            .filter(tab => tab && isCheckoutUrl(tab.url) && run.acknowledged.includes(tab.id)
+            .filter(tab => tab && !run.haltedTabs[String(tab.id)] && isCheckoutUrl(tab.url) && run.acknowledged.includes(tab.id)
               && run.sessionIds[String(tab.id)]
               && run.addressReady[String(tab.id)] === run.sessionIds[String(tab.id)]);
           const winner = candidates.find(tab => isSuccessUrl(tab.url));
@@ -319,6 +320,7 @@
       return sender?.id === chrome.runtime.id && Number.isInteger(tabId)
         && (!Number.isInteger(sender.frameId) || sender.frameId === 0)
         && run.tabIds.includes(tabId)
+        && !run.haltedTabs[String(tabId)]
         && typeof message.sessionId === 'string' && message.sessionId.length > 0
         && run.sessionIds[String(tabId)] === message.sessionId;
     }
@@ -571,7 +573,9 @@
           await save(run);
           await report(run, 'Tab đã sẵn sàng bấm สมัครใช้งาน; đang chờ kết quả.', 'running', tab.id);
         }
-        if (state?.autofillRunning && !run.acknowledged.includes(tab.id)) {
+        const acceptedSession = typeof state?.sessionId === 'string'
+          && state.sessionId === run.sessionIds[String(tab.id)];
+        if ((state?.autofillRunning || acceptedSession) && !run.acknowledged.includes(tab.id)) {
           run.acknowledged.push(tab.id);
         }
         const leaseOwnsTab = run.submitLease?.tabId === tab.id;
@@ -587,14 +591,18 @@
           await report(run, 'Lượt submit cũ không còn hoạt động; đã giải phóng để tab khác tiếp tục.', 'error', tab.id);
         }
         if (run.acknowledged.includes(tab.id) && state?.ok && !state.autofillRunning
-          && !state.waitingForResult && !leaseOwnsTab) {
-          run.acknowledged = run.acknowledged.filter(id => id !== tab.id);
+          && !state.waitingForResult && !state.waitingForTax && !state.fillPending
+          && !leaseOwnsTab && !run.haltedTabs[String(tab.id)]) {
+          // Acceptance is durable. A stopped/unknown page must never silently
+          // become eligible for another import and fill of the same tab.
+          run.haltedTabs[String(tab.id)] = {
+            sessionId: run.sessionIds[String(tab.id)], at: Date.now(),
+            reason: 'f8_stopped', taxWaitCode: String(state.taxWaitCode || 'unknown').slice(0, 80)
+          };
           run.readyQueue = run.readyQueue.filter(item => item.tabId !== tab.id);
           delete run.readyTabs[String(tab.id)];
-          delete run.sessionIds[String(tab.id)];
-          delete run.addressReady[String(tab.id)];
-          run.nextDispatchAt = Math.min(run.nextDispatchAt || Date.now(), Date.now() + SCAN_INTERVAL_MS);
-          await report(run, 'F8 trên tab này đã dừng trước khi có kết quả; sẽ khởi động lại.', 'error', tab.id);
+          await report(run, 'F8 đã dừng; giữ dữ liệu hiện tại để kiểm tra. Trạng thái tax: '
+            + run.haltedTabs[String(tab.id)].taxWaitCode + '.', 'error', tab.id);
         }
       }
       const refreshed = await refreshTabs(run);
@@ -621,7 +629,7 @@
         });
         if (unfinished) { run.initializingTabId = unfinished.id; await save(run); }
       }
-      const pending = refreshed.filter(tab => !run.acknowledged.includes(tab.id));
+      const pending = refreshed.filter(tab => !run.acknowledged.includes(tab.id) && !run.haltedTabs[String(tab.id)]);
       const next = pending.find(tab => (!run.initializingTabId || tab.id === run.initializingTabId)
         && tab.status === 'complete' && !tab.frozen && !tab.discarded);
       if (next && !run.submitLease && !run.readyQueue.length && !run.dispatchingTabId && Date.now() >= run.nextDispatchAt) {
@@ -713,7 +721,7 @@
             tabIds: allTabs.map(tab => tab.id), acknowledged: [], sessionIds: {}, attempts: {},
             readyTabs: {}, phase: 'DISPATCH', nextDispatchAt: 0, startedAt: Date.now(), winnerTabId: null,
             dispatchingTabId: null, dispatchStartedAt: 0, scanIndex: 0,
-            readyQueue: [], submitLease: null, initializingTabId: null, addressReady: {} };
+            readyQueue: [], submitLease: null, initializingTabId: null, addressReady: {}, haltedTabs: {} };
           await save(run); await ensureAlarm();
           scheduleRotation();
           await report(run, 'Bắt đầu gửi Ctrl+Shift+F8 lần lượt đến ' + run.tabIds.length + ' tab checkout.');

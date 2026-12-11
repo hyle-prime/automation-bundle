@@ -25,6 +25,8 @@
     ends: { taxes: 0, update_tax_id: 0 }, failures: 0, requests: new Map()
   };
   const billingTaxWaiters = new Set();
+  let billingTaxWaitDepth = 0;
+  let lastBillingTaxWaitCode = '';
   let lastSubmitContext = null;
   let lastSubmitStartedUrl = '';
   let lastSubmitResultBaseline = null;
@@ -144,6 +146,15 @@
   }
 
   async function waitForBillingTaxSettled(baseline, options = {}) {
+    billingTaxWaitDepth += 1;
+    try {
+      const result = await waitForBillingTaxSettledInternal(baseline, options);
+      lastBillingTaxWaitCode = result.code;
+      return result;
+    } finally { billingTaxWaitDepth -= 1; }
+  }
+
+  async function waitForBillingTaxSettledInternal(baseline, options = {}) {
     const timeoutMs = Number(options.timeoutMs) || BILLING_TAX_SETTLE_TIMEOUT_MS;
     const quietMs = Number(options.quietMs) || BILLING_TAX_QUIET_MS;
     const noActivityGraceMs = Number(options.noActivityGraceMs) || BILLING_TAX_NO_ACTIVITY_MS;
@@ -166,6 +177,7 @@
       if (deltas().taxStarts === 0 && deltas().updateStarts === 0) return { ok: true, code: 'no_tax_activity' };
     }
     while (Date.now() - startedAt < timeoutMs) {
+      if (stopRequested) return { ok: false, code: 'stopped' };
       const current = deltas();
       if (current.failures > 0) return { ok: false, code: 'tax_request_failed', ...current };
       const paired = current.taxStarts > 0
@@ -953,6 +965,9 @@
       addressReady: Boolean(checkpoint?.sessionId === window.__safAutoFillSessionId
         && checkpoint?.postalCodeVerified === true && checkpoint?.provinceVerified === true),
       autofillRunning: window.__stripeAutoFillRunning === true,
+      waitingForTax: billingTaxWaitDepth > 0,
+      fillPending: fillResultPending,
+      taxWaitCode: lastBillingTaxWaitCode,
       waitingForResult: submitResultPending, sessionId: window.__safAutoFillSessionId || null };
   };
 
@@ -1993,7 +2008,6 @@
 
   async function typeIntoTopBillingField(el, text, config, fieldKey) {
     if (!el) return false;
-    const taxBaseline = config.billingWholeField === true ? captureBillingTaxBaseline(Date.now()) : null;
     const trustedClient = globalThis.StripeAutofillTrustedBilling;
     let filled = null;
     if (trustedClient?.fill) {
@@ -2007,13 +2021,7 @@
       }
     }
     if (filled === null) filled = await typeIntoTopField(el, text, config, fieldKey);
-    if (!filled || !taxBaseline) return filled;
-    const settled = await waitForBillingTaxSettled(taxBaseline, {
-      timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
-      quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
-    });
-    log(`Top billing field ${fieldKey} tax gate: ${settled.code}`);
-    return settled.ok === true;
+    return filled;
   }
 
   async function selectTopOption(el, value, config, fieldKey = '') {
@@ -2047,20 +2055,13 @@
     }
 
     if (!option || bestScore <= 0) return false;
-    const taxBaseline = config.billingWholeField === true ? captureBillingTaxBaseline(Date.now()) : null;
     const trustedClient = globalThis.StripeAutofillTrustedBilling;
     if (trustedClient?.select) {
       const timing = getFieldTiming(fieldKey, config);
       const trusted = await trustedClient.select(el, option, fieldKey, timing, config);
       if (trusted !== null) {
         log(`Top billing field: trusted ${fieldKey || 'select'} ${trusted ? 'complete' : 'failed'}`);
-        if (!trusted) return false;
-        if (!taxBaseline) return true;
-        const settled = await waitForBillingTaxSettled(taxBaseline, {
-          timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
-          quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
-        });
-        return settled.ok === true;
+        return trusted;
       }
       log(`Top billing field: trusted ${fieldKey || 'select'} unavailable, using DOM fallback`);
     }
@@ -2070,12 +2071,7 @@
     dispatchCommitEvents(el);
     await pauseAfterTopField(config, fieldKey);
     log(`Top field: selected ${fieldKey || 'field'} option`);
-    if (!taxBaseline) return true;
-    const settled = await waitForBillingTaxSettled(taxBaseline, {
-      timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
-      quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
-    });
-    return settled.ok === true;
+    return true;
   }
 
   function topFieldMatchesExpected(el, expectedValue, fieldKey = '') {
@@ -2291,8 +2287,12 @@
     }
 
     if (includeAddress) {
+      if (config.billingWholeField === true && billingInfo.doSi) {
+        const stateField = await waitForTopField('state', 3000);
+        if (stateField) results.state = await fillTopState(stateField, billingInfo.doSi, config);
+      }
       results.fullName = await typeIntoTopBillingField(await waitForTopField('fullName', 12000), billingInfo.fullName, config, 'fullName');
-      if (billingInfo.doSi) {
+      if (config.billingWholeField !== true && billingInfo.doSi) {
         const stateField = await waitForTopField('state', 3000);
         if (stateField) results.state = await fillTopState(stateField, billingInfo.doSi, config);
       }
@@ -3204,32 +3204,6 @@
     return Boolean(getStripeFrameElementBySource(event.source));
   }
 
-  async function settleBillingFieldCommit(event) {
-    const data = event.data || {};
-    const fieldKey = String(data.fieldKey || '');
-    const commitId = String(data.commitId || '');
-    const cycleId = Number(data.cycleId) || 0;
-    const committedAt = Number(data.committedAt) || 0;
-    if (!['fullName', 'city', 'address1', 'address2', 'postalCode', 'state'].includes(fieldKey)
-      || !/^billing-\d+-\d+-[A-Za-z0-9_-]+$/.test(commitId)
-      || cycleId !== activeFillCycleId || !fillResultPending
-      || Math.abs(Date.now() - committedAt) > 120000) return;
-    const baseline = captureBillingTaxBaseline(committedAt);
-    const result = stopRequested
-      ? { ok: false, code: 'stopped' }
-      : await waitForBillingTaxSettled(baseline, {
-        timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
-        quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
-      });
-    try {
-      event.source.postMessage({
-        type: 'STRIPE_BILLING_FIELD_SETTLED', cycleId, commitId,
-        ok: result.ok === true, code: String(result.code || 'unknown').slice(0, 80)
-      }, STRIPE_FRAME_ORIGIN);
-    } catch (error) {}
-    log(`Billing field ${fieldKey} tax gate: ${result.code}`);
-  }
-
   window.addEventListener('message', (e) => {
     if (!e.data) return;
 
@@ -3285,11 +3259,6 @@
     }
 
     if (!e.data.type || !isTrustedStripeFrameMessage(e)) return;
-
-    if (e.data.type === 'STRIPE_BILLING_FIELD_COMMITTED') {
-      void settleBillingFieldCommit(e);
-      return;
-    }
 
     if (e.data.type === 'STRIPE_IFRAME_DIAGNOSTIC') {
       const diagnostic = e.data.data || null;
@@ -4606,6 +4575,12 @@
         break;
       }
 
+      // Billing completion releases the foreground initializer immediately.
+      // Tax continues in this tab; submit readiness will request focus later.
+      if (!iframeError && options.multiTab) {
+        await reportMultiTabAddressReady(sessionId, addressResponse);
+      }
+
       if (!iframeError && addressFilledThisCycle && taxBaseline) {
         sendStatus(`⏳ [${i + 1}/${totalCards}] ${label} — chờ cập nhật thuế cuối...`, 'running');
         const taxResult = await waitForBillingTaxSettled(taxBaseline, {
@@ -4623,8 +4598,6 @@
       if (!iframeError && fillResponse.complete) {
         armedFillCycleId = fillCycleId;
       }
-
-      if (options.multiTab) await reportMultiTabAddressReady(sessionId, addressResponse);
 
       // Do not advance to the next card unless this card reached submit.
       if (iframeError) {

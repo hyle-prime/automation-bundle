@@ -290,16 +290,43 @@ test('a DOM readiness scan never grants submit or drives the separate rotation t
   assert.equal((await f.active()).submitLease, null);
   assert.deepEqual((await f.active()).readyQueue, []);
 });
-test('an acknowledged F8 that stops before submit is automatically started again', async () => {
+test('a stopped acknowledged F8 never reimports or refills automatically, even after restart', async () => {
   const f = fixture(1); await f.start(); await f.resume();
   assert.deepEqual((await f.active()).acknowledged, [1]);
   f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
-    subscribeReady: true, offerUnavailable: false });
+    subscribeReady: true, offerUnavailable: false, taxWaitCode: 'tax_settle_timeout' });
   f.advance(5000); await f.resume();
   await new Promise(resolve => setImmediate(resolve));
-  assert.equal(f.calls.starts.length, 2);
-  assert.notEqual(f.calls.starts[0].options.sessionId, f.calls.starts[1].options.sessionId);
-  assert.ok(f.calls.reports.some(([text]) => /đã dừng trước khi có kết quả/.test(text)));
+  assert.equal(f.calls.starts.length, 1);
+  assert.equal((await f.active()).haltedTabs['1'].taxWaitCode, 'tax_settle_timeout');
+  assert.deepEqual((await f.active()).acknowledged, [1]);
+  f.restart();
+  for (let i = 0; i < 20; i++) { f.advance(5000); await f.resume(); }
+  assert.equal(f.calls.starts.length, 1);
+  const reports = f.calls.reports.filter(([text]) => /F8 đã dừng/.test(text));
+  assert.equal(reports.length, 1, 'report once rather than starting another fill loop');
+  await f.cancel();
+});
+
+test('pending tax or fill signals are not interpreted as a stopped run', async () => {
+  const f = fixture(1); await f.start(); await f.resume();
+  for (const signal of [{ waitingForTax: true }, { fillPending: true }]) {
+    f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false, ...signal });
+    for (let i = 0; i < 5; i++) { f.advance(5000); await f.resume(); }
+    assert.equal((await f.active()).haltedTabs['1'], undefined);
+    assert.equal(f.calls.starts.length, 1);
+  }
+  await f.cancel();
+});
+
+test('a lost acknowledgement cannot cause a second fill of an already accepted session', async () => {
+  const f = fixture(1); f.setStartResults(1, [{ ok: false, code: 'response_lost' }]);
+  await f.start(); await f.resume();
+  const sessionId = (await f.active()).sessionIds['1'];
+  f.setState(1, { ok: true, sessionId, autofillRunning: false, waitingForResult: false });
+  f.advance(5000); await f.resume();
+  assert.ok((await f.active()).haltedTabs['1']);
+  assert.equal(f.calls.starts.length, 1);
   await f.cancel();
 });
 test('an orphaned granted turn recovers after grace and grants the next ready tab', async () => {
@@ -515,6 +542,23 @@ test('F8 acceptance alone cannot start the next tab before postal and province a
     { postalCodeVerified: true, provinceVerified: true });
   await f.resume();
   assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2]);
+  await f.cancel();
+});
+
+test('billing-ready releases the next tab while tax waits in background, then submit reclaims focus', async () => {
+  const f = fixture(2); f.setState(1, { ok: true, addressReady: false });
+  await f.start(); await f.resume();
+  const run = await f.active();
+  f.setState(1, { ok: true, addressReady: true, sessionId: run.sessionIds['1'],
+    autofillRunning: true, waitingForTax: true, waitingForResult: false });
+  await f.submit('SAF_MULTI_F8_ADDRESS_READY', 1, run.sessionIds['1'], null,
+    { postalCodeVerified: true, provinceVerified: true });
+  f.advance(5000); await f.resume();
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2]);
+  assert.equal((await f.active()).haltedTabs['1'], undefined);
+  const token = '12121212-1212-4212-8212-121212121212';
+  assert.equal((await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], token)).granted, true);
+  assert.equal(f.calls.activations.at(-1), 1);
   await f.cancel();
 });
 

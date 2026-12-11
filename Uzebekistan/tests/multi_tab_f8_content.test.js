@@ -157,3 +157,15 @@ test('a checkout reload preserves multi-tab coordination instead of resuming ind
   assert.equal(command.billingWholeField, true);
   assert.equal(command.sessionId, 'multi-f8-fixture');
 });
+
+test('a pending tax wait is visible to the coordinator until it completes', async () => {
+  const page = createHarness({ deferPendingCheck: true, useRealTimers: true });
+  const baseline = page.api.captureBillingTaxBaseline();
+  page.api.noteBillingTaxActivity({ phase: 'start', kind: 'taxes', requestId: 'tax-1' });
+  const waiting = page.api.waitForBillingTaxSettled(baseline, { timeoutMs: 1000, quietMs: 1 });
+  assert.equal(inspect(page).waitingForTax, true);
+  page.api.noteBillingTaxActivity({ phase: 'end', kind: 'taxes', requestId: 'tax-1', ok: true });
+  await waiting;
+  assert.equal(inspect(page).waitingForTax, false);
+  assert.equal(inspect(page).taxWaitCode, 'tax_settled');
+});

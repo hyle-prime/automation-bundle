@@ -485,28 +485,6 @@
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   let lastReportedError = '';
   let activeCycleId = 0;
-  let billingCommitSequence = 0;
-  const billingCommitWaiters = new Map();
-
-  function waitForBillingFieldSettlement(fieldKey, config, committedAt) {
-    if (config?.billingWholeField !== true) return Promise.resolve(true);
-    const commitId = `billing-${activeCycleId}-${++billingCommitSequence}-${fieldKey}`;
-    return new Promise(resolve => {
-      const timer = setTimeout(() => {
-        billingCommitWaiters.delete(commitId);
-        resolve(false);
-      }, 20000);
-      billingCommitWaiters.set(commitId, result => {
-        clearTimeout(timer);
-        billingCommitWaiters.delete(commitId);
-        resolve(result === true);
-      });
-      postToParent({
-        type: 'STRIPE_BILLING_FIELD_COMMITTED', fieldKey, cycleId: activeCycleId,
-        commitId, committedAt
-      });
-    });
-  }
 
   function isElementVisible(el) {
     if (!el) return false;
@@ -681,7 +659,6 @@
   async function typeIntoBillingField(el, text, config = {}, fieldKey = '') {
     if (!el) return false;
     const timingConfig = getTimingConfig(config);
-    const committedAt = Date.now();
     const trustedClient = globalThis.StripeAutofillTrustedBilling;
     let filled = null;
     if (trustedClient?.fill) {
@@ -695,10 +672,7 @@
       }
     }
     if (filled === null) filled = await typeInto(el, text, timingConfig, fieldKey);
-    if (!filled) return false;
-    const settled = await waitForBillingFieldSettlement(fieldKey, timingConfig, committedAt);
-    if (!settled) console.log(`[SAF-iframe] Billing tax gate failed for ${fieldKey}`);
-    return settled;
+    return filled;
   }
 
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -759,15 +733,13 @@
 
     if (opt) {
       const timingConfig = getTimingConfig(config);
-      const committedAt = Date.now();
       const trustedClient = globalThis.StripeAutofillTrustedBilling;
       if (trustedClient?.select) {
         const timing = getFieldTiming(fieldKey, timingConfig);
         const trusted = await trustedClient.select(el, opt, fieldKey, timing, timingConfig);
         if (trusted !== null) {
           console.log(`[SAF-iframe] Trusted billing ${fieldKey || 'select'} ${trusted ? 'complete' : 'failed'}`);
-          if (!trusted) return false;
-          return waitForBillingFieldSettlement(fieldKey, timingConfig, committedAt);
+          return trusted;
         }
         console.log(`[SAF-iframe] Trusted billing ${fieldKey || 'select'} unavailable; using DOM fallback`);
       }
@@ -779,7 +751,7 @@
       el.dispatchEvent(new Event('blur', { bubbles: true }));
       await pauseAfterField(timingConfig, fieldKey);
       console.log(`[SAF-iframe] Selected ${fieldKey || 'field'} option -> ${opt.value}`);
-      return waitForBillingFieldSettlement(fieldKey, timingConfig, committedAt);
+      return true;
     }
     console.log(`[SAF-iframe] No option match for ${fieldKey || 'field'}: ${String(value || '').slice(0, 80)}`);
     return false;
@@ -1329,6 +1301,10 @@
     const timingConfig = getTimingConfig(config);
     const settleTypingDelay = getSettleTypingDelay(timingConfig);
 
+    if (timingConfig.billingWholeField === true && billing.doSi) {
+      r.doSi = await fillAddressState(billing.doSi, timingConfig, ADDRESS_STATE_FILL_TIMEOUT_MS);
+    }
+
     if (billing.fullName) {
       const el = $('#billingAddress-nameInput') || $('input[name="name"]');
       if (el) r.name = await typeIntoBillingField(el, billing.fullName, timingConfig, 'fullName');
@@ -1355,7 +1331,7 @@
     // Stripe can rebuild state again after city/postal typing. Fill it last;
     // this one routine waits for the current control, matching options and a
     // stable committed value under a single deadline.
-    if (billing.doSi) {
+    if (timingConfig.billingWholeField !== true && billing.doSi) {
       r.doSi = await fillAddressState(billing.doSi, timingConfig, ADDRESS_STATE_FILL_TIMEOUT_MS);
     }
 
@@ -1444,13 +1420,6 @@
     const msg = event.data;
     if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
     if (!msg.type.startsWith('STRIPE_')) return;
-
-    if (msg.type === 'STRIPE_BILLING_FIELD_SETTLED') {
-      const commitId = String(msg.commitId || '');
-      const waiter = billingCommitWaiters.get(commitId);
-      if (waiter && Number(msg.cycleId) === activeCycleId) waiter(msg.ok === true);
-      return;
-    }
 
     if (msg.type === 'STRIPE_AUTOFILL_DATA') {
       const runtimeFrameType = getRuntimeFrameType();

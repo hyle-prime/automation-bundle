@@ -36,6 +36,9 @@ const IFRAME_ADDRESS_ORDER = Object.freeze([
   'postalCode',
   'state'
 ]);
+const WHOLE_FIELD_ADDRESS_ORDER = Object.freeze([
+  'state', 'fullName', 'city', 'address1', 'address2', 'postalCode'
+]);
 
 function isTrustedBillingAddressFieldKey(fieldKey) {
   return TRUSTED_BILLING_ADDRESS_FIELD_KEYS.includes(String(fieldKey || ''));
@@ -252,7 +255,7 @@ function createContentHarness() {
   return { api: context.__SAF_TEST_HOOKS__, events };
 }
 
-function createIframeHarness(options = {}) {
+function createIframeHarness() {
   const events = [];
   const parentMessages = [];
   const listeners = {};
@@ -322,17 +325,7 @@ function createIframeHarness(options = {}) {
   const window = {
     location: { href: 'https://js.stripe.com/v3/elements-inner-address-test.html' },
     HTMLInputElement: FakeInput,
-    parent: { postMessage(message) {
-      parentMessages.push(message);
-      if (options.autoSettleBilling && message.type === 'STRIPE_BILLING_FIELD_COMMITTED') {
-        queueMicrotask(() => listeners.message({
-          source: window.parent,
-          origin: 'https://checkout.example.test',
-          data: { type: 'STRIPE_BILLING_FIELD_SETTLED', cycleId: message.cycleId,
-            commitId: message.commitId, ok: true, code: 'tax_settled' }
-        }));
-      }
-    } },
+    parent: { postMessage(message) { parentMessages.push(message); } },
     addEventListener(type, listener) { listeners[type] = listener; },
     getComputedStyle() { return { display: 'block', visibility: 'visible' }; },
     StripeAutofillTimingConfig: { EXACT_FIELD_TIMINGS: {} },
@@ -347,9 +340,8 @@ function createIframeHarness(options = {}) {
     InputEvent: FakeEvent,
     KeyboardEvent: FakeEvent,
     MutationObserver: class { observe() {} disconnect() {} },
-    setTimeout(callback, delay) {
+    setTimeout(callback) {
       if (callback?.name === 'sendDiagnostic') return 1;
-      if (options.autoSettleBilling && delay >= 60000) return 1;
       queueMicrotask(callback);
       return 1;
     },
@@ -455,8 +447,8 @@ async function testIframeAddressFillOrderSkipsCountry() {
   assert.deepEqual(events, IFRAME_ADDRESS_ORDER);
 }
 
-async function testIframeWaitsForTaxSettlementAfterEveryCommittedBillingField() {
-  const { parentMessages, messageListener, parentWindow } = createIframeHarness({ autoSettleBilling: true });
+async function testIframeFillsWholeBillingBatchWithoutPerFieldTaxHandshake() {
+  const { events, parentMessages, messageListener, parentWindow } = createIframeHarness();
   await messageListener({
     source: parentWindow,
     origin: 'https://checkout.example.test',
@@ -470,9 +462,21 @@ async function testIframeWaitsForTaxSettlementAfterEveryCommittedBillingField() 
     }
   });
   const commits = parentMessages.filter(message => message.type === 'STRIPE_BILLING_FIELD_COMMITTED');
-  assert.deepEqual(commits.map(message => message.fieldKey), IFRAME_ADDRESS_ORDER);
-  assert.equal(new Set(commits.map(message => message.commitId)).size, IFRAME_ADDRESS_ORDER.length);
+  assert.deepEqual(commits, []);
+  assert.deepEqual(events, WHOLE_FIELD_ADDRESS_ORDER);
   assert.ok(parentMessages.some(message => message.type === 'STRIPE_AUTOFILL_DONE' && message.success === true));
+}
+
+async function testTopPageWholeBillingSelectsStateBeforeTextFields() {
+  const { api, events } = createContentHarness();
+  const result = await api.fillTopPageCheckout({
+    fullName: 'Example Person', country: 'Thailand', doSi: 'Bangkok', city: 'Bangkok',
+    address1: 'Example Road', address2: 'Example Suite', postalCode: '10100'
+  }, {}, { deterministicTiming: true, billingWholeField: true }, {
+    includePayment: false, includeAddress: true
+  });
+  assert.equal(result.ADDRESS.results.completion.complete, true);
+  assert.deepEqual(events, WHOLE_FIELD_ADDRESS_ORDER);
 }
 
 function testPaymentAndSubmitFunctionsRemainOnLegacyPaths() {
@@ -515,7 +519,8 @@ async function main() {
   testTrustedBillingAddressWhitelistRejectsPaymentAndSubmitKeys();
   await testTopPageAddressFillOrderSkipsCountry();
   await testIframeAddressFillOrderSkipsCountry();
-  await testIframeWaitsForTaxSettlementAfterEveryCommittedBillingField();
+  await testIframeFillsWholeBillingBatchWithoutPerFieldTaxHandshake();
+  await testTopPageWholeBillingSelectsStateBeforeTextFields();
   testPaymentAndSubmitFunctionsRemainOnLegacyPaths();
 
   process.stdout.write(JSON.stringify({
