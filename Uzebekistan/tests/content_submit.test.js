@@ -2080,6 +2080,7 @@ async function testMultiTabDirectTriggerIsIdempotentPerDocumentSession() {
   const card = { number: '4242424242424242', expiry: '12/30', cvc: '123' };
   const options = { multiTab: true };
   assert.equal(page.window.__safRunAutoFill({}, [card], {}, 'multi-idempotent', options), 'started');
+  assert.equal(page.window.__safMultiF8Inspect().acceptedSessionId, 'multi-idempotent');
   assert.equal(
     page.window.__safRunAutoFill({}, [card], {}, 'multi-idempotent', options),
     'already-accepted',
@@ -2098,6 +2099,11 @@ async function testMultiTabDirectTriggerIsIdempotentPerDocumentSession() {
     'the same session must stay idempotent after the first run stops'
   );
   await new Promise(resolve => setImmediate(resolve));
+  assert.equal(
+    page.window.__safRunAutoFill({}, [card], {}, 'multi-idempotent-new-session', options),
+    'already-accepted',
+    'a new coordinator session must not refill the same document'
+  );
   assert.equal(page.calls.fills, 1);
   assert.equal(page.calls.submits, 1);
 }

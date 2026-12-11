@@ -50,7 +50,9 @@
         && button.getAttribute('aria-busy') === 'false' && text(button) === 'สมัครใช้งาน');
     return { ok: true, offerUnavailable, subscribeReady: ready.length === 1,
       autofillRunning: window.__stripeAutoFillRunning === true,
-      sessionId: window.__safAutoFillSessionId || null, waitingForResult: false };
+      sessionId: window.__safAutoFillSessionId || null,
+      acceptedSessionId: window.__safMultiF8AcceptedSessionId || null,
+      waitingForResult: false };
   }
   function create(deps) {
     const storage = chrome.storage.session;
@@ -130,6 +132,8 @@
       run.attempts = run.attempts || {};
       run.addressReady = run.addressReady || {};
       run.haltedTabs = run.haltedTabs || {};
+      run.acceptedTabs = Array.isArray(run.acceptedTabs)
+        ? run.acceptedTabs : [...new Set(Array.isArray(run.acknowledged) ? run.acknowledged : [])];
       run.initializingTabId = Number.isInteger(run.initializingTabId) ? run.initializingTabId : null;
       return run;
     }
@@ -195,7 +199,7 @@
           if (Date.now() - lastRotationAt < ROTATION_INTERVAL_MS) return { ok: true, code: 'rotation_not_due' };
           const tabs = await chrome.tabs.query({});
           const candidates = run.tabIds.map(id => tabs.find(tab => tab.id === id))
-            .filter(tab => tab && !run.haltedTabs[String(tab.id)] && isCheckoutUrl(tab.url) && run.acknowledged.includes(tab.id)
+            .filter(tab => tab && isCheckoutUrl(tab.url) && run.acknowledged.includes(tab.id)
               && run.sessionIds[String(tab.id)]
               && run.addressReady[String(tab.id)] === run.sessionIds[String(tab.id)]);
           const winner = candidates.find(tab => isSuccessUrl(tab.url));
@@ -256,6 +260,7 @@
       }
       run.tabIds = run.tabIds.filter(id => id !== tabId);
       run.acknowledged = run.acknowledged.filter(id => id !== tabId);
+      run.acceptedTabs = run.acceptedTabs.filter(id => id !== tabId);
       run.readyQueue = run.readyQueue.filter(item => item.tabId !== tabId);
       if (run.submitLease?.tabId === tabId) run.submitLease = null;
       delete run.sessionIds[String(tabId)];
@@ -310,6 +315,7 @@
       const surviving = new Set(tabs.map(tab => tab.id));
       run.tabIds = run.tabIds.filter(id => surviving.has(id));
       run.acknowledged = run.acknowledged.filter(id => surviving.has(id));
+      run.acceptedTabs = run.acceptedTabs.filter(id => surviving.has(id));
       run.readyQueue = run.readyQueue.filter(item => surviving.has(item.tabId));
       if (run.submitLease && !surviving.has(run.submitLease.tabId)) run.submitLease = null;
       for (const key of Object.keys(run.sessionIds)) if (!surviving.has(Number(key))) delete run.sessionIds[key];
@@ -488,6 +494,7 @@
         run.dispatchingTabId = null;
         if (result?.ok && (!Number.isInteger(result.acceptedTabId) || result.acceptedTabId === tabId)) {
           if (!run.acknowledged.includes(tabId)) run.acknowledged.push(tabId);
+          if (!run.acceptedTabs.includes(tabId)) run.acceptedTabs.push(tabId);
           await report(run, 'Tab ' + (run.tabIds.indexOf(tabId) + 1) + '/' + run.tabIds.length
             + ' đã nhận Ctrl+Shift+F8 (' + run.acknowledged.length + ' tab đã nhận).', 'running', tabId);
         } else {
@@ -515,6 +522,7 @@
         // into the intended tab. Re-probe those tabs using the new handoff.
         run.version = 2;
         run.acknowledged = [];
+        run.acceptedTabs = [];
         run.sessionIds = {};
         run.dispatchingTabId = null;
         run.nextDispatchAt = 0;
@@ -557,11 +565,21 @@
               await report(run, 'Tab có lượt submit đã bị giải phóng; giữ lượt để xác minh kết quả.', 'error', tab.id);
             }
           } else {
-            run.acknowledged = run.acknowledged.filter(id => id !== tab.id);
             run.readyQueue = run.readyQueue.filter(item => item.tabId !== tab.id);
-            delete run.sessionIds[String(tab.id)];
             delete run.readyTabs[String(tab.id)];
-            delete run.addressReady[String(tab.id)];
+            const accepted = run.acceptedTabs.includes(tab.id) || run.acknowledged.includes(tab.id);
+            if (accepted) {
+              if (!run.acceptedTabs.includes(tab.id)) run.acceptedTabs.push(tab.id);
+              if (!run.acknowledged.includes(tab.id)) run.acknowledged.push(tab.id);
+              if (run.initializingTabId === tab.id) run.initializingTabId = null;
+              if (!run.haltedTabs[String(tab.id)]) {
+                run.haltedTabs[String(tab.id)] = {
+                  sessionId: run.sessionIds[String(tab.id)] || null,
+                  at: Date.now(), reason: 'tab_discarded', taxWaitCode: 'document_discarded'
+                };
+                await report(run, 'Tab đã bị trình duyệt giải phóng; giữ trạng thái đã nhận F8 và không tự điền lại.', 'error', tab.id);
+              }
+            }
           }
         }
         if (state?.offerUnavailable) {
@@ -578,6 +596,8 @@
         if ((state?.autofillRunning || acceptedSession) && !run.acknowledged.includes(tab.id)) {
           run.acknowledged.push(tab.id);
         }
+        if ((state?.autofillRunning || acceptedSession || typeof state?.acceptedSessionId === 'string')
+          && !run.acceptedTabs.includes(tab.id)) run.acceptedTabs.push(tab.id);
         const leaseOwnsTab = run.submitLease?.tabId === tab.id;
         const leaseAge = leaseOwnsTab
           ? Date.now() - Number(run.submitLease.dispatchedAt || run.submitLease.grantedAt || 0) : 0;
@@ -629,7 +649,8 @@
         });
         if (unfinished) { run.initializingTabId = unfinished.id; await save(run); }
       }
-      const pending = refreshed.filter(tab => !run.acknowledged.includes(tab.id) && !run.haltedTabs[String(tab.id)]);
+      const pending = refreshed.filter(tab => !run.acknowledged.includes(tab.id)
+        && !run.acceptedTabs.includes(tab.id) && !run.haltedTabs[String(tab.id)]);
       const next = pending.find(tab => (!run.initializingTabId || tab.id === run.initializingTabId)
         && tab.status === 'complete' && !tab.frozen && !tab.discarded);
       if (next && !run.submitLease && !run.readyQueue.length && !run.dispatchingTabId && Date.now() >= run.nextDispatchAt) {
@@ -719,6 +740,7 @@
           const run = { id: 'multi-f8-' + crypto.randomUUID(), version: 2,
             anchorTabId: Number.isInteger(anchorTab?.id) ? anchorTab.id : allTabs[0].id,
             tabIds: allTabs.map(tab => tab.id), acknowledged: [], sessionIds: {}, attempts: {},
+            acceptedTabs: [],
             readyTabs: {}, phase: 'DISPATCH', nextDispatchAt: 0, startedAt: Date.now(), winnerTabId: null,
             dispatchingTabId: null, dispatchStartedAt: 0, scanIndex: 0,
             readyQueue: [], submitLease: null, initializingTabId: null, addressReady: {}, haltedTabs: {} };
@@ -750,6 +772,7 @@
         if (!run || !run.tabIds.includes(tabId)) return;
         run.tabIds = run.tabIds.filter(id => id !== tabId);
         run.acknowledged = run.acknowledged.filter(id => id !== tabId);
+        run.acceptedTabs = run.acceptedTabs.filter(id => id !== tabId);
         delete run.sessionIds[String(tabId)];
         delete run.attempts[String(tabId)];
         delete run.readyTabs[String(tabId)];

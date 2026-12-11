@@ -487,7 +487,7 @@ test('freeze recovery targets the affected tab independently of the rotation tim
   await f.cancel();
 });
 
-test('a discarded pre-submit page reloads before a fresh F8 handoff', async () => {
+test('a discarded accepted tab is never given a fresh F8 handoff', async () => {
   const f = fixture(2); await f.start(); await f.resume(); f.advance(5000); await f.resume();
   const oldSession = (await f.active()).sessionIds['1'];
   f.tabs.get(1).discarded = true;
@@ -496,9 +496,24 @@ test('a discarded pre-submit page reloads before a fresh F8 handoff', async () =
   assert.equal(f.calls.starts.length, 2);
   f.tabs.get(1).status = 'complete';
   f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false });
-  f.advance(5000); await f.resume();
-  assert.equal(f.calls.starts.length, 3);
-  assert.notEqual(f.calls.starts.at(-1).options.sessionId, oldSession);
+  for (let i = 0; i < 12; i++) { f.advance(5000); await f.resume(); }
+  const run = await f.active();
+  assert.equal(f.calls.starts.length, 2);
+  assert.equal(run.sessionIds['1'], oldSession);
+  assert.ok(run.acceptedTabs.includes(1));
+  assert.equal(run.haltedTabs['1'].reason, 'tab_discarded');
+  await f.cancel();
+});
+
+test('durable accepted-tab guard survives lost acknowledgement and session state', async () => {
+  const f = fixture(2); await f.start(); await f.resume(); f.advance(5000); await f.resume();
+  assert.deepEqual((await f.active()).acceptedTabs, [1, 2]);
+  f.stored[f.factory.STORAGE_KEY].acknowledged = [];
+  f.stored[f.factory.STORAGE_KEY].sessionIds = {};
+  f.restart();
+  for (let i = 0; i < 12; i++) { f.advance(5000); await f.resume(); }
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2]);
+  assert.deepEqual((await f.active()).acceptedTabs, [1, 2]);
   await f.cancel();
 });
 

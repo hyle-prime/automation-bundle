@@ -46,7 +46,7 @@
   // is lost on the way back to the coordinator. Remember acceptance before
   // starting any asynchronous work so a retry with the same session is a
   // read-only acknowledgement instead of a second autofill run.
-  const acceptedDirectMultiTabSessions = new Set();
+  let acceptedDirectMultiTabSessionId = '';
   const submitReadinessWakeups = new Set();
   let knownAuxiliaryIframes = new WeakSet();
   let popupChallengeDetectedAt = 0;
@@ -973,7 +973,8 @@
       waitingForTax: billingTaxWaitDepth > 0,
       fillPending: fillResultPending,
       taxWaitCode: lastBillingTaxWaitCode,
-      waitingForResult: submitResultPending, sessionId: window.__safAutoFillSessionId || null };
+      waitingForResult: submitResultPending, sessionId: window.__safAutoFillSessionId || null,
+      acceptedSessionId: acceptedDirectMultiTabSessionId || null };
   };
 
   async function reportMultiTabAddressReady(sessionId, response) {
@@ -5315,9 +5316,8 @@
   window.__safRunAutoFill = (billingInfo, cards, config, sessionId, options = {}) => {
     const normalizedSessionId = String(sessionId || '').trim();
     const isMultiTabSession = options?.multiTab === true && normalizedSessionId.length > 0;
-    if (isMultiTabSession && acceptedDirectMultiTabSessions.has(normalizedSessionId)) {
-      window.__safAutoFillSessionId = normalizedSessionId;
-      console.log('[SAF] Multi-tab session already accepted; acknowledging without restarting');
+    if (isMultiTabSession && acceptedDirectMultiTabSessionId) {
+      console.log('[SAF] This document already accepted a multi-tab session; acknowledging without restarting');
       return 'already-accepted';
     }
     if (window.__stripeAutoFillRunning) {
@@ -5325,12 +5325,11 @@
       return 'already-running';
     }
     if (isMultiTabSession) {
-      acceptedDirectMultiTabSessions.add(normalizedSessionId);
-      // This is document-scoped and normally contains one entry. Keep a small
-      // bound in case an operator starts many coordinators without navigating.
-      while (acceptedDirectMultiTabSessions.size > 16) {
-        acceptedDirectMultiTabSessions.delete(acceptedDirectMultiTabSessions.values().next().value);
-      }
+      // At-most-once per document, not merely per session. A coordinator can
+      // lose its persisted session or see a discard/reload signal and generate
+      // a new id; that must not refill an already populated document.
+      acceptedDirectMultiTabSessionId = normalizedSessionId;
+      window.__safMultiF8AcceptedSessionId = normalizedSessionId;
     }
     if (!options.multiTab) {
       try { chrome.storage.local.remove('_pendingCommand'); } catch (e) {}
