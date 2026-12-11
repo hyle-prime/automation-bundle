@@ -316,7 +316,11 @@ function createHarness(options = {}) {
         __runCalls.fillOptions.push({
           includePayment: fillOptions.includePayment !== false,
           includeAddress: fillOptions.includeAddress !== false,
-          last4: String(card.number || '').slice(-4)
+          last4: String(card.number || '').slice(-4),
+          typingSpeedMultiplier: config.typingSpeedMultiplier || 1,
+          billingWholeField: config.billingWholeField === true,
+          typingDelayMinMs: config.typingDelayMinMs,
+          typingDelayMaxMs: config.typingDelayMaxMs
         });
         if (__onFill) await __onFill(fillOptions, card);
         if (__fillError) {
@@ -455,6 +459,37 @@ async function testSubmitWaitsForLoadingToFinishAndRemainStable() {
   } finally {
     global.clearTimeout(releaseTimer);
   }
+}
+
+function testF8TypingAccelerationIsScopedAndExactlyTwoTimesFaster() {
+  const page = createHarness({ deferPendingCheck: true });
+  const original = page.api.accelerateTypingConfig({
+    typingDelayMinMs: 91, typingDelayMaxMs: 151, typeDelay: 91, delayMinMs: 800, delayMaxMs: 2000
+  }, 1);
+  const accelerated = page.api.accelerateTypingConfig(original, 2);
+  assert.equal(accelerated.typingSpeedMultiplier, 2);
+  assert.equal(accelerated.typingDelayMinMs, 46);
+  assert.equal(accelerated.typingDelayMaxMs, 76);
+  assert.equal(accelerated.typeDelay, 46);
+  assert.equal(accelerated.delayMinMs, original.delayMinMs);
+  assert.equal(accelerated.delayMaxMs, original.delayMaxMs);
+  assert.equal(Object.hasOwn(original, 'typingSpeedMultiplier'), false);
+  assert.deepEqual(page.api.accelerateTypingConfig(accelerated, 2), accelerated,
+    'reload continuation must not accelerate the same multi-tab config twice');
+}
+
+async function testMultiTabRunPassesDoubleSpeedConfigIntoTheRealFillBoundary() {
+  const page = createHarness({
+    submitResult: { status: 'success', source: 'page-request', detail: 'succeeded' },
+    deferPendingCheck: true
+  });
+  await page.api.runAutoFill({}, [{ number: '4242424242424242', expiry: '12/30', cvc: '123' }], {
+    typingDelayMinMs: 90, typingDelayMaxMs: 150
+  }, { sessionId: 'multi-f8-speed-test', multiTab: true });
+  assert.equal(page.calls.fillOptions[0].typingSpeedMultiplier, 2);
+  assert.equal(page.calls.fillOptions[0].billingWholeField, true);
+  assert.equal(page.calls.fillOptions[0].typingDelayMinMs, 45);
+  assert.equal(page.calls.fillOptions[0].typingDelayMaxMs, 75);
 }
 
 async function testSubmitReadinessResetsWhenLoadingReturns() {
@@ -1052,6 +1087,89 @@ async function testConflictingPaymentSignalsRemainUnknown() {
       assert.equal(result.reason, 'conflicting-payment-signals');
       assert.equal(page.api.shouldReloadAfterSubmitFailure(result), false);
     }
+  }
+}
+
+async function testPromoRemovedConfirmOverridesSuccessAndDoesNotCountAsCardFailure() {
+  const page = createHarness({ deferPendingCheck: true, deferResultTimeout: true, runtimeHandler(message) {
+    if (message.action === 'SAF_RECORD_ATTEMPT_RESULT') {
+      return { ok: true, attemptId: message.event.attemptId };
+    }
+    return { ok: true };
+  } });
+  page.api.startSubmitMonitoring(77);
+  const token = page.calls.windowMessages.at(-1).token;
+  for (const listener of page.calls.windowListeners.filter(item => item.type === 'message')) {
+    listener.callback({ source: page.window, data: {
+      source: 'SAF_PAGE_BRIDGE', event: 'request_result', token,
+      payload: { url: 'https://chatgpt.com/backend-api/payments/checkout/confirm', status: 200,
+        checkoutResult: { status: 'success', promoRemoved: true, hasReplacement: true,
+          replacementStatus: 'open', replacementPaymentStatus: 'unpaid' } }
+    } });
+  }
+  const pending = page.api.waitForSubmitResult(10000);
+  page.calls.intervalCallbacks.at(-1)();
+  const result = await pending;
+  assert.equal(result.status, 'error');
+  assert.equal(result.code, 'offer_unavailable');
+  assert.equal(result.message, 'promo_removed');
+  assert.equal(page.api.isOfferUnavailableResult(result), true);
+  const attemptId = '11111111-1111-4111-8111-111111111111';
+  await page.api.recordAttemptResult({ number: '4242424242424242', expiry: '12/30' },
+    result, 'promo-test', 1, attemptId);
+  const recorded = page.calls.runtimeMessages.find(message => message.action === 'SAF_RECORD_ATTEMPT_RESULT');
+  assert.equal(recorded.event.failureClass, 'offer_unavailable');
+  assert.equal(recorded.event.failureReasonRaw, 'promo_removed');
+  assert.equal(recorded.event.countsAsFailure, false);
+}
+
+async function testBillingTaxGateWaitsForBothSuccessfulRequests() {
+  const page = createHarness({ deferPendingCheck: true });
+  const baseline = page.api.captureBillingTaxBaseline();
+  for (const payload of [
+    { phase: 'start', kind: 'taxes', requestId: 'tax-1' },
+    { phase: 'end', kind: 'taxes', requestId: 'tax-1', ok: true },
+    { phase: 'start', kind: 'update_tax_id', requestId: 'tax-2' },
+    { phase: 'end', kind: 'update_tax_id', requestId: 'tax-2', ok: true }
+  ]) assert.equal(page.api.noteBillingTaxActivity(payload), true);
+  const result = await page.api.waitForBillingTaxSettled(baseline, { quietMs: 1, timeoutMs: 1000 });
+  assert.equal(result.ok, true);
+  assert.equal(result.code, 'tax_settled');
+  assert.equal(result.taxEnds, 1);
+  assert.equal(result.updateEnds, 1);
+}
+
+async function testBillingTaxGateBlocksFailedOrIncompletePairs() {
+  const failed = createHarness({ deferPendingCheck: true });
+  const baseline = failed.api.captureBillingTaxBaseline();
+  failed.api.noteBillingTaxActivity({ phase: 'start', kind: 'taxes', requestId: 'tax-1' });
+  failed.api.noteBillingTaxActivity({ phase: 'end', kind: 'taxes', requestId: 'tax-1', ok: false });
+  const result = await failed.api.waitForBillingTaxSettled(baseline, { quietMs: 1, timeoutMs: 1000 });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'tax_request_failed');
+}
+
+async function testBillingTaxGateAcceptsCoalescedOrTaxOnlySettlements() {
+  for (const sequence of [
+    [
+      { phase: 'start', kind: 'taxes', requestId: 'tax-1' },
+      { phase: 'end', kind: 'taxes', requestId: 'tax-1', ok: true },
+      { phase: 'start', kind: 'taxes', requestId: 'tax-2' },
+      { phase: 'end', kind: 'taxes', requestId: 'tax-2', ok: true },
+      { phase: 'start', kind: 'update_tax_id', requestId: 'tax-3' },
+      { phase: 'end', kind: 'update_tax_id', requestId: 'tax-3', ok: true }
+    ],
+    [
+      { phase: 'start', kind: 'taxes', requestId: 'tax-1' },
+      { phase: 'end', kind: 'taxes', requestId: 'tax-1', ok: true }
+    ]
+  ]) {
+    const page = createHarness({ deferPendingCheck: true });
+    const baseline = page.api.captureBillingTaxBaseline();
+    for (const event of sequence) page.api.noteBillingTaxActivity(event);
+    const result = await page.api.waitForBillingTaxSettled(baseline, { quietMs: 1, timeoutMs: 1000 });
+    assert.equal(result.ok, true, JSON.stringify(result));
+    assert.equal(result.code, 'tax_settled');
   }
 }
 
@@ -1959,6 +2077,8 @@ async function main() {
     testDisabledStatesMatchRuntimeDiagnostics,
     testSubmitLoadingStatesBlockClicks,
     testSubmitWaitsForLoadingToFinishAndRemainStable,
+    testF8TypingAccelerationIsScopedAndExactlyTwoTimesFaster,
+    testMultiTabRunPassesDoubleSpeedConfigIntoTheRealFillBoundary,
     testSubmitReadinessResetsWhenLoadingReturns,
     testSubmitWaitTimeoutNeverReportsBusyButtonReady,
     testSemanticLabelsDoNotMatchPaymentClassNoise,
@@ -1984,6 +2104,10 @@ async function main() {
     testSuccessRequiresTransactionSpecificEvidence,
     testTimeoutIsUnknownAndMustAbortRun,
     testConflictingPaymentSignalsRemainUnknown,
+    testPromoRemovedConfirmOverridesSuccessAndDoesNotCountAsCardFailure,
+    testBillingTaxGateWaitsForBothSuccessfulRequests,
+    testBillingTaxGateBlocksFailedOrIncompletePairs,
+    testBillingTaxGateAcceptsCoalescedOrTaxOnlySettlements,
     testLatePreviousSubmitResponseCannotAffectNewSubmit,
     testExplicitConfirmFailureRequiresTerminalEvidence,
     testEveryCheckoutErrorPermitsCleanReloadContinuation,

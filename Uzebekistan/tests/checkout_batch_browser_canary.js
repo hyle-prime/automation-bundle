@@ -265,18 +265,13 @@ async function main() {
       + (pricingErrorMode ? 'summary error retried at #pricing on every tab, ' : '')
       + 'eight DOM targeting cases; all page requests served by local fixtures');
   } finally {
-    // Let this isolated browser release its profile handles before removal.
-    if (!exited && socket?.readyState === 1) {
-      try { await send('Browser.close'); } catch (_) {}
-      await Promise.race([exitedPromise, delay(3000)]);
-    }
     socket?.close();
     for (const handler of pending.values()) clearTimeout(handler.timer);
     if (!exited) child.kill();
     await Promise.race([exitedPromise, delay(3000)]);
     const resolved = path.resolve(root);
     if (exited && path.dirname(resolved) === path.resolve(os.tmpdir()) && path.basename(resolved).startsWith('saf-batch-canary-')) {
-      await fs.promises.rm(resolved, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      fs.rmSync(resolved, { recursive: true, force: true, maxRetries: 3 });
     }
   }
 }

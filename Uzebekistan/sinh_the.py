@@ -10,55 +10,17 @@ from portable_paths import results_card_file
 # 1. BIN & TRỌNG SỐ (Tập trung tối đa vào các đầu ăn thông)
 # -----------------------------------------------------------------------------
 BIN_WEIGHTS = [
-    # TIER 1: success + ZERO OU — ưu tiên tối đa để tránh OU
-    ("62627802046", 25),  # S=1 OU=0, 6 cards
-    ("62627802050", 24),  # S=1 OU=0, 6 cards (2 decline gần đây nhưng không OU)
-    ("62627802029", 22),  # S=1 OU=0, 5 cards
-    ("62628000852", 20),  # S=1 OU=0, success 20:21 08/12
-    ("62627802251", 19),  # S=1 OU=0, success 18:21 08/12
-    ("62628000877", 18),  # S=1 OU=0
-    ("62627803505", 17),  # S=1 OU=0, success 01:08 08/12
-
-    # TIER 2: success + OU thấp (ratio < 0.5)
-    ("62627802053", 15),  # S=4 OU=4, 18 cards, ratio 0.50
-    ("62627802095", 13),  # S=1 OU=1, 5 cards, ratio 0.50
-    ("62627802054", 12),  # S=2 OU=3, 11 cards, ratio 0.60, success mới 20:20
-
-    # TIER 3: success + OU trung bình (ratio 0.5–0.7)
-    ("62627802021", 10),  # S=3 OU=4, 7 cards, ratio 0.57
-    ("62627802044", 8),   # S=3 OU=5, 21 cards, ratio 0.63 — OU mới 21:46
-    ("62627802025", 7),   # S=1 OU=2, 9 cards, ratio 0.67
-    ("62627802045", 6),   # S=1 OU=2, 6 cards, ratio 0.67
-
-    # TIER 4: OU cao (ratio > 0.7) — hạn chế tối đa
-    ("62627802016", 4),   # S=1 OU=3, 7 cards, ratio 0.75
-    ("62627802746", 3),   # S=2 OU=5, 7 cards, ratio 0.71 — OU mới 21:41
-    ("62627802028", 3),   # S=1 OU=4, 10 cards, ratio 0.80
-    ("62627802043", 2),   # S=1 OU=5, 15 cards, ratio 0.83
-
-    # TIER 5: OU ratio = 1.0 hoặc không success — tránh
-    ("62627802049", 1),   # S=0 OU=4, ratio 1.0
-    ("62627802091", 1),   # S=0 OU=2, ratio 1.0
-    ("62627802782", 1),   # S=0 OU=1, ratio 1.0 — OU mới 21:53
-
-    # TIER 6: chưa có OU/success trong log, giữ trung tính
-    ("62627802780", 5),   # 7 cards, chưa gặp OU
-    ("62627802786", 4),   # 7 cards, 1 decline mới
-    ("62627802022", 5),   # 6 cards
-    ("62627802059", 5),   # 6 cards
-    ("62627802742", 5),   # 6 cards
-    ("62627802030", 4),   # 6 cards, 1 decline mới
-    ("62627802744", 4),   # 5 cards
-    ("62627802748", 4),   # 5 cards
-    ("62627802749", 4),   # 5 cards, 1 decline mới
-    ("62627802042", 3),   # 5 cards, 1 decline mới
-    ("62627802058", 3),   # 5 cards
+    # TIER 1: Zero OU qua toàn bộ log 01-09/12, active liên tục cả sáng lẫn tối 09/12
+    ("6262780203", 25),  # 8521/8522/8523/8524/8525/8527/8528/8529 all active, zero OU
+    ("6262780205", 24),  # 2510-2519 dense activity 09/12, zero OU, success history
 ]
 
-N = 11
+N = 110
 
 YEAR_WEIGHTS = [
     (2027, 100),
+    (2028, 30),
+    (2027, 30),
 ]
 
 MONTH_WEIGHTS = [
@@ -66,7 +28,7 @@ MONTH_WEIGHTS = [
     (12, 28),
     (1, 20),
     (2, 16),
-    (4, 14),
+    (4, 12),
     (5, 5),
     (7, 2),
 ]

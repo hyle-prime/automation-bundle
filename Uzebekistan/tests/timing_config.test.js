@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 
 const timingConfig = require(path.resolve(__dirname, '..', 'timing-config.js'));
+const timing = require(path.resolve(__dirname, '..', 'timing-utils.js'));
 
 function testBillingTimingIsTwiceAsFastAsPreviousProfile() {
   const expectedBillingTimings = {
@@ -63,10 +64,54 @@ function testPaymentTimingRemainsUnchanged() {
   });
 }
 
-function main() {
-  testBillingTimingIsTwiceAsFastAsPreviousProfile();
-  testPaymentTimingRemainsUnchanged();
-  console.log('PASS billing timing acceleration keeps payment timing unchanged');
+function testF8SpeedMultiplierHalvesEveryTypingDelayWithoutChangingCadence() {
+  for (const fieldKey of Object.keys(timingConfig.EXACT_FIELD_TIMINGS)) {
+    const original = timing.getFieldTiming(fieldKey, {});
+    const accelerated = timing.getFieldTiming(fieldKey, { typingSpeedMultiplier: 2 });
+    for (const [key, value] of Object.entries(original)) {
+      if (/^(?:typing|transition|groupPause|initialPause|characterPause)(?:Min|Max)Ms$/.test(key)) {
+        assert.equal(accelerated[key], Math.round(value / 2), `${fieldKey}.${key}`);
+      } else {
+        assert.deepEqual(accelerated[key], value, `${fieldKey}.${key}`);
+      }
+    }
+  }
+  assert.deepEqual(timing.getFieldTiming('fullName', {}), timingConfig.EXACT_FIELD_TIMINGS.fullName);
 }
 
-main();
+async function testWholeBillingValueUsesOneInputWhileCardStillTypesEachCharacter() {
+  async function run(field, value, wholeValue) {
+    const input = { value: '' };
+    const calls = { keys: 0, inputs: [], changes: 0 };
+    const config = { typingSpeedMultiplier: 2 };
+    const ok = await timing.typeIntoField(input, value, timing.getFieldTiming(field, config), {
+      config, wholeValue, focus: false, clearBeforeTyping: false,
+      getValue: element => element.value,
+      setValue: (element, next) => { element.value = next; },
+      dispatchKeyboardEvent: () => { calls.keys++; },
+      dispatchInputEvent: (_element, data) => { calls.inputs.push(data); },
+      dispatchChangeEvent: () => { calls.changes++; },
+      sleep: async () => {}, delayOptions: { deterministic: true, deterministicDelayMs: 0 }
+    });
+    assert.equal(ok, true);
+    return calls;
+  }
+  const billing = await run('fullName', 'Test User', true);
+  assert.deepEqual(billing.inputs, ['Test User']);
+  assert.equal(billing.keys, 0);
+  assert.equal(billing.changes, 1);
+  const card = await run('cardNumber', '4242', false);
+  assert.deepEqual(card.inputs, ['4', '2', '4', '2']);
+  assert.equal(card.keys, 12);
+  assert.equal(card.changes, 1);
+}
+
+async function main() {
+  testBillingTimingIsTwiceAsFastAsPreviousProfile();
+  testPaymentTimingRemainsUnchanged();
+  testF8SpeedMultiplierHalvesEveryTypingDelayWithoutChangingCadence();
+  await testWholeBillingValueUsesOneInputWhileCardStillTypesEachCharacter();
+  console.log('PASS whole billing commit keeps per-character card input unchanged');
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

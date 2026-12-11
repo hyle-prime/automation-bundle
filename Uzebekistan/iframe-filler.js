@@ -485,6 +485,28 @@
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   let lastReportedError = '';
   let activeCycleId = 0;
+  let billingCommitSequence = 0;
+  const billingCommitWaiters = new Map();
+
+  function waitForBillingFieldSettlement(fieldKey, config, committedAt) {
+    if (config?.billingWholeField !== true) return Promise.resolve(true);
+    const commitId = `billing-${activeCycleId}-${++billingCommitSequence}-${fieldKey}`;
+    return new Promise(resolve => {
+      const timer = setTimeout(() => {
+        billingCommitWaiters.delete(commitId);
+        resolve(false);
+      }, 20000);
+      billingCommitWaiters.set(commitId, result => {
+        clearTimeout(timer);
+        billingCommitWaiters.delete(commitId);
+        resolve(result === true);
+      });
+      postToParent({
+        type: 'STRIPE_BILLING_FIELD_COMMITTED', fieldKey, cycleId: activeCycleId,
+        commitId, committedAt
+      });
+    });
+  }
 
   function isElementVisible(el) {
     if (!el) return false;
@@ -623,6 +645,9 @@
     text = finalText;
     const timingConfig = getTimingConfig(config);
     const timing = getFieldTiming(fieldKey, timingConfig);
+    const wholeBillingValue = timingConfig.billingWholeField === true && [
+      'fullName', 'city', 'address1', 'address2', 'postalCode'
+    ].includes(fieldKey);
     console.log(`[SAF-iframe] Typing field ${fieldId}`);
 
     el.scrollIntoView({ block: 'center' });
@@ -631,13 +656,16 @@
     el.click();
     el.dispatchEvent(new Event('focus', { bubbles: true }));
 
-    setNativeValue(el, '');
-    dispatchInputEvent(el, 'deleteContentBackward');
-    await sleep(40);
+    if (!wholeBillingValue) {
+      setNativeValue(el, '');
+      dispatchInputEvent(el, 'deleteContentBackward');
+      await sleep(40);
+    }
 
     await SAF_TIMING.typeIntoField(el, finalText, timing, {
       focus: false,
       clearBeforeTyping: false,
+      wholeValue: wholeBillingValue,
       config: timingConfig,
       sleep,
       getValue: (input) => String(input.value || ''),
@@ -653,17 +681,24 @@
   async function typeIntoBillingField(el, text, config = {}, fieldKey = '') {
     if (!el) return false;
     const timingConfig = getTimingConfig(config);
+    const committedAt = Date.now();
     const trustedClient = globalThis.StripeAutofillTrustedBilling;
+    let filled = null;
     if (trustedClient?.fill) {
       const timing = getFieldTiming(fieldKey, timingConfig);
       const trusted = await trustedClient.fill(el, text, fieldKey, timing, timingConfig);
       if (trusted !== null) {
         console.log(`[SAF-iframe] Trusted billing ${fieldKey} ${trusted ? 'complete' : 'failed'}`);
-        return trusted;
+        filled = trusted;
+      } else {
+        console.log(`[SAF-iframe] Trusted billing ${fieldKey} unavailable; using DOM fallback`);
       }
-      console.log(`[SAF-iframe] Trusted billing ${fieldKey} unavailable; using DOM fallback`);
     }
-    return typeInto(el, text, timingConfig, fieldKey);
+    if (filled === null) filled = await typeInto(el, text, timingConfig, fieldKey);
+    if (!filled) return false;
+    const settled = await waitForBillingFieldSettlement(fieldKey, timingConfig, committedAt);
+    if (!settled) console.log(`[SAF-iframe] Billing tax gate failed for ${fieldKey}`);
+    return settled;
   }
 
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -724,13 +759,15 @@
 
     if (opt) {
       const timingConfig = getTimingConfig(config);
+      const committedAt = Date.now();
       const trustedClient = globalThis.StripeAutofillTrustedBilling;
       if (trustedClient?.select) {
         const timing = getFieldTiming(fieldKey, timingConfig);
         const trusted = await trustedClient.select(el, opt, fieldKey, timing, timingConfig);
         if (trusted !== null) {
           console.log(`[SAF-iframe] Trusted billing ${fieldKey || 'select'} ${trusted ? 'complete' : 'failed'}`);
-          return trusted;
+          if (!trusted) return false;
+          return waitForBillingFieldSettlement(fieldKey, timingConfig, committedAt);
         }
         console.log(`[SAF-iframe] Trusted billing ${fieldKey || 'select'} unavailable; using DOM fallback`);
       }
@@ -742,7 +779,7 @@
       el.dispatchEvent(new Event('blur', { bubbles: true }));
       await pauseAfterField(timingConfig, fieldKey);
       console.log(`[SAF-iframe] Selected ${fieldKey || 'field'} option -> ${opt.value}`);
-      return true;
+      return waitForBillingFieldSettlement(fieldKey, timingConfig, committedAt);
     }
     console.log(`[SAF-iframe] No option match for ${fieldKey || 'field'}: ${String(value || '').slice(0, 80)}`);
     return false;
@@ -1407,6 +1444,13 @@
     const msg = event.data;
     if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
     if (!msg.type.startsWith('STRIPE_')) return;
+
+    if (msg.type === 'STRIPE_BILLING_FIELD_SETTLED') {
+      const commitId = String(msg.commitId || '');
+      const waiter = billingCommitWaiters.get(commitId);
+      if (waiter && Number(msg.cycleId) === activeCycleId) waiter(msg.ok === true);
+      return;
+    }
 
     if (msg.type === 'STRIPE_AUTOFILL_DATA') {
       const runtimeFrameType = getRuntimeFrameType();

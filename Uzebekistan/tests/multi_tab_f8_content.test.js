@@ -150,8 +150,10 @@ test('a checkout reload preserves multi-tab coordination instead of resuming ind
   const page = createHarness({ deferPendingCheck: true });
   const command = page.api.buildCheckoutReloadResumeCommand({
     billingInfo: {}, staticCards: [], config: {}, lazyCards: true, totalCards: 2,
-    nextIndex: 1, checkoutUrl: page.window.location.href, sessionId: 'multi-f8-fixture', multiTab: true
+    nextIndex: 1, checkoutUrl: page.window.location.href, sessionId: 'multi-f8-fixture',
+    multiTab: true, billingWholeField: true
   });
   assert.equal(command.multiTab, true);
+  assert.equal(command.billingWholeField, true);
   assert.equal(command.sessionId, 'multi-f8-fixture');
 });

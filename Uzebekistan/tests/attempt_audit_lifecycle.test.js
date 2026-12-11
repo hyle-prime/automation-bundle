@@ -7,7 +7,7 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
-const executable = process.env.SAF_NATIVE_HOST_EXE || path.resolve(__dirname, '..', 'stripe_autofill_native_host.exe');
+const executable = process.env.SAF_NATIVE_HOST_EXE;
 assert.ok(executable, 'SAF_NATIVE_HOST_EXE must point to the compiled test host');
 const SECRET = 'audit-test-only-key-material-32-bytes-minimum';
 const CARD = { cardNumber: '4242 4242-4242 4242', expiry: '12/30', routeLength: 8, routePrefix: '42424242', source: 'live_attempt' };
@@ -57,7 +57,9 @@ test('started is durable without a result; route stays 8 while audit prefix is 1
 test('result deduplicates by UUID, rejects conflicts and keeps exact offer error', () => fixture(({ invoke, read }) => {
   const id = start(invoke);
   const message = 'ไม่สามารถใช้ข้อเสนอนี้ได้ — คุณยังสมัครใช้งานได้โดยไม่ใช้ข้อเสนอนี้ ตรวจสอบราคาปกติก่อนสมัครใช้งาน';
-  const request = result(id, 'one', { failureClass: 'offer_unavailable', failureReasonRaw: message });
+  const request = result(id, 'one', {
+    failureClass: 'offer_unavailable', failureReasonRaw: message, countsAsFailure: false
+  });
   assert.equal(invoke(request).ok, true);
   assert.equal(invoke(request).deduplicated, true);
   assert.equal(invoke({ ...request, requestId: 'f9-audit-different-retry' }).deduplicated, true);
@@ -65,6 +67,7 @@ test('result deduplicates by UUID, rejects conflicts and keeps exact offer error
   assert.equal(read()[1].attempt_id, id);
   assert.equal(read()[1].status, 'fail');
   assert.equal(read()[1].failure_class, 'offer_unavailable');
+  assert.equal(read()[1].counts_as_failure, false);
   assert.equal(read()[1].failure_reason_raw, message);
   assert.equal(invoke({ ...request, failureReasonRaw: 'Changed payload' }).code, 'request_id_conflict');
   assert.equal(invoke(result(crypto.randomUUID())).ok, false);

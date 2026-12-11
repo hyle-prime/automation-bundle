@@ -198,6 +198,18 @@ async function main() {
     assert.ok(initialId);
     while (!await evaluate(worker, 'chrome.tabs.query({url:"https://chatgpt.com/*"}).then(tabs=>tabs.every(tab=>tab.status==="complete"))')
       && Date.now() < deadline) await delay(50);
+    const speedProbe = await evaluate(worker, `chrome.scripting.executeScript({target:{tabId:${initialId}},func:()=>{
+      const normal=StripeAutofillTiming.getFieldTiming('fullName',{});
+      const config=__SAF_TEST_HOOKS__.accelerateTypingConfig({typingDelayMinMs:90,typingDelayMaxMs:150},2);
+      const faster=StripeAutofillTiming.getFieldTiming('fullName',config);
+      return {normal,faster,config};
+    }}).then(results=>results[0].result)`);
+    assert.equal(speedProbe.config.typingSpeedMultiplier, 2);
+    assert.equal(speedProbe.config.typingDelayMinMs, 45);
+    assert.equal(speedProbe.config.typingDelayMaxMs, 75);
+    for (const key of ['typingMinMs','typingMaxMs','transitionMinMs','transitionMaxMs']) {
+      assert.equal(speedProbe.faster[key], Math.round(speedProbe.normal[key] / 2), key);
+    }
     assert.equal((await evaluate(worker, 'batch.start({id:' + initialId + '})')).ok, true);
     assert.ok(await evaluate(worker, 'chrome.tabs.query({url:"https://chatgpt.com/*"}).then(tabs=>tabs.every(tab=>tab.autoDiscardable===false))'));
     while (await evaluate(worker, 'self.fixtureAccepted.length') < 2 && Date.now() < deadline) await delay(100);
@@ -250,7 +262,7 @@ async function main() {
       && item.at < accepts[0].at + 25000);
     assert.ok(idleRotations.length >= 2, 'initialized tabs rotate while waiting: ' + JSON.stringify(activationEvents));
     for (let i = 1; i < idleRotations.length; i++) {
-      assert.ok(idleRotations[i].at - idleRotations[i - 1].at >= 1800, 'rotation must not become a rapid loop');
+      assert.ok(idleRotations[i].at - idleRotations[i - 1].at >= 850, 'rotation must not become a rapid loop');
     }
     const owned = tabs.filter(tab=>tab.url.startsWith('https://chatgpt.com/'));
     assert.equal(owned.length,1,JSON.stringify({tabs,reports}));
@@ -292,8 +304,8 @@ async function main() {
       }finally{globalThis.MutationObserver=NativeObserver;}
     }}).then(results=>results[0].result)`);
     assert.deepEqual(readiness, { hidden: true, ready: true, clicks: 0, observers: 0 });
-    console.log('PASS isolated Chromium: background readiness observer, two-second idle rotation, discard protection/restoration, '
-      + 'address-gated F8 handoffs, submit preemption/return and success/error cleanup; native/card execution is mocked');
+    console.log('PASS isolated Chromium: 2x F8 timing, one-second idle rotation, background readiness, discard protection, '
+      + 'address-gated handoffs, submit preemption/return and success/error cleanup; native/card execution is mocked');
   } finally {
     socket?.close();
     for (const handler of pending.values()) clearTimeout(handler.timer);

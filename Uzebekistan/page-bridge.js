@@ -8,6 +8,7 @@
   const origXhrSend = XMLHttpRequest.prototype.send;
 
   let activeSubmitToken = 0;
+  let taxRequestSequence = 0;
 
   function sanitizeText(value) {
     return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
@@ -81,13 +82,31 @@
   function summarizeRequestError(url, status, bodyText) {
     const parsed = tryParseJson(bodyText);
     const normalized = normalizeErrorObject(parsed);
+    const checkoutResult = summarizeCheckoutResult(url, parsed);
 
     return {
       url: trimUrl(url),
       status: Number(status) || 0,
       error: normalized,
       paymentStatus: extractConfirmedPaymentStatus(parsed),
-      body: normalized ? '' : sanitizeText(bodyText || '')
+      checkoutResult,
+      body: normalized || checkoutResult ? '' : sanitizeText(bodyText || '')
+    };
+  }
+
+  function summarizeCheckoutResult(url, parsed) {
+    let pathname = '';
+    try { pathname = new URL(String(url || ''), window.location.href).pathname; } catch (e) {}
+    if (pathname !== '/backend-api/payments/checkout/confirm' || !parsed || typeof parsed !== 'object') return null;
+    const replacement = parsed.replaced_checkout_session;
+    return {
+      status: sanitizeText(parsed.status || ''),
+      type: sanitizeText(parsed.type || ''),
+      setupIntentStatus: sanitizeText(parsed.setup_intent_status || ''),
+      promoRemoved: parsed.promo_removed === true,
+      hasReplacement: Boolean(replacement && typeof replacement === 'object'),
+      replacementStatus: sanitizeText(replacement?.status || ''),
+      replacementPaymentStatus: sanitizeText(replacement?.payment_status || '')
     };
   }
 
@@ -109,8 +128,39 @@
   function shouldTrackRequest(url, status) {
     const normalizedUrl = String(url || '').toLowerCase();
     if (normalizedUrl.includes('/v1/payment_pages/') && normalizedUrl.includes('/confirm')) return true;
+    try {
+      const parsed = new URL(String(url || ''), window.location.href);
+      if (parsed.origin === window.location.origin
+        && parsed.pathname === '/backend-api/payments/checkout/confirm') return true;
+    } catch (e) {}
     if (normalizedUrl.includes('hcaptcha.com') && Number(status) >= 400) return true;
     return false;
+  }
+
+  function taxEndpointKind(url) {
+    try {
+      const parsed = new URL(String(url || ''), window.location.href);
+      if (parsed.origin !== window.location.origin) return '';
+      if (parsed.pathname === '/backend-api/payments/checkout/taxes') return 'taxes';
+      if (parsed.pathname === '/backend-api/payments/checkout/update_tax_id') return 'update_tax_id';
+    } catch (e) {}
+    return '';
+  }
+
+  function startTaxRequest(url, method) {
+    const kind = taxEndpointKind(url);
+    if (!kind || String(method || 'GET').toUpperCase() !== 'POST') return null;
+    const requestId = `tax-${++taxRequestSequence}`;
+    post('billing_tax_activity', { phase: 'start', kind, requestId, at: Date.now() }, 0);
+    return { kind, requestId };
+  }
+
+  function endTaxRequest(meta, status) {
+    if (!meta) return;
+    post('billing_tax_activity', {
+      phase: 'end', kind: meta.kind, requestId: meta.requestId,
+      status: Number(status) || 0, ok: Number(status) >= 200 && Number(status) < 300, at: Date.now()
+    }, 0);
   }
 
   console.error = function(...args) {
@@ -139,8 +189,16 @@
       const url = typeof input === 'string' ? input : input?.url || '';
       const method = String(init.method || input?.method || 'GET').toUpperCase();
       const requestSubmitToken = activeSubmitToken;
+      const taxMeta = startTaxRequest(url, method);
 
-      const response = await origFetch(...args);
+      let response;
+      try {
+        response = await origFetch(...args);
+      } catch (error) {
+        endTaxRequest(taxMeta, 0);
+        throw error;
+      }
+      endTaxRequest(taxMeta, response.status);
 
       try {
         if (shouldTrackRequest(url, response.status)) {
@@ -172,9 +230,11 @@
 
   XMLHttpRequest.prototype.send = function() {
     const meta = { ...(this.__safMeta || {}), submitToken: activeSubmitToken };
+    const taxMeta = startTaxRequest(meta.url, meta.method);
     const onLoadEnd = () => {
       this.removeEventListener('loadend', onLoadEnd);
       try {
+        endTaxRequest(taxMeta, this.status);
         if (!shouldTrackRequest(meta.url, this.status)) return;
 
         post('request_result', {
@@ -190,6 +250,7 @@
       return origXhrSend.apply(this, arguments);
     } catch (error) {
       this.removeEventListener('loadend', onLoadEnd);
+      endTaxRequest(taxMeta, 0);
       throw error;
     }
   };

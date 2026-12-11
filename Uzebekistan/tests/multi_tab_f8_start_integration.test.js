@@ -104,6 +104,7 @@ test('actual background sends F8 to ChatGPT cs_live tabs even with an unresponsi
   assert.equal(f.calls.accepted.length, 1);
   assert.equal(f.calls.accepted[0].tabId, 11);
   assert.equal(f.calls.accepted[0].options.multiTab, true);
+  assert.equal(f.calls.accepted[0].options.billingWholeField, true);
   assert.ok(f.calls.native.includes('consumeUzbekistan'));
   assert.equal(f.calls.messages.some(call => call.message.action === 'SAF_MULTI_F8_INSPECT'), false);
   assert.equal(f.local.data._pendingCommand, undefined, 'multi-tab handoff must not publish a shared pending start');

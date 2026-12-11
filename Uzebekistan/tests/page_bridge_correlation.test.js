@@ -24,7 +24,7 @@ function createBridge() {
     }
   }
   const window = {
-    location: { href: 'https://checkout.example.test/' },
+    location: { href: 'https://chatgpt.com/checkout/openai_llc/test', origin: 'https://chatgpt.com' },
     fetch() { return new Promise(resolve => fetches.push(resolve)); },
     postMessage(message) { messages.push(message); },
     addEventListener(type, listener) { if (type === 'message') listeners.push(listener); }
@@ -35,6 +35,7 @@ function createBridge() {
   return {
     window, FakeXHR, fetches,
     results: () => messages.filter(item => item.event === 'request_result'),
+    taxActivities: () => messages.filter(item => item.event === 'billing_tax_activity'),
     start(token) {
       for (const listener of listeners) listener({
         source: window,
@@ -42,6 +43,46 @@ function createBridge() {
       });
     }
   };
+}
+
+async function testPromoRemovedIsStructuredBeforeGenericSuccess() {
+  const bridge = createBridge();
+  bridge.start(7);
+  const url = 'https://chatgpt.com/backend-api/payments/checkout/confirm';
+  const promise = bridge.window.fetch(url, { method: 'POST' });
+  bridge.fetches[0]({ status: 200, clone: () => ({ text: async () => JSON.stringify({
+    status: 'success', promo_removed: true,
+    replaced_checkout_session: { status: 'open', payment_status: 'unpaid',
+      experiments: { promo_recovery_replacement_id: 'must-not-leak' } }
+  }) }) });
+  await promise;
+  const result = bridge.results()[0];
+  assert.equal(result.token, 7);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.payload.checkoutResult)), {
+    status: 'success', type: '', setupIntentStatus: '', promoRemoved: true,
+    hasReplacement: true, replacementStatus: 'open', replacementPaymentStatus: 'unpaid'
+  });
+  assert.equal(JSON.stringify(result).includes('must-not-leak'), false);
+}
+
+async function testTaxRequestsEmitOnlySanitizedLifecycleSignals() {
+  const bridge = createBridge();
+  const tax = bridge.window.fetch('https://chatgpt.com/backend-api/payments/checkout/taxes', {
+    method: 'POST', body: JSON.stringify({ billing_name: 'must-not-leak' })
+  });
+  assert.deepEqual(bridge.taxActivities().map(item => [item.payload.phase, item.payload.kind]), [
+    ['start', 'taxes']
+  ]);
+  bridge.fetches[0]({ status: 200, clone: () => ({ text: async () => '{}' }) });
+  await tax;
+  const update = bridge.window.fetch('https://chatgpt.com/backend-api/payments/checkout/update_tax_id', { method: 'POST' });
+  bridge.fetches[1]({ status: 200, clone: () => ({ text: async () => '{}' }) });
+  await update;
+  assert.deepEqual(bridge.taxActivities().map(item => [item.payload.phase, item.payload.kind, item.payload.ok]), [
+    ['start', 'taxes', undefined], ['end', 'taxes', true],
+    ['start', 'update_tax_id', undefined], ['end', 'update_tax_id', true]
+  ]);
+  assert.equal(JSON.stringify(bridge.taxActivities()).includes('must-not-leak'), false);
 }
 
 async function testFetchRetainsInitiatingTokenIncludingZero() {
@@ -121,6 +162,8 @@ async function main() {
   for (const test of [
     testFetchRetainsInitiatingTokenIncludingZero,
     testFetchRetainsTokenWhileReadingResponseBody,
+    testPromoRemovedIsStructuredBeforeGenericSuccess,
+    testTaxRequestsEmitOnlySanitizedLifecycleSignals,
     testXhrRetainsTokenAndDoesNotDuplicateReusedInstance,
     testFailedXhrSendRemovesResultListener,
     testManifestInstallsBridgeInMainWorldOnEveryNavigation

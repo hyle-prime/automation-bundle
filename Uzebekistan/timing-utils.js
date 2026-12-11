@@ -220,7 +220,18 @@
   function resolveFieldTiming(fieldKey, config = {}) {
     const baseTiming = fieldTiming[fieldKey] || defaultTiming;
     const fieldOverrides = config?.fieldTiming?.[fieldKey] || config?.timing?.[fieldKey] || null;
-    return normalizeTiming(fieldOverrides ? { ...baseTiming, ...fieldOverrides } : baseTiming, defaultTiming);
+    const normalized = normalizeTiming(fieldOverrides ? { ...baseTiming, ...fieldOverrides } : baseTiming, defaultTiming);
+    const multiplier = Number(config?.typingSpeedMultiplier);
+    if (!Number.isFinite(multiplier) || multiplier <= 1) return normalized;
+    const accelerated = { ...normalized };
+    for (const key of [
+      'typingMinMs', 'typingMaxMs', 'transitionMinMs', 'transitionMaxMs',
+      'groupPauseMinMs', 'groupPauseMaxMs', 'initialPauseMinMs', 'initialPauseMaxMs',
+      'characterPauseMinMs', 'characterPauseMaxMs'
+    ]) {
+      if (Number.isFinite(accelerated[key])) accelerated[key] = Math.max(0, Math.round(accelerated[key] / multiplier));
+    }
+    return accelerated;
   }
 
   function getFieldTiming(fieldKey, config = {}) {
@@ -380,6 +391,14 @@
 
     if (options.clearBeforeTyping !== false) {
       setValue(input, '');
+    }
+
+    if (options.wholeValue === true) {
+      setValue(input, text);
+      dispatchInputEvent(input, text);
+      dispatchChangeEvent(input);
+      await sleepFn(randomBetween(safeTiming.transitionMinMs, safeTiming.transitionMaxMs, delayOptions));
+      return getValue(input) === text;
     }
 
     if (text.length > 0 && safeTiming.initialPauseMinMs !== undefined) {

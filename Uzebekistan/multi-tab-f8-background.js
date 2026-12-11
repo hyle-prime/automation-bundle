@@ -4,7 +4,7 @@
   const PROTECTION_KEY = '_safMultiTabF8Protection';
   const ALARM_NAME = 'saf-multi-tab-f8-monitor';
   const SCAN_INTERVAL_MS = 5000;
-  const ROTATION_INTERVAL_MS = 2000;
+  const ROTATION_INTERVAL_MS = 1000;
   const LEASE_RECOVERY_MS = 30000;
   function isSuccessUrl(value) {
     try {

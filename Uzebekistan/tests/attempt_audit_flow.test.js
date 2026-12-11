@@ -26,7 +26,10 @@ for (const outcome of [{ status: 'success' }, failure, offer, { status: 'timeout
       assert.equal(events[1].event.requestId, 'f9-attempt-audit-lifecycle-test-1-result');
       assert.equal(events[1].event.outcome, outcome.status === 'success' ? 'success' : 'failure');
     }
-    if (outcome.failureClass) assert.equal(events[1].event.failureClass, 'offer_unavailable');
+    if (outcome.failureClass) {
+      assert.equal(events[1].event.failureClass, 'offer_unavailable');
+      assert.equal(events[1].event.countsAsFailure, false);
+    }
     assert.equal(page.calls.submits, 1);
     assert.equal(events.some(m => Object.hasOwn(m.event, 'cvc')), false);
     const previewWithId = page.calls.runtimeMessages.find(m => m.action === 'CARD_PROGRESS' && m.progress.attemptId === ID);

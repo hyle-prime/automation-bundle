@@ -120,6 +120,10 @@
     if (!targetAllowed(element, fieldKey, 'fill')) return false;
     const expected = String(value ?? '');
     if (!expected && fieldKey !== 'address2') return false;
+    // F8 whole-field mode commits through one controlled DOM input event. The
+    // current trusted channel is a safe fallback handshake and must not turn it
+    // back into per-character input if its implementation changes later.
+    if (config.billingWholeField === true) return null;
     const plan = typingPlan(expected, timing, config);
     try {
       element.select?.();

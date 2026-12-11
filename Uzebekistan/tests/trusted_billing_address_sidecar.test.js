@@ -252,7 +252,7 @@ function createContentHarness() {
   return { api: context.__SAF_TEST_HOOKS__, events };
 }
 
-function createIframeHarness() {
+function createIframeHarness(options = {}) {
   const events = [];
   const parentMessages = [];
   const listeners = {};
@@ -322,7 +322,17 @@ function createIframeHarness() {
   const window = {
     location: { href: 'https://js.stripe.com/v3/elements-inner-address-test.html' },
     HTMLInputElement: FakeInput,
-    parent: { postMessage(message) { parentMessages.push(message); } },
+    parent: { postMessage(message) {
+      parentMessages.push(message);
+      if (options.autoSettleBilling && message.type === 'STRIPE_BILLING_FIELD_COMMITTED') {
+        queueMicrotask(() => listeners.message({
+          source: window.parent,
+          origin: 'https://checkout.example.test',
+          data: { type: 'STRIPE_BILLING_FIELD_SETTLED', cycleId: message.cycleId,
+            commitId: message.commitId, ok: true, code: 'tax_settled' }
+        }));
+      }
+    } },
     addEventListener(type, listener) { listeners[type] = listener; },
     getComputedStyle() { return { display: 'block', visibility: 'visible' }; },
     StripeAutofillTimingConfig: { EXACT_FIELD_TIMINGS: {} },
@@ -337,8 +347,9 @@ function createIframeHarness() {
     InputEvent: FakeEvent,
     KeyboardEvent: FakeEvent,
     MutationObserver: class { observe() {} disconnect() {} },
-    setTimeout(callback) {
+    setTimeout(callback, delay) {
       if (callback?.name === 'sendDiagnostic') return 1;
+      if (options.autoSettleBilling && delay >= 60000) return 1;
       queueMicrotask(callback);
       return 1;
     },
@@ -444,6 +455,26 @@ async function testIframeAddressFillOrderSkipsCountry() {
   assert.deepEqual(events, IFRAME_ADDRESS_ORDER);
 }
 
+async function testIframeWaitsForTaxSettlementAfterEveryCommittedBillingField() {
+  const { parentMessages, messageListener, parentWindow } = createIframeHarness({ autoSettleBilling: true });
+  await messageListener({
+    source: parentWindow,
+    origin: 'https://checkout.example.test',
+    data: {
+      type: 'STRIPE_AUTOFILL_DATA', cycleId: 9,
+      billingInfo: {
+        fullName: 'Example Person', country: 'Thailand', doSi: 'Bangkok', city: 'Bangkok',
+        address1: 'Example Road', address2: 'Example Suite', postalCode: '10100'
+      },
+      config: { deterministicTiming: true, typeDelay: 0, billingWholeField: true }
+    }
+  });
+  const commits = parentMessages.filter(message => message.type === 'STRIPE_BILLING_FIELD_COMMITTED');
+  assert.deepEqual(commits.map(message => message.fieldKey), IFRAME_ADDRESS_ORDER);
+  assert.equal(new Set(commits.map(message => message.commitId)).size, IFRAME_ADDRESS_ORDER.length);
+  assert.ok(parentMessages.some(message => message.type === 'STRIPE_AUTOFILL_DONE' && message.success === true));
+}
+
 function testPaymentAndSubmitFunctionsRemainOnLegacyPaths() {
   const contentSource = fs.readFileSync(CONTENT_PATH, 'utf8');
   const iframeSource = fs.readFileSync(IFRAME_FILLER_PATH, 'utf8');
@@ -484,6 +515,7 @@ async function main() {
   testTrustedBillingAddressWhitelistRejectsPaymentAndSubmitKeys();
   await testTopPageAddressFillOrderSkipsCountry();
   await testIframeAddressFillOrderSkipsCountry();
+  await testIframeWaitsForTaxSettlementAfterEveryCommittedBillingField();
   testPaymentAndSubmitFunctionsRemainOnLegacyPaths();
 
   process.stdout.write(JSON.stringify({

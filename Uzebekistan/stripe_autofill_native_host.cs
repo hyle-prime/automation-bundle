@@ -741,7 +741,8 @@ public static class StripeAutofillNativeHost
         }
         else
         {
-            if (!countsAsFailure
+            bool nonCountingOfferOutcome = failureClass == "offer_unavailable" && !countsAsFailure;
+            if ((!countsAsFailure && !nonCountingOfferOutcome)
                 || !new HashSet<string>(StringComparer.Ordinal) {
                     "issuer_decline", "payment_authentication_failed", "unknown_failure", "offer_unavailable"
                 }.Contains(failureClass)
@@ -769,7 +770,7 @@ public static class StripeAutofillNativeHost
         stableFields["outcome"] = outcome;
         stableFields["failure_reason_raw"] = outcome == "failure" ? (object)failureReason : null;
         stableFields["failure_class"] = outcome == "failure" ? (object)failureClass : null;
-        stableFields["counts_as_failure"] = outcome == "failure";
+        stableFields["counts_as_failure"] = outcome == "failure" && countsAsFailure;
         foreach (KeyValuePair<string, object> field in identityFields)
         {
             stableFields[field.Key] = field.Value;

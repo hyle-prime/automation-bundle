@@ -273,6 +273,8 @@ foreach ($definition in (Get-NativeHostDefinitions -Layout $layout)) {
     }
 }
 
+$env:SAF_NATIVE_HOST_EXE = Join-Path $layout.Uzbekistan 'stripe_autofill_native_host.exe'
+
 Write-Step 'Run tests and typecheck'
 $previousPythonPath = $env:PYTHONPATH
 try {

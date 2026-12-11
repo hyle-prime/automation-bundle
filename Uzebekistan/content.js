@@ -19,6 +19,12 @@
   let iframeError = null;
   let pageBridgeError = null;
   let pageBridgeSuccess = null;
+  let pageBridgeOfferUnavailable = null;
+  const billingTaxState = {
+    version: 0, inFlight: new Set(), starts: { taxes: 0, update_tax_id: 0 },
+    ends: { taxes: 0, update_tax_id: 0 }, failures: 0, requests: new Map()
+  };
+  const billingTaxWaiters = new Set();
   let lastSubmitContext = null;
   let lastSubmitStartedUrl = '';
   let lastSubmitResultBaseline = null;
@@ -50,6 +56,9 @@
   const CHECKOUT_RELOAD_RESUME_TTL_MS = 5 * 60 * 1000;
   const CHECKOUT_FIELD_WAIT_MS = 15000;
   const CHECKOUT_RELOAD_FIELD_WAIT_MS = 60000;
+  const BILLING_TAX_SETTLE_TIMEOUT_MS = 15000;
+  const BILLING_TAX_QUIET_MS = 750;
+  const BILLING_TAX_NO_ACTIVITY_MS = 1000;
   const PAGE_SUCCESS_KEYWORDS = ['subscription active', 'payment successful'];
   const OFFER_UNAVAILABLE_TITLE = 'ไม่สามารถใช้ข้อเสนอนี้ได้';
   const OFFER_UNAVAILABLE_DESCRIPTION = 'คุณยังสมัครใช้งานได้โดยไม่ใช้ข้อเสนอนี้ ตรวจสอบราคาปกติก่อนสมัครใช้งาน';
@@ -71,6 +80,110 @@
   console.log(`[SAF] Content script loaded v${SAF_CONTENT_VERSION}:`, window.location.href);
 
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function wakeBillingTaxWaiters() {
+    for (const wake of billingTaxWaiters) wake();
+  }
+
+  function noteBillingTaxActivity(payload = {}) {
+    const phase = String(payload.phase || '');
+    const kind = String(payload.kind || '');
+    const requestId = String(payload.requestId || '');
+    if (!['start', 'end'].includes(phase) || !['taxes', 'update_tax_id'].includes(kind)
+      || !/^tax-\d+$/.test(requestId)) return false;
+    if (phase === 'start') {
+      if (billingTaxState.inFlight.has(requestId)) return false;
+      billingTaxState.inFlight.add(requestId);
+      billingTaxState.starts[kind] += 1;
+      billingTaxState.requests.set(requestId, {
+        kind, startVersion: billingTaxState.version + 1,
+        startedAt: Number(payload.at) || Date.now(), ended: false, ok: null
+      });
+    } else {
+      const request = billingTaxState.requests.get(requestId);
+      if (!request || request.kind !== kind || request.ended || !billingTaxState.inFlight.has(requestId)) return false;
+      billingTaxState.inFlight.delete(requestId);
+      request.ended = true;
+      request.ok = payload.ok === true;
+      billingTaxState.ends[kind] += 1;
+      if (payload.ok !== true) billingTaxState.failures += 1;
+    }
+    billingTaxState.version += 1;
+    if (billingTaxState.requests.size > 100) {
+      for (const [id, request] of billingTaxState.requests) {
+        if (request.ended && request.startVersion < billingTaxState.version - 100) billingTaxState.requests.delete(id);
+      }
+    }
+    wakeBillingTaxWaiters();
+    return true;
+  }
+
+  function captureBillingTaxBaseline(sinceAt = 0) {
+    return {
+      version: billingTaxState.version,
+      sinceAt: Number(sinceAt) || 0,
+      starts: { ...billingTaxState.starts }, ends: { ...billingTaxState.ends },
+      failures: billingTaxState.failures
+    };
+  }
+
+  function waitForBillingTaxSignal(timeoutMs) {
+    return new Promise(resolve => {
+      let settled = false;
+      let timer = null;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        billingTaxWaiters.delete(finish);
+        resolve();
+      };
+      billingTaxWaiters.add(finish);
+      timer = setTimeout(finish, Math.max(1, timeoutMs));
+    });
+  }
+
+  async function waitForBillingTaxSettled(baseline, options = {}) {
+    const timeoutMs = Number(options.timeoutMs) || BILLING_TAX_SETTLE_TIMEOUT_MS;
+    const quietMs = Number(options.quietMs) || BILLING_TAX_QUIET_MS;
+    const noActivityGraceMs = Number(options.noActivityGraceMs) || BILLING_TAX_NO_ACTIVITY_MS;
+    const startedAt = Date.now();
+    const deltas = () => {
+      const requests = Array.from(billingTaxState.requests.values())
+        .filter(request => request.startVersion > baseline.version
+          || (baseline.sinceAt > 0 && request.startedAt >= baseline.sinceAt));
+      const tax = requests.filter(request => request.kind === 'taxes');
+      const update = requests.filter(request => request.kind === 'update_tax_id');
+      return {
+        taxStarts: tax.length, taxEnds: tax.filter(request => request.ended).length,
+        updateStarts: update.length, updateEnds: update.filter(request => request.ended).length,
+        failures: requests.filter(request => request.ended && request.ok !== true).length,
+        inFlight: requests.filter(request => !request.ended).length
+      };
+    };
+    if (deltas().taxStarts === 0 && deltas().updateStarts === 0) {
+      await waitForBillingTaxSignal(noActivityGraceMs);
+      if (deltas().taxStarts === 0 && deltas().updateStarts === 0) return { ok: true, code: 'no_tax_activity' };
+    }
+    while (Date.now() - startedAt < timeoutMs) {
+      const current = deltas();
+      if (current.failures > 0) return { ok: false, code: 'tax_request_failed', ...current };
+      const paired = current.taxStarts > 0
+        && current.taxEnds === current.taxStarts
+        && current.updateEnds === current.updateStarts
+        && current.inFlight === 0;
+      if (paired) {
+        const stableVersion = billingTaxState.version;
+        await waitForBillingTaxSignal(quietMs);
+        if (billingTaxState.version === stableVersion && deltas().inFlight === 0) {
+          return { ok: true, code: 'tax_settled', ...deltas() };
+        }
+        continue;
+      }
+      await waitForBillingTaxSignal(Math.min(1000, timeoutMs - (Date.now() - startedAt)));
+    }
+    return { ok: false, code: 'tax_settle_timeout', ...deltas() };
+  }
   const SAF_TIMING_CONFIG = window.StripeAutofillTimingConfig;
   if (!SAF_TIMING_CONFIG?.EXACT_FIELD_TIMINGS) {
     console.error('[SAF] timing-config.js is required before content.js');
@@ -127,6 +240,20 @@
       typingDelayMinMs,
       typingDelayMaxMs,
       typeDelay: normalizeDelay(config?.typeDelay ?? typingDelayMinMs, typingDelayMinMs, 0, 10000)
+    };
+  }
+
+  function accelerateTypingConfig(config = {}, multiplier = 1) {
+    const normalized = normalizeAutofillConfig(config);
+    const speed = Number(multiplier);
+    if (!Number.isFinite(speed) || speed <= 1) return normalized;
+    if (Number(normalized.typingSpeedMultiplier) === speed) return normalized;
+    return {
+      ...normalized,
+      typingSpeedMultiplier: speed,
+      typingDelayMinMs: Math.round(normalized.typingDelayMinMs / speed),
+      typingDelayMaxMs: Math.round(normalized.typingDelayMaxMs / speed),
+      typeDelay: Math.round(normalized.typeDelay / speed)
     };
   }
 
@@ -1832,6 +1959,9 @@
     const finalText = String(text ?? '');
     if (el.tagName === 'SELECT') return selectTopOption(el, finalText, config, fieldKey);
     const fieldId = el.id || el.name || el.getAttribute('aria-label') || '?';
+    const wholeBillingValue = config.billingWholeField === true && [
+      'fullName', 'city', 'address1', 'address2', 'postalCode'
+    ].includes(fieldKey);
     const timing = getFieldTiming(fieldKey, config);
     log(`Top field: typing ${fieldId}`);
 
@@ -1841,13 +1971,16 @@
     try { el.click(); } catch (error) {}
     el.dispatchEvent(new Event('focus', { bubbles: true }));
 
-    setNativeValue(el, '');
-    dispatchInputEvent(el, 'deleteContentBackward');
-    await sleep(30);
+    if (!wholeBillingValue) {
+      setNativeValue(el, '');
+      dispatchInputEvent(el, 'deleteContentBackward');
+      await sleep(30);
+    }
 
     return SAF_TIMING.typeIntoField(el, finalText, timing, {
       focus: false,
       clearBeforeTyping: false,
+      wholeValue: wholeBillingValue,
       config,
       sleep,
       getValue: (input) => String(input.value || ''),
@@ -1860,17 +1993,27 @@
 
   async function typeIntoTopBillingField(el, text, config, fieldKey) {
     if (!el) return false;
+    const taxBaseline = config.billingWholeField === true ? captureBillingTaxBaseline(Date.now()) : null;
     const trustedClient = globalThis.StripeAutofillTrustedBilling;
+    let filled = null;
     if (trustedClient?.fill) {
       const timing = getFieldTiming(fieldKey, config);
       const trusted = await trustedClient.fill(el, text, fieldKey, timing, config);
       if (trusted !== null) {
         log(`Top billing field: trusted ${fieldKey} ${trusted ? 'complete' : 'failed'}`);
-        return trusted;
+        filled = trusted;
+      } else {
+        log(`Top billing field: trusted ${fieldKey} unavailable, using DOM fallback`);
       }
-      log(`Top billing field: trusted ${fieldKey} unavailable, using DOM fallback`);
     }
-    return typeIntoTopField(el, text, config, fieldKey);
+    if (filled === null) filled = await typeIntoTopField(el, text, config, fieldKey);
+    if (!filled || !taxBaseline) return filled;
+    const settled = await waitForBillingTaxSettled(taxBaseline, {
+      timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
+      quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
+    });
+    log(`Top billing field ${fieldKey} tax gate: ${settled.code}`);
+    return settled.ok === true;
   }
 
   async function selectTopOption(el, value, config, fieldKey = '') {
@@ -1904,13 +2047,20 @@
     }
 
     if (!option || bestScore <= 0) return false;
+    const taxBaseline = config.billingWholeField === true ? captureBillingTaxBaseline(Date.now()) : null;
     const trustedClient = globalThis.StripeAutofillTrustedBilling;
     if (trustedClient?.select) {
       const timing = getFieldTiming(fieldKey, config);
       const trusted = await trustedClient.select(el, option, fieldKey, timing, config);
       if (trusted !== null) {
         log(`Top billing field: trusted ${fieldKey || 'select'} ${trusted ? 'complete' : 'failed'}`);
-        return trusted;
+        if (!trusted) return false;
+        if (!taxBaseline) return true;
+        const settled = await waitForBillingTaxSettled(taxBaseline, {
+          timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
+          quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
+        });
+        return settled.ok === true;
       }
       log(`Top billing field: trusted ${fieldKey || 'select'} unavailable, using DOM fallback`);
     }
@@ -1920,7 +2070,12 @@
     dispatchCommitEvents(el);
     await pauseAfterTopField(config, fieldKey);
     log(`Top field: selected ${fieldKey || 'field'} option`);
-    return true;
+    if (!taxBaseline) return true;
+    const settled = await waitForBillingTaxSettled(taxBaseline, {
+      timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
+      quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
+    });
+    return settled.ok === true;
   }
 
   function topFieldMatchesExpected(el, expectedValue, fieldKey = '') {
@@ -2692,7 +2847,7 @@
         outcome: success ? 'success' : 'failure',
         failureReasonRaw: classified?.failureReasonRaw || null,
         failureClass: classified?.failureClass || null,
-        countsAsFailure: !success,
+        countsAsFailure: !success && classified?.failureClass !== 'offer_unavailable',
         cardNumber: pan,
         expiry,
         routeLength: Number.isInteger(routeLength) ? routeLength : null,
@@ -2765,7 +2920,8 @@
     nextIndex,
     checkoutUrl,
     sessionId,
-    multiTab = false
+    multiTab = false,
+    billingWholeField = false
   }) {
     return {
       action: 'START_AUTOFILL',
@@ -2779,6 +2935,7 @@
       resumeSafetyVersion: 1,
       allowPlusCheckout: true,
       ...(multiTab ? { multiTab: true } : {}),
+      ...(billingWholeField ? { billingWholeField: true } : {}),
       checkoutUrl,
       timestamp: Date.now(),
       resumeAt: Date.now() + normalizeDelay(config?.cardDelay, 1000, 0, 600000),
@@ -2795,7 +2952,8 @@
     nextIndex,
     checkoutUrl,
     sessionId,
-    multiTab = false
+    multiTab = false,
+    billingWholeField = false
   }) {
     if (stopRequested || nextIndex >= totalCards || isOaicsCheckoutUrl(checkoutUrl)) return false;
     if (await isAutofillSessionCancelled(sessionId)) {
@@ -2819,7 +2977,8 @@
       nextIndex,
       checkoutUrl,
       sessionId,
-      multiTab
+      multiTab,
+      billingWholeField
     });
     const progress = buildCardPreview(
       staticCards[nextIndex] || {},
@@ -2928,6 +3087,7 @@
     submitResultPending = true;
     pageBridgeError = null;
     pageBridgeSuccess = null;
+    pageBridgeOfferUnavailable = null;
     popupChallengeDetectedAt = 0;
     popupChallengeMessage = '';
     popupChallengeType = '';
@@ -3044,12 +3204,43 @@
     return Boolean(getStripeFrameElementBySource(event.source));
   }
 
+  async function settleBillingFieldCommit(event) {
+    const data = event.data || {};
+    const fieldKey = String(data.fieldKey || '');
+    const commitId = String(data.commitId || '');
+    const cycleId = Number(data.cycleId) || 0;
+    const committedAt = Number(data.committedAt) || 0;
+    if (!['fullName', 'city', 'address1', 'address2', 'postalCode', 'state'].includes(fieldKey)
+      || !/^billing-\d+-\d+-[A-Za-z0-9_-]+$/.test(commitId)
+      || cycleId !== activeFillCycleId || !fillResultPending
+      || Math.abs(Date.now() - committedAt) > 120000) return;
+    const baseline = captureBillingTaxBaseline(committedAt);
+    const result = stopRequested
+      ? { ok: false, code: 'stopped' }
+      : await waitForBillingTaxSettled(baseline, {
+        timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
+        quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
+      });
+    try {
+      event.source.postMessage({
+        type: 'STRIPE_BILLING_FIELD_SETTLED', cycleId, commitId,
+        ok: result.ok === true, code: String(result.code || 'unknown').slice(0, 80)
+      }, STRIPE_FRAME_ORIGIN);
+    } catch (error) {}
+    log(`Billing field ${fieldKey} tax gate: ${result.code}`);
+  }
+
   window.addEventListener('message', (e) => {
     if (!e.data) return;
 
     if (e.source === window && e.data.source === 'SAF_PAGE_BRIDGE') {
       if (e.data.event === 'bridge_ready') {
         log('✓ Page bridge ready');
+        return;
+      }
+
+      if (e.data.event === 'billing_tax_activity') {
+        noteBillingTaxActivity(e.data.payload);
         return;
       }
 
@@ -3075,6 +3266,12 @@
       }
 
       if (e.data.event === 'request_result') {
+        if (e.data.payload?.checkoutResult?.promoRemoved === true) {
+          pageBridgeSuccess = null;
+          pageBridgeOfferUnavailable = buildOfferUnavailableResult('promo_removed', 'page-confirm');
+          log('Checkout confirm removed the promotion; stopping before any retry.');
+          return;
+        }
         const message = buildBridgeErrorMessage(e.data.payload);
         if (message) {
           notePageBridgeError(message, 'page-request', isExplicitConfirmFailure(e.data.payload));
@@ -3088,6 +3285,11 @@
     }
 
     if (!e.data.type || !isTrustedStripeFrameMessage(e)) return;
+
+    if (e.data.type === 'STRIPE_BILLING_FIELD_COMMITTED') {
+      void settleBillingFieldCommit(e);
+      return;
+    }
 
     if (e.data.type === 'STRIPE_IFRAME_DIAGNOSTIC') {
       const diagnostic = e.data.data || null;
@@ -3958,6 +4160,10 @@
         const redirectAge = redirectObservedAt ? (Date.now() - redirectObservedAt) : 0;
 
         const observedPageError = pageTracker.read();
+        if (pageBridgeOfferUnavailable) {
+          done(pageBridgeOfferUnavailable);
+          return;
+        }
         // This dialog explicitly ends offer checkout; keep its exact business
         // error even when generic network errors or success text also appear.
         if (observedPageError && isOfferUnavailableMessage(observedPageError)) {
@@ -4067,6 +4273,8 @@
   async function runAutoFill(billingInfo, cards, config, options = {}) {
     billingInfo = sanitizeBillingInfo(billingInfo);
     config = normalizeAutofillConfig(config || {});
+    if (options.multiTab) config = accelerateTypingConfig(config, 2);
+    if (options.multiTab || options.billingWholeField) config = { ...config, billingWholeField: true };
     const sessionId = options.sessionId || `run_${Date.now()}`;
     if (options.multiTab && window.__safMultiF8AddressCheckpoint?.sessionId !== sessionId) {
       window.__safMultiF8AddressCheckpoint = null;
@@ -4222,6 +4430,7 @@
       iframeError = null;
       pageBridgeError = null;
       pageBridgeSuccess = null;
+      pageBridgeOfferUnavailable = null;
       lastSubmitResultBaseline = null;
       submitResultPending = false;
       activeSubmitToken = 0;
@@ -4288,6 +4497,7 @@
       const fillCycleId = ++activeFillCycleId;
       activeAsyncFillCycleId = fillCycleId;
       fillResultPending = true;
+      const taxBaseline = config.billingWholeField === true ? captureBillingTaxBaseline() : null;
       const fillOptions = { includePayment: true, includeAddress: !reuseSideInfo };
       let expectedFrameTypes = [];
       let fillResponse = null;
@@ -4394,6 +4604,20 @@
         armedFillCycleId = 0;
         log('Stop requested after fill; current card will not be submitted');
         break;
+      }
+
+      if (!iframeError && addressFilledThisCycle && taxBaseline) {
+        sendStatus(`⏳ [${i + 1}/${totalCards}] ${label} — chờ cập nhật thuế cuối...`, 'running');
+        const taxResult = await waitForBillingTaxSettled(taxBaseline, {
+          timeoutMs: BILLING_TAX_SETTLE_TIMEOUT_MS,
+          quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
+        });
+        if (!taxResult.ok) {
+          iframeError = `Billing tax update did not settle (${taxResult.code})`;
+          log(`Tax settle blocked submit: ${taxResult.code}`);
+        } else {
+          log(`Tax settle complete: ${taxResult.code}; taxes=${taxResult.taxEnds || 0}, update_tax_id=${taxResult.updateEnds || 0}`);
+        }
       }
 
       if (!iframeError && fillResponse.complete) {
@@ -4569,7 +4793,8 @@
             nextIndex: i + 1,
             checkoutUrl,
             sessionId,
-            multiTab: options.multiTab === true
+            multiTab: options.multiTab === true,
+            billingWholeField: options.billingWholeField === true || options.multiTab === true
           });
           if (queuedForReload) return;
         }
@@ -4597,7 +4822,8 @@
             nextIndex: i + 1,
             checkoutUrl,
             sessionId,
-            multiTab: options.multiTab === true
+            multiTab: options.multiTab === true,
+            billingWholeField: options.billingWholeField === true || options.multiTab === true
           });
           if (queuedForReload) return;
         }
@@ -4618,7 +4844,8 @@
           nextIndex: i + 1,
           checkoutUrl,
           sessionId,
-          multiTab: options.multiTab === true
+          multiTab: options.multiTab === true,
+          billingWholeField: options.billingWholeField === true || options.multiTab === true
         });
         if (queuedForReload) return;
         abortedByError = true;
@@ -4987,7 +5214,8 @@
           lazyCards: msg.lazyCards,
           cardLimit: msg.cardLimit,
           startIndex: msg.startIndex,
-          allowPlusCheckout: msg.allowPlusCheckout
+          allowPlusCheckout: msg.allowPlusCheckout,
+          billingWholeField: msg.billingWholeField === true
         });
       }, 200);
     }
@@ -5088,6 +5316,7 @@
         startIndex: pendingStartIndex,
         resumeAfterCheckoutReload: cmd.resumeAfterCheckoutReload,
         multiTab: cmd.multiTab === true,
+        billingWholeField: cmd.billingWholeField === true,
         allowPlusCheckout: cmd.allowPlusCheckout
       });
       return;
@@ -5122,6 +5351,10 @@
   if (typeof globalThis !== 'undefined' && globalThis.__SAF_ENABLE_TEST_HOOKS__) {
     globalThis.__SAF_TEST_HOOKS__ = Object.freeze({
       buildIframeFillMessage,
+      noteBillingTaxActivity,
+      captureBillingTaxBaseline,
+      waitForBillingTaxSettled,
+      accelerateTypingConfig,
       parseCardLine,
       classifySubmitResultUrl,
       clickSubmit,

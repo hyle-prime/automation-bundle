@@ -426,6 +426,7 @@ async function testLegacyF8BrowserCommandStartsAutofillWithPlusAllowance() {
   const pending = harness.chrome.storage.local.data._pendingCommand;
   assert.equal(pending?.action, 'START_AUTOFILL');
   assert.equal(pending.allowPlusCheckout, true);
+  assert.equal(pending.billingWholeField, true);
   assert.equal(pending.lazyCards, true);
   assert.equal(pending.cardLimit, 10);
   assert.equal(pending.billingInfo.country, 'Thailand');

@@ -575,27 +575,28 @@ async function initialized(count = 3) {
   return f;
 }
 
-test('the two-second timer rotates one tab per tick without extra DOM scans or storage writes', async () => {
+test('the one-second timer rotates one tab per tick without extra DOM scans or storage writes', async () => {
   const f = await initialized(3);
   const before = f.calls.activations.length, probes = f.calls.injections.length, writes = f.calls.writes;
   for (let i = 0; i < 4; i++) {
-    const timer = Array.from(f.timers).find(([, value]) => value.ms === 2000);
-    assert.ok(timer, 'rotation is scheduled independently every two seconds');
-    f.timers.delete(timer[0]); f.advance(2000); timer[1].fn();
+    const timer = Array.from(f.timers).find(([, value]) => value.ms === 1000);
+    assert.ok(timer, 'rotation is scheduled independently every second');
+    f.timers.delete(timer[0]); f.advance(1000); timer[1].fn();
     await new Promise(resolve => setImmediate(resolve));
   }
   assert.deepEqual(f.calls.activations.slice(before), [1, 2, 3, 1]);
   assert.equal(f.calls.injections.length, probes);
   assert.equal(f.calls.writes, writes);
   assert.equal(f.factory.SCAN_INTERVAL_MS, 5000);
+  assert.equal(f.factory.ROTATION_INTERVAL_MS, 1000);
   await f.cancel();
 });
 
-test('simultaneous rotation requests coalesce and cannot switch faster than two seconds', async () => {
+test('simultaneous rotation requests coalesce and cannot switch faster than one second', async () => {
   const f = await initialized(3), before = f.calls.activations.length;
   await Promise.all(Array.from({ length: 100 }, () => f.workflow.rotateTabs()));
   assert.equal(f.calls.activations.length, before + 1);
-  f.advance(1999); assert.equal((await f.workflow.rotateTabs()).code, 'rotation_not_due');
+  f.advance(999); assert.equal((await f.workflow.rotateTabs()).code, 'rotation_not_due');
   f.advance(1); assert.equal((await f.workflow.rotateTabs()).code, 'tab_rotated');
   assert.equal(f.calls.activations.length, before + 2);
   await f.cancel();
@@ -606,14 +607,14 @@ test('rotation yields to unfinished address filling and to a submit turn waiting
   await f.start(); await f.resume(); f.advance(5000); await f.resume();
   const before = f.calls.activations.length;
   for (let i = 0; i < 3; i++) {
-    f.advance(2000); assert.equal((await f.workflow.rotateTabs()).code, 'rotation_yielded');
+    f.advance(1000); assert.equal((await f.workflow.rotateTabs()).code, 'rotation_yielded');
   }
   assert.equal(f.calls.activations.length, before);
   const run = await f.active(), token = '11111111-1111-4111-8111-111111111111';
   await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], token);
   await f.submit('SAF_MULTI_F8_SUBMIT_DISPATCHED', 1, run.sessionIds['1'], token);
   const submitting = f.calls.activations.length;
-  f.advance(2000); assert.equal((await f.workflow.rotateTabs()).code, 'rotation_yielded');
+  f.advance(1000); assert.equal((await f.workflow.rotateTabs()).code, 'rotation_yielded');
   assert.equal(f.calls.activations.length, submitting);
   await f.submit('SAF_MULTI_F8_SUBMIT_RESULT', 1, run.sessionIds['1'], token, { status: 'error' });
   assert.equal(f.tabs.get(2).active, true);
@@ -624,13 +625,13 @@ test('rotation yields to unfinished address filling and to a submit turn waiting
 test('rotation resumes after worker restart and stops when the workflow is cancelled', async () => {
   const f = await initialized(3);
   f.restart(); await f.resume();
-  assert.ok(Array.from(f.timers.values()).some(timer => timer.ms === 2000));
+  assert.ok(Array.from(f.timers.values()).some(timer => timer.ms === 1000));
   const before = f.calls.activations.length;
   const pending = f.workflow.rotateTabs();
   const cancelled = f.cancel();
   await pending; await cancelled;
   assert.equal(f.calls.activations.length, before);
-  assert.equal(Array.from(f.timers.values()).some(timer => timer.ms === 2000), false);
+  assert.equal(Array.from(f.timers.values()).some(timer => timer.ms === 1000), false);
   assert.equal((await f.workflow.rotateTabs()).code, 'no_active_rotation');
 });
 
@@ -640,7 +641,7 @@ test('rotation skips closed and unrelated tabs and progresses across windows', a
   f.tabs.delete(2);
   f.tabs.set(99, { id: 99, windowId: 7, active: false, url: 'https://example.test/' });
   const before = f.calls.activations.length;
-  for (let i = 0; i < 6; i++) { f.advance(2000); await f.workflow.rotateTabs(); }
+  for (let i = 0; i < 6; i++) { f.advance(1000); await f.workflow.rotateTabs(); }
   const rotated = f.calls.activations.slice(before);
   assert.equal(rotated.includes(2), false); assert.equal(rotated.includes(99), false);
   assert.ok(rotated.includes(1) && rotated.includes(3) && rotated.includes(4));

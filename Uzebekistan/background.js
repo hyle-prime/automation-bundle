@@ -1806,6 +1806,7 @@ async function startFromStoredData(tab, options = {}) {
 async function runStartFromStoredData(tab, options = {}) {
   const sessionId = options.sessionId || `run_${Date.now()}`;
   const multiTab = options.source === 'multi-tab-f8';
+  const billingWholeField = multiTab || options.hotkey === 'Ctrl+Shift+F8';
   const checkCancelled = async () => {
     if (await options.isCancelled?.()) throw new Error('Đã dừng luồng Ctrl+Shift+5.');
   };
@@ -1861,6 +1862,7 @@ async function runStartFromStoredData(tab, options = {}) {
         lazyCards: true,
         cardLimit,
         allowPlusCheckout: options.allowPlusCheckout === true,
+        billingWholeField,
         timestamp: Date.now(),
         sessionId
       } } : {})
@@ -1902,7 +1904,8 @@ async function runStartFromStoredData(tab, options = {}) {
         lazyCards: true,
         cardLimit,
         allowPlusCheckout: options.allowPlusCheckout === true,
-        multiTab
+        multiTab,
+        billingWholeField
       }]
     });
 
@@ -1919,6 +1922,7 @@ async function runStartFromStoredData(tab, options = {}) {
         lazyCards: true,
         cardLimit,
         allowPlusCheckout: options.allowPlusCheckout === true,
+        billingWholeField,
         sessionId
       });
     }
@@ -2121,6 +2125,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       source: message.source || 'runtime-message',
       sessionId: message.sessionId,
       config: message.config || {},
+      hotkey: message.hotkey,
       allowPlusCheckout: message.allowPlusCheckout === true
     }, message.hotkey === 'Ctrl+Shift+F8' || message.captureCheckoutLink === true).then(sendResponse).catch((error) => {
       sendResponse({ ok: false, error: error.message || 'Error' });
