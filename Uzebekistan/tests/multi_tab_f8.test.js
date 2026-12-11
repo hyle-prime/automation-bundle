@@ -308,6 +308,29 @@ test('a stopped acknowledged F8 never reimports or refills automatically, even a
   await f.cancel();
 });
 
+test('returning to tab one after tabs two and three finish never starts the three-tab cycle again', async () => {
+  const f = fixture(3); await f.start(); await f.resume();
+  f.advance(5000); await f.resume();
+  f.advance(5000); await f.resume();
+  f.advance(5000); await f.resume();
+  const run = await f.active();
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2, 3]);
+  assert.deepEqual(run.acknowledged, [1, 2, 3]);
+  for (const tabId of [1, 2, 3]) {
+    f.setState(tabId, { ok: true, sessionId: run.sessionIds[String(tabId)],
+      autofillRunning: false, waitingForTax: false, fillPending: false,
+      waitingForResult: false, subscribeReady: false, offerUnavailable: false });
+  }
+  for (let i = 0; i < 12; i += 1) {
+    f.advance(5000);
+    await f.resume();
+  }
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2, 3],
+    'monitoring may revisit tabs but must never restart an accepted F8 session');
+  assert.deepEqual((await f.active()).acknowledged, [1, 2, 3]);
+  await f.cancel();
+});
+
 test('pending tax or fill signals are not interpreted as a stopped run', async () => {
   const f = fixture(1); await f.start(); await f.resume();
   for (const signal of [{ waitingForTax: true }, { fillPending: true }]) {

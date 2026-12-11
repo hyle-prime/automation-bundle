@@ -42,6 +42,11 @@
   let activeInspectCycleId = 0;
   let armedFillCycleId = 0;
   let pendingMultiTabSubmitTurn = null;
+  // A multi-tab dispatch can succeed in this document even when its response
+  // is lost on the way back to the coordinator. Remember acceptance before
+  // starting any asynchronous work so a retry with the same session is a
+  // read-only acknowledgement instead of a second autofill run.
+  const acceptedDirectMultiTabSessions = new Set();
   const submitReadinessWakeups = new Set();
   let knownAuxiliaryIframes = new WeakSet();
   let popupChallengeDetectedAt = 0;
@@ -5308,16 +5313,33 @@
 
   // Expose direct trigger — receives data as args, no chrome.storage needed
   window.__safRunAutoFill = (billingInfo, cards, config, sessionId, options = {}) => {
+    const normalizedSessionId = String(sessionId || '').trim();
+    const isMultiTabSession = options?.multiTab === true && normalizedSessionId.length > 0;
+    if (isMultiTabSession && acceptedDirectMultiTabSessions.has(normalizedSessionId)) {
+      window.__safAutoFillSessionId = normalizedSessionId;
+      console.log('[SAF] Multi-tab session already accepted; acknowledging without restarting');
+      return 'already-accepted';
+    }
     if (window.__stripeAutoFillRunning) {
       console.log('[SAF] Already running, ignoring');
       return 'already-running';
     }
+    if (isMultiTabSession) {
+      acceptedDirectMultiTabSessions.add(normalizedSessionId);
+      // This is document-scoped and normally contains one entry. Keep a small
+      // bound in case an operator starts many coordinators without navigating.
+      while (acceptedDirectMultiTabSessions.size > 16) {
+        acceptedDirectMultiTabSessions.delete(acceptedDirectMultiTabSessions.values().next().value);
+      }
+    }
     if (!options.multiTab) {
       try { chrome.storage.local.remove('_pendingCommand'); } catch (e) {}
     }
-    window.__safAutoFillSessionId = sessionId;
+    window.__safAutoFillSessionId = normalizedSessionId || sessionId;
     console.log('[SAF] Starting via direct trigger');
-    runAutoFill(billingInfo, cards, config, { ...(options || {}), sessionId });
+    runAutoFill(billingInfo, cards, config, {
+      ...(options || {}), sessionId: normalizedSessionId || sessionId
+    });
     return 'started';
   };
 

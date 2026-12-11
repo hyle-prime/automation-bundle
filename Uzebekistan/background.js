@@ -1910,10 +1910,10 @@ async function runStartFromStoredData(tab, options = {}) {
     });
 
     const result = triggerResult?.result || 'unknown';
-    if (multiTab && result !== 'started' && result !== 'already-running') {
+    if (multiTab && result !== 'started' && result !== 'already-running' && result !== 'already-accepted') {
       throw new Error('Tab chưa xác nhận nhận F8; hãy tải lại trang checkout để nạp content script mới.');
     }
-    if (result !== 'started' && result !== 'already-running') {
+    if (result !== 'started' && result !== 'already-running' && result !== 'already-accepted') {
       await chrome.tabs.sendMessage(activeTab.id, {
         action: 'START_AUTOFILL',
         billingInfo,

@@ -2072,6 +2072,36 @@ async function testRunLogsOnlyFinalWebsiteFailure() {
   }
 }
 
+async function testMultiTabDirectTriggerIsIdempotentPerDocumentSession() {
+  const page = createHarness({
+    submitResult: { status: 'success', source: 'page-request', detail: 'succeeded' },
+    deferPendingCheck: true
+  });
+  const card = { number: '4242424242424242', expiry: '12/30', cvc: '123' };
+  const options = { multiTab: true };
+  assert.equal(page.window.__safRunAutoFill({}, [card], {}, 'multi-idempotent', options), 'started');
+  assert.equal(
+    page.window.__safRunAutoFill({}, [card], {}, 'multi-idempotent', options),
+    'already-accepted',
+    'a response-loss retry must be acknowledged without starting another run'
+  );
+  for (let i = 0; i < 40 && page.calls.submits < 1; i += 1) {
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  for (let i = 0; i < 40 && page.window.__stripeAutoFillRunning === true; i += 1) {
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  assert.notEqual(page.window.__stripeAutoFillRunning, true, 'the first run should finish in the fixture');
+  assert.equal(
+    page.window.__safRunAutoFill({}, [card], {}, 'multi-idempotent', options),
+    'already-accepted',
+    'the same session must stay idempotent after the first run stops'
+  );
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(page.calls.fills, 1);
+  assert.equal(page.calls.submits, 1);
+}
+
 async function main() {
   const tests = [
     testDisabledStatesMatchRuntimeDiagnostics,
@@ -2140,7 +2170,8 @@ async function main() {
     testImportedCardTextPreservesAssignedRoute,
     testAttemptFailureClassificationWaitsForFinalSignals,
     testFinalFailureSendsOnlyRequiredAttemptMetadata,
-    testRunLogsOnlyFinalWebsiteFailure
+    testRunLogsOnlyFinalWebsiteFailure,
+    testMultiTabDirectTriggerIsIdempotentPerDocumentSession
   ];
   for (const test of tests) {
     await test();

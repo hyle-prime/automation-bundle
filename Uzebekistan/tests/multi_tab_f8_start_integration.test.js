@@ -35,7 +35,7 @@ function fixture(options = {}) {
         calls.accepted.push({ tabId: tab.id, sessionId, options: clone(safeOptions) });
         window.__stripeAutoFillRunning = true;
         window.__safAutoFillSessionId = sessionId;
-        return options.noAck ? 'not-ready' : 'started';
+        return options.noAck ? 'not-ready' : (options.dispatchCode || 'started');
       }
     };
     pages.set(tab.id, vm.createContext({ window }));
@@ -120,6 +120,15 @@ test('actual background refuses a missing F8 acceptance and surfaces its error',
   await f.sendStart(); await f.settle();
   assert.deepEqual((await f.workflow.getActive()).acknowledged, []);
   assert.ok(f.calls.reports.some(item => item.type === 'error' && /chưa xác nhận/.test(item.text || '')));
+  await f.workflow.cancel(11);
+});
+test('actual background treats an idempotent session acknowledgement as accepted', { timeout: 3000 }, async () => {
+  const f = fixture({ dispatchCode: 'already-accepted' });
+  await f.sendStart(); await f.settle();
+  const run = await f.workflow.getActive();
+  assert.deepEqual(run.acknowledged, [11]);
+  assert.equal(f.calls.messages.some(call => call.message.action === 'START_AUTOFILL'), false,
+    'an already accepted multi-tab session must not fall back to another start message');
   await f.workflow.cancel(11);
 });
 module.exports = { fixture };
