@@ -548,7 +548,7 @@ async function startGradedCheckout() {
       targetTabId: tab.id, targetTabUrl: tab.url || ''
     });
     if (!response?.ok) throw new Error(response?.error || 'Không khởi động được quy trình mở checkout.');
-    setStatus('Đang mở lần lượt 6 tab checkout; tab lỗi sẽ được thử lại...', 'running');
+    setStatus('Đang mở lần lượt 5 tab checkout; tab lỗi sẽ được thử lại...', 'running');
   } catch (error) {
     setStatus(error.message || 'Không khởi động được.', 'error');
     addLog(error.message || 'Không khởi động được quy trình mở checkout.');

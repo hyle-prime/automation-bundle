@@ -1173,6 +1173,29 @@ async function testBillingTaxGateAcceptsCoalescedOrTaxOnlySettlements() {
   }
 }
 
+async function testMultiTabTaxTrackingTimeoutFallsBackToStableSubmitReadiness() {
+  const shortTaxTimeoutSource = fs.readFileSync(CONTENT_PATH, 'utf8').replace(
+    'const BILLING_TAX_SETTLE_TIMEOUT_MS = 15000;',
+    'const BILLING_TAX_SETTLE_TIMEOUT_MS = 25;'
+  );
+  let page;
+  page = createHarness({
+    sourceOverride: shortTaxTimeoutSource,
+    submitResult: { status: 'success', source: 'page-request', detail: 'succeeded' },
+    useRealTimers: true,
+    deferPendingCheck: true,
+    onFill() {
+      page.api.noteBillingTaxActivity({ phase: 'start', kind: 'taxes', requestId: 'tax-1' });
+    }
+  });
+  const card = { number: '4242424242424242', expiry: '12/30', cvc: '123' };
+  await page.api.runAutoFill({}, [card], {}, { sessionId: 'slow-tax-multi', multiTab: true });
+  assert.equal(page.calls.fills, 1);
+  assert.equal(page.calls.submits, 1, 'tax instrumentation timeout must not stop Ctrl+Shift+5');
+  assert.ok(page.calls.runtimeMessages.some(message => message.action === 'STATUS_UPDATE'
+    && /tiếp tục chờ nút submit/.test(message.text || '')));
+}
+
 async function testLatePreviousSubmitResponseCannotAffectNewSubmit() {
   const page = createHarness({ deferPendingCheck: true, deferResultTimeout: true });
   page.api.startSubmitMonitoring(77);
@@ -2144,6 +2167,7 @@ async function main() {
     testBillingTaxGateWaitsForBothSuccessfulRequests,
     testBillingTaxGateBlocksFailedOrIncompletePairs,
     testBillingTaxGateAcceptsCoalescedOrTaxOnlySettlements,
+    testMultiTabTaxTrackingTimeoutFallsBackToStableSubmitReadiness,
     testLatePreviousSubmitResponseCannotAffectNewSubmit,
     testExplicitConfirmFailureRequiresTerminalEvidence,
     testEveryCheckoutErrorPermitsCleanReloadContinuation,

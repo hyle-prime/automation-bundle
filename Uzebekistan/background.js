@@ -166,6 +166,9 @@ const checkoutStartReservations = new Map();
 const GRADED_CHECKOUT_BACKGROUND = globalThis.__SAF_GRADED_CHECKOUT_FACTORY__?.create({
   getTab: getCommandTab,
   report: sendStatus,
+  startMultiTab: (anchor) => MULTI_TAB_F8_BACKGROUND
+    ? MULTI_TAB_F8_BACKGROUND.start(anchor)
+    : Promise.resolve({ ok: false, code: 'multi_f8_unavailable', error: 'Module Ctrl+Shift+5 chưa được nạp.' }),
   otherWorkflowActive: async (tab) => {
     if (PLUS_CHECKOUT_BACKGROUND?.getActiveRun()?.tabId === tab?.id) return true;
     const key = PLUS_CHECKOUT_BACKGROUND?.STORAGE_KEY;
@@ -1976,7 +1979,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     reserveCheckoutStart('graded', explicitTab || sender.tab,
       (target) => GRADED_CHECKOUT_BACKGROUND.start(target, { source: message.source }))
       .then(async (result) => {
-        if (!result?.ok) await sendStatus(result?.error || 'Không khởi động được quy trình mở 6 tab checkout.', 'error', {
+        if (!result?.ok) await sendStatus(result?.error || 'Không khởi động được quy trình mở 5 tab checkout.', 'error', {
           tabId: explicitTab?.id || sender.tab?.id
         }).catch(() => {});
         sendResponse(result);
@@ -2177,8 +2180,8 @@ if (chrome.commands?.onCommand) {
       reserveCheckoutStart('graded', tab, (target) => GRADED_CHECKOUT_BACKGROUND?.start(target, { source: 'extension-command' }))
         .then((result) => {
           console.info('[SAF GRADED] Start response: ' + String(result?.code || (result?.ok ? 'ok' : 'no_response')));
-          if (!result?.ok) return reportStartError(result?.error || 'Không khởi động được quy trình mở 6 tab checkout.');
-        }).catch((error) => reportStartError(error?.message || 'Không khởi động được quy trình mở 6 tab checkout.'));
+          if (!result?.ok) return reportStartError(result?.error || 'Không khởi động được quy trình mở 5 tab checkout.');
+        }).catch((error) => reportStartError(error?.message || 'Không khởi động được quy trình mở 5 tab checkout.'));
       return;
     }
 

@@ -1,4 +1,4 @@
-import { app, clipboard, dialog, ipcMain, safeStorage, shell, type BrowserWindow } from "electron";
+﻿import { app, clipboard, dialog, ipcMain, safeStorage, shell, type BrowserWindow } from "electron";
 import { readFile, writeFile } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve } from "node:path";
 import Papa from "papaparse";
@@ -9,6 +9,7 @@ import { JobRunner } from "../core/jobRunner.js";
 import { fetchNovProxyCredentials, maskApiKey, resolveNovProxyKey } from "../core/novProxyService.js";
 import { fetchCliproxyCredentials, resolveCliproxyKey } from "../core/cliproxyService.js";
 import { extractProxyCredentials } from "../core/proxyExtractionService.js";
+import { rankCliproxy } from "../core/manualCliproxyLatency.js";
 import { scanRunningProfiles } from "../core/runningProfilesService.js";
 import { GoLoginNavigationBlockedError } from "../gologin/navigator.js";
 import { rotateProfileProxy } from "../core/rotateProxyService.js";
@@ -418,6 +419,26 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
     await saveRecentCountry(request.provider, result.country);
     return result;
   });
+  let latencyBatchBusy = false;
+  handle("proxy:rank-whitelist", async (event, input: unknown) => {
+    const frame = event.senderFrame;
+    if (!frame || frame !== window.webContents.mainFrame) {
+      throw new Error("IPC sender is not the trusted application renderer.");
+    }
+    const startedAtUrl = frame.url;
+    if (latencyBatchBusy) throw new Error("Đang có lượt đo CliProxy. Hãy chờ lượt này hoàn tất.");
+    latencyBatchBusy = true;
+    try {
+      return await rankCliproxy(input, {
+        onProgress: (snapshot) => {
+          if (window.isDestroyed() || frame !== window.webContents.mainFrame
+              || !isTrustedRendererUrl(frame.url, startedAtUrl)) return;
+          frame.send("proxy:rank-whitelist-progress", snapshot);
+        }
+      });
+    }
+    finally { latencyBatchBusy = false; }
+  });
   handle("proxy:copy", (_event, value: string) => {
     if (typeof value !== "string" || value.length > 500_000) {
       throw new Error("Proxy clipboard payload is invalid or too large.");
@@ -576,6 +597,7 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
     void student.stop();
     for (const channel of ['student:outlook-check',"student:preview", "student:oauth-save", "student:oauth-import", "student:setup", "student:configure", "student:status", "student:stop"]) ipcMain.removeHandler(channel);
     unsubscribe();
+    ipcMain.removeHandler("proxy:rank-whitelist");
     ipcMain.removeHandler("settings:get");
     ipcMain.removeHandler("retry-gpm-login");
     ipcMain.removeHandler("gpm:test-api");

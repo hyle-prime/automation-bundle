@@ -4594,8 +4594,16 @@
           quietMs: BILLING_TAX_QUIET_MS, noActivityGraceMs: BILLING_TAX_NO_ACTIVITY_MS
         });
         if (!taxResult.ok) {
-          iframeError = `Billing tax update did not settle (${taxResult.code})`;
-          log(`Tax settle blocked submit: ${taxResult.code}`);
+          if (options.multiTab && taxResult.code === 'tax_settle_timeout') {
+            // Network instrumentation is advisory after its bounded observation
+            // window. The checkout button is the authoritative readiness gate
+            // and clickSubmit keeps waiting for it without refilling the form.
+            sendStatus(`⏳ [${i + 1}/${totalCards}] ${label} — tax vẫn đang cập nhật; tiếp tục chờ nút submit...`, 'running');
+            log('Tax tracking timed out; multi-tab run will keep waiting for stable submit readiness');
+          } else {
+            iframeError = `Billing tax update did not settle (${taxResult.code})`;
+            log(`Tax settle blocked submit: ${taxResult.code}`);
+          }
         } else {
           log(`Tax settle complete: ${taxResult.code}; taxes=${taxResult.taxEnds || 0}, update_tax_id=${taxResult.updateEnds || 0}`);
         }
@@ -5005,8 +5013,8 @@
       }
       if (isGradedCheckoutHotkey) {
         lastGradedCheckoutHotkeyAt = Date.now();
-        log('Ctrl+Shift+9 recognized on ' + event.type + '; requesting six checkout tabs.');
-        try { showProfileToast('Đã nhận Ctrl+Shift+9; đang mở 6 tab checkout...', 'running'); } catch (_) {}
+        log('Ctrl+Shift+9 recognized on ' + event.type + '; requesting five checkout tabs.');
+        try { showProfileToast('Đã nhận Ctrl+Shift+9; đang mở 5 tab checkout...', 'running'); } catch (_) {}
       }
 
       if (isPlusCheckoutHotkey) {

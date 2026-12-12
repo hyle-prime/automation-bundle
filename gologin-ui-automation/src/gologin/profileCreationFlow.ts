@@ -1,4 +1,13 @@
+import type { AdvancedConfig } from "../config/schema.js";
 import type { ProfileCreationLedgerEntry } from "../core/profileCreationLedger.js";
+
+// Location controls have their own tabs and are applied before Advanced.
+// Unknown/future fields and explicit clear values must still take the checked path.
+export function needsAdvancedCreationTab(advanced: AdvancedConfig): boolean {
+  return Object.entries(advanced).some(([key, value]) =>
+    value !== undefined && key !== "timezone" && key !== "geolocation" && key !== "geolocationBasedOnIp"
+  );
+}
 
 export interface ProfileSearchResult {
   found: boolean;

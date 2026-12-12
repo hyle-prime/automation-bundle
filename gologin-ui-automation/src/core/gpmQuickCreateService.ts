@@ -768,6 +768,7 @@ export async function runGpmQuickCreate(
   options?: QuickCreateOptions,
   jobId: string = randomUUID(),
   dependencies: {
+    allowUnauthenticatedPastedProxies?: boolean;
     recordProfile?: typeof recordGpmProfile;
     syncGpmHelper?: typeof syncChatGptExtensionToGpmGlobal;
     prepareLegacyHelper?: typeof prepareGpmLegacyHelper;
@@ -820,7 +821,9 @@ export async function runGpmQuickCreate(
     await logger.write({ action: "gpm:preflight", status: "success", message: `GPM API ready: ${connection.sender || "sender unknown"}`, details: { provider: "gpm", helperInstalled: connection.helper.installed, helperActive: connection.helper.active, helperVersion: connection.helper.version, helperRuntimeVerified: false } });
     if (autoLogin?.enabled) accounts = (await loadChatGptAccountsForQuickCreate(autoLogin, quantity)).accounts;
     const existing = await provider.listProfiles(signal);
-    const prepared = await prepareQuickCreateProfiles(existing.map((profile) => profile.name), quantity, settings, options, logger);
+    const prepared = await prepareQuickCreateProfiles(existing.map((profile) => profile.name), quantity, settings, options, logger, {
+      allowUnauthenticatedPastedProxies: dependencies.allowUnauthenticatedPastedProxies
+    });
     // Validate and freeze every GPM proxy string before writing an intent or
     // dispatching the first create mutation. GPM v5 only activates an
     // authenticated proxy with its host-first canonical credential form.

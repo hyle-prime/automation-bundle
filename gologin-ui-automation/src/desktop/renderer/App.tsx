@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+﻿import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { AppShell } from "./components/AppShell.js";
 import { useAppStore } from "./store/appStore.js";
@@ -9,6 +9,7 @@ import { CreateProfiles } from "./pages/CreateProfiles.js";
 import { RegisterChatGpt } from "./pages/RegisterChatGpt.js";
 import { VerifyStudent } from "./pages/VerifyStudent.js";
 import { ProxyExtractor } from "./pages/ProxyExtractor.js";
+import { CliproxyLatency } from "./pages/CliproxyLatency.js";
 import { EditAdvanced } from "./pages/EditAdvanced.js";
 import { BulkActions } from "./pages/BulkActions.js";
 import { ExtensionCleanup } from "./pages/ExtensionCleanup.js";
@@ -24,6 +25,7 @@ const pages = {
   register: RegisterChatGpt,
   "verify-student": VerifyStudent,
   "proxy-extractor": ProxyExtractor,
+  "cliproxy-latency": CliproxyLatency,
   advanced: EditAdvanced,
   bulk: BulkActions,
   extensions: ExtensionCleanup,

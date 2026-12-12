@@ -16,7 +16,9 @@ function fixture() {
   const stored = {}, alarms = new Map(), timers = new Map();
   const summaryStates = new Map();
   const tabs = new Map([[11, { id: 11, windowId: 7, url: 'https://chatgpt.com/', status: 'complete' }]]);
-  const calls = { messages: [], updates: [], creates: [], clicks: [], reports: [], injections: [], grades: 0 };
+  const calls = { messages: [], updates: [], creates: [], clicks: [], reports: [], injections: [], grades: 0,
+    multiStarts: [] };
+  const multiStartResults = [];
   const chrome = {
     runtime: { id: 'fixture-extension' },
     storage: { session: {
@@ -69,6 +71,12 @@ function fixture() {
     getTab: async tab => tab,
     otherWorkflowActive: async () => otherActive,
     report: async (...args) => { calls.reports.push(args); },
+    startMultiTab: async (tab) => {
+      calls.multiStarts.push(clone(tab));
+      const result = multiStartResults.length ? multiStartResults.shift() : { ok: true, code: 'started' };
+      if (result instanceof Error) throw result;
+      return result;
+    },
     clickOffer: async (run, message) => { calls.clicks.push({ ...message }); if (clickGate) await clickGate; return clickResult; }
   };
   let workflow = factory.create(deps);
@@ -100,15 +108,16 @@ function fixture() {
     setListener(value) { listenerAvailable = value; },
     setInjectionFails(value) { injectionFails = value; },
     setOtherActive(value) { otherActive = value; },
+    setMultiStartResults(values) { multiStartResults.splice(0, multiStartResults.length, ...values); },
     setClickGate(value) { clickGate = value; },
     cancel(tabId = current().tabId) { return workflow.handleMessage({ action: 'SAF_GRADED_CANCEL', targetTabId: tabId }, {}); }
   };
 }
 
-test('Digit9 opens six completed tabs in sequence without invoking scoring or F8', async () => {
+test('Digit9 opens five completed tabs then starts multi-tab F8 exactly once', async () => {
   const f = fixture();
   await f.start();
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 1; i <= 5; i++) {
     await f.pricing(); await f.click();
     const currentId = f.current().tabId;
     await f.ready(checkout(i), 'loading');
@@ -116,17 +125,38 @@ test('Digit9 opens six completed tabs in sequence without invoking scoring or F8
     const tab = f.tabs.get(currentId);
     tab.status = 'complete';
     await Promise.all([f.workflow.handleTabUpdated(currentId), f.workflow.handleTabUpdated(currentId)]);
-    if (i < 6) assert.equal(f.current().completed.length, i);
+    if (i < 5) assert.equal(f.current().completed.length, i);
   }
   assert.equal(await f.workflow.getActive(), null);
-  assert.equal(f.calls.creates.length, 5);
-  assert.equal(f.tabs.size, 6);
+  assert.equal(f.calls.creates.length, 4);
+  assert.equal(f.tabs.size, 5);
   assert.ok(Array.from(f.tabs.values()).every(tab => tab.status === 'complete' && f.factory.checkoutIdentity(tab.url)));
   assert.ok(f.calls.creates.every(tab => tab.windowId === 7));
   assert.equal(f.calls.grades, 0);
+  assert.equal(f.calls.multiStarts.length, 1);
+  assert.equal(f.calls.multiStarts[0].id, 11);
   assert.equal(f.alarms.size, 0);
-  assert.ok(f.calls.reports.some(([text, type]) => type === 'done' && /đủ 6 tab/.test(text)));
+  assert.ok(f.calls.reports.some(([text, type]) => type === 'done'
+    && /đủ 5 tab/.test(text) && /Ctrl\+Shift\+5/.test(text)));
   assert.equal(f.calls.messages.some(m => /WAIT_BACK|F8/.test(m.action)), false);
+});
+
+test('multi-tab F8 handoff survives failure and worker restart without creating a sixth tab', async () => {
+  const f = fixture();
+  f.setMultiStartResults([{ ok: false, code: 'temporary' }, { ok: true, code: 'already_running' }]);
+  await f.start();
+  for (let i = 1; i <= 5; i++) {
+    await f.pricing(); await f.click(); await f.ready(checkout(i));
+  }
+  assert.equal(f.current().state, 'START_MULTI_F8');
+  assert.equal(f.calls.multiStarts.length, 1);
+  assert.equal(f.calls.creates.length, 4);
+  f.restart();
+  f.advance(f.factory.RETRY_DELAY_MS);
+  await f.workflow.resume();
+  assert.equal(f.calls.multiStarts.length, 2);
+  assert.equal(f.calls.creates.length, 4);
+  assert.equal(await f.workflow.getActive(), null);
 });
 
 test('timeout retries indefinitely in the same tab until checkout completes', async () => {
@@ -159,15 +189,15 @@ test('a completed tab reloading keeps its slot, including across a worker restar
   assert.equal(f.calls.creates.length, 1);
   delete f.tabs.get(11).pendingUrl;
   await f.ready(checkout(1));
-  for (let i = 3; i <= 6; i++) await f.ready(checkout(i));
+  for (let i = 3; i <= 5; i++) await f.ready(checkout(i));
   assert.equal(await f.workflow.getActive(), null);
-  assert.equal(f.calls.creates.length, 5);
-  assert.equal(f.tabs.size, 6);
+  assert.equal(f.calls.creates.length, 4);
+  assert.equal(f.tabs.size, 5);
 });
 
 test('a previously completed tab navigating elsewhere is repaired without an extra tab', async () => {
   const f = fixture(); await f.start(); await f.ready(checkout(1));
-  f.tabs.get(11).url = 'https://chatgpt.com/#pricing';
+  f.tabs.get(11).url = 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing';
   await f.ready(checkout(2));
   assert.equal(f.current().tabId, 11);
   assert.equal(f.calls.creates.length, 1);
@@ -178,7 +208,7 @@ test('a previously completed tab navigating elsewhere is repaired without an ext
   await f.cancel();
 });
 
-test('pre-existing checkout tabs in the same window are verified and reused toward six', async () => {
+test('pre-existing checkout tabs in the same window are verified and reused toward five', async () => {
   const f = fixture();
   for (const id of [31, 32]) f.tabs.set(id, { id, windowId: 7, url: checkout(id), status: 'complete' });
   await f.start(); await f.ready(checkout(1));
@@ -187,19 +217,19 @@ test('pre-existing checkout tabs in the same window are verified and reused towa
   assert.equal(f.current().tabId, 32);
   await f.workflow.resume();
   assert.equal(f.calls.creates.length, 1);
-  for (let i = 4; i <= 6; i++) await f.ready(checkout(i));
+  for (let i = 4; i <= 5; i++) await f.ready(checkout(i));
   assert.equal(await f.workflow.getActive(), null);
-  assert.equal(f.calls.creates.length, 3);
-  assert.equal(f.tabs.size, 6);
+  assert.equal(f.calls.creates.length, 2);
+  assert.equal(f.tabs.size, 5);
 });
 
-test('starting with six checkouts creates no additional tab or pricing navigation', async () => {
+test('starting with five checkouts creates no additional tab or pricing navigation', async () => {
   const f = fixture(); f.tabs.get(11).url = checkout(11);
-  for (let id = 31; id <= 35; id++) f.tabs.set(id, { id, windowId: 7, url: checkout(id), status: 'complete' });
+  for (let id = 31; id <= 34; id++) f.tabs.set(id, { id, windowId: 7, url: checkout(id), status: 'complete' });
   await f.start();
   for (let i = 0; i < 5; i++) await f.workflow.resume();
   assert.equal(await f.workflow.getActive(), null);
-  assert.equal(f.tabs.size, 6);
+  assert.equal(f.tabs.size, 5);
   assert.equal(f.calls.creates.length, 0);
   assert.equal(f.calls.updates.length, 0);
 });
@@ -211,10 +241,10 @@ test('a checkout opened by the page during a batch is reused rather than ignored
   assert.equal(f.current().tabId, 31);
   assert.equal(f.calls.creates.length, 1);
   await f.workflow.resume();
-  for (let i = 4; i <= 6; i++) await f.ready(checkout(i));
+  for (let i = 4; i <= 5; i++) await f.ready(checkout(i));
   assert.equal(await f.workflow.getActive(), null);
-  assert.equal(f.calls.creates.length, 4);
-  assert.equal(f.tabs.size, 6);
+  assert.equal(f.calls.creates.length, 3);
+  assert.equal(f.tabs.size, 5);
 });
 
 test('checkout summary retry waits on the same tab and survives wakeups and restart', async () => {
@@ -240,7 +270,7 @@ test('summary error at #pricing retries before checkout navigation, including af
   f.summaryStates.set(11, 'retry_dispatched');
   await f.workflow.resume();
   assert.equal(f.current().state, 'WAIT_SUMMARY_RETRY');
-  assert.equal(f.calls.injections.at(-1).args[0], 'https://chatgpt.com/#pricing');
+  assert.equal(f.calls.injections.at(-1).args[0], 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing');
   assert.equal(f.current().completed.length, 0);
   assert.equal(f.calls.creates.length, 0);
   f.summaryStates.set(11, 'retry_pending');
@@ -295,7 +325,7 @@ test('persistent summary failure eventually restarts pricing in the same tab', a
   f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
   assert.equal(f.current().state, 'WAIT_OFFER');
   assert.equal(f.calls.updates.at(-1).tabId, 11);
-  assert.equal(f.calls.updates.at(-1).url, 'https://chatgpt.com/#pricing');
+  assert.equal(f.calls.updates.at(-1).url, 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing');
   assert.equal(f.calls.creates.length, 0);
   assert.equal(f.calls.injections.at(-1).args[2], false, 'do not dispatch a retry during backoff');
   await f.cancel();
@@ -368,10 +398,10 @@ test('a lost create response is adopted before repairing a reloading completed t
   await f.ready(checkout(2));
   assert.equal(f.current().tabId, 11);
   await f.ready(checkout(1));
-  for (let i = 3; i <= 6; i++) await f.ready(checkout(i));
+  for (let i = 3; i <= 5; i++) await f.ready(checkout(i));
   assert.equal(await f.workflow.getActive(), null);
-  assert.equal(f.calls.creates.length, 5);
-  assert.equal(f.tabs.size, 6);
+  assert.equal(f.calls.creates.length, 4);
+  assert.equal(f.tabs.size, 5);
 });
 
 test('tab creation failures never navigate the successful previous checkout', async () => {
@@ -465,6 +495,18 @@ test('supported checkout URLs are matched structurally, without score or UUID-ve
   }
 });
 
+test('Ctrl+Shift+9 recognizes only the Plus one-month promo pricing route', () => {
+  const f = fixture();
+  assert.equal(f.factory.isPricingUrl('https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing'), true);
+  assert.equal(f.factory.isPricingUrl('https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing&source=retry'), true);
+  for (const url of [
+    'https://chatgpt.com/#pricing',
+    'https://chatgpt.com/?promo_campaign=other#pricing',
+    'http://chatgpt.com/?promo_campaign=plus-1-month-free#pricing',
+    'https://chatgpt.com.evil.test/?promo_campaign=plus-1-month-free#pricing'
+  ]) assert.equal(f.factory.isPricingUrl(url), false, url);
+});
+
 test('an old scoring run resumes as the first tab of a batch without consulting a grade', async () => {
   const f = fixture();
   f.stored[f.factory.STORAGE_KEY] = { id: 'old-run', tabId: 11, state: 'WAIT_BACK', score: 1, tier: 'F' };
@@ -481,8 +523,9 @@ test('manifest and runtime wiring expose the new batch while preserving shortcut
   const manifest = JSON.parse(source('manifest.json'));
   assert.equal(manifest.commands['saf-graded-checkout'].suggested_key.default, 'Ctrl+Shift+9');
   assert.equal(manifest.commands['saf-import-data'].suggested_key.default, 'Ctrl+Shift+7');
-  assert.match(manifest.commands['saf-graded-checkout'].description, /six checkout tabs/i);
+  assert.match(manifest.commands['saf-graded-checkout'].description, /five checkout tabs/i);
   assert.ok(manifest.permissions.includes('alarms'));
   assert.doesNotMatch(source('background.js'), /'checkout-grade\.js'|gradeCheckoutUrl/);
+  assert.match(source('background.js'), /startMultiTab:[\s\S]*?MULTI_TAB_F8_BACKGROUND\.start\(anchor\)/);
   assert.match(source('content.js'), /isSaveLiveCardHotkey[\s\S]*?SAF_RUN_F9_WORKFLOW/);
 });

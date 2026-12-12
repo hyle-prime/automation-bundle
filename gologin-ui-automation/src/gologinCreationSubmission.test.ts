@@ -8,6 +8,7 @@ import { chromium, errors, type Locator, type Page } from "playwright";
 import { AutomationConfigSchema } from "./config/schema.js";
 import { readProfileCreationLedgerForTest } from "./core/profileCreationLedger.js";
 import { createProfiles, type ProfileCreationOptions } from "./gologin/profiles.js";
+import { applyAdvancedFields } from "./gologin/advancedSettings.js";
 import { Logger, type LogRecord } from "./utils/logger.js";
 import { setScreenshotRoot } from "./utils/screenshots.js";
 import { startCreationActionTrace } from "./gologin/creationActionTrace.js";
@@ -26,6 +27,8 @@ interface FixtureState {
   submittedNames: string[];
   editIds: string[];
   advancedReads: number;
+  createTabs: string[];
+  submittedTimezoneBasedOnIp: boolean[];
 }
 
 // These are the observed GoLogin controls used by the production automation,
@@ -41,7 +44,7 @@ function fixtureHtml(disabledCreate: boolean): string {
     globalThis.__name = target => target;
     const state = globalThis.fixtureState = {
       addClicks: 0, createClicks: 0, menuClicks: 0, saveClicks: 0,
-      submittedNames: [], editIds: [], advancedReads: 0
+      submittedNames: [], editIds: [], advancedReads: 0, createTabs: [], submittedTimezoneBasedOnIp: []
     };
     const profiles = [{ name: 'Existing fixture profile', id: 'aaaaaaaaaaaaaaaaaaaaaaaa' }];
     const main = document.querySelector('main');
@@ -74,19 +77,28 @@ function fixtureHtml(disabledCreate: boolean): string {
       if (editId) state.editIds.push(editId);
       document.title = editId ? 'Edit Browser Profile' : 'New Browser Profile';
       main.innerHTML = '<div role="tablist"><button role="tab" aria-selected="true">Overview</button>' +
+        (editId ? '' : '<button role="tab" aria-selected="false">Timezone</button>') +
         '<button role="tab" aria-selected="false">Proxy</button><button role="tab" aria-selected="false">Advanced</button></div>' +
         (editId ? '<div><span>Browser Profile Name</span><input id="name"></div>' : '<input id="name" placeholder="Profile Name">') +
         '<div><label><input type="radio" name="proxy" value="direct" checked>Without proxy</label>' +
         '<label><input type="radio" name="proxy" value="custom">Your proxy</label></div>' +
+        (editId ? '' : '<section id="timezone-pane" hidden><div><span>Fill timezone based on the external IP</span><button type="button" id="timezone-ip" role="switch" aria-checked="false"></button></div></section>') +
         (editId ? '<button id="save">Save</button>' : '<button id="create" ${disabledCreate ? "disabled" : ""}>Create Profile</button>');
       document.querySelector('#name').value = profile ? profile.name : '';
+      const tz = document.querySelector('#timezone-ip');
+      if (tz) tz.onclick = () => tz.setAttribute('aria-checked', String(tz.getAttribute('aria-checked') !== 'true'));
       for (const tab of document.querySelectorAll('[role="tab"]')) tab.onclick = () => {
         for (const other of document.querySelectorAll('[role="tab"]')) other.setAttribute('aria-selected', String(other === tab));
         if (editId && tab.textContent === 'Advanced') state.advancedReads++;
+        if (!editId) {
+          state.createTabs.push(tab.textContent);
+          document.querySelector('#timezone-pane').hidden = tab.textContent !== 'Timezone';
+        }
       };
       const create = document.querySelector('#create');
       if (create) create.onclick = () => {
         state.createClicks++;
+        state.submittedTimezoneBasedOnIp.push(tz.getAttribute('aria-checked') === 'true');
         const name = document.querySelector('#name').value;
         state.submittedNames.push(name);
         profiles.push({ name, id: String(state.createClicks).padStart(24, '0') });
@@ -149,6 +161,61 @@ function interceptCreateControl(page: Page, wrap: (control: Locator) => Locator)
     }
   });
 }
+
+test("Start URL on Create avoids re-resolving an active tab, retains fallback and rejects a missing mode", { skip: !executablePath }, async () => {
+  await withFixture(async (page, _directory, events, makeLogger) => {
+    await page.goto("http://creation-fixture.test/#/newProfile");
+    for (const initial of ["active", "inactive", "missing-mode"] as const) {
+      const active = initial !== "inactive";
+      await page.setContent(`<button role="tab" aria-selected="${active}" id="tab">Advanced</button>
+        <section id="panel" ${active ? "" : "hidden"}><div><span>Start URL</span>
+          ${initial === "missing-mode" ? "" : '<div class="ant-select"><input role="combobox"><span class="ant-select-selection-item">Specified pages</span></div>'}
+        </div><input placeholder="Add start URL"></section>
+        <script>document.querySelector("#tab").onclick = function() {
+          this.setAttribute("aria-selected", "true"); document.querySelector("#panel").hidden = false;
+        };</script>`);
+      const begin = events.length;
+      const logger = makeLogger();
+      const trace = startCreationActionTrace(page, logger, "start-url-tab-fixture");
+      const desired = "https://example.invalid/start";
+      try {
+        const result = applyAdvancedFields(trace.page, "fixture", { startUrl: desired }, logger, true);
+        if (initial === "missing-mode") {
+          await assert.rejects(result);
+          assert.equal(await page.getByPlaceholder("Add start URL").inputValue(), "");
+        } else {
+          await result;
+          assert.equal(await page.getByPlaceholder("Add start URL").inputValue(), desired);
+        }
+      } finally { await trace.dispose(); }
+      const checks = events.slice(begin)
+        .filter(event => event.action === "gologin:create-action")
+        .map(event => event.details as Record<string, unknown>)
+        .filter(detail => detail.stage === "start" && String(detail.target).includes("getByRole[advanced]"));
+      assert.equal(checks.filter(detail => detail.method === "evaluateAll").length, 1);
+      assert.equal(checks.filter(detail => detail.method === "count").length, active ? 0 : 1);
+      assert.equal(checks.filter(detail => detail.method === "click").length, active ? 0 : 1);
+    }
+  });
+});
+
+test("location-only Create commits the requested location state without opening Advanced", { skip: !executablePath }, async () => {
+  await withFixture(async (page, directory, _events, makeLogger) => {
+    const name = "Location-only fixture";
+    const config = AutomationConfigSchema.parse({
+      dryRun: false, timeoutMs: 3000, profiles: [{ name, advanced: { timezone: "based-on-ip" } }]
+    });
+    const result = await createProfiles(page, config, makeLogger(), true, undefined, {
+      ...options(directory), applyAdvancedDuringCreate: true
+    });
+    assert.equal(result.success, 1);
+    const actual = await state(page);
+    assert.deepEqual(actual.createTabs, ["Proxy", "Timezone"]);
+    assert.deepEqual(actual.submittedTimezoneBasedOnIp, [true]);
+    assert.deepEqual(actual.submittedNames, [name]);
+    assert.equal(actual.createClicks, 1);
+  });
+});
 
 test("detailed tracing records six complete Create flows without extra Add or Create", { skip: !executablePath }, async () => {
   await withFixture(async (page, directory, events, makeLogger) => {

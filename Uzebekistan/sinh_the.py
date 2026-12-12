@@ -11,16 +11,18 @@ from portable_paths import results_card_file
 # -----------------------------------------------------------------------------
 BIN_WEIGHTS = [
     # TIER 1: Zero OU qua toàn bộ log 01-09/12, active liên tục cả sáng lẫn tối 09/12
-    ("6262780203", 25),  # 8521/8522/8523/8524/8525/8527/8528/8529 all active, zero OU
-    ("6262780205", 24),  # 2510-2519 dense activity 09/12, zero OU, success history
+    ("62628000", 30),  # 8521/8522/8523/8524/8525/8527/8528/8529 all active, zero OU
+    ("6262780201", 0),  # 2510-2519 dense activity 09/12, zero OU, success history
+    ("6262780200", 0),
+    ("6262780209", 0),
 ]
 
 N = 110
 
 YEAR_WEIGHTS = [
     (2027, 100),
-    (2028, 30),
-    (2027, 30),
+    (2028, 0),
+    (2027, 0),
 ]
 
 MONTH_WEIGHTS = [

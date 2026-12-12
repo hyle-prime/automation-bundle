@@ -1,5 +1,5 @@
 import type { Page } from "playwright";
-import { addProfileButton, uiText } from "./selectors.js";
+import { addProfileButton, placeholders, uiText } from "./selectors.js";
 import { waitForUiSettled } from "../utils/wait.js";
 import { recordCreationUiIntent } from "./creationUiDiagnostics.js";
 
@@ -61,7 +61,7 @@ export async function goToNewProfile(page: Page, signal?: AbortSignal): Promise<
   signal?.throwIfAborted();
   await page.waitForURL(/#\/newProfile/);
   signal?.throwIfAborted();
-  await page.getByText("Overview", { exact: true }).waitFor({ state: "visible" });
+  await page.getByPlaceholder(placeholders.profileName).first().waitFor({ state: "visible" });
   signal?.throwIfAborted();
 }
 

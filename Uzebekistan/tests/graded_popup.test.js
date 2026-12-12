@@ -5,12 +5,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-test('popup exposes the six-tab checkout workflow', async () => {
+test('popup exposes the five-tab checkout workflow', async () => {
   const root = path.join(__dirname, '..');
   const html = fs.readFileSync(path.join(root, 'popup.html'), 'utf8');
   const js = fs.readFileSync(path.join(root, 'popup.js'), 'utf8');
   assert.match(html, /id="btnGradedCheckout"/);
-  assert.match(html, /Mở 6 tab checkout/);
+  assert.match(html, /Mở 5 tab checkout/);
   assert.match(js, /\$\('btnGradedCheckout'\)\.addEventListener\('click', startGradedCheckout\)/);
   const from = js.indexOf('async function startGradedCheckout() {');
   const to = js.indexOf('async function stopAutofill()', from);
@@ -29,7 +29,7 @@ test('popup exposes the six-tab checkout workflow', async () => {
   assert.equal(calls[0].action, 'SAF_GRADED_START');
   assert.equal(calls[0].targetTabId, 11);
   assert.equal(statuses.at(-1).type, 'running');
-  assert.match(statuses.at(-1).text, /6 tab checkout.*thử lại/);
+  assert.match(statuses.at(-1).text, /5 tab checkout.*thử lại/);
 });
 
 test('popup exposes the profile-wide Ctrl+Shift+5 workflow', () => {

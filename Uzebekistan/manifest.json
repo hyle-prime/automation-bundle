@@ -48,7 +48,7 @@
       "suggested_key": {
         "default": "Ctrl+Shift+9"
       },
-      "description": "Open six checkout tabs sequentially and retry unfinished tabs"
+      "description": "Open five checkout tabs sequentially and retry unfinished tabs"
     }
   },
   "content_scripts": [

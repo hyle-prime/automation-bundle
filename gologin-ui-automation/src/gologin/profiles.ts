@@ -37,6 +37,7 @@ import {
   type ProfileCreationLedgerEntry
 } from "../core/profileCreationLedger.js";
 import {
+  needsAdvancedCreationTab,
   ProfileCreationRejectedError,
   runProfileCreationFlow,
   type ProfileCreationFlowOutcome
@@ -147,7 +148,7 @@ async function configureCreateForm(
   const advanced = mergedAdvanced(profile);
   if (!applyAdvancedDuringCreate) return;
   await applyLocationPolicyControls(page, profile.name, advanced, logger);
-  if (Object.values(advanced).some((value) => value !== undefined)) {
+  if (needsAdvancedCreationTab(advanced)) {
     enforceRequiredControl("Advanced tab", await openPolicyTab(page, "Advanced") ? "success" : "unknown");
     await applyAdvancedFields(page, profile.name, advanced, logger, true);
   }

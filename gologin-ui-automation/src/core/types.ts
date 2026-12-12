@@ -1,4 +1,4 @@
-import type { AutomationConfig, BulkConfig, Defaults, ProfileConfig } from "../config/schema.js";
+﻿import type { AutomationConfig, BulkConfig, Defaults, ProfileConfig } from "../config/schema.js";
 import type { ChatGptAccountInput, ChatGptAutoLoginOptions } from "./chatgptLoginTypes.js";
 import type { ProfileRef } from "./browserProviders/types.js";
 import type { ChatGptRegistrationInput } from "./chatgptRegistrationTypes.js";
@@ -176,6 +176,7 @@ export type AppPage =
   | "register"
   | "verify-student"
   | "proxy-extractor"
+  | "cliproxy-latency"
   | "advanced"
   | "bulk"
   | "extensions"

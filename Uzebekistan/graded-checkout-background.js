@@ -4,8 +4,8 @@
   const STORAGE_KEY = '_safGradedCheckoutWorkflow';
   const DONE_KEY_PREFIX = '_safGradedDone_';
   const ALARM_NAME = 'saf-checkout-six-tabs';
-  const PRICING_URL = 'https://chatgpt.com/#pricing';
-  const TARGET_COUNT = 6;
+  const PRICING_URL = 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing';
+  const TARGET_COUNT = 5;
   const STEP_TIMEOUT_MS = 60000;
   const RETRY_DELAY_MS = 5000;
   const POLL_MS = 2000;
@@ -19,6 +19,7 @@
       const url = new URL(String(value || ''));
       return url.protocol === 'https:' && url.hostname === 'chatgpt.com'
         && !url.username && !url.password && !url.port && url.pathname === '/'
+        && url.searchParams.get('promo_campaign') === 'plus-1-month-free'
         && /^#pricing(?:$|[?&])/i.test(url.hash);
     } catch (_) { return false; }
   }
@@ -151,10 +152,52 @@
       run.retryAt = Date.now() + RETRY_DELAY_MS;
       await save(run);
       await tell(run.tabId, { action: 'SAF_GRADED_CLEANUP', runId: run.id });
-      await report(run, 'Tab ' + (run.completed.length + 1) + '/6: ' + String(reason).slice(0, 160)
+      await report(run, 'Tab ' + (run.completed.length + 1) + '/' + TARGET_COUNT + ': ' + String(reason).slice(0, 160)
         + '; sẽ thử lại trên tab này.');
       wake(RETRY_DELAY_MS);
       return { ok: true, code: 'retry_scheduled' };
+    }
+    async function startMultiF8AfterBatch(run) {
+      if (!(await active(run))) return { ok: false, code: 'cancelled' };
+      const tabs = await chrome.tabs.query({});
+      pruneCompleted(run, tabs);
+      const incomplete = run.completed.find(item => {
+        const tab = tabs.find(candidate => candidate.id === item.tabId);
+        return !tab || tab.status !== 'complete' || tab.pendingUrl
+          || checkoutIdentity(tab.url)?.identifier !== item.identifier;
+      });
+      if (run.completed.length < TARGET_COUNT || incomplete) {
+        Object.assign(run, { state: 'CREATE_TAB', retryAt: 0, multiF8HandoffAt: 0 });
+        await save(run);
+        return nextTab(run);
+      }
+      const anchorId = run.completed[0]?.tabId || run.tabId;
+      const anchor = tabs.find(tab => tab.id === anchorId) || await chrome.tabs.get(anchorId).catch(() => null);
+      if (!anchor) {
+        Object.assign(run, { state: 'CREATE_TAB', retryAt: 0, multiF8HandoffAt: 0 });
+        await save(run);
+        return nextTab(run);
+      }
+      let result;
+      try {
+        result = await deps.startMultiTab(anchor);
+      } catch (error) {
+        result = { ok: false, error: error?.message || String(error) };
+      }
+      if (!(await active(run))) return { ok: false, code: 'cancelled' };
+      if (result?.ok) {
+        await stop(run, 'Đã mở đủ ' + TARGET_COUNT + ' tab checkout; đã tự động kích hoạt Ctrl+Shift+5.', 'done');
+        return { ok: true, code: 'batch_complete', completedCount: TARGET_COUNT,
+          multiF8Code: result.code || 'started' };
+      }
+      run.state = 'START_MULTI_F8';
+      run.retryAt = Date.now() + RETRY_DELAY_MS;
+      run.multiF8LastError = String(result?.error || result?.code || 'Không khởi động được Ctrl+Shift+5').slice(0, 160);
+      await save(run);
+      await report(run, 'Đã đủ ' + TARGET_COUNT + ' tab nhưng chưa kích hoạt được Ctrl+Shift+5: '
+        + run.multiF8LastError + '; sẽ thử lại.', 'error');
+      wake(RETRY_DELAY_MS);
+      return { ok: true, code: 'multi_f8_retry_scheduled' };
     }
     async function beginAttempt(run) {
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
@@ -167,7 +210,7 @@
         attemptId: crypto.randomUUID(), stepStartedAt: Date.now(), retryAt: 0 });
       await save(run);
       await storage.remove(DONE_KEY_PREFIX + run.tabId);
-      await report(run, 'Đang mở checkout ' + (run.completed.length + 1) + '/6, lần thử ' + run.attempt + '.');
+      await report(run, 'Đang mở checkout ' + (run.completed.length + 1) + '/' + TARGET_COUNT + ', lần thử ' + run.attempt + '.');
       try {
         if (!(await active(run))) return { ok: false, code: 'cancelled' };
         await chrome.tabs.update(run.tabId, { url: PRICING_URL });
@@ -209,8 +252,10 @@
           return { ok: true, code: 'rechecking_existing_tab' };
         }
         if (!reserved.length && run.completed.length >= TARGET_COUNT) {
-          await stop(run, 'Đã mở đủ 6 tab checkout và tất cả đã tải xong.', 'done');
-          return { ok: true, code: 'batch_complete', completedCount: TARGET_COUNT };
+          Object.assign(run, { state: 'START_MULTI_F8', retryAt: 0,
+            multiF8HandoffAt: run.multiF8HandoffAt || Date.now() });
+          await save(run);
+          return startMultiF8AfterBatch(run);
         }
         const existing = !reserved.length && tabs.find(tab => tab.windowId === run.windowId
           && !run.completed.some(item => item.tabId === tab.id) && checkoutIdentity(tab.url));
@@ -256,7 +301,7 @@
       await storage.set({ [DONE_KEY_PREFIX + tab.id]: { identifier: checkout.identifier, batchId: run.id } });
       await tell(tab.id, { action: 'SAF_GRADED_CLEANUP', runId: run.id });
       await tell(tab.id, { action: 'SAF_GRADED_SHOW_DONE', identifier: checkout.identifier });
-      await report(run, 'Đã tải xong checkout ' + run.completed.length + '/6.');
+      await report(run, 'Đã tải xong checkout ' + run.completed.length + '/' + TARGET_COUNT + '.');
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       return nextTab(run);
     }
@@ -327,6 +372,10 @@
       }
       if (run.version === 2 && run.state === 'CREATE_TAB') {
         return nextTab(run);
+      }
+      if (run.version === 2 && run.state === 'START_MULTI_F8') {
+        if (Date.now() < (run.retryAt || 0)) { wake(RETRY_DELAY_MS); return { ok: true, code: 'waiting_multi_f8_retry' }; }
+        return startMultiF8AfterBatch(run);
       }
       let tab;
       try { tab = await chrome.tabs.get(run.tabId); }

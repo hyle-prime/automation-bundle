@@ -37,6 +37,7 @@ async function main() {
     self.batch = __SAF_GRADED_CHECKOUT_FACTORY__.create({
       getTab: async tab => tab, otherWorkflowActive: async () => false,
       report: async (text, type) => { self.reports.push({text,type}); },
+      startMultiTab: async tab => { self.multiStart = { tabId: tab.id }; return {ok:true,code:'started'}; },
       clickOffer: (run, message, sender) => __SAF_PLUS_CHECKOUT_BACKGROUND__.clickGradedOffer(run, message, sender)
     });
     chrome.runtime.onMessage.addListener((message,sender,reply) => {
@@ -213,21 +214,22 @@ async function main() {
     assert.equal(state, null, JSON.stringify({ state, reports, loadedPricing, browserLogs, diagnostics }));
     const tabs = await evaluate(worker, 'chrome.tabs.query({}).then(tabs=>tabs.map(({id,url,status})=>({id,url,status})))');
     const checkouts = tabs.filter(tab => /^https:\/\/chatgpt\.com\/checkout\/openai_llc\/oaics_[a-f0-9]{32}/.test(tab.url));
-    assert.equal(checkouts.length, 6, JSON.stringify({ tabs, reports }));
+    assert.equal(checkouts.length, 5, JSON.stringify({ tabs, reports }));
     assert.ok(checkouts.every(tab => tab.status === 'complete'));
     assert.ok(failedNavigations >= 1, 'the failed navigation fixture must be exercised');
     assert.ok(reports.some(report => /thử lại trên tab này/.test(report.text)));
-    assert.ok(reports.some(report => /đủ 6 tab/.test(report.text) && report.type === 'done'));
+    assert.ok(reports.some(report => /đủ 5 tab/.test(report.text) && report.type === 'done'));
     const retryCounts = await evaluate(worker, `Promise.all(${JSON.stringify(checkouts.map(tab => tab.id))}.map(tabId=>
       chrome.scripting.executeScript({target:{tabId},func:()=>Number(document.body.dataset.retryClicks)})
         .then(results=>results[0].result)))`);
-    assert.deepEqual(retryCounts, [1, 1, 1, 1, 1, 1], 'exactly one summary retry per document');
+    assert.deepEqual(retryCounts, [1, 1, 1, 1, 1], 'exactly one summary retry per document');
     if (pricingErrorMode) {
       const pricingRetries = await evaluate(worker, `Promise.all(${JSON.stringify(checkouts.map(tab => tab.id))}.map(tabId=>
         chrome.scripting.executeScript({target:{tabId},func:()=>({
           clicks:Number(sessionStorage.getItem('pricingRetryClicks')),url:sessionStorage.getItem('pricingRetryUrl')
         })}).then(results=>results[0].result)))`);
-      assert.ok(pricingRetries.every(item => item.clicks >= 1 && item.url === 'https://chatgpt.com/#pricing'),
+      assert.ok(pricingRetries.every(item => item.clicks >= 1
+        && item.url === 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing'),
         'the retry handler must run while the error page still has the pricing URL: ' + JSON.stringify(pricingRetries));
     }
     for (const [variant, expected] of [
@@ -261,7 +263,7 @@ async function main() {
       assert.equal(clicks, variant === 'normal' ? 1 : 0, variant);
       await evaluate(worker, 'chrome.tabs.remove(' + tabId + ')');
     }
-    console.log('PASS isolated Chromium: six checkout tabs, one verified retry per tab, '
+    console.log('PASS isolated Chromium: five checkout tabs, one verified retry per tab, '
       + (pricingErrorMode ? 'summary error retried at #pricing on every tab, ' : '')
       + 'eight DOM targeting cases; all page requests served by local fixtures');
   } finally {

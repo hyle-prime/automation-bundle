@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Public entrypoint: nationwide V11 generation, with V12 queue read support.
+"""Public entrypoint: nationwide V14 split-address generation with historical queue read support.
 
 thai_legacy.py is an immutable compatibility implementation. Data generation,
-models, validation and writing exported here use the original nationwide V11.
-The V12 reader remains available for queues produced during the postal-only run.
+models, validation and writing exported here use the V14 split-address renderer.
+Historical V11/V12 implementations remain byte-frozen and readable.
 """
-from thai_generator_v11 import (
+from thai_generator_v14 import (
     GENERATOR_VERSION, V7_GENERATOR_VERSION, SUPPORTED_GENERATOR_VERSIONS,
     COUNTRY, LINES_PER_RECORD, TOTAL_RECORDS, DEFAULT_SURNAME_MIN_CODEPOINTS,
     DEFAULT_THREE_TOKEN_PERCENT, ADDRESS_PROFILES, NUMERIC_STYLES, LOCATION_POLICIES,
@@ -23,13 +23,6 @@ from thai_generator_v11 import (
     _default_location_catalog, _default_village_catalog,
 )
 
-# Restore exact V11 generation instead of changing historical fingerprints.
-# V12 dispatches its own queues and delegates V11/older queues to frozen readers.
-from thai_generator_v12 import validate_queue_pair
-from thai_generator_v12 import SUPPORTED_GENERATOR_VERSIONS as _READABLE_VERSIONS
-
-SUPPORTED_GENERATOR_VERSIONS = (GENERATOR_VERSION, *(
-    version for version in _READABLE_VERSIONS if version != GENERATOR_VERSION))
 TARGET_POSTAL_CODE = None
 
 if __name__ == "__main__":

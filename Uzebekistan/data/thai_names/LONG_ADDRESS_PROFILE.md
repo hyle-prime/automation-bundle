@@ -1,3 +1,33 @@
+Cấu hình hiện tại V14 — tách địa chỉ theo trường biểu mẫu (2026-12-12)
+=================================================================
+Không lặp tỉnh/huyện/postal/quốc gia trong Address 1/2 vì đã có trường riêng.
+Address 1 chỉ số nhà, Moo/làng đã xử lý, ngõ và đường. Address 2 chỉ dự án,
+tòa/số tòa/tầng/phòng nếu có rồi xã/phường của đúng địa danh catalog.
+Chi tiết tòa/phòng không bị lặp sang Address 1. Không ghi tổng số tầng hoặc
+nhãn dài không cần thiết để ép độ dài. Nhà ít thành phần có Address 2 ngắn.
+Vẫn 7 dòng UTF-8, Thailand dòng 1, Province/City dòng3/4, Postal Code dòng7
+ASCII. Address 1/2 dùng kiểu số đã chọn. Tên V11 và độ phủ toàn quốc giữ nguyên.
+Khóa chống trùng hiển thị dùng cả Address 1 và Address 2 trong địa danh;
+cùng số nhà/đường nhưng khác phòng vẫn được phân biệt. Khóa semantic vẫn
+là thành phần địa chỉ, độc lập profile/chữ số. V13 và module lịch sử giữ byte.
+Xem THAI_V14_FORM_ADDRESS_README.md. Nội dung V13/V12 ở dưới là lịch sử.
+
+Cấu hình hiện tại V13 — Address 1 và Address 2 dài (2026-12-12)
+============================================================
+Mặc định --address-profile detailed. Address 1 dùng nhãn đầy đủ cho các
+thành phần thực có: nhà, dự án, tòa, tầng/tổng tầng, phòng, Moo/làng,
+ngõ và đường. Không thêm Moo, phòng hoặc dự án ngoài metadata.
+Address 2 ghi xã/phường, huyện/quận, tỉnh, postal và ประเทศไทย từ cùng
+dòng catalog. Thông tin hành chính được lặp chủ ý ở dòng này theo yêu
+cầu làm dài hiện tại; không nối nguyên Address 2 vào cuối Address 1.
+Giữ toàn quốc, tên V11, semantic identity, nguồn gốc và hợp đồng 7 dòng.
+Chữ số Address 1/2 theo numeric-style; postal ở dòng 7 luôn 5 số ASCII.
+--address-profile natural hoặc compact vẫn trả dạng ngắn như trước.
+V13 có phiên bản trình bày/fingerprint/hồ sơ duyệt riêng. Các module cũ
+không bị sửa byte; public reader tiếp tục đọc queue V11/V12 và legacy.
+Xem THAI_V13_LONG_ADDRESS_README.md và THAI_CURRENT_README.md. Các đoạn
+ở dưới là ghi chú lịch sử, không phải mặc định hiện tại của V13.
+
 Cấu hình hiện tại — khôi phục địa chỉ đa dạng toàn quốc (2026-12-08)
 =================================================================
 Entrypoint gen_thai.py dùng lại nguyên bộ sinh V11 trên toàn bộ catalog.

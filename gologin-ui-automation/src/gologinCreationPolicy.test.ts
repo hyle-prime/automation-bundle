@@ -1,6 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveGoLoginCreationProfile } from "./core/gologinCreationPolicy.js";
+import { needsAdvancedCreationTab } from "./gologin/profileCreationFlow.js";
+
+test("creation leaves Advanced unopened when only location tabs have work", () => {
+  assert.equal(needsAdvancedCreationTab({}), false);
+  assert.equal(needsAdvancedCreationTab({ timezone: "auto", geolocation: "prompt", geolocationBasedOnIp: false }), false);
+  assert.equal(needsAdvancedCreationTab({ timezone: "auto", startUrl: undefined }), false);
+});
+
+test("creation still visits Advanced for every explicit clear value and the resolved operator baseline", () => {
+  assert.equal(needsAdvancedCreationTab({ timezone: "auto", localStorage: false }), true);
+  assert.equal(needsAdvancedCreationTab({ videoInputs: 0 }), true);
+  assert.equal(needsAdvancedCreationTab({ dns: "" }), true);
+  assert.equal(needsAdvancedCreationTab({ launchArgs: [] }), true);
+  assert.equal(needsAdvancedCreationTab(resolveGoLoginCreationProfile({ name: "default" }).advanced), true);
+});
 
 test("GoLogin reviewed baseline preserves generated hardware and renderer modes", () => {
   const p = resolveGoLoginCreationProfile({ name: "test" });

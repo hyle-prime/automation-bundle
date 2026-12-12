@@ -21,9 +21,20 @@ import {
   readInputControl, readSelectNearLabel, setSelectNearLabel, openPolicyTab, verifySettingsIdentity
 } from "./profilePolicyControls.js";
 
-async function revealAdvancedStartUrlControl(page: Page): Promise<boolean> {
-  if (!(await openPolicyTab(page, "Advanced"))) return false;
-  return Boolean(await uniqueVisibleControl(page.getByText("Start URL", { exact: true })));
+async function revealAdvancedStartUrlControl(page: Page, creating: boolean): Promise<void> {
+  if (creating && /#\/newProfile(?:[/?]|$)/.test(page.url())) {
+    // The create flow has just opened Advanced. Prove the same tab is still
+    // uniquely visible and selected in a single read; never infer a field value.
+    const active = await page.getByRole("tab", { name: "Advanced", exact: true })
+      .filter({ visible: true })
+      .evaluateAll(tabs => tabs.length === 1 && tabs[0]?.getAttribute("aria-selected") === "true")
+      .catch(() => false);
+    // The following setSelectNearLabel call validates the actual Start URL
+    // control. No separate lookup of the same label is needed on this path.
+    if (active) return;
+  }
+  if (!(await openPolicyTab(page, "Advanced"))) return;
+  await uniqueVisibleControl(page.getByText("Start URL", { exact: true }));
 }
 
 async function fillField(
@@ -88,7 +99,7 @@ export async function applyAdvancedFields(
   if (advanced.userAgent) await fillField(page, logger, profileName, "userAgent", userAgent, advanced.userAgent, requiredBeforeSubmit);
   if (advanced.platform) await fillField(page, logger, profileName, "platform", page.getByPlaceholder(placeholders.platform), advanced.platform, requiredBeforeSubmit);
   if (advanced.startUrl) {
-    await revealAdvancedStartUrlControl(page);
+    await revealAdvancedStartUrlControl(page, requiredBeforeSubmit);
     const mode = await setSelectNearLabel(page, "Start URL", "Specified pages");
     if (requiredBeforeSubmit) enforceRequiredControl("startUrlMode", mode);
     await fillField(

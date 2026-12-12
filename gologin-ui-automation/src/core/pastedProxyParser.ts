@@ -10,6 +10,15 @@ export interface PastedProxyCredential extends ProxyCredential {
   lineNumber: number;
 }
 
+type PastedProxyEndpoint = Pick<ProxyCredential, "host" | "port"> & {
+  type: PastedProxyProtocol;
+  username?: never;
+  password?: never;
+  label?: never;
+  lineNumber: number;
+};
+type CreatePastedProxy = PastedProxyCredential | PastedProxyEndpoint;
+
 const SUPPORTED_PROTOCOLS = new Set(["http", "https", "socks4", "socks5"]);
 
 function parseProtocol(raw: string | undefined): PastedProxyProtocol {
@@ -29,7 +38,20 @@ function parsePort(value: string, lineNumber: number): number {
   return port;
 }
 
-function parsePastedProxyLine(rawLine: string, lineNumber: number): PastedProxyCredential {
+function isValidEndpointHost(host: string): boolean {
+  const name = host.endsWith(".") ? host.slice(0, -1) : host;
+  const labels = name.split(".");
+  if (/^[\d.]+$/.test(name)) {
+    return name === host && labels.length === 4 && labels.every(label =>
+      /^(?:0|[1-9]\d{0,2})$/.test(label) && Number(label) <= 255);
+  }
+  return name.length <= 253 && labels.every(label =>
+    /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(label));
+}
+
+function parsePastedProxyLine(rawLine: string, lineNumber: number, allowEndpoint: false): PastedProxyCredential;
+function parsePastedProxyLine(rawLine: string, lineNumber: number, allowEndpoint: true): CreatePastedProxy;
+function parsePastedProxyLine(rawLine: string, lineNumber: number, allowEndpoint: boolean): CreatePastedProxy {
   const line = rawLine.trim();
   const schemeMatch = line.match(/^([a-z0-9]+):\/\/(.+)$/i);
   const type = parseProtocol(schemeMatch?.[1]);
@@ -49,8 +71,21 @@ function parsePastedProxyLine(rawLine: string, lineNumber: number): PastedProxyC
   }
 
   const parts = body.split(":");
+  if (allowEndpoint && parts.length === 2) {
+    const [host, portText] = parts;
+    if (!host || !isValidEndpointHost(host)) {
+      throw new Error(`Proxy line ${lineNumber} has an invalid host.`);
+    }
+    if (!portText || !/^\d{1,5}$/.test(portText)) {
+      throw new Error(`Proxy line ${lineNumber} has an invalid port.`);
+    }
+    return { type, host, port: parsePort(portText, lineNumber), lineNumber };
+  }
   if (parts.length < 4) {
-    throw new Error(`Proxy line ${lineNumber} must use host:port:username:password or protocol://host:port:username:password.`);
+    const formats = allowEndpoint
+      ? "host:port or host:port:username:password, optionally prefixed with protocol://"
+      : "host:port:username:password or protocol://host:port:username:password";
+    throw new Error(`Proxy line ${lineNumber} must use ${formats}.`);
   }
   const [host, portText, username, password, ...labelParts] = parts;
   if (!host?.trim() || !username?.trim() || !password?.trim()) {
@@ -68,26 +103,31 @@ function parsePastedProxyLine(rawLine: string, lineNumber: number): PastedProxyC
   };
 }
 
-export function parsePastedProxyLines(text: string): PastedProxyCredential[] {
+function pastedProxyRows(text: string) {
   return text
     .split(/\r?\n/)
     .map((line, index) => ({ line, lineNumber: index + 1 }))
-    .filter(({ line }) => line.trim() && !line.trim().startsWith("#"))
-    .map(({ line, lineNumber }) => parsePastedProxyLine(line, lineNumber));
+    .filter(({ line }) => line.trim() && !line.trim().startsWith("#"));
 }
 
-export function toProxyConfig(proxy: PastedProxyCredential): ProxyConfig {
-  return {
-    type: proxy.type,
-    host: proxy.host,
-    port: proxy.port,
-    username: proxy.username,
-    password: proxy.password
-  };
+// Credential-only consumers, including the authenticated Top N export, retain strict validation.
+export function parsePastedProxyLines(text: string): PastedProxyCredential[] {
+  return pastedProxyRows(text).map(({ line, lineNumber }) => parsePastedProxyLine(line, lineNumber, false));
 }
 
-export function maskPastedProxy(proxy: PastedProxyCredential | null | undefined): string | null {
+export function parseCreatePastedProxyLines(text: string): CreatePastedProxy[] {
+  return pastedProxyRows(text).map(({ line, lineNumber }) => parsePastedProxyLine(line, lineNumber, true));
+}
+
+export function toProxyConfig(proxy: CreatePastedProxy): ProxyConfig {
+  const { type, host, port, username, password } = proxy;
+  return username === undefined ? { type, host, port } : { type, host, port, username, password };
+}
+
+export function maskPastedProxy(proxy: CreatePastedProxy | null | undefined): string | null {
   if (!proxy) return null;
+  const address = `${proxy.type}://${proxy.host}:${proxy.port}`;
+  if (proxy.username === undefined) return address;
   const label = proxy.label ? `:${proxy.label}` : "";
-  return `${proxy.type}://${proxy.host}:${proxy.port}:***:***${label}`;
+  return `${address}:***:***${label}`;
 }

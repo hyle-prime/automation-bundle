@@ -44,7 +44,7 @@ import {
   resolveSafeNovProxyStartingPort,
   resolveNovProxyKey
 } from "./novProxyService.js";
-import { maskPastedProxy, parsePastedProxyLines, toProxyConfig } from "./pastedProxyParser.js";
+import { maskPastedProxy, parseCreatePastedProxyLines, parsePastedProxyLines, toProxyConfig } from "./pastedProxyParser.js";
 import { recordProfileProxy } from "./profileProxyCacheService.js";
 import {
   assertProxyPortsMatchReservation,
@@ -68,6 +68,7 @@ type ProxyPortRangeReleaser = typeof releaseProxyPortRange;
 type PreparedProfileProxy = NonNullable<ProfileConfig["proxy"]>;
 
 export interface QuickCreateProxyDependencies {
+  allowUnauthenticatedPastedProxies?: boolean;
   novProxyFetcher?: ProxyFetcher;
   novProxyKeyResolver?: KeyResolver;
   cliproxyFetcher?: CliproxyFetcher;
@@ -127,6 +128,7 @@ export type QuickCreateProfileCreationPolicy = Required<Pick<
   >>;
 
 export interface QuickCreateExecutionPolicy {
+  allowUnauthenticatedPastedProxies?: boolean;
   profileCreation?: QuickCreateProfileCreationPolicy;
   registerFingerprintProfiles?: boolean;
   registrationStartupUrl?: string;
@@ -183,6 +185,15 @@ export function quickCreateCompletionStatus(
   return "success";
 }
 
+type PreparedProxy = ProxyCredential | (Pick<ProxyCredential, "host" | "port"> & {
+  username?: never;
+  password?: never;
+});
+
+function hasProxyCredentials(proxy: PreparedProxy): proxy is ProxyCredential {
+  return typeof proxy.username === "string" && typeof proxy.password === "string";
+}
+
 export interface PreparedQuickCreate {
   names: string[];
   profiles: Array<{
@@ -192,7 +203,7 @@ export interface PreparedQuickCreate {
     startUrl?: string;
     proxy?: PreparedProfileProxy;
   }>;
-  proxies: ProxyCredential[];
+  proxies: PreparedProxy[];
   proxyPreviews: string[];
   proxySource: "direct" | "novproxy" | "cliproxy" | "mixed" | "pasted";
   proxySources: Array<ProfileProxyProvider | undefined>;
@@ -447,7 +458,9 @@ export async function prepareQuickCreateProfiles(
   }
 
   if (mode.proxyMode === "pasted") {
-    const parsedProxies = parsePastedProxyLines(mode.pastedProxyText ?? "");
+    const parse = dependencies.allowUnauthenticatedPastedProxies
+      ? parseCreatePastedProxyLines : parsePastedProxyLines;
+    const parsedProxies = parse(mode.pastedProxyText ?? "");
     if (parsedProxies.length < quantity) {
       throw new Error(`Paste at least ${quantity} valid proxy line(s). Parsed ${parsedProxies.length}.`);
     }
@@ -455,12 +468,8 @@ export async function prepareQuickCreateProfiles(
     const names = buildQuickProfileNames(existingNames, quantity);
     return {
       names,
-      proxies: selectedProxies.map((proxy) => ({
-        host: proxy.host,
-        port: proxy.port,
-        username: proxy.username,
-        password: proxy.password
-      })),
+      proxies: selectedProxies.map(({ host, port, username, password }) => username === undefined
+        ? { host, port } : { host, port, username, password }),
       proxyPreviews: selectedProxies.map((proxy) => maskPastedProxy(proxy) ?? ""),
       proxySource: "pasted",
       proxySources: names.map(() => "pasted"),
@@ -718,6 +727,7 @@ export async function runQuickCreate(
     const recycleEnabled = settings.cliproxy.recycleStoppedProfiles === true;
     await logger.write({ action: "gologin:prepare-profiles-start", status: "started", details: { requested: quantity, proxyMode: mode.proxyMode } });
     const prepared = await prepareQuickCreateProfiles(existingNames, quantity, settings, mode, logger, {
+      allowUnauthenticatedPastedProxies: executionPolicy.allowUnauthenticatedPastedProxies,
       proxyPortRangeReserver: async (options) => {
         const recycleEvidence = recycleEnabled && options.provider === "cliproxy"
           ? await collectCliproxyRecycleEvidence(page) : undefined;
@@ -833,7 +843,8 @@ export async function runQuickCreate(
         status: "planned",
         message: "Waiting to create"
       });
-      if (prepared.proxies[index]) {
+      const proxy = prepared.proxies[index];
+      if (proxy) {
         const provider = prepared.proxySources[index];
         const providerLabel = provider === "cliproxy"
           ? "Cliproxy"
@@ -845,7 +856,7 @@ export async function runQuickCreate(
           message: `${providerLabel} credential allocated for this profile`,
           details: {
             provider,
-            proxy: prepared.proxyPreviews[index] ?? maskProxy(prepared.proxies[index])
+            proxy: prepared.proxyPreviews[index] ?? (hasProxyCredentials(proxy) ? maskProxy(proxy) : `${proxy.host}:${proxy.port}`)
           }
         });
       }
@@ -949,6 +960,7 @@ export async function runQuickCreate(
         if (
           outcome.status !== "success"
           || !proxy
+          || !hasProxyCredentials(proxy)
           || (provider !== "novproxy" && provider !== "cliproxy")
         ) continue;
         const protocol = provider === "cliproxy" ? settings.cliproxy.protocol : settings.novProxy.protocol;

@@ -1,4 +1,5 @@
-import { contextBridge, ipcRenderer, webUtils } from "electron";
+﻿import { contextBridge, ipcRenderer, webUtils } from "electron";
+import type { CliproxyProgress, RankCliproxyRequest, RankCliproxyResult } from "../core/manualCliproxyLatency.js";
 import type {
   AutoWindowArrangeStatus,
   ConfigPreview,
@@ -44,6 +45,8 @@ export interface DesktopApi {
   testCliproxy(settings: Partial<CliproxySettings>): Promise<{ ok: true; source: string; proxy: string | null }>;
   testGpm(settings: Partial<RuntimeSettings["gpm"]>): Promise<GpmConnectionInfo>;
   extractProxies(request: ProxyExtractionRequest): Promise<ProxyExtractionResult>;
+  rankCliproxy(request: RankCliproxyRequest): Promise<RankCliproxyResult>;
+  onCliproxyProgress(listener: (snapshot: CliproxyProgress) => void): () => void;
   copyProxyText(value: string): Promise<{ ok: true }>;
   selectConfig(): Promise<string | null>;
   loadConfig(path: string): Promise<ConfigPreview>;
@@ -98,6 +101,12 @@ const api: DesktopApi = {
   testCliproxy: (settings) => ipcRenderer.invoke("cliproxy:test-api", settings),
   testGpm: (settings) => ipcRenderer.invoke("gpm:test-api", settings),
   extractProxies: (request) => ipcRenderer.invoke("proxy:extract", request),
+  rankCliproxy: (request) => ipcRenderer.invoke("proxy:rank-whitelist", request),
+  onCliproxyProgress: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, snapshot: CliproxyProgress) => listener(snapshot);
+    ipcRenderer.on("proxy:rank-whitelist-progress", handler);
+    return () => ipcRenderer.removeListener("proxy:rank-whitelist-progress", handler);
+  },
   copyProxyText: (value) => ipcRenderer.invoke("proxy:copy", value),
   selectConfig: () => ipcRenderer.invoke("config:select"),
   loadConfig: (path) => ipcRenderer.invoke("config:load", path),

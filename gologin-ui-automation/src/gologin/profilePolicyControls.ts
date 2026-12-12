@@ -23,8 +23,27 @@ export async function uniqueVisibleControl(locator: Locator): Promise<Locator | 
   return visible.length === 1 ? visible[0]! : null;
 }
 
+// Scope the one-read lookup to ordinary settings on the new-profile form.
+const fastCreationLabels = new Set([
+  "Start URL", "Enable Local Storage", "Enable Extension storage",
+  "Enable browser bookmark saving", "Enable browser history saving", "Enable password saving",
+  "Enable Google services", "Enable System Extensions", "Enable potentially vulnerable plugins"
+]);
+
 async function nearLabel(page: Page, label: string, predicate: string, selector: string): Promise<Locator | null> {
   const labels = page.getByText(label, { exact: true });
+  if (fastCreationLabels.has(label) && /#\/newProfile(?:[/?]|$)/.test(page.url())) {
+    // Both uniqueness conditions stay on the live locator, including after a re-render.
+    // A hidden second control is still ambiguous, so filter visibility only at the end.
+    const body = page.locator("body").filter({ hasNot: labels.filter({ visible: true }).nth(1) });
+    const section = body.getByText(label, { exact: true }).filter({ visible: true })
+      .locator(`xpath=ancestor::div[${predicate}][1]`)
+      .filter({ hasNot: page.locator(selector).nth(1) });
+    const candidate = section.locator(selector).filter({ visible: true });
+    if (await candidate.count() === 1) return candidate;
+    // Duplicate headings may include one broad, invalid scope and one valid scope.
+    // Preserve the established disambiguation for that case, and every other miss.
+  }
   const candidates: Locator[] = [];
   const labelCount = await labels.count();
   for (let index = 0; index < labelCount; index += 1) {

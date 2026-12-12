@@ -8,7 +8,7 @@ import {
   safeChatGptAccountPreview
 } from "../../../core/chatgptAccountParser.js";
 import { chatGptLoginManualAction } from "../../../core/chatgptLoginManualAction.js";
-import { maskPastedProxy, parsePastedProxyLines } from "../../../core/pastedProxyParser.js";
+import { maskPastedProxy, parseCreatePastedProxyLines } from "../../../core/pastedProxyParser.js";
 import type { LogRecord } from "../../../core/types.js";
 import type { BrowserProvider, ObservedProfileEntry, ProfileRef, ProxyMode } from "../../../core/types.js";
 import { JobProgress } from "../components/JobProgress.js";
@@ -108,7 +108,7 @@ export function CreateProfiles() {
   const parsedPastedProxies = useMemo(() => {
     if (proxyMode !== "pasted" || !pastedProxyText.trim()) return { proxies: [], error: "" };
     try {
-      return { proxies: parsePastedProxyLines(pastedProxyText), error: "" };
+      return { proxies: parseCreatePastedProxyLines(pastedProxyText), error: "" };
     } catch (error) {
       return { proxies: [], error: error instanceof Error ? error.message : String(error) };
     }
@@ -441,7 +441,9 @@ export function CreateProfiles() {
                       Pasted proxies
                     </label>
                     <p className="mt-1.5 text-xs leading-5 text-[#a99976]">
-                      Create uses the first {validQuantity ? quantity : "N"} valid line(s). Supported protocols: http, https, socks4, socks5.
+                      Create uses the first {validQuantity ? quantity : "N"} valid line(s). Use host:port for IP-whitelisted proxies
+                      or host:port:username:password for authenticated proxies. SOCKS5 is the default; prefix HTTP lines with http://.
+                      Supported prefixes: http, https, socks4, socks5.
                     </p>
                   </div>
                   <Chip tone={pastedProxyCountMatches ? "success" : "warning"}>
@@ -453,7 +455,7 @@ export function CreateProfiles() {
                   className="control mt-3 min-h-28 resize-y px-3 py-2 font-mono text-xs leading-5"
                   value={pastedProxyText}
                   onChange={(event) => setPastedProxyText(event.target.value)}
-                  placeholder={"socks5://host:port:username:password:label\nsocks5://103.49.62.194:556:proxy-user:proxy-pass:TH62"}
+                  placeholder={"192.0.2.10:1080\nhttp://proxy.example:8080\nsocks5://host:port:username:password:label"}
                   spellCheck={false}
                 />
 

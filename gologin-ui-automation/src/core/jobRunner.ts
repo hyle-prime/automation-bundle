@@ -238,7 +238,8 @@ export class JobRunner {
           logger,
           signal,
           request.quickCreate,
-          this.active?.jobId ?? "quick-create-untracked"
+          this.active?.jobId ?? "quick-create-untracked",
+          { allowUnauthenticatedPastedProxies: true }
         );
       case "retry-gpm-login":
         if (!request.gpmRetry) throw new Error("GPM retry profile and account are required.");

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import gen_thai as g
+import thai_nationwide_v11 as g  # Frozen restoration contract; public V13 renders longer addresses.
 import thai_generator_v11 as v11
 import thai_generator_v12 as v12
 

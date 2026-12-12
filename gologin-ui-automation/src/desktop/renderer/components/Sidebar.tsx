@@ -1,4 +1,4 @@
-import { ArrowsClockwise } from "@phosphor-icons/react/ArrowsClockwise";
+﻿import { ArrowsClockwise } from "@phosphor-icons/react/ArrowsClockwise";
 import { Browsers } from "@phosphor-icons/react/Browsers";
 import { ChartDonut } from "@phosphor-icons/react/ChartDonut";
 import { CheckSquareOffset } from "@phosphor-icons/react/CheckSquareOffset";
@@ -18,6 +18,7 @@ const navigation: Array<{ page: AppPage; label: string; icon: typeof CirclesFour
   { page: "config", label: "Config", icon: FolderOpen },
   { page: "dry-run", label: "Dry-run", icon: ListChecks },
   { page: "create", label: "Create", icon: Browsers },
+  { page: "cliproxy-latency", label: "CliProxy · Top N", icon: ChartDonut },
   { page: "register", label: "Register", icon: UserPlus },
   { page: "verify-student", label: "Verify", icon: CheckSquareOffset },
   { page: "proxy-extractor", label: "Proxy Extractor", icon: Copy },
