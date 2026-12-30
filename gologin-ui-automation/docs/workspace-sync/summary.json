@@ -76,5 +76,19 @@
     "no_application_execution": true,
     "no_batch_intervention": true,
     "no_decryption": true
+  },
+  "pending_review_categories": {
+    "GROUP_CONSISTENT_SNAPSHOT_REQUIRED": 667,
+    "PACKAGED_V8_RESOURCE": 2,
+    "MISSING_INVENTORIED_SOURCE": 13,
+    "EXTENSION_SOURCE_RESOURCE": 20,
+    "OPAQUE_CONFIGURATION_ARCHIVE": 2,
+    "CIPHERTEXT_OR_OPAQUE_ARCHIVE": 4,
+    "BUILD_CONFIGURATION": 1,
+    "SOURCE_DOCUMENTATION": 1,
+    "BUILD_AUDIT_SNAPSHOT_REQUIRED": 6,
+    "STATIC_HTML_RESOURCE": 4,
+    "EXTENSION_RESOURCE": 2,
+    "CONFIGURATION_TEMPLATE": 1
   }
 }

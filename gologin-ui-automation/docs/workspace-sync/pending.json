@@ -18,7 +18,8 @@
       "size": 130200,
       "mtime_ns": 1798642842197094800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -39,7 +40,8 @@
       "size": 36864,
       "mtime_ns": 1798537805289058200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -60,7 +62,8 @@
       "size": 238992,
       "mtime_ns": 1798642132357889900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -81,7 +84,8 @@
       "size": 490,
       "mtime_ns": 1797673477740612000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -102,7 +106,8 @@
       "size": 524,
       "mtime_ns": 1798539326920145900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -123,7 +128,8 @@
       "size": 16,
       "mtime_ns": 1797672842362064800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -144,7 +150,8 @@
       "size": 0,
       "mtime_ns": 1797672842347001400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -165,7 +172,8 @@
       "size": 348,
       "mtime_ns": 1798539266911907100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -186,7 +194,8 @@
       "size": 348,
       "mtime_ns": 1798537823689791400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -207,7 +216,8 @@
       "size": 41,
       "mtime_ns": 1797672842361063500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -228,7 +238,8 @@
       "size": 111,
       "mtime_ns": 1797880804645378000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -249,7 +260,8 @@
       "size": 0,
       "mtime_ns": 1797672842351502200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -270,7 +282,8 @@
       "size": 36864,
       "mtime_ns": 1797673467815946400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -291,7 +304,8 @@
       "size": 0,
       "mtime_ns": 1797673467817955600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -312,7 +326,8 @@
       "size": 57,
       "mtime_ns": 1798539276942019000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -333,7 +348,8 @@
       "size": 106,
       "mtime_ns": 1798539248852967000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -354,7 +370,8 @@
       "size": 16,
       "mtime_ns": 1797880804617333900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -375,7 +392,8 @@
       "size": 0,
       "mtime_ns": 1797880804613734700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -396,7 +414,8 @@
       "size": 336,
       "mtime_ns": 1798539248851958300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -417,7 +436,8 @@
       "size": 336,
       "mtime_ns": 1798537805252295800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -438,7 +458,8 @@
       "size": 41,
       "mtime_ns": 1797880804614811600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -459,7 +480,8 @@
       "size": 45056,
       "mtime_ns": 1797673467817955600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -480,7 +502,8 @@
       "size": 0,
       "mtime_ns": 1797673467818956800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -501,7 +524,8 @@
       "size": 4096,
       "mtime_ns": 1797673587774535000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -522,7 +546,8 @@
       "size": 0,
       "mtime_ns": 1798539386914902700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -543,7 +568,8 @@
       "size": 1058565,
       "mtime_ns": 1798642785602798700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "companion-userdata",
@@ -564,7 +590,8 @@
       "size": 145,
       "mtime_ns": 1798538902350715600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-local",
@@ -581,7 +608,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-local",
@@ -598,7 +626,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-local",
@@ -615,7 +644,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-local",
@@ -632,7 +662,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-local",
@@ -649,7 +680,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-local",
@@ -666,7 +698,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-local",
@@ -683,7 +716,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-userdata",
@@ -704,7 +738,8 @@
       "size": 36,
       "mtime_ns": 1798213198331792900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -725,7 +760,8 @@
       "size": 0,
       "mtime_ns": 1798635281089636300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -746,7 +782,8 @@
       "size": 40,
       "mtime_ns": 1798634681814841100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -767,7 +804,8 @@
       "size": 36864,
       "mtime_ns": 1798634676853425900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -788,7 +826,8 @@
       "size": 939392,
       "mtime_ns": 1798642797433235300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -809,7 +848,8 @@
       "size": 434,
       "mtime_ns": 1798213207805289300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -830,7 +870,8 @@
       "size": 23330,
       "mtime_ns": 1798213927542519400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -847,7 +888,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-userdata",
@@ -864,7 +906,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-userdata",
@@ -881,7 +924,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-userdata",
@@ -898,7 +942,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "gologin-userdata",
@@ -919,7 +964,8 @@
       "size": 16,
       "mtime_ns": 1798213197978554700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -940,7 +986,8 @@
       "size": 0,
       "mtime_ns": 1798213197968551500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -961,7 +1008,8 @@
       "size": 2486,
       "mtime_ns": 1798641881551881100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -982,7 +1030,8 @@
       "size": 0,
       "mtime_ns": 1798634673789871300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1003,7 +1052,8 @@
       "size": 66872,
       "mtime_ns": 1798641881548799800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1024,7 +1074,8 @@
       "size": 20480,
       "mtime_ns": 1798642804678962400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1045,7 +1096,8 @@
       "size": 0,
       "mtime_ns": 1798642804682962200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1066,7 +1118,8 @@
       "size": 4388,
       "mtime_ns": 1798642674878933200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1087,7 +1140,8 @@
       "size": 0,
       "mtime_ns": 1798213197979797300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1108,7 +1162,8 @@
       "size": 2190,
       "mtime_ns": 1798642257151110500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1129,7 +1184,8 @@
       "size": 36864,
       "mtime_ns": 1798213198075738800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1150,7 +1206,8 @@
       "size": 0,
       "mtime_ns": 1798213198078747500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1171,7 +1228,8 @@
       "size": 168,
       "mtime_ns": 1798634691465612600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1192,7 +1250,8 @@
       "size": 15866,
       "mtime_ns": 1798235752330457900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1213,7 +1272,8 @@
       "size": 32037,
       "mtime_ns": 1798642780961916200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1234,7 +1294,8 @@
       "size": 119785,
       "mtime_ns": 1798612149796674600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1255,7 +1316,8 @@
       "size": 16,
       "mtime_ns": 1798213198446502800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1276,7 +1338,8 @@
       "size": 0,
       "mtime_ns": 1798213198440365100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1297,7 +1360,8 @@
       "size": 285,
       "mtime_ns": 1798634681534755100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1318,7 +1382,8 @@
       "size": 285,
       "mtime_ns": 1798613768623299000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1339,7 +1404,8 @@
       "size": 1164,
       "mtime_ns": 1798612149878990500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1360,7 +1426,8 @@
       "size": 45056,
       "mtime_ns": 1798213198080744700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1381,7 +1448,8 @@
       "size": 0,
       "mtime_ns": 1798213198083744500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1402,7 +1470,8 @@
       "size": 4096,
       "mtime_ns": 1798213317992785800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1423,7 +1492,8 @@
       "size": 0,
       "mtime_ns": 1798634801212061200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1444,7 +1514,8 @@
       "size": 0,
       "mtime_ns": 1798213222623359000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1465,7 +1536,8 @@
       "size": 0,
       "mtime_ns": 1798613708441326200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1486,7 +1558,8 @@
       "size": 0,
       "mtime_ns": 1798599624697160100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1507,7 +1580,8 @@
       "size": 24,
       "mtime_ns": 1798613705922059800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1528,7 +1602,8 @@
       "size": 1,
       "mtime_ns": 1798213224062649500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1549,7 +1624,8 @@
       "size": 1,
       "mtime_ns": 1798229889776366500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1570,7 +1646,8 @@
       "size": 1,
       "mtime_ns": 1798229904897603800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1591,7 +1668,8 @@
       "size": 1,
       "mtime_ns": 1798229912985994300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1612,7 +1690,8 @@
       "size": 1,
       "mtime_ns": 1798266791452032700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1633,7 +1712,8 @@
       "size": 1,
       "mtime_ns": 1798322792050006000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1654,7 +1734,8 @@
       "size": 1,
       "mtime_ns": 1798357209953274800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1675,7 +1756,8 @@
       "size": 1,
       "mtime_ns": 1798357229368391400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1696,7 +1778,8 @@
       "size": 1,
       "mtime_ns": 1798394643442861700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1717,7 +1800,8 @@
       "size": 1,
       "mtime_ns": 1798431870314128200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1738,7 +1822,8 @@
       "size": 1,
       "mtime_ns": 1798431892906504300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1759,7 +1844,8 @@
       "size": 1,
       "mtime_ns": 1798453771228725200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1780,7 +1866,8 @@
       "size": 1,
       "mtime_ns": 1798453788055985100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1801,7 +1888,8 @@
       "size": 1,
       "mtime_ns": 1798482493878654700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1822,7 +1910,8 @@
       "size": 1,
       "mtime_ns": 1798482520584784400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1843,7 +1932,8 @@
       "size": 1,
       "mtime_ns": 1798505441075096400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1864,7 +1954,8 @@
       "size": 1,
       "mtime_ns": 1798505462888836200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1885,7 +1976,8 @@
       "size": 1,
       "mtime_ns": 1798505495727651000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1906,7 +1998,8 @@
       "size": 1,
       "mtime_ns": 1798505510057121600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1927,7 +2020,8 @@
       "size": 1,
       "mtime_ns": 1798535659484898700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1948,7 +2042,8 @@
       "size": 1,
       "mtime_ns": 1798571790830238600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1969,7 +2064,8 @@
       "size": 1,
       "mtime_ns": 1798571814747266400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -1990,7 +2086,8 @@
       "size": 1,
       "mtime_ns": 1798599610202166100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2011,7 +2108,8 @@
       "size": 1,
       "mtime_ns": 1798599624653735100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2032,7 +2130,8 @@
       "size": 1,
       "mtime_ns": 1798613705923590200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2053,7 +2152,8 @@
       "size": 5972,
       "mtime_ns": 1798613705920613600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2074,7 +2174,8 @@
       "size": 16,
       "mtime_ns": 1798213224055653900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2095,7 +2196,8 @@
       "size": 0,
       "mtime_ns": 1798213224051831200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2116,7 +2218,8 @@
       "size": 316,
       "mtime_ns": 1798613705871387400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2137,7 +2240,8 @@
       "size": 316,
       "mtime_ns": 1798599624612672400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2158,7 +2262,8 @@
       "size": 41,
       "mtime_ns": 1798213224051831200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2179,7 +2284,8 @@
       "size": 40960,
       "mtime_ns": 1798613735890375100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2200,7 +2306,8 @@
       "size": 0,
       "mtime_ns": 1798613735893104700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2221,7 +2328,8 @@
       "size": 0,
       "mtime_ns": 1798229944129698600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2242,7 +2350,8 @@
       "size": 0,
       "mtime_ns": 1798229944129698600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2263,7 +2372,8 @@
       "size": 2,
       "mtime_ns": 1798634685333447600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2284,7 +2394,8 @@
       "size": 40425,
       "mtime_ns": 1798642830162294700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2305,7 +2416,8 @@
       "size": 299,
       "mtime_ns": 1798642843112269500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2326,7 +2438,8 @@
       "size": 1140,
       "mtime_ns": 1798571932458727900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2347,7 +2460,8 @@
       "size": 16,
       "mtime_ns": 1798213222633687100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2368,7 +2482,8 @@
       "size": 0,
       "mtime_ns": 1798213222631554600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2389,7 +2504,8 @@
       "size": 284,
       "mtime_ns": 1798613708481797900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2410,7 +2526,8 @@
       "size": 284,
       "mtime_ns": 1798599624705295000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2431,7 +2548,8 @@
       "size": 41,
       "mtime_ns": 1798213222631554600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2452,7 +2570,8 @@
       "size": 694,
       "mtime_ns": 1798613708483303300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2473,7 +2592,8 @@
       "size": 16,
       "mtime_ns": 1798213222627058200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2494,7 +2614,8 @@
       "size": 0,
       "mtime_ns": 1798213222624359100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2515,7 +2636,8 @@
       "size": 302,
       "mtime_ns": 1798613708464645000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2536,7 +2658,8 @@
       "size": 302,
       "mtime_ns": 1798599624701292200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gologin-userdata",
@@ -2557,7 +2680,8 @@
       "size": 41,
       "mtime_ns": 1798213222625370300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2578,7 +2702,8 @@
       "size": 65536,
       "mtime_ns": 1795608029389689400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2599,7 +2724,8 @@
       "size": 86016,
       "mtime_ns": 1795587751214799700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2620,7 +2746,8 @@
       "size": 53248,
       "mtime_ns": 1795543995572775500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2641,7 +2768,8 @@
       "size": 73728,
       "mtime_ns": 1795585925874321500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2662,7 +2790,8 @@
       "size": 151552,
       "mtime_ns": 1795591349521209500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2683,7 +2812,8 @@
       "size": 438272,
       "mtime_ns": 1795624621200455200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "link-pay",
@@ -2704,7 +2834,8 @@
       "size": 3172769,
       "mtime_ns": 1798642841237455900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "noi-release",
@@ -2725,7 +2856,8 @@
       "size": 232,
       "mtime_ns": 1797450780241900900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "noi-release",
@@ -2746,7 +2878,8 @@
       "size": 490,
       "mtime_ns": 1797450766855665700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2767,7 +2900,8 @@
       "size": 0,
       "mtime_ns": 1795346293348088500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2788,7 +2922,8 @@
       "size": 1803,
       "mtime_ns": 1798538947774880800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "BUILD_AUDIT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2809,7 +2944,8 @@
       "size": 1803,
       "mtime_ns": 1798537611128233300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "BUILD_AUDIT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2830,7 +2966,8 @@
       "size": 1804,
       "mtime_ns": 1798026377301203000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "BUILD_AUDIT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2851,7 +2988,8 @@
       "size": 1803,
       "mtime_ns": 1797880278078299100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "BUILD_AUDIT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2872,7 +3010,8 @@
       "size": 1804,
       "mtime_ns": 1797918356840979400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "BUILD_AUDIT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator",
@@ -2893,7 +3032,8 @@
       "size": 1804,
       "mtime_ns": 1797935375820753800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "BUILD_AUDIT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -2914,7 +3054,8 @@
       "size": 78,
       "mtime_ns": 1797764497741067500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -2935,7 +3076,8 @@
       "size": 55042,
       "mtime_ns": 1798642807301366400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -2956,7 +3098,8 @@
       "size": 6268,
       "mtime_ns": 1798642807376281200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -2977,7 +3120,8 @@
       "size": 628828,
       "mtime_ns": 1797680188057922000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -2998,7 +3142,8 @@
       "size": 628828,
       "mtime_ns": 1797680321455779400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3019,7 +3164,8 @@
       "size": 776,
       "mtime_ns": 1797545693903611900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3040,7 +3186,8 @@
       "size": 776,
       "mtime_ns": 1797545097797676500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3061,7 +3208,8 @@
       "size": 3097,
       "mtime_ns": 1798448819581222700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3082,7 +3230,8 @@
       "size": 8515,
       "mtime_ns": 1798634684872805900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3103,7 +3252,8 @@
       "size": 11192,
       "mtime_ns": 1797540209527353600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3124,7 +3274,8 @@
       "size": 1482,
       "mtime_ns": 1798274205357878200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3145,7 +3296,8 @@
       "size": 11310,
       "mtime_ns": 1797361187147642700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3166,7 +3318,8 @@
       "size": 1291,
       "mtime_ns": 1798551401351538300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3187,7 +3340,8 @@
       "size": 11286,
       "mtime_ns": 1798183488893264600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3208,7 +3362,8 @@
       "size": 934,
       "mtime_ns": 1797618795337508400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3229,7 +3384,8 @@
       "size": 9324,
       "mtime_ns": 1797348296947084800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3250,7 +3406,8 @@
       "size": 932,
       "mtime_ns": 1797601502714393200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3271,7 +3428,8 @@
       "size": 43554,
       "mtime_ns": 1797755683279364900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3292,7 +3450,8 @@
       "size": 715,
       "mtime_ns": 1797386224420331000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3313,7 +3472,8 @@
       "size": 5832,
       "mtime_ns": 1798603521721790000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3334,7 +3494,8 @@
       "size": 3634,
       "mtime_ns": 1797689026079246300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3355,7 +3516,8 @@
       "size": 937,
       "mtime_ns": 1797423240613075900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3376,7 +3538,8 @@
       "size": 1355,
       "mtime_ns": 1797603370140162200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3397,7 +3560,8 @@
       "size": 776,
       "mtime_ns": 1797545892745963300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3418,7 +3582,8 @@
       "size": 3034,
       "mtime_ns": 1798592447271811400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3439,7 +3604,8 @@
       "size": 774,
       "mtime_ns": 1797542531206966800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3460,7 +3626,8 @@
       "size": 44527,
       "mtime_ns": 1797752986763367900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3481,7 +3648,8 @@
       "size": 49872,
       "mtime_ns": 1797939651987030000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3502,7 +3670,8 @@
       "size": 715,
       "mtime_ns": 1797386499790259800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3523,7 +3692,8 @@
       "size": 4162,
       "mtime_ns": 1797688935283507200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3544,7 +3714,8 @@
       "size": 1518,
       "mtime_ns": 1797622138276205400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3565,7 +3736,8 @@
       "size": 774,
       "mtime_ns": 1797679700546723400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3586,7 +3758,8 @@
       "size": 5916,
       "mtime_ns": 1798423058135183200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3607,7 +3780,8 @@
       "size": 1356,
       "mtime_ns": 1797606055913550800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3628,7 +3802,8 @@
       "size": 774,
       "mtime_ns": 1797542778857425500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3649,7 +3824,8 @@
       "size": 20870,
       "mtime_ns": 1797697394957181400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3670,7 +3846,8 @@
       "size": 2197,
       "mtime_ns": 1798526960374967700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3691,7 +3868,8 @@
       "size": 1358,
       "mtime_ns": 1797609500963076300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3712,7 +3890,8 @@
       "size": 1518,
       "mtime_ns": 1797623217952605500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3733,7 +3912,8 @@
       "size": 1530,
       "mtime_ns": 1797452194464575500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3754,7 +3934,8 @@
       "size": 1914,
       "mtime_ns": 1797661742947866100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3775,7 +3956,8 @@
       "size": 774,
       "mtime_ns": 1797543528203085700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3796,7 +3978,8 @@
       "size": 12309,
       "mtime_ns": 1797353912855385100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3817,7 +4000,8 @@
       "size": 7132,
       "mtime_ns": 1797694301189616400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3838,7 +4022,8 @@
       "size": 1557,
       "mtime_ns": 1797450260087815600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3859,7 +4044,8 @@
       "size": 1293,
       "mtime_ns": 1798361035341764100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3880,7 +4066,8 @@
       "size": 8338,
       "mtime_ns": 1798273923713680200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3901,7 +4088,8 @@
       "size": 2642,
       "mtime_ns": 1797349447346888700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3922,7 +4110,8 @@
       "size": 4018,
       "mtime_ns": 1797395064243543000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3943,7 +4132,8 @@
       "size": 1291,
       "mtime_ns": 1798431716247474200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3964,7 +4154,8 @@
       "size": 1115,
       "mtime_ns": 1797681610178282800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -3985,7 +4176,8 @@
       "size": 7927,
       "mtime_ns": 1797403499984922100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4006,7 +4198,8 @@
       "size": 774,
       "mtime_ns": 1797609911402999600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4027,7 +4220,8 @@
       "size": 776,
       "mtime_ns": 1797543885702291300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4048,7 +4242,8 @@
       "size": 776,
       "mtime_ns": 1797544590582637100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4069,7 +4264,8 @@
       "size": 1293,
       "mtime_ns": 1798202841914590000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4090,7 +4286,8 @@
       "size": 51084,
       "mtime_ns": 1797939382779739900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4111,7 +4308,8 @@
       "size": 49872,
       "mtime_ns": 1797939436495332300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4132,7 +4330,8 @@
       "size": 3639,
       "mtime_ns": 1797439317468861300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4153,7 +4352,8 @@
       "size": 774,
       "mtime_ns": 1797541360696460800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4174,7 +4374,8 @@
       "size": 4849,
       "mtime_ns": 1798229604803571600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4195,7 +4396,8 @@
       "size": 10898,
       "mtime_ns": 1797356586131035400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4216,7 +4418,8 @@
       "size": 1293,
       "mtime_ns": 1798303058468208600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4237,7 +4440,8 @@
       "size": 4005,
       "mtime_ns": 1798505794520163300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4258,7 +4462,8 @@
       "size": 1355,
       "mtime_ns": 1797604837516385500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4279,7 +4484,8 @@
       "size": 951,
       "mtime_ns": 1797626430038443600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4300,7 +4506,8 @@
       "size": 30892,
       "mtime_ns": 1797700757249320600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4321,7 +4528,8 @@
       "size": 1293,
       "mtime_ns": 1798181433312009000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4342,7 +4550,8 @@
       "size": 1536,
       "mtime_ns": 1797685285021525300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4363,7 +4572,8 @@
       "size": 3129,
       "mtime_ns": 1798613654775211000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4384,7 +4594,8 @@
       "size": 1355,
       "mtime_ns": 1797604748914049100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4405,7 +4616,8 @@
       "size": 36,
       "mtime_ns": 1798642726678113600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4426,7 +4638,8 @@
       "size": 13306,
       "mtime_ns": 1798642849870600100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4447,7 +4660,8 @@
       "size": 1115,
       "mtime_ns": 1797679749700101000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4468,7 +4682,8 @@
       "size": 1291,
       "mtime_ns": 1797680469612267500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4489,7 +4704,8 @@
       "size": 6403,
       "mtime_ns": 1797970643578560200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4510,7 +4726,8 @@
       "size": 5033,
       "mtime_ns": 1797971838793373400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4531,7 +4748,8 @@
       "size": 1130,
       "mtime_ns": 1798027204071978700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4552,7 +4770,8 @@
       "size": 6394,
       "mtime_ns": 1798036197437055700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4573,7 +4792,8 @@
       "size": 48754,
       "mtime_ns": 1797755880727218200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4594,7 +4814,8 @@
       "size": 10060,
       "mtime_ns": 1797761656842970700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4615,7 +4836,8 @@
       "size": 0,
       "mtime_ns": 1797971465912415500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4636,7 +4858,8 @@
       "size": 0,
       "mtime_ns": 1797970741144850200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4657,7 +4880,8 @@
       "size": 7927,
       "mtime_ns": 1797403112277574000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4678,7 +4902,8 @@
       "size": 1988857,
       "mtime_ns": 1797764620858729100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4699,7 +4924,8 @@
       "size": 187,
       "mtime_ns": 1797778762721200500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4720,7 +4946,8 @@
       "size": 46515,
       "mtime_ns": 1798379468726536600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4741,7 +4968,8 @@
       "size": 6932,
       "mtime_ns": 1798379899526762700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4762,7 +4990,8 @@
       "size": 152,
       "mtime_ns": 1798379454858675900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4783,7 +5012,8 @@
       "size": 6932,
       "mtime_ns": 1798379525268924900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4804,7 +5034,8 @@
       "size": 1824,
       "mtime_ns": 1783843126452933400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4825,7 +5056,8 @@
       "size": 1824,
       "mtime_ns": 1783844103417343300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4846,7 +5078,8 @@
       "size": 1817,
       "mtime_ns": 1783843297466331900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4867,7 +5100,8 @@
       "size": 1817,
       "mtime_ns": 1783843440470575400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4888,7 +5122,8 @@
       "size": 1827,
       "mtime_ns": 1783843607391836300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4909,7 +5144,8 @@
       "size": 1827,
       "mtime_ns": 1783843768420246700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4930,7 +5166,8 @@
       "size": 585671,
       "mtime_ns": 1796234815841503500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4951,7 +5188,8 @@
       "size": 493872,
       "mtime_ns": 1783833382057439100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4972,7 +5210,8 @@
       "size": 36778,
       "mtime_ns": 1783833931872736500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -4993,7 +5232,8 @@
       "size": 5917,
       "mtime_ns": 1783836434166261900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5014,7 +5254,8 @@
       "size": 17241,
       "mtime_ns": 1783842910713600600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5035,7 +5276,8 @@
       "size": 58001,
       "mtime_ns": 1783843806660092500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5056,7 +5298,8 @@
       "size": 15562,
       "mtime_ns": 1783844156472298200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5077,7 +5320,8 @@
       "size": 99082,
       "mtime_ns": 1783852046414756600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5098,7 +5342,8 @@
       "size": 8817400,
       "mtime_ns": 1798642772201668100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5119,7 +5364,8 @@
       "size": 272,
       "mtime_ns": 1798051321777656800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5140,7 +5386,8 @@
       "size": 380,
       "mtime_ns": 1798051322958330100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5161,7 +5408,8 @@
       "size": 4208,
       "mtime_ns": 1798538030589919000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5182,7 +5430,8 @@
       "size": 4208,
       "mtime_ns": 1798537963462419200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5203,7 +5452,8 @@
       "size": 10390,
       "mtime_ns": 1798539260935797200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5224,7 +5474,8 @@
       "size": 739,
       "mtime_ns": 1798241712388839700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5245,7 +5496,8 @@
       "size": 739,
       "mtime_ns": 1798079748188060300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5266,7 +5518,8 @@
       "size": 739,
       "mtime_ns": 1798402747240641600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5287,7 +5540,8 @@
       "size": 739,
       "mtime_ns": 1798082116115856400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5308,7 +5562,8 @@
       "size": 739,
       "mtime_ns": 1797937942200599200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5329,7 +5584,8 @@
       "size": 686,
       "mtime_ns": 1797925801051565900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5350,7 +5606,8 @@
       "size": 739,
       "mtime_ns": 1798241465291974600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5371,7 +5628,8 @@
       "size": 739,
       "mtime_ns": 1798237537264358600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5392,7 +5650,8 @@
       "size": 686,
       "mtime_ns": 1797877981998311700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5413,7 +5672,8 @@
       "size": 739,
       "mtime_ns": 1798404733114005000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5434,7 +5694,8 @@
       "size": 738,
       "mtime_ns": 1798238415057968800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5455,7 +5716,8 @@
       "size": 738,
       "mtime_ns": 1797936556929913100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5476,7 +5738,8 @@
       "size": 739,
       "mtime_ns": 1798244896218868100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5497,7 +5760,8 @@
       "size": 739,
       "mtime_ns": 1798240632834600900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5518,7 +5782,8 @@
       "size": 686,
       "mtime_ns": 1797929797226986200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5539,7 +5804,8 @@
       "size": 686,
       "mtime_ns": 1797878024840182700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5560,7 +5826,8 @@
       "size": 685,
       "mtime_ns": 1797929997941005400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5581,7 +5848,8 @@
       "size": 739,
       "mtime_ns": 1797975330890807300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5602,7 +5870,8 @@
       "size": 738,
       "mtime_ns": 1798082044315268500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5623,7 +5892,8 @@
       "size": 738,
       "mtime_ns": 1798610581447202500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5644,7 +5914,8 @@
       "size": 739,
       "mtime_ns": 1798407614269158000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5665,7 +5936,8 @@
       "size": 739,
       "mtime_ns": 1798408239050193300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5686,7 +5958,8 @@
       "size": 739,
       "mtime_ns": 1798399510788322100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5707,7 +5980,8 @@
       "size": 739,
       "mtime_ns": 1798608477602678100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5728,7 +6002,8 @@
       "size": 739,
       "mtime_ns": 1798398309498847700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5749,7 +6024,8 @@
       "size": 738,
       "mtime_ns": 1798404485858268100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5770,7 +6046,8 @@
       "size": 739,
       "mtime_ns": 1798037343526372700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5791,7 +6068,8 @@
       "size": 739,
       "mtime_ns": 1798239383619001400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5812,7 +6090,8 @@
       "size": 739,
       "mtime_ns": 1798081212482755900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5833,7 +6112,8 @@
       "size": 739,
       "mtime_ns": 1798079848087877500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5854,7 +6134,8 @@
       "size": 739,
       "mtime_ns": 1798611135093208900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5875,7 +6156,8 @@
       "size": 739,
       "mtime_ns": 1798234320449697700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5896,7 +6178,8 @@
       "size": 738,
       "mtime_ns": 1798399873622924900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5917,7 +6200,8 @@
       "size": 739,
       "mtime_ns": 1798540051423399000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5938,7 +6222,8 @@
       "size": 739,
       "mtime_ns": 1797974283338957500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5959,7 +6244,8 @@
       "size": 739,
       "mtime_ns": 1797973554391188500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -5980,7 +6266,8 @@
       "size": 739,
       "mtime_ns": 1797937037652329200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6001,7 +6288,8 @@
       "size": 739,
       "mtime_ns": 1798248031171029600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6022,7 +6310,8 @@
       "size": 739,
       "mtime_ns": 1797936371546694500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6043,7 +6332,8 @@
       "size": 739,
       "mtime_ns": 1798606891554421400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6064,7 +6354,8 @@
       "size": 739,
       "mtime_ns": 1798605520288299600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6085,7 +6376,8 @@
       "size": 738,
       "mtime_ns": 1798245861642515700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6106,7 +6398,8 @@
       "size": 739,
       "mtime_ns": 1798407012685494400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6127,7 +6420,8 @@
       "size": 686,
       "mtime_ns": 1797925669935676000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6148,7 +6442,8 @@
       "size": 739,
       "mtime_ns": 1798242498673630900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6169,7 +6464,8 @@
       "size": 739,
       "mtime_ns": 1798080503964682800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6190,7 +6486,8 @@
       "size": 739,
       "mtime_ns": 1798235387844416000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6211,7 +6508,8 @@
       "size": 739,
       "mtime_ns": 1798236196582023900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6232,7 +6530,8 @@
       "size": 739,
       "mtime_ns": 1797972904456475100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6253,7 +6552,8 @@
       "size": 680,
       "mtime_ns": 1798403156497025500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6274,7 +6574,8 @@
       "size": 739,
       "mtime_ns": 1798606312384591000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6295,7 +6596,8 @@
       "size": 739,
       "mtime_ns": 1798398986882097600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6316,7 +6618,8 @@
       "size": 739,
       "mtime_ns": 1798238834024619800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6337,7 +6640,8 @@
       "size": 739,
       "mtime_ns": 1798238609520370500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6358,7 +6662,8 @@
       "size": 739,
       "mtime_ns": 1798243881794575100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6379,7 +6684,8 @@
       "size": 738,
       "mtime_ns": 1798612259312369600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6400,7 +6706,8 @@
       "size": 686,
       "mtime_ns": 1797930300957427400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6421,7 +6728,8 @@
       "size": 739,
       "mtime_ns": 1798612020885549600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6442,7 +6750,8 @@
       "size": 739,
       "mtime_ns": 1798245461717304800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6463,7 +6772,8 @@
       "size": 739,
       "mtime_ns": 1798242600397246700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6484,7 +6794,8 @@
       "size": 686,
       "mtime_ns": 1797925775020027400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6505,7 +6816,8 @@
       "size": 739,
       "mtime_ns": 1798400500607899300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6526,7 +6838,8 @@
       "size": 739,
       "mtime_ns": 1798402843845198100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6547,7 +6860,8 @@
       "size": 739,
       "mtime_ns": 1798238335741245900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6568,7 +6882,8 @@
       "size": 739,
       "mtime_ns": 1797936534139273500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6589,7 +6904,8 @@
       "size": 739,
       "mtime_ns": 1797976451186196500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6610,7 +6926,8 @@
       "size": 739,
       "mtime_ns": 1798234503780653600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6631,7 +6948,8 @@
       "size": 739,
       "mtime_ns": 1798083848802445900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6652,7 +6970,8 @@
       "size": 739,
       "mtime_ns": 1798083219370423100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6673,7 +6992,8 @@
       "size": 739,
       "mtime_ns": 1798245538334613900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6694,7 +7014,8 @@
       "size": 739,
       "mtime_ns": 1798609603972767900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6715,7 +7036,8 @@
       "size": 739,
       "mtime_ns": 1798083888618233300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6736,7 +7058,8 @@
       "size": 686,
       "mtime_ns": 1797928250401456800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6757,7 +7080,8 @@
       "size": 738,
       "mtime_ns": 1798406592020241800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6778,7 +7102,8 @@
       "size": 680,
       "mtime_ns": 1798240122115368500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6799,7 +7124,8 @@
       "size": 740,
       "mtime_ns": 1798500894525928600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6820,7 +7146,8 @@
       "size": 739,
       "mtime_ns": 1798567830376566300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6841,7 +7168,8 @@
       "size": 740,
       "mtime_ns": 1798494748816825500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6862,7 +7190,8 @@
       "size": 740,
       "mtime_ns": 1798483581689601900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6883,7 +7212,8 @@
       "size": 739,
       "mtime_ns": 1798491001943233300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6904,7 +7234,8 @@
       "size": 740,
       "mtime_ns": 1798483565676704400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6925,7 +7256,8 @@
       "size": 740,
       "mtime_ns": 1798487782164384400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6946,7 +7278,8 @@
       "size": 740,
       "mtime_ns": 1798485089035011200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6967,7 +7300,8 @@
       "size": 739,
       "mtime_ns": 1798500664176552000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -6988,7 +7322,8 @@
       "size": 740,
       "mtime_ns": 1798488642406760100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7009,7 +7344,8 @@
       "size": 740,
       "mtime_ns": 1798484477033879300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7030,7 +7366,8 @@
       "size": 740,
       "mtime_ns": 1798498388869189900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7051,7 +7388,8 @@
       "size": 740,
       "mtime_ns": 1798487623077816900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7072,7 +7410,8 @@
       "size": 740,
       "mtime_ns": 1798493702022392200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7093,7 +7432,8 @@
       "size": 740,
       "mtime_ns": 1798486207510105400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7114,7 +7454,8 @@
       "size": 740,
       "mtime_ns": 1798492195369147800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7135,7 +7476,8 @@
       "size": 740,
       "mtime_ns": 1798492802081328000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7156,7 +7498,8 @@
       "size": 740,
       "mtime_ns": 1798496398486396700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7177,7 +7520,8 @@
       "size": 740,
       "mtime_ns": 1798495420258197300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7198,7 +7542,8 @@
       "size": 739,
       "mtime_ns": 1798501661195648000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7219,7 +7564,8 @@
       "size": 740,
       "mtime_ns": 1798497215712193200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7240,7 +7586,8 @@
       "size": 740,
       "mtime_ns": 1798484229048055400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7261,7 +7608,8 @@
       "size": 740,
       "mtime_ns": 1798498726284922300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7282,7 +7630,8 @@
       "size": 740,
       "mtime_ns": 1798486193194189800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7303,7 +7652,8 @@
       "size": 740,
       "mtime_ns": 1798292491511944900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7324,7 +7674,8 @@
       "size": 740,
       "mtime_ns": 1798148549308178800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7345,7 +7696,8 @@
       "size": 740,
       "mtime_ns": 1798287656145480500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7366,7 +7718,8 @@
       "size": 740,
       "mtime_ns": 1797940382637605100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7387,7 +7740,8 @@
       "size": 740,
       "mtime_ns": 1798147253295462600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7408,7 +7762,8 @@
       "size": 740,
       "mtime_ns": 1798292785118411300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7429,7 +7784,8 @@
       "size": 740,
       "mtime_ns": 1798143393267089600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7450,7 +7806,8 @@
       "size": 739,
       "mtime_ns": 1798147672891766100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7471,7 +7828,8 @@
       "size": 740,
       "mtime_ns": 1798143017875780600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7492,7 +7850,8 @@
       "size": 740,
       "mtime_ns": 1798143601593553900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7513,7 +7872,8 @@
       "size": 739,
       "mtime_ns": 1798148033800525100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7534,7 +7894,8 @@
       "size": 739,
       "mtime_ns": 1798144179137462900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7555,7 +7916,8 @@
       "size": 740,
       "mtime_ns": 1798288382520966300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7576,7 +7938,8 @@
       "size": 740,
       "mtime_ns": 1798291293505456100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7597,7 +7960,8 @@
       "size": 740,
       "mtime_ns": 1798293123698387400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7618,7 +7982,8 @@
       "size": 681,
       "mtime_ns": 1798288639129829300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7639,7 +8004,8 @@
       "size": 740,
       "mtime_ns": 1798147997515643300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7660,7 +8026,8 @@
       "size": 740,
       "mtime_ns": 1798143411026877100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7681,7 +8048,8 @@
       "size": 740,
       "mtime_ns": 1798293032476821500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7702,7 +8070,8 @@
       "size": 740,
       "mtime_ns": 1798287825025110400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7723,7 +8092,8 @@
       "size": 740,
       "mtime_ns": 1798293108989338300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7744,7 +8114,8 @@
       "size": 740,
       "mtime_ns": 1798509100583561600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7765,7 +8136,8 @@
       "size": 740,
       "mtime_ns": 1798508631097536800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7786,7 +8158,8 @@
       "size": 740,
       "mtime_ns": 1798513440798181300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7807,7 +8180,8 @@
       "size": 681,
       "mtime_ns": 1798524489676819500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7828,7 +8202,8 @@
       "size": 740,
       "mtime_ns": 1798525415302589400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7849,7 +8224,8 @@
       "size": 740,
       "mtime_ns": 1798512837613725600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7870,7 +8246,8 @@
       "size": 740,
       "mtime_ns": 1798512641214115500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7891,7 +8268,8 @@
       "size": 740,
       "mtime_ns": 1798519491663788300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7912,7 +8290,8 @@
       "size": 740,
       "mtime_ns": 1798521219098582500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7933,7 +8312,8 @@
       "size": 740,
       "mtime_ns": 1798514649819419200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7954,7 +8334,8 @@
       "size": 740,
       "mtime_ns": 1798520745888452600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7975,7 +8356,8 @@
       "size": 740,
       "mtime_ns": 1798522295711604600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -7996,7 +8378,8 @@
       "size": 681,
       "mtime_ns": 1798524280348126800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8017,7 +8400,8 @@
       "size": 739,
       "mtime_ns": 1798517278732125000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8038,7 +8422,8 @@
       "size": 740,
       "mtime_ns": 1798523617802523000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8059,7 +8444,8 @@
       "size": 738,
       "mtime_ns": 1798569739669028900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8080,7 +8466,8 @@
       "size": 740,
       "mtime_ns": 1798506430881341400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8101,7 +8488,8 @@
       "size": 740,
       "mtime_ns": 1798518504464485700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8122,7 +8510,8 @@
       "size": 740,
       "mtime_ns": 1798514820158631700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8143,7 +8532,8 @@
       "size": 740,
       "mtime_ns": 1798305201827700400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8164,7 +8554,8 @@
       "size": 740,
       "mtime_ns": 1797941953820220100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8185,7 +8576,8 @@
       "size": 740,
       "mtime_ns": 1797947888937459100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8206,7 +8598,8 @@
       "size": 740,
       "mtime_ns": 1798305997420886300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8227,7 +8620,8 @@
       "size": 740,
       "mtime_ns": 1797945639691949200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8248,7 +8642,8 @@
       "size": 740,
       "mtime_ns": 1798303935035828600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8269,7 +8664,8 @@
       "size": 740,
       "mtime_ns": 1797941365222943600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8290,7 +8686,8 @@
       "size": 740,
       "mtime_ns": 1797941225001417700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8311,7 +8708,8 @@
       "size": 740,
       "mtime_ns": 1797947300020871900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8332,7 +8730,8 @@
       "size": 740,
       "mtime_ns": 1797947628695057700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8353,7 +8752,8 @@
       "size": 740,
       "mtime_ns": 1798303823890844400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8374,7 +8774,8 @@
       "size": 739,
       "mtime_ns": 1797944491066351100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8395,7 +8796,8 @@
       "size": 740,
       "mtime_ns": 1797942546915876300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8416,7 +8818,8 @@
       "size": 740,
       "mtime_ns": 1797947904412639100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8437,7 +8840,8 @@
       "size": 740,
       "mtime_ns": 1798581962265015800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8458,7 +8862,8 @@
       "size": 740,
       "mtime_ns": 1798582494266396400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8479,7 +8884,8 @@
       "size": 740,
       "mtime_ns": 1798582401014945900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8500,7 +8906,8 @@
       "size": 740,
       "mtime_ns": 1798580915135455600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8521,7 +8928,8 @@
       "size": 740,
       "mtime_ns": 1798166532415284300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8542,7 +8950,8 @@
       "size": 740,
       "mtime_ns": 1798586763669302200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8563,7 +8972,8 @@
       "size": 740,
       "mtime_ns": 1798581777935283100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8584,7 +8994,8 @@
       "size": 740,
       "mtime_ns": 1798573489234435100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8605,7 +9016,8 @@
       "size": 740,
       "mtime_ns": 1798576405451758400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8626,7 +9038,8 @@
       "size": 739,
       "mtime_ns": 1798590665326992000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8647,7 +9060,8 @@
       "size": 740,
       "mtime_ns": 1798172270287955000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8668,7 +9082,8 @@
       "size": 739,
       "mtime_ns": 1798590681920155300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8689,7 +9104,8 @@
       "size": 740,
       "mtime_ns": 1798579943921260400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8710,7 +9126,8 @@
       "size": 739,
       "mtime_ns": 1798586420261188400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8731,7 +9148,8 @@
       "size": 740,
       "mtime_ns": 1798167630192789700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8752,7 +9170,8 @@
       "size": 740,
       "mtime_ns": 1798583025087591000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8773,7 +9192,8 @@
       "size": 739,
       "mtime_ns": 1798577081087315200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8794,7 +9214,8 @@
       "size": 740,
       "mtime_ns": 1798167050291953600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8815,7 +9236,8 @@
       "size": 740,
       "mtime_ns": 1798169430327452600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8836,7 +9258,8 @@
       "size": 740,
       "mtime_ns": 1798172577680424400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8857,7 +9280,8 @@
       "size": 740,
       "mtime_ns": 1798586003650099000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8878,7 +9302,8 @@
       "size": 740,
       "mtime_ns": 1798580164715464700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8899,7 +9324,8 @@
       "size": 740,
       "mtime_ns": 1798572599005946000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8920,7 +9346,8 @@
       "size": 740,
       "mtime_ns": 1798574988996789000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8941,7 +9368,8 @@
       "size": 740,
       "mtime_ns": 1798577916084069600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8962,7 +9390,8 @@
       "size": 740,
       "mtime_ns": 1798583122683168600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -8983,7 +9412,8 @@
       "size": 740,
       "mtime_ns": 1798590376698761500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9004,7 +9434,8 @@
       "size": 740,
       "mtime_ns": 1798588361999441100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9025,7 +9456,8 @@
       "size": 740,
       "mtime_ns": 1798171242130274000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9046,7 +9478,8 @@
       "size": 740,
       "mtime_ns": 1798581865683846800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9067,7 +9500,8 @@
       "size": 740,
       "mtime_ns": 1798577982401745500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9088,7 +9522,8 @@
       "size": 740,
       "mtime_ns": 1798172668533540200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9109,7 +9544,8 @@
       "size": 740,
       "mtime_ns": 1798168365328215500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9130,7 +9566,8 @@
       "size": 740,
       "mtime_ns": 1797962423741609900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9151,7 +9588,8 @@
       "size": 740,
       "mtime_ns": 1797962167065294700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9172,7 +9610,8 @@
       "size": 681,
       "mtime_ns": 1797963787597284500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9193,7 +9632,8 @@
       "size": 739,
       "mtime_ns": 1797960548442895700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9214,7 +9654,8 @@
       "size": 738,
       "mtime_ns": 1798269594133695900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9235,7 +9676,8 @@
       "size": 739,
       "mtime_ns": 1798272759377387300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9256,7 +9698,8 @@
       "size": 738,
       "mtime_ns": 1798099771542174100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9277,7 +9720,8 @@
       "size": 739,
       "mtime_ns": 1798270805990230900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9298,7 +9742,8 @@
       "size": 739,
       "mtime_ns": 1798098961823591100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9319,7 +9764,8 @@
       "size": 739,
       "mtime_ns": 1798100916159318900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9340,7 +9786,8 @@
       "size": 739,
       "mtime_ns": 1798104577585412300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9361,7 +9808,8 @@
       "size": 739,
       "mtime_ns": 1798102963020367300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9382,7 +9830,8 @@
       "size": 739,
       "mtime_ns": 1798101693381124200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9403,7 +9852,8 @@
       "size": 739,
       "mtime_ns": 1798270061163154200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9424,7 +9874,8 @@
       "size": 739,
       "mtime_ns": 1798268015649039400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9445,7 +9896,8 @@
       "size": 739,
       "mtime_ns": 1798268948696093200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9466,7 +9918,8 @@
       "size": 738,
       "mtime_ns": 1798104347657984400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9487,7 +9940,8 @@
       "size": 739,
       "mtime_ns": 1798268184021296800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9508,7 +9962,8 @@
       "size": 739,
       "mtime_ns": 1798098977445438400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9529,7 +9984,8 @@
       "size": 739,
       "mtime_ns": 1798098904177913400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9550,7 +10006,8 @@
       "size": 739,
       "mtime_ns": 1798103506738079400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9571,7 +10028,8 @@
       "size": 739,
       "mtime_ns": 1798100626827810800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9592,7 +10050,8 @@
       "size": 738,
       "mtime_ns": 1798099744873950000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9613,7 +10072,8 @@
       "size": 738,
       "mtime_ns": 1798101745911321900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9634,7 +10094,8 @@
       "size": 739,
       "mtime_ns": 1798271667367216800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9655,7 +10116,8 @@
       "size": 740,
       "mtime_ns": 1798600459215335900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9676,7 +10138,8 @@
       "size": 740,
       "mtime_ns": 1798601127342755900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9697,7 +10160,8 @@
       "size": 740,
       "mtime_ns": 1798601488905225800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9718,7 +10182,8 @@
       "size": 740,
       "mtime_ns": 1798600980431659500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9739,7 +10204,8 @@
       "size": 681,
       "mtime_ns": 1798603181054466900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9760,7 +10226,8 @@
       "size": 740,
       "mtime_ns": 1798184552637396600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9781,7 +10248,8 @@
       "size": 739,
       "mtime_ns": 1798188042737284000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9802,7 +10270,8 @@
       "size": 740,
       "mtime_ns": 1798189758992853700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9823,7 +10292,8 @@
       "size": 739,
       "mtime_ns": 1798546190614685800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9844,7 +10314,8 @@
       "size": 739,
       "mtime_ns": 1798055706596452700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9865,7 +10336,8 @@
       "size": 739,
       "mtime_ns": 1797996412180875800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9886,7 +10358,8 @@
       "size": 739,
       "mtime_ns": 1798548775673877300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9907,7 +10380,8 @@
       "size": 738,
       "mtime_ns": 1797995487173298500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9928,7 +10402,8 @@
       "size": 739,
       "mtime_ns": 1798547988973597200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9949,7 +10424,8 @@
       "size": 739,
       "mtime_ns": 1798054559799654000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9970,7 +10446,8 @@
       "size": 739,
       "mtime_ns": 1798058242935003400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -9991,7 +10468,8 @@
       "size": 739,
       "mtime_ns": 1798054179198595600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10012,7 +10490,8 @@
       "size": 739,
       "mtime_ns": 1798546628941812800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10033,7 +10512,8 @@
       "size": 739,
       "mtime_ns": 1798054060755433100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10054,7 +10534,8 @@
       "size": 739,
       "mtime_ns": 1798547676622120300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10075,7 +10556,8 @@
       "size": 739,
       "mtime_ns": 1798058629239752900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10096,7 +10578,8 @@
       "size": 739,
       "mtime_ns": 1798545935502399900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10117,7 +10600,8 @@
       "size": 739,
       "mtime_ns": 1798548900635110800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10138,7 +10622,8 @@
       "size": 739,
       "mtime_ns": 1797996185284807000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10159,7 +10644,8 @@
       "size": 739,
       "mtime_ns": 1798059913675205600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10180,7 +10666,8 @@
       "size": 739,
       "mtime_ns": 1798547662218165000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10201,7 +10688,8 @@
       "size": 739,
       "mtime_ns": 1798054698127440600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10222,7 +10710,8 @@
       "size": 740,
       "mtime_ns": 1798333715631446600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10243,7 +10732,8 @@
       "size": 740,
       "mtime_ns": 1798195970784183200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10264,7 +10754,8 @@
       "size": 740,
       "mtime_ns": 1798324709387678700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10285,7 +10776,8 @@
       "size": 740,
       "mtime_ns": 1798324726105449100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10306,7 +10798,8 @@
       "size": 740,
       "mtime_ns": 1798342274708532000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10327,7 +10820,8 @@
       "size": 740,
       "mtime_ns": 1798329893843985300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10348,7 +10842,8 @@
       "size": 740,
       "mtime_ns": 1798326600414871900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10369,7 +10864,8 @@
       "size": 740,
       "mtime_ns": 1798338906996000700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10390,7 +10886,8 @@
       "size": 740,
       "mtime_ns": 1798333758924321700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10411,7 +10908,8 @@
       "size": 740,
       "mtime_ns": 1798196121126203000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10432,7 +10930,8 @@
       "size": 738,
       "mtime_ns": 1798347718484557800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10453,7 +10952,8 @@
       "size": 740,
       "mtime_ns": 1798327299601968100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10474,7 +10974,8 @@
       "size": 740,
       "mtime_ns": 1798324526083082700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10495,7 +10996,8 @@
       "size": 740,
       "mtime_ns": 1798342531389485400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10516,7 +11018,8 @@
       "size": 740,
       "mtime_ns": 1798327376016788500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10537,7 +11040,8 @@
       "size": 739,
       "mtime_ns": 1798330025059985000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10558,7 +11062,8 @@
       "size": 740,
       "mtime_ns": 1798325831242138100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10579,7 +11084,8 @@
       "size": 681,
       "mtime_ns": 1798328300714396100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10600,7 +11106,8 @@
       "size": 740,
       "mtime_ns": 1798347609100666800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10621,7 +11128,8 @@
       "size": 740,
       "mtime_ns": 1798348080458156700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10642,7 +11150,8 @@
       "size": 740,
       "mtime_ns": 1798328538316604100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10663,7 +11172,8 @@
       "size": 681,
       "mtime_ns": 1798329886312303200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10684,7 +11194,8 @@
       "size": 740,
       "mtime_ns": 1798332477862470700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10705,7 +11216,8 @@
       "size": 740,
       "mtime_ns": 1798358975384059700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10726,7 +11238,8 @@
       "size": 740,
       "mtime_ns": 1798358890124668000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10747,7 +11260,8 @@
       "size": 740,
       "mtime_ns": 1798198186396489200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10768,7 +11282,8 @@
       "size": 739,
       "mtime_ns": 1798358819578754500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10789,7 +11304,8 @@
       "size": 740,
       "mtime_ns": 1798359669763516300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10810,7 +11326,8 @@
       "size": 740,
       "mtime_ns": 1798197694759934400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10831,7 +11348,8 @@
       "size": 740,
       "mtime_ns": 1798358233227603100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10852,7 +11370,8 @@
       "size": 740,
       "mtime_ns": 1798197514448743900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10873,7 +11392,8 @@
       "size": 740,
       "mtime_ns": 1798363652513104300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10894,7 +11414,8 @@
       "size": 740,
       "mtime_ns": 1798363571990048900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10915,7 +11436,8 @@
       "size": 740,
       "mtime_ns": 1798361635694411100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10936,7 +11458,8 @@
       "size": 739,
       "mtime_ns": 1798199498389511800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10957,7 +11480,8 @@
       "size": 740,
       "mtime_ns": 1798200015409512400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10978,7 +11502,8 @@
       "size": 739,
       "mtime_ns": 1798364255503979800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -10999,7 +11524,8 @@
       "size": 740,
       "mtime_ns": 1798362248159822000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11020,7 +11546,8 @@
       "size": 739,
       "mtime_ns": 1798370257995105700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11041,7 +11568,8 @@
       "size": 740,
       "mtime_ns": 1798201670020353600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11062,7 +11590,8 @@
       "size": 740,
       "mtime_ns": 1798370621676150900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11083,7 +11612,8 @@
       "size": 740,
       "mtime_ns": 1798368133779274700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11104,7 +11634,8 @@
       "size": 740,
       "mtime_ns": 1798368438191367300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11125,7 +11656,8 @@
       "size": 740,
       "mtime_ns": 1798201388530041200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11146,7 +11678,8 @@
       "size": 740,
       "mtime_ns": 1798203422541268900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11167,7 +11700,8 @@
       "size": 740,
       "mtime_ns": 1798204201085295200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11188,7 +11722,8 @@
       "size": 739,
       "mtime_ns": 1798614583058475800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11209,7 +11744,8 @@
       "size": 738,
       "mtime_ns": 1798617955212354900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11230,7 +11766,8 @@
       "size": 739,
       "mtime_ns": 1798618567894670800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11251,7 +11788,8 @@
       "size": 739,
       "mtime_ns": 1798106085166649200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11272,7 +11810,8 @@
       "size": 739,
       "mtime_ns": 1798428297328585500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11293,7 +11832,8 @@
       "size": 739,
       "mtime_ns": 1798106311012842300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11314,7 +11854,8 @@
       "size": 739,
       "mtime_ns": 1798615421502984100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11335,7 +11876,8 @@
       "size": 739,
       "mtime_ns": 1798429575936709400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11356,7 +11898,8 @@
       "size": 739,
       "mtime_ns": 1798427982131259400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11377,7 +11920,8 @@
       "size": 740,
       "mtime_ns": 1798216320688576100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11398,7 +11942,8 @@
       "size": 740,
       "mtime_ns": 1798218031108633200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11419,7 +11964,8 @@
       "size": 740,
       "mtime_ns": 1798224260143184700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11440,7 +11986,8 @@
       "size": 740,
       "mtime_ns": 1798225476861016000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11461,7 +12008,8 @@
       "size": 740,
       "mtime_ns": 1798224104584935700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11482,7 +12030,8 @@
       "size": 740,
       "mtime_ns": 1798226817132297300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11503,7 +12052,8 @@
       "size": 740,
       "mtime_ns": 1798224763086445500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11524,7 +12074,8 @@
       "size": 740,
       "mtime_ns": 1798225986908490000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11545,7 +12096,8 @@
       "size": 739,
       "mtime_ns": 1798228891801691400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11566,7 +12118,8 @@
       "size": 739,
       "mtime_ns": 1798228412919212900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11587,7 +12140,8 @@
       "size": 739,
       "mtime_ns": 1798227280097233500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11608,7 +12162,8 @@
       "size": 740,
       "mtime_ns": 1798382390581850600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11629,7 +12184,8 @@
       "size": 740,
       "mtime_ns": 1798385500288698700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11650,7 +12206,8 @@
       "size": 740,
       "mtime_ns": 1798386217547917700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11671,7 +12228,8 @@
       "size": 740,
       "mtime_ns": 1798386529777016000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11692,7 +12250,8 @@
       "size": 740,
       "mtime_ns": 1798386651737513900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11713,7 +12272,8 @@
       "size": 739,
       "mtime_ns": 1798113521187638400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11734,7 +12294,8 @@
       "size": 739,
       "mtime_ns": 1798032758124016000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11755,7 +12316,8 @@
       "size": 739,
       "mtime_ns": 1798108327466029200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11776,7 +12338,8 @@
       "size": 739,
       "mtime_ns": 1798108087632492600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11797,7 +12360,8 @@
       "size": 737,
       "mtime_ns": 1798112003599887400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11818,7 +12382,8 @@
       "size": 739,
       "mtime_ns": 1798109365931783700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11839,7 +12404,8 @@
       "size": 738,
       "mtime_ns": 1798111425383462500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11860,7 +12426,8 @@
       "size": 739,
       "mtime_ns": 1798112200985287200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11881,7 +12448,8 @@
       "size": 739,
       "mtime_ns": 1798032895798956600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11902,7 +12470,8 @@
       "size": 739,
       "mtime_ns": 1798110442333805000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11923,7 +12492,8 @@
       "size": 739,
       "mtime_ns": 1798112059989437200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11944,7 +12514,8 @@
       "size": 739,
       "mtime_ns": 1798110331099148800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11965,7 +12536,8 @@
       "size": 739,
       "mtime_ns": 1798114899268702900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -11986,7 +12558,8 @@
       "size": 739,
       "mtime_ns": 1798110914208332200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12007,7 +12580,8 @@
       "size": 739,
       "mtime_ns": 1798636645771544100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12028,7 +12602,8 @@
       "size": 739,
       "mtime_ns": 1798436322692839300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12049,7 +12624,8 @@
       "size": 739,
       "mtime_ns": 1798435069978348600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12070,7 +12646,8 @@
       "size": 739,
       "mtime_ns": 1798433198179692300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12091,7 +12668,8 @@
       "size": 739,
       "mtime_ns": 1798441355737528000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12112,7 +12690,8 @@
       "size": 738,
       "mtime_ns": 1798434999587344700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12133,7 +12712,8 @@
       "size": 739,
       "mtime_ns": 1798432913493328300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12154,7 +12734,8 @@
       "size": 738,
       "mtime_ns": 1798436989293572900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12175,7 +12756,8 @@
       "size": 739,
       "mtime_ns": 1798636711396176700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12196,7 +12778,8 @@
       "size": 739,
       "mtime_ns": 1798637062846355200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12217,7 +12800,8 @@
       "size": 739,
       "mtime_ns": 1798438235597443000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12238,7 +12822,8 @@
       "size": 738,
       "mtime_ns": 1798432866661992000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12259,7 +12844,8 @@
       "size": 739,
       "mtime_ns": 1798436863243414000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12280,7 +12866,8 @@
       "size": 739,
       "mtime_ns": 1798440394307336400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12301,7 +12888,8 @@
       "size": 738,
       "mtime_ns": 1798435731727616500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12322,7 +12910,8 @@
       "size": 739,
       "mtime_ns": 1798445499816878100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12343,7 +12932,8 @@
       "size": 739,
       "mtime_ns": 1798437799958050100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12364,7 +12954,8 @@
       "size": 739,
       "mtime_ns": 1798434982759813900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12385,7 +12976,8 @@
       "size": 739,
       "mtime_ns": 1798635779045448200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12406,7 +12998,8 @@
       "size": 739,
       "mtime_ns": 1798442218048596000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12427,7 +13020,8 @@
       "size": 739,
       "mtime_ns": 1798444664412012400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12448,7 +13042,8 @@
       "size": 739,
       "mtime_ns": 1798276471126760500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12469,7 +13064,8 @@
       "size": 739,
       "mtime_ns": 1798553209943603100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12490,7 +13086,8 @@
       "size": 739,
       "mtime_ns": 1798277649648679400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12511,7 +13108,8 @@
       "size": 739,
       "mtime_ns": 1798553572514539700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12532,7 +13130,8 @@
       "size": 680,
       "mtime_ns": 1798035921306814100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12553,7 +13152,8 @@
       "size": 680,
       "mtime_ns": 1798472143562497300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12574,7 +13174,8 @@
       "size": 739,
       "mtime_ns": 1798469507591096100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12595,7 +13196,8 @@
       "size": 739,
       "mtime_ns": 1798464794811925100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12616,7 +13218,8 @@
       "size": 739,
       "mtime_ns": 1798468027179799600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12637,7 +13240,8 @@
       "size": 680,
       "mtime_ns": 1798472202796860000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12658,7 +13262,8 @@
       "size": 737,
       "mtime_ns": 1798474134794912400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12679,7 +13284,8 @@
       "size": 739,
       "mtime_ns": 1798458730797119500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12700,7 +13306,8 @@
       "size": 739,
       "mtime_ns": 1798457643211098900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12721,7 +13328,8 @@
       "size": 739,
       "mtime_ns": 1798467278718502700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12742,7 +13350,8 @@
       "size": 739,
       "mtime_ns": 1798470595327067800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12763,7 +13372,8 @@
       "size": 739,
       "mtime_ns": 1798459872091050100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12784,7 +13394,8 @@
       "size": 739,
       "mtime_ns": 1798470453379447200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12805,7 +13416,8 @@
       "size": 739,
       "mtime_ns": 1798473114837746200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12826,7 +13438,8 @@
       "size": 739,
       "mtime_ns": 1798466677769374300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12847,7 +13460,8 @@
       "size": 739,
       "mtime_ns": 1798473524782703100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12868,7 +13482,8 @@
       "size": 738,
       "mtime_ns": 1798462892367300000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12889,7 +13504,8 @@
       "size": 739,
       "mtime_ns": 1798475109262335200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12910,7 +13526,8 @@
       "size": 739,
       "mtime_ns": 1798467474640435500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12931,7 +13548,8 @@
       "size": 680,
       "mtime_ns": 1798474134820178100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-runtime",
@@ -12952,7 +13570,8 @@
       "size": 738,
       "mtime_ns": 1798466353226804200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -12973,7 +13592,8 @@
       "size": 36864,
       "mtime_ns": 1798613855695092100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -12994,7 +13614,8 @@
       "size": 115392,
       "mtime_ns": 1798642119358021300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13015,7 +13636,8 @@
       "size": 490,
       "mtime_ns": 1781435300922888200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13036,7 +13658,8 @@
       "size": 16465,
       "mtime_ns": 1798613954966011200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13057,7 +13680,8 @@
       "size": 16,
       "mtime_ns": 1781435291238710100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13078,7 +13702,8 @@
       "size": 0,
       "mtime_ns": 1781435291215740900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13099,7 +13724,8 @@
       "size": 324,
       "mtime_ns": 1798613894962348300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13120,7 +13746,8 @@
       "size": 324,
       "mtime_ns": 1798603664953574300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13141,7 +13768,8 @@
       "size": 41,
       "mtime_ns": 1781435291236346000
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13162,7 +13790,8 @@
       "size": 20480,
       "mtime_ns": 1781435291371227800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13183,7 +13812,8 @@
       "size": 0,
       "mtime_ns": 1781435291372362700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13204,7 +13834,8 @@
       "size": 288,
       "mtime_ns": 1791626028330629400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13225,7 +13856,8 @@
       "size": 0,
       "mtime_ns": 1781435291223329400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13246,7 +13878,8 @@
       "size": 36864,
       "mtime_ns": 1781435291364327600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13267,7 +13900,8 @@
       "size": 0,
       "mtime_ns": 1781435291365337300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13288,7 +13922,8 @@
       "size": 57,
       "mtime_ns": 1798613905080915400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13309,7 +13944,8 @@
       "size": 19810,
       "mtime_ns": 1788889895796728600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13330,7 +13966,8 @@
       "size": 9612,
       "mtime_ns": 1798613895294719500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13351,7 +13988,8 @@
       "size": 19477,
       "mtime_ns": 1797439010940999200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13372,7 +14010,8 @@
       "size": 16,
       "mtime_ns": 1781435292210804400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13393,7 +14032,8 @@
       "size": 0,
       "mtime_ns": 1781435292182826100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13414,7 +14054,8 @@
       "size": 312,
       "mtime_ns": 1798613895288259600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13435,7 +14076,8 @@
       "size": 312,
       "mtime_ns": 1798613855538839300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13456,7 +14098,8 @@
       "size": 277,
       "mtime_ns": 1797439010948002600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13477,7 +14120,8 @@
       "size": 45056,
       "mtime_ns": 1781435291367780900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13498,7 +14142,8 @@
       "size": 0,
       "mtime_ns": 1781435291368629400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13519,7 +14164,8 @@
       "size": 4096,
       "mtime_ns": 1781435411230725500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13540,7 +14186,8 @@
       "size": 0,
       "mtime_ns": 1798614014945817500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13561,7 +14208,8 @@
       "size": 1136,
       "mtime_ns": 1798538902374386600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13582,7 +14230,8 @@
       "size": 1068,
       "mtime_ns": 1790605345415177200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13603,7 +14252,8 @@
       "size": 215,
       "mtime_ns": 1792239847802617800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "operator-userdata",
@@ -13624,7 +14274,8 @@
       "size": 287581,
       "mtime_ns": 1796830881537947100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "stripe-reuse",
@@ -13645,7 +14296,8 @@
       "size": 1398,
       "mtime_ns": 1777965272044561300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "stripe-reuse",
@@ -13666,7 +14318,8 @@
       "size": 1398,
       "mtime_ns": 1795100895187331200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13687,7 +14340,8 @@
       "size": 1398,
       "mtime_ns": 1775900440859322600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13708,7 +14362,8 @@
       "size": 85752,
       "mtime_ns": 1777469244562126600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13729,7 +14384,8 @@
       "size": 1398,
       "mtime_ns": 1777469916098732300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13750,7 +14406,8 @@
       "size": 1398,
       "mtime_ns": 1775820913734671200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13771,7 +14428,8 @@
       "size": 87998,
       "mtime_ns": 1776414784028339700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13792,7 +14450,8 @@
       "size": 1298,
       "mtime_ns": 1776414784010667100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13813,7 +14472,8 @@
       "size": 848492,
       "mtime_ns": 1793552406709541600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13834,7 +14494,8 @@
       "size": 85493,
       "mtime_ns": 1775619374626284900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13855,7 +14516,8 @@
       "size": 1398,
       "mtime_ns": 1775619374606064500
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13876,7 +14538,8 @@
       "size": 2935246,
       "mtime_ns": 1798315883011192900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13897,7 +14560,8 @@
       "size": 12612,
       "mtime_ns": 1796114951221892700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13918,7 +14582,8 @@
       "size": 600,
       "mtime_ns": 1784286064422665800
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13939,7 +14604,8 @@
       "size": 94,
       "mtime_ns": 1791198562361868300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13960,7 +14626,8 @@
       "size": 53961730,
       "mtime_ns": 1798315882958949900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -13981,7 +14648,8 @@
       "size": 12363006,
       "mtime_ns": 1798642705408356300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14002,7 +14670,8 @@
       "size": 992942,
       "mtime_ns": 1798642859428723100
     },
-    "metadata_changed_since_review": true
+    "metadata_changed_since_review": true,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14023,7 +14692,8 @@
       "size": 0,
       "mtime_ns": 1798642029564799200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14044,7 +14714,8 @@
       "size": 66690,
       "mtime_ns": 1794385905766686200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14065,7 +14736,8 @@
       "size": 133,
       "mtime_ns": 1782759355989423900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14086,7 +14758,8 @@
       "size": 10771,
       "mtime_ns": 1791557814671785600
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14107,7 +14780,8 @@
       "size": 13083,
       "mtime_ns": 1792398784654138300
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14128,7 +14802,8 @@
       "size": 93,
       "mtime_ns": 1791202197775910700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14149,7 +14824,8 @@
       "size": 261988,
       "mtime_ns": 1786374295700091400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14170,7 +14846,8 @@
       "size": 390,
       "mtime_ns": 1798642027788753100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14191,7 +14868,8 @@
       "size": 979,
       "mtime_ns": 1797150979882747400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14212,7 +14890,8 @@
       "size": 20655,
       "mtime_ns": 1797005550044548200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14233,7 +14912,8 @@
       "size": 3051,
       "mtime_ns": 1794741916297837700
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14254,7 +14934,8 @@
       "size": 1030287360,
       "mtime_ns": 1798642841916624200
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14275,7 +14956,8 @@
       "size": 11178,
       "mtime_ns": 1798642035280459900
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14296,7 +14978,8 @@
       "size": 9508894,
       "mtime_ns": 1790353385055619400
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "uzbekistan",
@@ -14317,7 +15000,8 @@
       "size": 66412117,
       "mtime_ns": 1798642783326933100
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
   },
   {
     "component": "gpm-userdata",
@@ -14334,7 +15018,8 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "document-bridge",
@@ -14351,6 +15036,7 @@
       "exists": false,
       "error": "FileNotFoundError"
     },
-    "metadata_changed_since_review": false
+    "metadata_changed_since_review": false,
+    "category": "MISSING_INVENTORIED_SOURCE"
   }
 ]
