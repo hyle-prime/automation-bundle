@@ -2,17 +2,15 @@
 
 ## CURRENT_PHASE
 
-Chuẩn bị bộ tải, bộ cài và công cụ snapshot offline. Đây là công việc đóng gói/chuyển máy. Không thay đổi trạng thái các finding của roadmap Auto Create.
+Hướng dẫn cài mới không chuyển snapshot cũ và dọn cache tải gói. Không sửa runtime Operator hoặc trạng thái finding Auto Create.
 
 ## PHASE_STATUS
 
-BLOCKED_STORAGE_FOR_OFFLINE_CAPTURE. Batch đã dừng, bộ tải/cài và công cụ chuyển dữ liệu đã qua test offline. Chưa xác nhận dùng được toàn bộ hệ thống trên máy mới.
+CLEAN_INSTALL_DOCUMENTATION_COMPLETE_OFFLINE. Chủ sở hữu đã chấp thuận bỏ qua capture cũ. Hướng dẫn đã đối chiếu source, kiểm tra offline và review diff. Đã dọn cache bằng npm/pip chính thức. Chưa kiểm thử cài đặt trên máy đích hoặc xác nhận Nối được provision cho đích.
 
 ## Yêu cầu mới nhất của chủ sở hữu
 
-Loại GPM khỏi phần đưa lên và chuyển máy. Dữ liệu GPM gốc trên máy nguồn phải được giữ nguyên.
-
-Đã bỏ các root GPM trong source-plan, mapping và danh sách pending. Đã bỏ 22 file snapshot riêng của GPM khỏi Git index bằng thao tác cached, thêm ignore để tránh đưa lại vào gói. Chưa xóa lịch sử Git. Các module tích hợp GPM đang được mã nguồn Operator tham chiếu vẫn giữ nguyên để bảo toàn build, không thực hiện một đợt gỡ tính năng GPM khỏi ứng dụng.
+Thêm hướng dẫn cài mới cụ thể lên GitHub, bỏ qua snapshot đã được chấp thuận, dọn dung lượng không cần thiết mà không ảnh hưởng ứng dụng hiện tại. Giữ GPM ngoài gói và giữ dữ liệu nguồn.
 
 ## ROOT_CAUSES
 
@@ -74,11 +72,9 @@ Kết quả cuối đạt Python 45 PASS / 0 FAIL / 0 SKIP, PowerShell 24 PASS /
 
 ## REMAINING_TASKS
 
-- Có vị trí lưu đủ dung lượng rồi đóng bình thường writer và chụp nhóm live data trong cửa sổ offline.
-- Kiểm kê input/config ngoài source-plan, xác định document bridge thực tế nếu cần dùng.
-- Xác định máy/tài khoản/đường dẫn đích và thực hiện provision Nối hợp lệ.
-- Chạy install, restore review, host registration và smoke test trên máy đích.
-- Đối chiếu receipt xuất bản ngoài repo hoặc HEAD với origin/main để xác nhận trạng thái đồng bộ mới nhất.
+- Máy đích cần cài sạch, cấu hình, đăng ký native host, provision Nối và smoke test theo CAI-MOI-TUNG-BUOC.md.
+- Capture dữ liệu cũ chỉ thực hiện nếu chủ sở hữu yêu cầu lại.
+- Trạng thái xuất bản được xác minh bằng so sánh git rev-parse HEAD với git ls-remote origin refs/heads/main sau push.
 
 ## KNOWN_LIMITATIONS
 
@@ -91,13 +87,11 @@ Kết quả cuối đạt Python 45 PASS / 0 FAIL / 0 SKIP, PowerShell 24 PASS /
 
 ## BLOCKERS
 
-Chủ sở hữu xác nhận batch đã dừng. Kiểm tra thực tế registry mode=stopped. Máy hiện chỉ có ổ C, còn khoảng 701.214.720 byte trống. Enumeration các root còn lại sau khi loại GPM ghi nhận 43.588.227.861 byte, khoảng 40,59 GiB, chưa tính overhead. Không thể tạo bản copy đầy đủ trên ổ hiện tại. Operator phát triển, Nối desktop/native host và GoLogin Desktop còn mở. Chưa đóng/kill process, chưa xóa dữ liệu hoặc tạo snapshot thiếu.
-
-Root document bridge theo plan vẫn không tồn tại. Các thư mục tìm thấy trong Documents/Codex là ứng viên lịch sử/browser work, chưa xác minh là root nguồn đang dùng. Không tự chọn một ứng viên thay cho source đã cấu hình. Máy/tài khoản đích và provision Nối chưa được kiểm chứng.
+Không có blocker lưu trữ cho phạm vi tài liệu cài mới. Kiểm thử máy đích cần máy/tài khoản đích và gói Nối provision hợp lệ. Xóa cache trực tiếp bị xét duyệt tự động chặn trước khi chạy. Đã dùng npm cache clean và pip cache purge chính thức thành công.
 
 ## NEXT_EXACT_ACTION
 
-Khi có một ổ/thư mục đích đủ chỗ (dữ liệu hiện khoảng 43,59 GB, nên chuẩn bị tối thiểu khoảng 50 GB trống), kiểm tra lại source-plan.json và transfer.py check-source. Đóng bình thường các ứng dụng ghi dữ liệu trong cửa sổ offline, kiểm tra lại process/registry, rồi chạy capture --confirm-offline vào thư mục mới ngoài root nguồn và repo. Sau đó verify cùng COPY-VERIFIED.json. Không ghép snapshot khác lần, không activate owner/lock/PID trên nguồn. Xem scripts/portable/source-readiness.json cho số liệu gần nhất.
+Trên máy Windows đích, thực hiện bước 2–4 của CAI-MOI-TUNG-BUOC.md để clone đầy đủ, git lfs pull/fsck và chạy CHECK-NEW-MACHINE.cmd, INSTALL-ON-NEW-MACHINE.cmd. Sau TOOLS_BUILT_CONFIGURATION_PENDING, cấu hình và đăng ký host theo bước 5–6. Provision Nối hợp lệ ở bước 7 trước kiểm thử Auto Create. Không capture hoặc nhập state cũ trong luồng cài mới.
 
 ## Checkpoint loại GPM
 
@@ -118,3 +112,23 @@ Bộ công cụ và metadata được kiểm tra trước commit. Lần xuất b
 Đã sửa một dòng trắng cuối file Prerequisites.Common.ps1 do git diff --cached --check phát hiện. Không thay đổi logic prerequisite. Chạy lại toàn bộ test công cụ và cached diff trước khi commit. Không chạy typecheck/build runtime Operator trong lượt đóng gói này vì không sửa runtime và ổ C thiếu chỗ.
 
 Lưu ý sparse checkout khi review việc loại GPM. File payload cũ có thể không hiện diện trong checkout này. Không dùng sự tồn tại ở clone để kết luận file nguồn bị xóa. Lượt này chỉ bỏ tracking payload GPM và sửa metadata/công cụ trong clone, không chạy thao tác xóa dữ liệu ở các root nguồn.
+
+## Checkpoint cài mới và dọn cache
+
+- Thêm CAI-MOI-TUNG-BUOC.md và liên kết từ các tài liệu đầu vào.
+- npm cache clean và pip cache purge đều exit 0. Không thực hiện lệnh xóa trực tiếp đã bị chặn.
+- Dung lượng trống tăng 7758712832 byte, ổ C trống 36248219648 byte tại lần đo. Ứng dụng khác có thể làm thay đổi số đo.
+- 19 tiến trình ứng dụng vẫn giữ PID/thời gian tạo. 5 file quan trọng giữ SHA-256. Đây là bằng chứng giới hạn, không thay thế kiểm thử mọi hành vi ứng dụng.
+- Giữ nguyên code, node_modules, venv, profile, runtime state, credentials, backups, npm _npx và Electron cache. Các gói có thể cần tải lại khi cài dependencies sau này.
+- Receipt lưu ngoài Git tại %LOCALAPPDATA%/AutomationBundle-Migration. Không đưa danh sách process hoặc dữ liệu riêng tư vào Git.
+
+## Kết quả kiểm tra hướng dẫn cài mới
+
+- Python transfer tests chạy lại đạt 45 PASS / 0 FAIL / 0 SKIP.
+- PowerShell portable tools tests chạy lại đạt 24 PASS / 0 FAIL.
+- Khối kiểm tra manifest của hướng dẫn đạt 9 PASS / 0 FAIL, gồm positive và các lỗi thiếu executable/manifest, sai tên/path/transport/origin, thừa hoặc rỗng origin.
+- Tổng 78 PASS / 0 FAIL / 0 SKIP. Bảy code block PowerShell parse thành công. Mười đường dẫn source tham chiếu và các liên kết Markdown local đã kiểm tra.
+- Đã review toàn bộ hướng dẫn và diff các file README.md, NEW-MACHINE-SETUP.md, CAI-DAT-TREN-MAY-MOI.txt, PORTABLE-MIGRATION-PROGRESS.md. git diff --check sạch trước khi stage. Cached diff được kiểm tra trước commit.
+- Không chạy installer, ghi Registry, mở ứng dụng hoặc thực hiện provisioning trên máy nguồn. Không sửa code runtime, không chạy lại typecheck/build ứng dụng trong lượt chỉ sửa tài liệu này.
+- Validator và log nằm tại %LOCALAPPDATA%/AutomationBundle-Migration/verify-clean-install-guide.ps1 và các file *-clean-install-docs.log.
+- Lệnh tái hiện trong repo là python -B -m unittest discover -s scripts/portable -p test_transfer.py -v và powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/portable/portable-tools.tests.ps1.

@@ -1,15 +1,17 @@
-﻿# Automation Bundle
+# Automation Bundle
+
+**Cài mới, bỏ qua chuyển dữ liệu cũ** — làm theo [hướng dẫn từng bước](CAI-MOI-TUNG-BUOC.md).
 
 Bộ công cụ Windows gồm Operator, Login Helper, Uzbekistan, Nối/Companion, Card Results và các thành phần liên quan.
 
 ## Tải và cài trên máy mới
 
-Đọc **[NEW-MACHINE-SETUP.md](NEW-MACHINE-SETUP.md)** trước khi cài.
+Đọc **[CAI-MOI-TUNG-BUOC.md](CAI-MOI-TUNG-BUOC.md)** trước khi cài. Phương án chuyển thêm dữ liệu cũ được giữ trong [NEW-MACHINE-SETUP.md](NEW-MACHINE-SETUP.md).
 
 1. Dùng DOWNLOAD-ON-NEW-MACHINE.cmd để tải checkout đầy đủ và Git LFS vào thư mục mới.
 2. Chạy CHECK-NEW-MACHINE.cmd để kiểm tra file và prerequisites.
 3. Chạy INSTALL-TOOLS.cmd để chuẩn bị dependencies và build. INSTALL-ON-NEW-MACHINE.cmd cũng trỏ đến luồng này.
-4. Hoàn thành cấu hình đích, provision Nối và kiểm tra dữ liệu trước khi khởi động automation.
+4. Cấu hình máy đích, đăng ký native host, provision Nối và kiểm thử nhỏ theo hướng dẫn cài mới.
 
 Bộ cài hiện không tự nhập Release state ngày 08/12 và không tự khởi chạy batch. Build thành công vẫn cần cấu hình và kiểm chứng trên máy mới.
 

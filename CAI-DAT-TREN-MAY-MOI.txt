@@ -1,14 +1,17 @@
-﻿HƯỚNG DẪN HIỆN TẠI
+HƯỚNG DẪN CÀI MỚI HIỆN TẠI
 
-Đọc NEW-MACHINE-SETUP.md.
+Đọc CAI-MOI-TUNG-BUOC.md và làm theo từng bước trên máy mới.
 
-1. Dùng DOWNLOAD-ON-NEW-MACHINE.cmd để tải repo và Git LFS vào thư mục mới.
-2. Trong checkout mới, chạy CHECK-NEW-MACHINE.cmd.
-3. Chạy INSTALL-TOOLS.cmd để cài prerequisites và build.
-4. Hoàn thành cấu hình, provision Nối và kiểm tra phục hồi state trước khi dùng.
+Chủ sở hữu đã chọn bỏ qua snapshot dữ liệu cũ.
+Không tự nhập state Release lịch sử. Giữ nguyên dữ liệu máy nguồn.
 
-Chưa xác nhận dùng được toàn bộ trên máy mới. Batch đã dừng. Chưa có snapshot offline mới vì dữ liệu khoảng 43,59 GB, ổ C chỉ còn khoảng 0,70 GB và các ứng dụng ghi dữ liệu vẫn mở. Chưa kiểm thử máy đích.
+1. Cài Git/Git LFS, clone repo private và tải đầy đủ LFS.
+2. Chạy CHECK-NEW-MACHINE.cmd rồi INSTALL-ON-NEW-MACHINE.cmd.
+3. Cấu hình tài khoản/đường dẫn và đăng ký hai native helper theo tài liệu.
+4. Provision Nối/Companion hợp lệ cho máy đích, nạp đúng extension.
+5. Mở launcher Operator và kiểm thử một công việc nhỏ trước khi tăng số lượng.
 
-INSTALL-ON-NEW-MACHINE.cmd hiện trỏ tới INSTALL-TOOLS.cmd. Bộ cài mới không tự nhập gói state lịch sử và không tự chạy batch.
-
-Hướng dẫn cũ được giữ tại docs/legacy-install/CAI-DAT-TREN-MAY-MOI.legacy.txt để tra cứu lịch sử.
+Build thành công chưa xác nhận toàn bộ hệ thống trên máy mới.
+Chưa kiểm thử trên máy đích. Nối/Companion vẫn cần gói provision hợp lệ.
+Nếu sau này cần chuyển dữ liệu cũ, xem NEW-MACHINE-SETUP.md.
+Hướng dẫn legacy được giữ riêng trong docs/legacy-install.

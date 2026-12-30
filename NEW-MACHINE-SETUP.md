@@ -1,6 +1,12 @@
 # Chuyển bộ công cụ sang máy Windows khác
 
-## Trạng thái hiện tại
+## Phương án đã chọn
+
+Chủ sở hữu đã chọn cài mới và bỏ qua snapshot cũ. Làm theo [CAI-MOI-TUNG-BUOC.md](CAI-MOI-TUNG-BUOC.md). Các mục capture/stage bên dưới dành cho trường hợp sau này cần chuyển dữ liệu. Chúng không phải điều kiện của luồng cài mới.
+
+## Số liệu của phương án chuyển dữ liệu cũ
+
+Các số liệu dung lượng trống dưới đây thuộc lần kiểm kê trước khi dọn cache. Chúng được giữ để tra cứu phương án chuyển dữ liệu. Luồng cài mới hiện tại không yêu cầu snapshot này.
 
 **Chưa xác nhận có thể dùng ngay toàn bộ hệ thống trên máy mới.**
 
