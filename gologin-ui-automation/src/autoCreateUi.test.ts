@@ -29,8 +29,9 @@ test("Auto Create UI exposes status without rendering secrets as table columns",
   assert.doesNotMatch(page, /slot\.(?:email|proxyEndpoint)\b/);
   assert.match(page, /submitAutoCreateInput\(/);
   assert.match(page, /checked=\{false\} disabled/);
-  assert.match(page, /<span>Proxy source<\/span>/);
-  assert.match(page, /Proxy: Nối/);
+  assert.match(page, /<dt>Proxy<\/dt><dd>\{previousProxySource \? "Cấu hình lượt trước" : "Nối"\} · SOCKS5<\/dd>/);
+  assert.match(page, /proxySource: "noi"/);
+  assert.doesNotMatch(page, /<option[^>]*value="(?:cliproxy|trustsource)"/);
   assert.doesNotMatch(page, /value="cliproxy">CliProxy · Top N/);
   assert.doesNotMatch(page, /value="trustsource">TrustSource/);
   assert.doesNotMatch(page, /<th[^>]*>Password|<th[^>]*>TOTP|proxyPassword/i);

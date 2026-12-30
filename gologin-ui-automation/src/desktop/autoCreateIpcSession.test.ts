@@ -89,10 +89,11 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { assertStartIntent, assertControlTarget, safeControl } from "../core/autoCreateCapabilities.js";
+import { canClearSuccessAccounts } from "./autoCreateClearGuard.js";
 import { assertAutoCreateAdmission } from "../core/autoCreateTransport.js";
 
 // Exercise the registered handlers without loading Electron or production services.
-function fakeControls(enabled: boolean, blockPause = false, blockSetup = false) {
+function fakeControls(enabled: boolean, blockPause = false, blockSetup = false, reservedSlots = 0) {
   const source = readFileSync(new URL("../../src/desktop/ipc.ts", import.meta.url), "utf8");
   const section = (from: string, to: string) => {
     const start = source.indexOf(from), end = source.indexOf(to, start);
@@ -104,6 +105,19 @@ function fakeControls(enabled: boolean, blockPause = false, blockSetup = false) 
   const entered = gate(), release = gate();
   const { state } = fake("synthetic");
   state.settings = { proxySource: "local" } as unknown as AutoCreateSnapshot["settings"];
+  state.activeOwnedProfiles = 0;
+  state.busy = false;
+  state.reservedSlots = reservedSlots;
+  const clears: unknown[] = [];
+  const clearEntered = gate(), clearRelease = gate();
+  const successAccounts = {
+    async clear(version: unknown) {
+      clears.push(version);
+      clearEntered.resolve();
+      await clearRelease.promise;
+      return "cleared";
+    }
+  };
   let stops = 0;
   const supervisor = {
     snapshot: () => ({ ...state }), status: async () => ({ ...state }),
@@ -125,10 +139,10 @@ function fakeControls(enabled: boolean, blockPause = false, blockSetup = false) 
   if (!blockPause) release.resolve();
   const code = section("let autoCreatePreviousArrangeEnabled", "const autoCreate = async") +
     "const autoCreate = async () => autoCreateSupervisor ??= fakeSupervisor;\n" +
-    section('handle("auto-create:start"', 'handle("auto-create:status"');
+    section('handle("auto-create:success-clear"', 'handle("auto-create:status"');
   runInNewContext(ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, {
     companion: undefined, handle: handlers.set.bind(handlers), runner: { isRunning: () => false },
-    autoCreateSupervisor: supervisor, fakeSupervisor: supervisor,
+    autoCreateSupervisor: supervisor, fakeSupervisor: supervisor, canClearSuccessAccounts, successAccounts,
     assertStartIntent, assertControlTarget, safeControl, assertAutoCreateAdmission, startReplacementAutoCreate,
     getAutoWindowArrangeStatus: () => ({ enabled }),
     setAutoWindowArrangeEnabled: async (value: boolean) => { enabled = value; },
@@ -138,7 +152,8 @@ function fakeControls(enabled: boolean, blockPause = false, blockSetup = false) 
     } }
   });
   const invoke = (action: string, ...args: unknown[]) => handlers.get("auto-create:" + action)!(null, ...args);
-  return { invoke, setupDone: setup.resolve, target: supervisor.snapshot(), start: () => invoke("start", {}, supervisor.snapshot(), "start"),
+  return { invoke, clears, clearEntered: clearEntered.promise, clearRelease: clearRelease.resolve,
+    clear: (version: string) => invoke("success-clear", version) as unknown as Promise<string>, setupDone: setup.resolve, target: supervisor.snapshot(), start: () => invoke("start", {}, supervisor.snapshot(), "start"),
     entered: entered.promise, release: release.resolve, enabled: () => enabled, stops: () => stops };
 }
 
@@ -179,4 +194,26 @@ test("Stop before queued setup prevents late arrange mutation", async () => {
   assert.equal(stopped.mode, "stopped");
   assert.equal(ui.stops(), 1);
   assert.equal(ui.enabled(), true);
+});
+
+test("IPC rejects clear when a stopped owner still holds a reservation", async () => {
+  const ui = fakeControls(false, false, false, 1);
+  ui.clearRelease();
+  assert.equal(await ui.clear("first"), "busy");
+  assert.deepEqual(ui.clears, []);
+});
+
+test("IPC serializes Start with clear and rechecks a queued clear after Start", async () => {
+  const ui = fakeControls(false);
+  const first = ui.clear("preview");
+  await ui.clearEntered;
+  const start = ui.start();
+  const late = ui.clear("obsolete");
+  await new Promise<void>(resolve => setImmediate(resolve));
+  assert.deepEqual(ui.clears, ["preview"]);
+  ui.clearRelease();
+  assert.equal(await first, "cleared");
+  assert.equal((await start).mode, "running");
+  assert.equal(await late, "busy");
+  assert.deepEqual(ui.clears, ["preview"]);
 });

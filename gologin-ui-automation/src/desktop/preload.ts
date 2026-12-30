@@ -1,4 +1,5 @@
-﻿import { contextBridge, ipcRenderer, webUtils } from "electron";
+import { contextBridge, ipcRenderer, webUtils } from "electron";
+import type { SuccessList, ClearResult } from "./autoCreateSuccessAccounts.js";
 import type { NoiLatencyBridgeState } from "./noiLatencyBridge.js";
 import type { CliproxyProgress, RankCliproxyRequest, RankCliproxyResult } from "../core/manualCliproxyLatency.js";
 import type {
@@ -39,6 +40,8 @@ export interface DesktopApi {
   pauseAutoCreate(target: AutoCreateControlTarget): Promise<AutoCreateSnapshot>;
   stopAutoCreate(target: AutoCreateControlTarget): Promise<AutoCreateSnapshot>;
   getAutoCreateSuccessCount(): Promise<number | null>;
+  listAutoCreateSuccessAccounts(): Promise<SuccessList | null>;
+  clearAutoCreateSuccessAccounts(version: string): Promise<ClearResult>;
   getAutoCreateStatus(): Promise<AutoCreateSnapshot>;
   onAutoCreateSnapshot(listener: (snapshot: AutoCreateSnapshot) => void): () => void;
   studentPreview(path: string): Promise<{ records: StudentRecord[]; fingerprints: string[]; gmail: { connected: boolean; email?: string }; oauthConfigured: boolean; jobs: StudentJob[] }>;
@@ -107,6 +110,8 @@ const api: DesktopApi = {
   pauseAutoCreate: (target) => ipcRenderer.invoke("auto-create:pause", target),
   stopAutoCreate: (target) => ipcRenderer.invoke("auto-create:stop", target),
   getAutoCreateSuccessCount: () => ipcRenderer.invoke("auto-create:success-count"),
+  listAutoCreateSuccessAccounts: () => ipcRenderer.invoke("auto-create:success-list"),
+  clearAutoCreateSuccessAccounts: version => ipcRenderer.invoke("auto-create:success-clear", version),
   getAutoCreateStatus: () => ipcRenderer.invoke("auto-create:status"),
   onAutoCreateSnapshot: (listener) => {
     const handler = (_event: Electron.IpcRendererEvent, snapshot: AutoCreateSnapshot) => listener(snapshot);

@@ -1387,3 +1387,16 @@ NEXT_EXACT_ACTION = Check current registry mode and active slots without printin
 EVIDENCE = C:\Users\HuyHaySuy\Downloads\gologin-ui-automation\work\noi-status-permanent-20261230-200627
 
 FINAL_TYPECHECK = PASS, node node_modules/typescript/bin/tsc --noEmit, final run completed without diagnostics.
+
+## 31/12/2026 · BUG-030, BUG-023, UR-001/002/007/008/015 · Hồi quy offline
+
+Đã tái hiện hai lỗi quyền xóa và ba lỗi kiểm thử cleanup sau khi tách chờ reducer. Xóa yêu cầu stopped, không còn slot, không có workflow chờ và tệp còn đúng phiên bản khi giữ khóa. Terminal success được xếp lịch riêng sau khi lưu intent. Một completion hợp lệ sau claim không chặn Stop. Owner thay đổi hoặc mất ACK không cho phép Stop trùng. Chưa xác minh nguyên nhân sự cố live BUG-030.
+Bằng chứng tại work/success-view-20261231-014914. Chạy node --import tsx --test với operator-final.txt và extra-gate.txt, có hook resolve-trial.cjs nạp verifier thật. Chạy lại autoCreateCompletionCleanupRace.test.ts đạt 34/34, chỉ tính thêm 1 ca mới. node --test với uz-final.txt đạt 122/122. Tổng 1.560 PASS, 0 FAIL, 0 SKIP, 0 CANCELLED. Các lệnh và danh sách thay đổi ở cuối AUTO_CREATE_FIX_PROGRESS.md.
+npm.cmd run typecheck, npm.cmd run ui:build, node --check 44 tệp và node work/success-view-20261231-014914/preview.cjs post đều đạt. Cảnh báo kích thước JS renderer. Chưa kích hoạt build trong tiến trình thật, chưa kiểm chứng trên GoLogin, Native và clipboard thật. Không xóa dữ liệu thật.
+
+
+## 31/12/2026 · Auto Create · Giao diện hai chỉ số và thanh điều khiển
+
+Liên quan UR-001/002 và các luồng xem kết quả, Pause, Resume, Start, Stop. Chỉ đổi phần hiển thị trong AutoCreate.tsx, styles.css, images/autoCreateSummit.svg và images/autoCreateFlight.svg cùng kiểm thử autoCreateMetrics.test.ts. Giữ cách đếm, vị trí email theo danh sách gốc, điều kiện bật nút và callback. Giữ tỷ lệ nguyên làm tròn xuống trên nhãn, dùng giá trị chi tiết cho thanh tiến độ và aria-valuenow. Không cập nhật trạng thái các lỗi vận hành.
+Bằng chứng trong work/auto-create-header-1798659587911. Đặt $w='work/auto-create-header-1798659587911'. Chạy npm.cmd run ui:build, npm.cmd run typecheck và node "$w/preview.cjs" final. Chạy $targets=Get-Content "$w/tests.txt" rồi node --import tsx --test --test-concurrency=3 --test-reporter=tap @targets. Đạt 49/49, 0 lỗi. Build có cảnh báo về kích thước chunk renderer. Đã xem diff so với bản trước trong before.
+Các lần thử ban đầu báo lỗi bố cục ở số 999. Đã sửa cấu trúc hai thẻ, tách dòng mô tả và sửa phép đo scrollWidth/clientWidth để đọc từ phần tử DOM. Lần cuối đạt kiểm tra Electron trên bản build tách biệt, gồm trạng thái trống, đang chạy, nút thao tác, hộp thoại và số 3–8 chữ số. Đã chụp các ảnh final-*.png và đối chiếu cùng 15 đánh giá độc lập. Dữ liệu, IPC và clipboard trong preview là mô phỏng. Chưa chạy batch thật hay khởi động lại Operator đang dùng.

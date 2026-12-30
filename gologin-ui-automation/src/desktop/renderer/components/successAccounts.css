@@ -1,0 +1,54 @@
+.ac-results {
+  width:min(680px,92vw);
+  max-height:min(740px,86vh);
+  margin:auto;
+  padding:0;
+  border:1px solid #e9ddb22e;
+  border-radius:20px;
+  background:#151410;
+  color:#f8f4e9;
+  overflow:hidden;
+  box-shadow:0 34px 96px #000a, inset 0 1px 0 #fff1;
+}
+.ac-results[open] {display:flex;flex-direction:column}
+.ac-results::backdrop {background:#050503ba;backdrop-filter:blur(5px)}
+.ac-results :is(header,footer) {display:flex;align-items:center;gap:10px;flex:none;padding:18px 24px}
+.ac-results header {background:linear-gradient(110deg,#162922,#171813 80%);border-bottom:1px solid #fcf5cd16;padding-block:22px}
+.ac-results header div,.ac-results footer div,.ac-results footer>span {margin-right:auto}
+.ac-results-icon {width:46px;height:46px;border-radius:14px;background:#6cf2c014;border:1px solid #6cf2c032;color:#80f0c6;display:grid;place-items:center;margin-right:4px}
+.ac-results h2 {font-size:21px;font-weight:640;letter-spacing:-.025em;line-height:1.35}
+.ac-results p {font-size:13px;line-height:1.5;color:#baaf9a}
+.ac-results header p {margin-top:3px;color:#bbbfaf}
+.ac-results header p span {color:#91dcba}
+.ac-results button {display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #f5ddaa26;border-radius:9px;background:#fff1cb08;font-weight:550;font-size:13px;line-height:1.3;min-height:36px;padding:0 13px;color:#f6e6c9;transition:box-shadow .15s}
+.ac-results button:where(:enabled:hover) {background:#f7c86d1c;border-color:#e8c27869}
+.ac-results button:focus-visible {outline:2px solid #f8d37b;outline-offset:2px}
+.ac-results button:disabled {opacity:.55}
+.ac-results header button {width:36px;padding:0;color:#e8dfcb}
+.ac-results header button:last-child {border-color:transparent;background:transparent}
+.ac-results header button:last-child:enabled:hover {background:#ffffff14}
+.ac-results .ac-results-message {background:#eab34413;padding:12px 26px;color:#ffda8a}
+.ac-results-columns,.ac-results li {display:grid;align-items:center;grid-template-columns:49px minmax(0,1fr) 108px;gap:12px;padding-inline:18px}
+.ac-results-columns {margin:0 14px;height:43px;flex:none;font-size:12px;font-weight:570;color:#b8ad97}
+.ac-results-columns span:last-child {text-align:center}
+.ac-results ol {overflow:auto;scroll-padding:7px;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 6px 8px 14px;scrollbar-width:thin;scrollbar-color:#72654b transparent;min-height:0}
+.ac-results li {min-height:53px;border-top:1px solid #f9db9b12;font-size:15px;background:#fff0}
+.ac-results li:hover {background:#f4d59b06}
+.ac-results-index {color:#a5977e;font-variant-numeric:tabular-nums;font-size:13px}
+.ac-results-email {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:text}
+.ac-results li button {min-height:33px;border-radius:8px;white-space:nowrap;padding:0 10px}
+.ac-results li[data-copied=true] {background:#52e6aa12;border-color:transparent;border-radius:10px;box-shadow:inset 3px 0 #6ae3b9;color:#abf7d9}
+.ac-results li[data-copied=true] .ac-results-index {color:#83e0bb}
+.ac-results li[data-copied=true] button {color:#a4ffda;background:#1b4939;border-color:#60d9a879;box-shadow:0 0 14px #56ecc118;text-shadow:0 0 10px #68ffc94a}
+.ac-results footer {border-top:1px solid #ebdfbe19;background:#191712}
+.ac-results footer>span {display:inline-flex;align-items:center;gap:7px;color:#8fe8c7;font-size:13px;font-weight:550}
+.ac-results footer p {font-size:12px}
+.ac-results footer .ac-results-delete {color:#ffa59e;background:#fc786613;border-color:#f38e7a47}
+.ac-results footer .ac-results-delete:where(:enabled:hover) {background:#fc786624;border-color:#f38e7a99}
+.ac-results .ac-results-confirm {background:#231913}
+.ac-results-confirm strong {font-weight:600;font-size:15px}
+.ac-results-confirm p {margin-top:3px}
+.ac-results footer.ac-results-confirm button.ac-results-delete {background-color:#ffaaa0;color:#341209;border-color:#ffaba0}
+.ac-results footer.ac-results-confirm button.ac-results-delete:enabled:hover {background-color:#ffc3ba}
+.ac-results footer.ac-results-confirm button.ac-results-delete:disabled {background-color:#6f3b32;color:#ffe0da;opacity:1}
+.ac-results-empty {min-height:175px;display:grid;place-content:center;justify-items:center;gap:14px;font-size:15px;color:#d3c9b4}

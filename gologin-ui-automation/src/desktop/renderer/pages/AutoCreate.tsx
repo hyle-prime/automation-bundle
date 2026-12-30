@@ -1,6 +1,6 @@
 import { AUTO_CREATE_SLOT_MAX_AGE_MINUTES, DEFAULT_PROXY_BATCH_SIZE } from "../../../core/autoCreateLimits.js";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EnvelopeSimple, SlidersHorizontal, ListBullets, ShieldCheck, Trash, Pulse, ArrowsClockwise, Pause, Play, Stop } from "@phosphor-icons/react";
+import { ArrowRight, CheckCircle, EnvelopeSimple, SlidersHorizontal, ListBullets, ShieldCheck, Trash, Pulse, ArrowsClockwise, Pause, Play, Stop } from "@phosphor-icons/react";
 import { Button, Chip } from "../components/ui.js";
 import { DEFAULT_TRUSTSOURCE_API_URL, safeAdmissionReason,
   type AutoCreateSettings, type AutoCreateSnapshot } from "../../../core/autoCreateTypes.js";
@@ -9,6 +9,8 @@ import { autoCreateStartErrorMessage } from "../autoCreateStartError.js";
 import { latestSnapshot, resumeMessage } from "../../../core/autoCreateCapabilities.js";
 import { evidenceLabel } from "../../../core/autoCreateEvidence.js";
 import { pollAutoCreateStatus } from "../autoCreateStatusPoll.js";
+import { SuccessAccountsDialog, type CopyMarker } from "../components/SuccessAccountsDialog.js";
+import { canClearSuccessAccounts } from "../../autoCreateClearGuard.js";
 import { submitAutoCreateInput } from "../autoCreateStartInput.js";
 
 const defaults: AutoCreateSettings = {
@@ -64,44 +66,55 @@ function tone(state: string): "success" | "warning" | "danger" | "neutral" {
 
 const formatCount = new Intl.NumberFormat("vi-VN").format;
 
-export function AutoCreateMetrics({ count, progress, inputCount, active }: {
+function metricSize(value?: number | null) {
+  const digits = String(value ?? 0).length;
+  return digits <= 3 ? "normal" : digits === 4 ? "medium" : digits <= 6 ? "wide" : digits <= 9 ? "long" : "extended";
+}
+
+export function AutoCreateMetrics({ count, progress, inputCount, active, onView }: {
   count: number | null | undefined; progress?: AutoCreateSnapshot["queueProgress"]; inputCount: number; active: boolean;
+  onView?: () => void;
 }) {
   const total = active ? progress?.total : inputCount;
   const reached = active ? progress?.reached : 0;
   const percent = total && reached != null ? Math.min(100, reached * 100 / total) : 0;
+  const positionLabel = total == null ? "Không có hàng đợi gốc" : !total ? "Chưa nhập danh sách"
+    : active && reached ? "Vị trí trong danh sách gốc" : "Theo thứ tự nhập";
   return <section aria-label="Tiến độ Auto Create" className="ac-metrics">
-    <article className="ac-stat ac-success">
-      <div className="ac-emblem"><ShieldCheck size={32} weight="duotone" /></div>
-      <div>
-        <h3>Thành Công</h3>
-        <div className="ac-figure"><span>{count == null ? "—" : formatCount(count)}</span></div>
-        <p>{count === null ? "Không đọc được tệp" : count === undefined ? "Đang đọc tệp…" : "Dòng có dữ liệu · success_accounts.txt"}</p>
+    <article className="ac-stat ac-success" data-size={metricSize(count)}>
+      <h2><CheckCircle size={21} weight="bold" aria-hidden="true" />Thành công</h2>
+      <div className="ac-figure"><span>{count == null ? "—" : formatCount(count)}</span></div>
+      <div className="ac-success-footer">
+        <p>{count === null ? "Không đọc được tệp" : count === undefined ? "Đang đọc tệp…" : "Tài khoản đã lưu"}</p>
+        <button className="ac-view focus-ring" type="button" aria-haspopup="dialog" onClick={onView}>
+          Xem danh sách<ArrowRight size={16} weight="bold" aria-hidden="true" />
+        </button>
       </div>
-      <svg className="ac-seal" viewBox="0 0 160 140" fill="none" aria-hidden="true">
-        {[39, 49, 60, 71, 82].map(r => <circle key={r} cx="92" cy="70" r={r} stroke="currentColor" opacity={1 - r / 98} />)}
-        <path d="M72 70l13 13 28-29" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
     </article>
-    <article className="ac-stat ac-position">
-      <div className="ac-emblem"><EnvelopeSimple size={30} weight="duotone" /></div>
-      <div className="min-w-0 grow">
-        <h3>Đã chạy đến email thứ</h3>
-        <div className="ac-figure"><span>{reached == null ? "—" : formatCount(reached)}</span>
-          <small>/ {total == null ? "—" : formatCount(total)}</small>
-        </div>
-        <p>{total == null ? "Không có hàng đợi gốc" : active ? "Vị trí cao nhất đã bắt đầu" : total ? "Theo thứ tự nhập ban đầu" : "Chưa nhập danh sách"}</p>
+    <article className="ac-stat ac-position" data-size={metricSize(Math.max(reached ?? 0, total ?? 0))}>
+      <h2><EnvelopeSimple size={21} weight="bold" aria-hidden="true" />Tiến độ email</h2>
+      <div className="ac-figure"><span>{reached == null ? "—" : formatCount(reached)}</span>
+        <small>/ {total == null ? "—" : formatCount(total)}</small>
       </div>
-      <div className="ac-scale" title="Tỷ lệ theo vị trí email, không phải tỷ lệ thành công">
-        <strong>{total == null ? "—" : Math.floor(percent) + "%"}</strong>
-        <div className="ac-track" role="progressbar" aria-label="Vị trí trong danh sách" aria-valuenow={total == null ? undefined : percent}><div style={{ width: percent + "%" }} /></div>
+      <div className="ac-progress">
+        <div className="ac-progress-caption">
+          <span>{positionLabel}</span>
+          <strong>{total == null ? "—" : Math.floor(percent) + "%"}</strong>
+        </div>
+        <div className="ac-track" role="progressbar" aria-label="Vị trí trong danh sách"
+          aria-valuenow={total == null ? undefined : percent}
+          title="Tỷ lệ theo vị trí email, không phải tỷ lệ thành công">
+          <div style={{ width: percent + "%" }} />
+        </div>
       </div>
     </article>
   </section>;
 }
 
 export function AutoCreate() {
-  const successCount = useSuccessCount();
+  const [successCount, showCount] = useSuccessCount();
+  const [viewingSuccess, setViewingSuccess] = useState(false);
+  const [marker, setMarker] = useState<CopyMarker>();
   const accountInput = useRef<HTMLTextAreaElement>(null);
   const accountClearRevision = useRef(0);
   const [accountCount, setAccountCount] = useState(0);
@@ -171,14 +184,18 @@ export function AutoCreate() {
   return <div className="ac-page">
     <header className="ac-header">
       <div>
-        <div className="flex items-center gap-3"><h1>Auto Create</h1>
+        <div className="ac-title"><h1>Auto Create</h1>
           <span className="ac-mode" data-state={statusUnavailable ? "unknown" : mode}>{statusUnavailable || !snapshot ? "Chưa rõ" : mode === "running" ? "Đang chạy" : mode === "paused" ? "Tạm dừng" : mode === "stopped" ? "Đã dừng" : mode}</span>
         </div>
-        <p>Mỗi lần Start tạo một lượt mới, tối đa 9 slot. Các trình duyệt đang mở không tính vào lượt mới.</p>
+        <p>Mỗi lượt mới có tối đa 9 slot, không tính các trình duyệt đang mở.</p>
       </div>
       <AutoCreateControls snapshot={snapshot} busy={busy !== ""} stopping={busy === "stop"} accountCount={accountCount} execute={execute} />
     </header>
-    <AutoCreateMetrics count={successCount} progress={snapshot?.queueProgress} inputCount={accountCount} active={mode !== "stopped" || (!!snapshot?.queueProgress && accountCount === 0)} />
+    <AutoCreateMetrics onView={() => setViewingSuccess(true)} count={successCount} progress={snapshot?.queueProgress}
+      inputCount={accountCount} active={mode !== "stopped" || (!!snapshot?.queueProgress && accountCount === 0)} />
+    {viewingSuccess && <SuccessAccountsDialog count={successCount} onCount={showCount}
+      canClear={!busy && !statusUnavailable && canClearSuccessAccounts(snapshot)}
+      marker={marker} onMarker={setMarker} onClose={() => setViewingSuccess(false)} />}
     {mode === "paused" && <p role="status" className="text-sm text-amber-100">{resumeMessage(snapshot?.capabilities)}</p>}
 
     <section className="ac-workspace">
@@ -307,30 +324,36 @@ export function AutoCreateControls({ snapshot, busy, stopping = false, accountCo
   execute: (action: "start" | "pause" | "stop") => unknown;
 }) {
   const mode = snapshot?.mode ?? "stopped";
-  return <div className="flex gap-2">
+  return <div className="ac-actions">
     <Button variant="secondary" disabled={busy || snapshot?.capabilities?.canPause !== true}
-      onClick={() => execute("pause")}><Pause size={16} />Pause</Button>
-    <Button variant="danger" title="Stop and reset this batch’s account links after shutdown is confirmed" disabled={stopping || !snapshot}
-      onClick={() => execute("stop")}><Stop size={16} />Stop</Button>
-    <Button disabled={busy || !snapshot || (mode === "paused" ? snapshot.capabilities?.canResume !== true
+      onClick={() => execute("pause")}><Pause size={15} weight="fill" />Pause</Button>
+    <Button variant="danger" className="ac-stop" title="Stop and reset this batch’s account links after shutdown is confirmed" disabled={stopping || !snapshot}
+      onClick={() => execute("stop")}><Stop size={14} weight="fill" />Stop</Button>
+    <Button className="ac-start" disabled={busy || !snapshot || (mode === "paused" ? snapshot.capabilities?.canResume !== true
       : mode !== "stopped" || !!snapshot.stopIncomplete || accountCount === 0)}
-      onClick={() => execute("start")}><Play size={16} />{mode === "paused" ? "Resume" : "Start Auto Create"}</Button>
+      onClick={() => execute("start")}><Play size={15} weight="fill" />{mode === "paused" ? "Resume" : "Start Auto Create"}</Button>
   </div>;
 }
 
 function useSuccessCount() {
   const [successCount, setSuccessCount] = useState<number | null>();
+  const revision = useRef(0);
+  const showCount = useCallback((count: number) => {
+    revision.current++;
+    setSuccessCount(count);
+  }, []);
   useEffect(() => {
     let disposed = false;
     let timer: number | undefined;
     async function refresh() {
+      const atStart = revision.current;
       const count = await window.gologin.getAutoCreateSuccessCount().catch(() => null);
       if (disposed) return;
-      setSuccessCount(count);
+      if (revision.current === atStart) setSuccessCount(count);
       timer = window.setTimeout(refresh, 2000);
     }
     void refresh();
     return () => { disposed = true; window.clearTimeout(timer); };
   }, []);
-  return successCount;
+  return [successCount, showCount] as const;
 }

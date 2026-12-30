@@ -18,6 +18,8 @@ import { startNoiNativeCandidate } from "./noiNativeGateway.js";
 import { createNoiCompanionService } from "./noiCompanionService.js";
 import { PACKAGED_RELEASE_TRUST } from "./noiCompiledReleaseTrust.js";
 import { verifyCompanionInstallation, inspectCompanionListener, launchCompanion } from "./noiCompanionRuntime.mjs";
+import { createSuccessAccounts } from "./autoCreateSuccessAccounts.js";
+import { canClearSuccessAccounts } from "./autoCreateClearGuard.js";
 import { createSuccessCountReader } from "./autoCreateSuccessCount.js";
 import { currentAutoCreateStatus, startReplacementAutoCreate } from "./autoCreateIpcSession.js";
 import { assertControlTarget, assertStartIntent, safeControl, type AutoCreateControlTarget } from "../core/autoCreateCapabilities.js";
@@ -529,6 +531,14 @@ function installIpc(window: BrowserWindow, runner: JobRunner, expectedUrl: strin
   handle("settings:get", async () => publicSettings(await readSettings()));
   const readSuccessCount = createSuccessCountReader();
   handle("auto-create:success-count", () => readSuccessCount());
+  const successAccounts = createSuccessAccounts();
+  handle("auto-create:success-list", () => successAccounts.list());
+  handle("auto-create:success-clear", (_event, version: unknown) => serializeAutoCreate(async () => {
+    const supervisor = await autoCreate();
+    const status = await supervisor.status();
+    if (supervisor !== autoCreateSupervisor || !canClearSuccessAccounts(status)) return "busy";
+    return successAccounts.clear(version);
+  }));
   handle("auto-create:start", async (_event, request: AutoCreateStartRequest | undefined,
     target: AutoCreateControlTarget, intent: "start" | "resume") => serializeAutoCreate(async () => {
     let phase = "GATE";
