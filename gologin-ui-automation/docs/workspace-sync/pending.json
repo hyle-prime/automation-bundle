@@ -5149,28 +5149,6 @@
   },
   {
     "component": "operator-runtime",
-    "source": "C:\\Users\\HuyHaySuy\\AppData\\Local\\GoLogin UI Automation\\gpm-profile-ledger.json",
-    "destination": "gologin-ui-automation/private-data/operator-runtime/gpm-profile-ledger.json",
-    "reason": "No group-consistent snapshot attested for automation-session; individual stability is not evidence of cross-file consistency",
-    "role": "live-or-durable-data",
-    "snapshot_group": "automation-session",
-    "initial_metadata": {
-      "exists": true,
-      "file": true,
-      "size": 585671,
-      "mtime_ns": 1796234815841503500
-    },
-    "final_metadata": {
-      "exists": true,
-      "file": true,
-      "size": 585671,
-      "mtime_ns": 1796234815841503500
-    },
-    "metadata_changed_since_review": false,
-    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
-  },
-  {
-    "component": "operator-runtime",
     "source": "C:\\Users\\HuyHaySuy\\AppData\\Local\\GoLogin UI Automation\\live-e2e-v3-evidence\\automation-window.png",
     "destination": "gologin-ui-automation/private-data/operator-runtime/live-e2e-v3-evidence/automation-window.png",
     "reason": "No group-consistent snapshot attested for automation-session; individual stability is not evidence of cross-file consistency",
@@ -14213,28 +14191,6 @@
   },
   {
     "component": "operator-userdata",
-    "source": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\settings.json.before-gpm-v4-3e916bfd3bae4ff2817d40664035b1b6.bak",
-    "destination": "gologin-ui-automation/private-data/operator-userdata/settings.json.before-gpm-v4-3e916bfd3bae4ff2817d40664035b1b6.bak",
-    "reason": "No group-consistent snapshot attested for operator-userdata-profile; individual stability is not evidence of cross-file consistency",
-    "role": "live-or-durable-data",
-    "snapshot_group": "operator-userdata-profile",
-    "initial_metadata": {
-      "exists": true,
-      "file": true,
-      "size": 1068,
-      "mtime_ns": 1790605345415177200
-    },
-    "final_metadata": {
-      "exists": true,
-      "file": true,
-      "size": 1068,
-      "mtime_ns": 1790605345415177200
-    },
-    "metadata_changed_since_review": false,
-    "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
-  },
-  {
-    "component": "operator-userdata",
     "source": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\student-verification\\extension-config.json",
     "destination": "gologin-ui-automation/private-data/operator-userdata/student-verification/extension-config.json",
     "reason": "No group-consistent snapshot attested for operator-userdata-profile; individual stability is not evidence of cross-file consistency",
@@ -15002,24 +14958,6 @@
     },
     "metadata_changed_since_review": false,
     "category": "GROUP_CONSISTENT_SNAPSHOT_REQUIRED"
-  },
-  {
-    "component": "gpm-userdata",
-    "source": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GPMLogin",
-    "destination": "unmapped/gpm-userdata",
-    "reason": "Inventoried source root absent: C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GPMLogin; locate actual root or authorized backup before mapping/copying; existing remote files preserved.",
-    "role": "live-or-durable-data",
-    "snapshot_group": "missing-source-roots",
-    "initial_metadata": {
-      "exists": false,
-      "error": "FileNotFoundError"
-    },
-    "final_metadata": {
-      "exists": false,
-      "error": "FileNotFoundError"
-    },
-    "metadata_changed_since_review": false,
-    "category": "MISSING_INVENTORIED_SOURCE"
   },
   {
     "component": "document-bridge",

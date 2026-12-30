@@ -25,8 +25,7 @@
     "companion-userdata": "gologin-ui-automation/private-data/companion-userdata",
     "gologin-local": "gologin-ui-automation/release-support/gologin-local",
     "gologin-userdata": "gologin-ui-automation/private-data/gologin-userdata",
-    "gologin-install": "gologin-ui-automation/release-support/GoLogin-install",
-    "gpm-settings": "gologin-ui-automation/private-data/gpm-settings"
+    "gologin-install": "gologin-ui-automation/release-support/GoLogin-install"
   },
   "lfs_paths": [
     "gologin-ui-automation/release-support/GoLogin-install/Gologin.exe",
@@ -70,12 +69,12 @@
       "configuration-template": 1
     },
     "extension_versions": {
-      "main": "1.0.83",
-      "gpm_installed": "1.0.81"
+      "main": "1.0.83"
     },
     "no_application_execution": true,
     "no_batch_intervention": true,
-    "no_decryption": true
+    "no_decryption": true,
+    "counts_note": "Historical counts before owner GPM exclusion; see pending-review.json and current pending.json."
   },
   "pending_review_categories": {
     "GROUP_CONSISTENT_SNAPSHOT_REQUIRED": 667,
@@ -90,5 +89,23 @@
     "STATIC_HTML_RESOURCE": 4,
     "EXTENSION_RESOURCE": 2,
     "CONFIGURATION_TEMPLATE": 1
+  },
+  "scope_change": {
+    "excluded_components": [
+      "gpm-settings",
+      "gpm-userdata",
+      "gpm-global-userdata"
+    ],
+    "reason": "Owner requested no GPM payload in the transfer/upload. Operator source dependencies remain unchanged.",
+    "historical_counts_preserved": true,
+    "source_data_deleted": false,
+    "history_rewritten": false,
+    "removed_metadata_rows": {
+      "pending.json": 3,
+      "pending-review.json": 25,
+      "manifest.csv": 25
+    },
+    "current_manifest_rows": 84767,
+    "current_pending_rows": 683
   }
 }

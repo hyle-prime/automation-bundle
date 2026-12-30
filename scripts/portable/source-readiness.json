@@ -1,0 +1,44 @@
+{
+  "observed_utc": "2026-12-30T18:39:39.489837+00:00",
+  "registry_mode": "stopped",
+  "source_size_bytes": {
+    "operator-runtime": 13873642,
+    "operator-userdata": 78613224,
+    "companion-userdata": 4245619,
+    "identity-vault": 215,
+    "uzbekistan": 5054961423,
+    "card-results": 280021,
+    "link-pay": 11097852,
+    "paypal": 1070085,
+    "stripe-reuse": 2796,
+    "gologin-userdata": 26935694807,
+    "gologin-local": 11488388177
+  },
+  "total_source_size_bytes": 43588227861,
+  "source_file_count": 287026,
+  "available_destination_volumes": [
+    {
+      "drive": "C:",
+      "free_bytes_observed": 701214720
+    }
+  ],
+  "writer_check": "BLOCKED_WRITERS_PRESENT",
+  "running_application_groups": [
+    "Operator development Electron",
+    "Noi verified desktop and native host",
+    "GoLogin Desktop"
+  ],
+  "missing_optional_components": [
+    "document-bridge"
+  ],
+  "snapshot_created": false,
+  "size_evidence": "File metadata enumeration, not an offline snapshot. Sizes may change.",
+  "tests": {
+    "python_pass": 45,
+    "powershell_pass": 24,
+    "fail": 0,
+    "skip": 0
+  },
+  "no_source_files_deleted": true,
+  "no_application_stopped": true
+}

@@ -15,8 +15,6 @@ Repository is private; existing repository layout is retained. No runtime path i
 | C:\Users\HuyHaySuy\.gologin | gologin-ui-automation/release-support/gologin-local/ |
 | C:\Users\HuyHaySuy\AppData\Roaming\GoLogin | gologin-ui-automation/private-data/gologin-userdata/ |
 | C:\Users\HuyHaySuy\AppData\Local\Programs\GoLogin | gologin-ui-automation/release-support/GoLogin-install/ |
-| C:\Users\HuyHaySuy\Documents\GPMLogin | gologin-ui-automation/private-data/gpm-settings/ |
-| C:\Users\HuyHaySuy\AppData\Roaming\GPMLogin | unmapped/gpm-userdata/ |
 | C:\New_folder\Code\python\Link_pay | gologin-ui-automation/external/Link_pay/ |
 | C:\New_folder\Code\python\chkrr\chrome-extension-project | chkrr/chrome-extension-project/ |
 | C:\Users\HuyHaySuy\Documents\ChatGPT\VER STUDENT\transcript_tool | unmapped/document-bridge/ |

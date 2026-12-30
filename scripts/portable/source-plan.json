@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "operator-runtime",
+      "source": "C:\\Users\\HuyHaySuy\\AppData\\Local\\GoLogin UI Automation",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "operator-userdata",
+      "source": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "companion-userdata",
+      "source": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "identity-vault",
+      "source": "C:\\Users\\HuyHaySuy\\AppData\\Local\\NoiIdentityVault-01",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "uzbekistan",
+      "source": "C:\\New_folder\\Code\\python\\Uzebekistan",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "card-results",
+      "source": "C:\\New_folder\\Code\\python\\chkrr\\chrome-extension-project",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "link-pay",
+      "source": "C:\\New_folder\\Code\\python\\Link_pay",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "paypal",
+      "source": "C:\\New_folder\\Code\\python\\Paypal",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "stripe-reuse",
+      "source": "C:\\New_folder\\Code\\python\\stripe-autofill-reuse-billing",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "gologin-userdata",
+      "source": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "gologin-local",
+      "source": "C:\\Users\\HuyHaySuy\\.gologin",
+      "required": true,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    },
+    {
+      "id": "document-bridge",
+      "source": "C:\\Users\\HuyHaySuy\\Documents\\ChatGPT\\VER STUDENT\\transcript_tool",
+      "required": false,
+      "exclude_dirs": [
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".venv",
+        "venv"
+      ],
+      "exclude_files": [],
+      "exclude_name_patterns": [
+        "*gpm*"
+      ]
+    }
+  ],
+  "registry": "C:\\Users\\HuyHaySuy\\AppData\\Local\\GoLogin UI Automation\\auto-create-registry.json",
+  "limitations": [
+    "Opaque DPAPI state is preserved without claiming cross-account decryptability.",
+    "No automatic activation of source machine locks, PID files, ownership state or identities."
+  ]
+}

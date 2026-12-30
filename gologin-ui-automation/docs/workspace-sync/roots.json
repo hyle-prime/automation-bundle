@@ -54,16 +54,6 @@
     "exists": true,
     "enumerated_files": 77
   },
-  "gpm-settings": {
-    "path": "C:\\Users\\HuyHaySuy\\Documents\\GPMLogin",
-    "exists": true,
-    "enumerated_files": 22
-  },
-  "gpm-userdata": {
-    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GPMLogin",
-    "exists": false,
-    "enumerated_files": 0
-  },
   "link-pay": {
     "path": "C:\\New_folder\\Code\\python\\Link_pay",
     "exists": true,

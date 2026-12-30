@@ -48,3 +48,11 @@ transfer-manifest.json
 **/stripe_autofill_native_host.json
 **/gla_chatgpt_native_relay.json
 **/com.local.student_queue_bridge.json
+
+# Excluded from this transfer scope at owner request
+**/private-data/gpm-*/
+**/private-data/GPMLogin*/
+**/release-support/GPMLogin*/
+
+**/private-data/**/*gpm*
+**/private-data/**/*GPM*

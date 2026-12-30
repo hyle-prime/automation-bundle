@@ -99,7 +99,6 @@
       "gologin-ui-automation/private-data/operator-runtime/fingerprint-evidence/6a534831957eeac1fbd5e6d8/run-B.json",
       "gologin-ui-automation/private-data/operator-runtime/fingerprint-evidence/6a53484616faaea58b000822/run-A.json",
       "gologin-ui-automation/private-data/operator-runtime/fingerprint-evidence/6a53484616faaea58b000822/run-B.json",
-      "gologin-ui-automation/private-data/operator-runtime/gpm-profile-ledger.json",
       "gologin-ui-automation/private-data/operator-runtime/live-e2e-v3-evidence/automation-window.png",
       "gologin-ui-automation/private-data/operator-runtime/live-e2e-v3-evidence/logs/2026-07-12T05-20-34-169Z-live-e2e-v3.jsonl",
       "gologin-ui-automation/private-data/operator-runtime/live-e2e-v4-logs/2026-07-12T06-05-49-819Z-live-e2e-v4.jsonl",
@@ -615,7 +614,6 @@
       "gologin-ui-automation/private-data/operator-runtime/fingerprint-evidence/6a534831957eeac1fbd5e6d8/run-B.json",
       "gologin-ui-automation/private-data/operator-runtime/fingerprint-evidence/6a53484616faaea58b000822/run-A.json",
       "gologin-ui-automation/private-data/operator-runtime/fingerprint-evidence/6a53484616faaea58b000822/run-B.json",
-      "gologin-ui-automation/private-data/operator-runtime/gpm-profile-ledger.json",
       "gologin-ui-automation/private-data/operator-runtime/live-e2e-v3-evidence/automation-window.png",
       "gologin-ui-automation/private-data/operator-runtime/live-e2e-v3-evidence/logs/2026-07-12T05-20-34-169Z-live-e2e-v3.jsonl",
       "gologin-ui-automation/private-data/operator-runtime/live-e2e-v4-logs/2026-07-12T06-05-49-819Z-live-e2e-v4.jsonl",
@@ -1351,61 +1349,6 @@
       "Verify integrity on copies only; upload selected snapshot with exact-byte attributes/LFS as needed; restore only from an attested group. Keep encrypted bytes; decryption is not an upload prerequisite."
     ]
   },
-  "gpm-extension-package": {
-    "members": [
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/background.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/billing-trusted-client.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/billing-trusted-input.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/checkout-grade.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/clipboard.html",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/clipboard.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/content.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/graded-checkout-background.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/icon.png",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/iframe-filler.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/manifest.json",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/page-bridge.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/plus-checkout-background.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/plus-checkout-content.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/plus-checkout-main.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/plus-checkout-shared.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/popup.html",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/popup.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/timing-config.js",
-      "gologin-ui-automation/private-data/gpm-settings/chrome_extensions/Uzebekistan-runtime-1.0.75/timing-utils.js"
-    ],
-    "pending": [],
-    "archived_not_live_snapshot": [],
-    "reason": "",
-    "complete_live_snapshot": null,
-    "completion_steps": [
-      "Retain every listed member plus newly enumerated dependent files and DB sidecars; do not treat this 723-item list as exhaustive.",
-      "Without stopping the running batch: wait for its natural completion and an owner-confirmed no-writer checkpoint, or use an owner-authorized volume snapshot. A volume snapshot alone is crash-consistent, not proof of application transaction consistency.",
-      "At the checkpoint enumerate all group roots, copy into a separate timestamped snapshot, compare full membership, size/mtime and SHA256 before/after. Retry the entire group if a member changes; never combine different snapshot times.",
-      "SQLite: retain database with matching WAL/SHM/journal or use a supported SQLite backup; LevelDB: retain CURRENT, MANIFEST, SST/LDB and logs from the same point. Preserve profile Local State with Cookies/storage.",
-      "Verify integrity on copies only; upload selected snapshot with exact-byte attributes/LFS as needed; restore only from an attested group. Keep encrypted bytes; decryption is not an upload prerequisite."
-    ]
-  },
-  "gpm-settings": {
-    "members": [
-      "gologin-ui-automation/private-data/gpm-settings/setting.dat",
-      "gologin-ui-automation/private-data/gpm-settings/setting.dat.before-extension-package-20261010-1"
-    ],
-    "pending": [],
-    "archived_not_live_snapshot": [
-      "gologin-ui-automation/private-data/gpm-settings/setting.dat",
-      "gologin-ui-automation/private-data/gpm-settings/setting.dat.before-extension-package-20261010-1"
-    ],
-    "reason": "",
-    "complete_live_snapshot": false,
-    "completion_steps": [
-      "Retain every listed member plus newly enumerated dependent files and DB sidecars; do not treat this 723-item list as exhaustive.",
-      "Without stopping the running batch: wait for its natural completion and an owner-confirmed no-writer checkpoint, or use an owner-authorized volume snapshot. A volume snapshot alone is crash-consistent, not proof of application transaction consistency.",
-      "At the checkpoint enumerate all group roots, copy into a separate timestamped snapshot, compare full membership, size/mtime and SHA256 before/after. Retry the entire group if a member changes; never combine different snapshot times.",
-      "SQLite: retain database with matching WAL/SHM/journal or use a supported SQLite backup; LevelDB: retain CURRENT, MANIFEST, SST/LDB and logs from the same point. Preserve profile Local State with Cookies/storage.",
-      "Verify integrity on copies only; upload selected snapshot with exact-byte attributes/LFS as needed; restore only from an attested group. Keep encrypted bytes; decryption is not an upload prerequisite."
-    ]
-  },
   "identity-and-profile-recovery": {
     "members": [
       "gologin-ui-automation/private-data/identity-vault/private.dpapi",
@@ -1563,7 +1506,6 @@
       "gologin-ui-automation/private-data/operator-userdata/SharedStorage",
       "gologin-ui-automation/private-data/operator-userdata/SharedStorage-wal",
       "gologin-ui-automation/private-data/operator-userdata/settings.json",
-      "gologin-ui-automation/private-data/operator-userdata/settings.json.before-gpm-v4-3e916bfd3bae4ff2817d40664035b1b6.bak",
       "gologin-ui-automation/private-data/operator-userdata/student-verification/extension-config.json",
       "gologin-ui-automation/private-data/operator-userdata/student-verification/jobs.json"
     ],
@@ -1597,7 +1539,6 @@
       "gologin-ui-automation/private-data/operator-userdata/SharedStorage",
       "gologin-ui-automation/private-data/operator-userdata/SharedStorage-wal",
       "gologin-ui-automation/private-data/operator-userdata/settings.json",
-      "gologin-ui-automation/private-data/operator-userdata/settings.json.before-gpm-v4-3e916bfd3bae4ff2817d40664035b1b6.bak",
       "gologin-ui-automation/private-data/operator-userdata/student-verification/extension-config.json",
       "gologin-ui-automation/private-data/operator-userdata/student-verification/jobs.json"
     ],
@@ -1632,18 +1573,16 @@
   },
   "missing-source-roots": {
     "members": [
-      "unmapped/gpm-userdata",
       "unmapped/document-bridge"
     ],
     "pending": [
-      "unmapped/gpm-userdata",
       "unmapped/document-bridge"
     ],
     "archived_not_live_snapshot": [],
     "reason": "",
     "complete_live_snapshot": false,
     "completion_steps": [
-      "Locate the actual GPM user-data and document-bridge roots or a prior authorized backup; confirm mapping; enumerate and hash. No root was found at the inventoried path; existing remote content remains untouched."
+      "Locate the actual document-bridge root or an authorized backup, confirm mapping, enumerate and hash."
     ]
   },
   "native-build-audit": {
