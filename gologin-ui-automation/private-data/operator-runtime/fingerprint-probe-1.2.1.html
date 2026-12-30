@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Offline fingerprint probe</title>
+  <style>body{font:14px system-ui;background:#101411;color:#dce8df;padding:24px}code{word-break:break-all}</style>
+</head>
+<body>
+  <h1>Offline profile verification</h1>
+  <p>This local page does not send network requests and does not read accounts, cookies, tokens, passwords, TOTP, or proxy credentials.</p>
+  <code id="status">measuring</code>
+  <script>
+  void (async () => {
+    'use strict';
+    const VERSION = "1.2.1";
+    const PROTOCOL = "GLAFP2";
+    const MAX_CHUNKS = 128;
+    const CHUNK_LENGTH = 64;
+    const MAX_FRAME_LENGTH = 1200;
+    const MAX_CONTEXT_HEX_LENGTH = 8192;
+    const params = new URLSearchParams(location.search);
+    const base64Url = (value) => value.split('+').join('-').split('/').join('_').replace(/=+$/g, '');
+    const canonical = (value) => {
+      if (Array.isArray(value)) return value.map(canonical);
+      if (!value || typeof value !== 'object') return value;
+      return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]));
+    };
+    const sha256 = async (text) => {
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+      let binary = ''; for (const byte of digest) binary += String.fromCharCode(byte);
+      return base64Url(btoa(binary));
+    };
+    const shortHash = (value) => {
+      const text = typeof value === 'string' ? value : JSON.stringify(value);
+      let result = 0x811c9dc5;
+      for (let index = 0; index < text.length; index += 1) {
+        result ^= text.charCodeAt(index); result = Math.imul(result, 0x01000193);
+      }
+      return (result >>> 0).toString(16).padStart(8, '0');
+    };
+    const contextEntries = [...params.entries()].filter(([key]) => key.toLowerCase() === 'ctx');
+    if (contextEntries.length !== 1 || [...params.keys()].some((key) => key.toLowerCase() !== 'ctx')) {
+      document.title = 'GLAFP2|ERROR|INVALID_CONTEXT'; return;
+    }
+    const contextHex = contextEntries[0][1];
+    let probeContext;
+    try {
+      if (!contextHex || contextHex.length > MAX_CONTEXT_HEX_LENGTH || contextHex.length % 2 !== 0 || !/^[0-9a-f]+$/.test(contextHex)) throw new Error('hex');
+      const bytes = new Uint8Array(contextHex.length / 2);
+      for (let index = 0; index < bytes.length; index += 1) bytes[index] = Number.parseInt(contextHex.slice(index * 2, index * 2 + 2), 16);
+      const json = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      probeContext = JSON.parse(json);
+      const expectedKeys = ['attemptId','jobId','phase','profileId','profileName','protocolVersion','sessionId'];
+      const actualKeys = Object.keys(probeContext).sort();
+      if (JSON.stringify(actualKeys) !== JSON.stringify(expectedKeys) || JSON.stringify(canonical(probeContext)) !== json) throw new Error('schema');
+    } catch {
+      document.title = 'GLAFP2|ERROR|INVALID_CONTEXT'; return;
+    }
+    const { sessionId, jobId, profileId, profileName, phase, attemptId, protocolVersion } = probeContext;
+    if (protocolVersion !== 2 || !/^[A-Za-z0-9._:-]{1,64}$/.test(sessionId) || !/^[A-Za-z0-9._:-]{1,64}$/.test(jobId)
+      || !/^[A-Za-z0-9._:-]{1,64}$/.test(attemptId) || !/^[a-f0-9]{24}$/i.test(profileId)
+      || !/^[ABC]$/.test(phase) || !profileName || profileName.length > 256 || profileName.includes('|')) {
+      document.title = 'GLAFP2|ERROR|INVALID_CONTEXT'; return;
+    }
+    const markerKey = 'gla-observed-profile-storage-marker-v1';
+    let storageMarker = localStorage.getItem(markerKey);
+    if (!storageMarker) {
+      const markerBytes = new Uint8Array(32); crypto.getRandomValues(markerBytes);
+      storageMarker = [...markerBytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(markerKey, storageMarker);
+    }
+    const canvasHash = () => {
+      const canvas = document.createElement('canvas'); canvas.width = 320; canvas.height = 80;
+      const context = canvas.getContext('2d'); context.textBaseline = 'top'; context.font = '18px Arial'; context.fillStyle = '#f60';
+      context.fillRect(12, 12, 100, 38); context.fillStyle = '#069'; context.fillText('GoLogin offline verification', 16, 18);
+      context.globalCompositeOperation = 'multiply'; context.fillStyle = 'rgba(0,140,90,.65)'; context.beginPath(); context.arc(210, 38, 25, 0, Math.PI * 2); context.fill();
+      return shortHash(canvas.toDataURL());
+    };
+    const clientRectsHash = () => {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:0;top:0;width:137.25px;font:13.5px Arial;letter-spacing:.17px;visibility:hidden';
+      host.textContent = 'Client rectangles offline verification'; document.body.appendChild(host);
+      const values = [...host.getClientRects()].map((rect) => [rect.width, rect.height]); host.remove(); return shortHash(values);
+    };
+    const webgl = () => {
+      const canvas = document.createElement('canvas'); canvas.width = 96; canvas.height = 96;
+      const context = canvas.getContext('webgl', { preserveDrawingBuffer: true }) || canvas.getContext('experimental-webgl', { preserveDrawingBuffer: true });
+      if (!context) return { vendor: 'unavailable', renderer: 'unavailable', imageHash: 'unavailable' };
+      const extension = context.getExtension('WEBGL_debug_renderer_info');
+      const vendor = extension ? context.getParameter(extension.UNMASKED_VENDOR_WEBGL) : context.getParameter(context.VENDOR);
+      const renderer = extension ? context.getParameter(extension.UNMASKED_RENDERER_WEBGL) : context.getParameter(context.RENDERER);
+      context.clearColor(0.17, 0.43, 0.71, 1); context.clear(context.COLOR_BUFFER_BIT);
+      const pixels = new Uint8Array(96 * 96 * 4); context.readPixels(0, 0, 96, 96, context.RGBA, context.UNSIGNED_BYTE, pixels);
+      return { vendor: String(vendor), renderer: String(renderer), imageHash: shortHash([...pixels]) };
+    };
+    const webglResult = webgl();
+    const payload = {
+      probeVersion: VERSION, sessionId, jobId, profileId, profileName, phase, attemptId,
+      measuredAt: new Date().toISOString(), storageMarker,
+      values: {
+        userAgent: navigator.userAgent, platform: navigator.platform, language: navigator.language,
+        languages: [...navigator.languages], hardwareConcurrency: navigator.hardwareConcurrency ?? null,
+        deviceMemory: navigator.deviceMemory ?? null,
+        screen: { width: screen.width, height: screen.height, availWidth: screen.availWidth, availHeight: screen.availHeight, colorDepth: screen.colorDepth, pixelDepth: screen.pixelDepth },
+        viewport: { innerWidth: window.innerWidth, innerHeight: window.innerHeight, outerWidth: window.outerWidth, outerHeight: window.outerHeight },
+        devicePixelRatio: window.devicePixelRatio, visualViewportScale: window.visualViewport ? window.visualViewport.scale : null,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, canvasHash: canvasHash(), clientRectsHash: clientRectsHash(),
+        webglVendor: webglResult.vendor, webglRenderer: webglResult.renderer, webglImageHash: webglResult.imageHash
+      }
+    };
+    const canonicalJson = JSON.stringify(canonical(payload));
+    const payloadHash = await sha256(canonicalJson);
+    const bytes = new TextEncoder().encode(canonicalJson);
+    let binary = ''; for (const byte of bytes) binary += String.fromCharCode(byte);
+    const encoded = base64Url(btoa(binary));
+    const chunks = Array.from({ length: Math.ceil(encoded.length / CHUNK_LENGTH) }, (_, index) => encoded.slice(index * CHUNK_LENGTH, (index + 1) * CHUNK_LENGTH));
+    if (!chunks.length || chunks.length > MAX_CHUNKS) { document.title = 'GLAFP2|ERROR|PAYLOAD_LIMIT'; return; }
+    const prefix = PROTOCOL + '|DATA|' + sessionId + '|' + jobId + '|' + profileId + '|' + phase + '|' + attemptId;
+    const frames = chunks.map((chunk, index) => prefix + '|' + index + '|' + chunks.length + '|' + payloadHash + '|' + chunk);
+    frames.push(PROTOCOL + '|DONE|' + sessionId + '|' + jobId + '|' + profileId + '|' + phase + '|' + attemptId + '|' + chunks.length + '|' + payloadHash + '|COMPLETE');
+    if (frames.some((frame) => frame.length > MAX_FRAME_LENGTH)) { document.title = 'GLAFP2|ERROR|FRAME_LIMIT'; return; }
+    let frameIndex = 0;
+    const publish = () => {
+      document.title = frames[frameIndex];
+      document.querySelector('#status').textContent = 'evidence frame ' + (frameIndex + 1) + '/' + frames.length;
+      frameIndex = (frameIndex + 1) % frames.length;
+    };
+    publish(); setInterval(publish, 120);
+  })();
+  </script>
+</body>
+</html>

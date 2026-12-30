@@ -899,7 +899,12 @@
       <div class="section">
         <div class="section-title">Billing Info</div>
         <label>Data Queue</label>
-        <div class="field-hint">Import runs UZBEKISTAN.py, loads UZBEKISTAN_card.txt, consumes the first 7 lines from UZBEKISTAN.txt: country plus 6 address lines.</div>
+        <div class="field-hint">Import lấy một bộ từ kho SQLite. Ctrl+Shift+8 tự chọn tỉnh theo IP của profile cho từng tab.</div>
+        <label for="thaiProvince">Tỉnh khi Import thủ công</label>
+        <select id="thaiProvince" style="width:100%;padding:10px;color:var(--text-primary);background:var(--bg-input);border:1px solid var(--border-medium);border-radius:6px">
+          <option value="">Ngẫu nhiên trong toàn kho Thái Lan</option>
+        </select>
+        <div class="field-hint" id="thaiProvinceStatus">Đang đọc danh sách tỉnh...</div>
         <div class="queue-summary" id="countryQueueSummary">Ready to import data.</div>
         <div class="btn-group queue-toolbar">
           <button class="btn-save" id="btnImport" type="button">Import Data Ctrl+Shift+7</button>
@@ -909,7 +914,7 @@
         <input type="text" id="country" value="" placeholder="Country from first line">
         <label>Address Block</label>
         <div class="field-hint">Uses lines 2-7 from each imported block: Full Name / State or Province / City / Address 1 / Address 2 / Postal Code</div>
-        <textarea id="billingText" style="height:115px;" placeholder="Filled automatically from lines 2-7 of UZBEKISTAN.txt, or enter 6 lines manually"></textarea>
+        <textarea id="billingText" style="height:115px;" placeholder="Địa chỉ được cấp từ SQLite, hoặc nhập thủ công 6 dòng"></textarea>
       </div>
 
       <div class="section">

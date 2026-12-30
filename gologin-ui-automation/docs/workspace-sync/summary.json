@@ -1,9 +1,9 @@
 {
   "counts": {
-    "unchanged": 534,
-    "pending": 723,
-    "added": 4976,
-    "updated": 155,
+    "unchanged": 536,
+    "pending": 686,
+    "added": 5010,
+    "updated": 156,
     "excluded": 78404
   },
   "repository": "https://github.com/hyle-prime/automation-bundle",
@@ -43,7 +43,7 @@
   "batch_intervention": false,
   "application_build_or_tests_run": false,
   "runtime_portability_verified": false,
-  "snapshot_policy": "No consistent live-state snapshot attested; live state and queue/database groups remain pending.",
+  "snapshot_policy": "Live group consistency not attested. See snapshot-groups.json and COMPLETE-SNAPSHOT.md; opaque archives retained without decryptability claims.",
   "source_git_metadata": "Operator .git absent; Uzbekistan .git directory preserved untouched.",
   "selected_native_release_candidates": [
     "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\release\\candidate-b0F0uo",
@@ -52,5 +52,29 @@
     "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\orbita159-refresh\\release\\candidate-K4WXYe",
     "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\orbita159\\release\\candidate-6M38rU",
     "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\cliproxy-only\\release\\candidate-IkyRWO"
-  ]
+  ],
+  "pending_review": {
+    "original_pending_count": 723,
+    "reviewed_count": 723,
+    "transferred_count": 37,
+    "remaining_count": 686,
+    "roles": {
+      "packaged-v8-resource": 2,
+      "extension-source-resource": 20,
+      "opaque-configuration-archive": 2,
+      "opaque-handoff-archive": 4,
+      "build-configuration": 1,
+      "source-documentation": 1,
+      "standalone-html-resource": 4,
+      "extension-resource": 2,
+      "configuration-template": 1
+    },
+    "extension_versions": {
+      "main": "1.0.83",
+      "gpm_installed": "1.0.81"
+    },
+    "no_application_execution": true,
+    "no_batch_intervention": true,
+    "no_decryption": true
+  }
 }
