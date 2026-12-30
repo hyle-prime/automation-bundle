@@ -546,7 +546,8 @@ export async function openExistingProfileSettings(
 
 export async function saveExistingProfileSettings(
   page: Page,
-  timeoutMs = 15000
+  timeoutMs = 15000,
+  guard?: { verify: () => Promise<void>; assertTarget: () => void }
 ): Promise<void> {
   let save = page.getByRole("button", { name: "Save", exact: true }).last();
   if (!(await save.isVisible({ timeout: 1000 }).catch(() => false))) {
@@ -557,6 +558,10 @@ export async function saveExistingProfileSettings(
     }
   }
   await waitForEnabled(save, timeoutMs);
+  if (guard) {
+    await guard.verify();
+    guard.assertTarget();
+  }
   await save.click();
   await page.waitForURL(/#\/profileList/, { timeout: Math.max(30000, timeoutMs) });
 }

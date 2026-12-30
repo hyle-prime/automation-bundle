@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OAICS • Chấm điểm hình thức chuỗi</title>
+  <style>
+    :root{--bg:#090c19;--panel:#11182b;--panel2:#151d33;--line:#29334b;--text:#eff3fc;--muted:#a0aac0;--accent:#8f9fff;--mint:#63dbb1;--amber:#ffca83;--rose:#fc8597;--shadow:0 20px 60px rgba(0,0,0,.23)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 55% 35% at 15% -10%,#263568 0,transparent 100%),radial-gradient(ellipse 42% 26% at 93% 7%,#183c50 0,transparent 100%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);line-height:1.55}
+    button,textarea,input{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:30px 0 70px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:36px}
+    .brand{display:flex;align-items:center;gap:13px;font-weight:780;letter-spacing:.02em}.symbol{display:grid;place-items:center;width:39px;height:39px;border:1px solid #6679c2;border-radius:12px;background:linear-gradient(145deg,#3c4b93,#1b2544);font-size:21px;color:#c9d3ff}.quiet-label{color:var(--muted);font-size:12px;font-weight:620;letter-spacing:.14em;text-transform:uppercase}.offline{display:flex;align-items:center;gap:7px;border:1px solid #365751;background:#132a29;padding:7px 11px;border-radius:99px;font-size:12px;color:#a6ead4;white-space:nowrap}.offline:before{content:"";width:7px;height:7px;background:#64dba9;border-radius:50%;box-shadow:0 0 10px #64dba9}
+    .hero{margin-bottom:27px}.hero h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.045em;line-height:1.16;margin:10px 0 10px}.hero p{color:var(--muted);max-width:760px;margin:0}.accent-text{color:#b3bfff}
+    .card{background:linear-gradient(145deg,rgba(23,32,55,.96),rgba(14,21,39,.97));border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+    .input-card{padding:25px}.sectiontop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:15px}.sectiontitle{font-size:18px;font-weight:720;letter-spacing:-.02em}.subtext{font-size:13px;color:var(--muted);margin-top:4px}.smalltag{font-size:11px;font-weight:700;letter-spacing:.05em;background:#252e48;color:#b8c8f9;border-radius:7px;padding:6px 9px}
+    textarea{width:100%;min-height:164px;resize:vertical;border:1px solid #374360;background:#0d1427;color:#eff3fc;border-radius:12px;padding:16px 17px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.8;transition:border-color .15s}textarea::placeholder{color:#72809c}textarea:focus{border-color:#8393e7;outline:none;box-shadow:0 0 0 3px #8393e726}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.btn{border:1px solid #3d4a68;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;color:var(--text);background:#232d46;transition:transform .1s,background .14s}.btn:hover:not(:disabled){background:#313d5c;transform:translateY(-1px)}.btn.primary{border-color:#a8b5ff;background:linear-gradient(120deg,#aeb9ff,#8597f3);color:#101933;box-shadow:0 6px 20px #6574d332}.btn.primary:hover{background:#c3ccff}.btn.secondary{background:#1a263c}.btn.ghost{background:transparent;border-color:transparent;color:#bcc5de}.btn:disabled{opacity:.45;cursor:not-allowed}.helptext{margin-left:auto;font-size:12px;color:var(--muted)}
+    .note{margin-top:17px;display:flex;align-items:flex-start;gap:10px;padding:12px 15px;border-radius:11px;color:#bdc8e0;background:#172038;border:1px solid #303e5b;font-size:12.5px}.note .i{display:grid;place-items:center;width:18px;height:18px;flex:none;border:1px solid #8997d3;color:#bac6ff;border-radius:50%;font-weight:700;font-size:12px}
+    .result-area{margin-top:26px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:19px}.stat{padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#18233c,#11192c)}.stat .value{font-size:28px;line-height:1.18;letter-spacing:-.04em;font-weight:780;margin-top:10px;font-variant-numeric:tabular-nums}.stat .label{font-size:12px;color:var(--muted)}.stat .value.mint{color:var(--mint)}.stat .value.amber{color:var(--amber)}.stat .value.rose{color:var(--rose)}
+    .results-card{overflow:hidden}.result-header{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.result-table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:650;color:var(--muted);text-align:left;padding:12px 20px;background:#121c31;white-space:nowrap}td{padding:15px 20px;border-top:1px solid #27314a;vertical-align:middle}tbody tr{cursor:pointer;transition:background .1s}tbody tr:hover,tbody tr.selected{background:#273250}tbody tr:first-child td{border-top:0}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.short-id{font-size:12.5px;color:#c9d4f1;white-space:nowrap}.score{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.score.positive{color:var(--mint)}.score.negative{color:var(--rose)}.score.neutral{color:#cbd4e9}.pill{font-size:11px;padding:5px 9px;border-radius:99px;white-space:nowrap;font-weight:720;display:inline-block}.pill.high{background:#173c37;color:#75e2b9}.pill.medium{background:#423521;color:#ffd38c}.pill.low{background:#3e2734;color:#ff9cac}.rule-count{color:#9facca;white-space:nowrap}.rule-count b{color:#dbe3ff}.click-hint{font-size:11px;color:var(--muted)}
+    .errorbox{padding:14px 18px;margin-top:14px;border:1px solid #7e4558;border-radius:11px;background:#321e30;color:#ffb5c2;font-size:13px;white-space:pre-wrap}.details{margin-top:19px;padding:22px 24px}.detailhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.detailhead h3{font-size:18px;margin:0}.code-line{margin:12px 0 17px;overflow-wrap:anywhere;border:1px solid #303d59;background:#0e1729;border-radius:9px;padding:12px 13px;color:#c0cffa;font-size:12px}.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:11px}.rulecard{padding:12px 13px;border:1px solid #303c58;border-radius:10px;background:#131d31;display:flex;align-items:flex-start;gap:10px}.rulecard.off{opacity:.54}.rulecard .pts{flex:none;font-size:12px;font-weight:800;width:35px;text-align:center;border-radius:7px;padding:5px 0;background:#253d39;color:var(--mint)}.rulecard .pts.minus{background:#452b38;color:var(--rose)}.rulecard .ruledesc{font-size:12.5px;color:#ccd5e6}.rulecard .rulecode{font-size:10px;color:var(--muted);margin-bottom:3px;font-weight:750;letter-spacing:.1em}.info-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.info-row strong{font-size:18px;color:var(--text)}
+    .legend{margin-top:25px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}.legend p{font-size:12px;color:var(--muted);margin:0}.foot{margin-top:29px;font-size:12px;color:#8794ac}.empty{padding:45px 22px;text-align:center;color:var(--muted);font-size:13px}.empty strong{display:block;font-size:16px;color:var(--text);margin-bottom:6px}
+    @media(max-width:740px){.wrap{width:min(100% - 24px,1120px);padding-top:21px}header{margin-bottom:24px}.hero h1{font-size:31px}.input-card{padding:16px}.sectiontop{align-items:flex-start}.helptext{flex-basis:100%;margin-left:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:15px}.stat .value{font-size:26px}.result-header{padding:16px}.details{padding:16px}.breakdown{grid-template-columns:1fr}.short-id{font-size:12px}th,td{padding:12px 15px}.click-hint{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="symbol" aria-hidden="true">✦</span><div>OAICS <span style="color:#8f9fff">/</span> SCORE <div class="quiet-label">Phân tích chuỗi ký tự</div></div></div>
+      <div class="offline">Offline · Không truy cập URL</div>
+    </header>
+    <section class="hero">
+      <div class="quiet-label">CÔNG CỤ CHẤM ĐIỂM 9 QUY TẮC</div>
+      <h1>Chấm điểm hình thức <span class="accent-text">link checkout</span></h1>
+      <p>Dán link chứa <code>oaics_</code> hoặc nhập mã 32 ký tự để xem điểm và lý do chi tiết. Có thể phân tích nhiều link cùng lúc, hoàn toàn trên máy của bạn.</p>
+    </section>
+    <section class="card input-card" aria-label="Nhập dữ liệu">
+      <div class="sectiontop"><div><div class="sectiontitle">Nhập link cần phân tích</div><div class="subtext">Mỗi dòng một link; hỗ trợ URL đầy đủ, <code>oaics_...</code> hoặc mã hex 32 ký tự. Dấu X cuối dòng sẽ được bỏ qua khi chấm.</div></div><span class="smalltag">01 / INPUT</span></div>
+      <label for="input" style="position:absolute;left:-10000px">Các link cần phân tích</label>
+      <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://chatgpt.com/checkout/openai_llc/oaics_600332ac1f794e8c9a6318c013f7890f?source=chatgpt_web_merged&promo_campaign=plus-1-month-free&#10;https://chatgpt.com/checkout/openai_llc/oaics_bb49ee2780844451ac759c2d54f53d00?source=chatgpt_web_merged"></textarea>
+      <div class="actions">
+        <button id="analyze" type="button" class="btn primary">✧ Chấm điểm ngay</button>
+        <button id="demo" type="button" class="btn secondary">Dán dữ liệu mẫu</button>
+        <button id="clear" type="button" class="btn ghost">Xóa tất cả</button>
+        <span class="helptext">Ctrl + Enter để chấm nhanh</span>
+      </div>
+      <div class="note"><span class="i">i</span><span><strong>Giới hạn:</strong> Điểm số là phép cộng/trừ theo quy tắc do bạn cung cấp, không phải xác suất thanh toán thành công. Các mã định danh ngẫu nhiên không có bằng chứng cho thấy ký tự trong mã quyết định việc thanh toán.</span></div>
+      <div id="errors" class="errorbox" role="alert" hidden></div>
+    </section>
+    <section id="results" class="result-area" hidden aria-live="polite">
+      <div class="stats">
+        <div class="stat"><div class="label">Số link hợp lệ</div><div class="value" id="total">0</div></div>
+        <div class="stat"><div class="label">Điểm cao (≥ +4)</div><div class="value mint" id="high">0</div></div>
+        <div class="stat"><div class="label">Điểm trung bình (+1 đến +3)</div><div class="value amber" id="medium">0</div></div>
+        <div class="stat"><div class="label">Điểm thấp (≤ 0)</div><div class="value rose" id="low">0</div></div>
+      </div>
+      <div class="card results-card">
+        <div class="result-header"><div><div class="sectiontitle">Kết quả chấm điểm</div><div class="subtext">Sắp xếp từ điểm cao đến thấp · Chọn một dòng để xem chi tiết.</div></div><button id="export" class="btn secondary" type="button">↓ Xuất CSV</button></div>
+        <div class="result-table"><table><thead><tr><th>STT</th><th>Mã link</th><th>Điểm</th><th>Nhóm điểm</th><th>Quy tắc áp dụng</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      </div>
+      <section id="detail" class="card details" aria-label="Chi tiết quy tắc" hidden>
+        <div class="detailhead"><h3>Chi tiết chấm điểm</h3><div class="info-row">Tổng <strong id="detailScore">+0</strong> <span id="detailBadge" class="pill"></span></div></div>
+        <div class="code-line mono" id="detailId"></div>
+        <div class="breakdown" id="breakdown"></div>
+      </section>
+    </section>
+    <div class="legend"><p><strong style="color:#d1daef">Cơ chế:</strong> Mỗi quy tắc tính tối đa một lần; cộng/trừ tất cả quy tắc khớp. Không có mạng, API hay thao tác thanh toán.</p><span class="smalltag">9 RULES · V1.0</span></div>
+    <footer class="foot">Công cụ chỉ phục vụ kiểm tra các giả thuyết thống kê trên chuỗi ký tự. Không thể dùng điểm số để xác nhận trạng thái, tính hợp lệ hay khả năng thanh toán của một link.</footer>
+  </div>
+  <script>
+    'use strict';
+    const RULES = [
+      {id:'R01', points:3, description:'Có ít nhất một cặp ff / 88 / fc / f7 / aa', test:s=>['ff','88','fc','f7','aa'].some(pair=>s.includes(pair))},
+      {id:'R02', points:3, description:'Đầu 4/5/7/8 và đuôi 1/5/7/9/f', test:s=>'4578'.includes(s[0]) && '1579f'.includes(s[31])},
+      {id:'R03', points:2, description:'Vị trí 13–14 là 4a / 40 / 4e / 42', test:s=>['4a','40','4e','42'].includes(s.slice(12,14))},
+      {id:'R04', points:2, description:'4 ký tự đầu toàn số HOẶC số–chữ–số–chữ, mở đầu 1/2/6', test:s=>/^\d{4}$/.test(s.slice(0,4)) || /^[126][a-f][0-9][a-f]/.test(s)},
+      {id:'R05', points:1, description:'Ký tự vị trí 2 là 4/6/9/c/f', test:s=>'469cf'.includes(s[1])},
+      {id:'R06', points:-5, description:'Có ít nhất một cặp ee / bd / da', test:s=>['ee','bd','da'].some(pair=>s.includes(pair))},
+      {id:'R07', points:-3, description:'Đầu b/c/d/e và đuôi 0/4/6/8/a/d', test:s=>'bcde'.includes(s[0]) && '0468ad'.includes(s[31])},
+      {id:'R08', points:-2, description:'Ký tự vị trí 2 hoặc 3 là e/d', test:s=>'ed'.includes(s[1]) || 'ed'.includes(s[2])},
+      {id:'R09', points:-2, description:'Có ít nhất 4 chữ e HOẶC ít nhất 4 chữ d', test:s=>(s.match(/e/g)||[]).length>=4 || (s.match(/d/g)||[]).length>=4}
+    ];
+    const $ = id => document.getElementById(id);
+    const idRegex = /oaics_([a-f0-9]{32})(?![a-f0-9])/i;
+    let latest = [];
+    function parseId(value){
+      const input=value.trim().replace(/\s+(?:X|FAIL|0)\s*$/i,'').trim();
+      const hit=input.match(idRegex);
+      if(hit) return hit[1].toLowerCase();
+      if(/^[a-f0-9]{32}$/i.test(input))return input.toLowerCase();
+      throw new Error('Không thấy oaics_ + 32 ký tự hex (hoặc ID hex 32 ký tự).');
+    }
+    function calculateScore(uid){
+      const s=uid.toLowerCase();
+      if(!/^[0-9a-f]{32}$/.test(s))throw new Error('ID phải là 32 ký tự hex.');
+      const matching = RULES.map(rule=>({...rule, hit:rule.test(s)}));
+      const score = matching.reduce((sum,r)=>sum+(r.hit?r.points:0),0);
+      const group = score>=4?'high':score>=1?'medium':'low';
+      return {id:s,score,group,matching,hitCodes:matching.filter(r=>r.hit).map(r=>r.id)};
+    }
+    function signed(number){return number>0?'+'+number:String(number)}
+    function groupText(group){return group==='high'?'Điểm cao':group==='medium'?'Trung bình':'Điểm thấp'}
+    function setErrors(errors){$('errors').hidden=!errors.length; $('errors').textContent=errors.length?'Bỏ qua '+errors.length+' dòng không hợp lệ:\n'+errors.slice(0,10).join('\n')+(errors.length>10?'\n... và '+(errors.length-10)+' dòng khác.':''):''}
+    function makeCell(text,cls){let td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;return td}
+    function chooseRow(item){
+      document.querySelectorAll('#tbody tr').forEach(tr=>tr.classList.toggle('selected', Number(tr.dataset.line)===item.line));
+      $('detail').hidden=false;$('detailScore').textContent=signed(item.score);$('detailId').textContent='oaics_'+item.id;
+      $('detailBadge').textContent=groupText(item.group);$('detailBadge').className='pill '+item.group;
+      const target=$('breakdown');target.replaceChildren();
+      item.matching.forEach(rule=>{
+        const div=document.createElement('div');div.className='rulecard'+(rule.hit?'':' off');
+        const pts=document.createElement('span');pts.className='pts'+(rule.points<0?' minus':'');pts.textContent=(rule.hit?signed(rule.points):'—');
+        const info=document.createElement('div'),code=document.createElement('div'),description=document.createElement('div');code.className='rulecode';code.textContent=rule.id+(rule.hit?' · ĐÃ KHỚP':' · KHÔNG KHỚP');description.className='ruledesc';description.textContent=rule.description;
+        info.append(code,description);div.append(pts,info);target.append(div);
+      });
+    }
+    function render(items){
+      latest=items.sort((a,b)=>b.score-a.score||a.line-b.line);
+      $('total').textContent=items.length;$('high').textContent=items.filter(x=>x.group==='high').length;$('medium').textContent=items.filter(x=>x.group==='medium').length;$('low').textContent=items.filter(x=>x.group==='low').length;
+      $('results').hidden=items.length===0;$('detail').hidden=true;
+      const table=$('tbody');table.replaceChildren();
+      items.forEach(item=>{
+        const tr=document.createElement('tr');tr.tabIndex=0;tr.dataset.line=item.line;
+        tr.append(makeCell(String(item.line)),makeCell(item.id.slice(0,10)+'…'+item.id.slice(-7),'mono short-id'));
+        const pts=makeCell(signed(item.score),'score '+(item.score>0?'positive':item.score<0?'negative':'neutral'));tr.append(pts);
+        const category=document.createElement('td'),pill=document.createElement('span');pill.className='pill '+item.group;pill.textContent=groupText(item.group);category.append(pill);tr.append(category);
+        tr.append(makeCell(item.hitCodes.length+' / 9 quy tắc','rule-count'));
+        tr.addEventListener('click',()=>chooseRow(item));tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseRow(item)}});
+        table.append(tr);
+      });
+      if(items.length)chooseRow(items[0]);
+    }
+    function analyze(){
+      const text=$('input').value,lines=text.split(/\r?\n/);const output=[],errors=[];
+      lines.forEach((row,index)=>{
+        const value=row.trim();if(!value||value.startsWith('#'))return;
+        try {const id=parseId(value);output.push({...calculateScore(id),url:value,line:index+1})}
+        catch(err){errors.push('Dòng '+(index+1)+': '+err.message)}
+      });
+      setErrors(errors);render(output);
+    }
+    function csvEscape(x){let s=String(x??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+    function downloadCSV(){
+      if(!latest.length)return;
+      const header=['dong','url_nhap','id','diem','nhom_diem','so_quy_tac','ma_quy_tac','chi_tiet'];
+      const rows=latest.map(x=>[x.line,x.url,x.id,x.score,groupText(x.group),x.hitCodes.length,x.hitCodes.join(' | '),x.matching.filter(r=>r.hit).map(r=>r.id+' ('+signed(r.points)+'): '+r.description).join(' | ')]);
+      const csv='\uFEFF'+[header,...rows].map(row=>row.map(csvEscape).join(',')).join('\r\n');
+      const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ket_qua_cham_diem_link.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+    }
+    $('analyze').addEventListener('click',analyze);
+    $('demo').addEventListener('click',()=>{$('input').value='https://chatgpt.com/checkout/openai_llc/oaics_600332ac1f794e8c9a6318c013f7890f?source=chatgpt_web_merged&promo_campaign=plus-1-month-free X\nhttps://chatgpt.com/checkout/openai_llc/oaics_bb49ee2780844451ac759c2d54f53d00?source=chatgpt_web_merged';analyze()});
+    $('clear').addEventListener('click',()=>{$('input').value='';$('results').hidden=true;setErrors([]);latest=[];$('input').focus()});
+    $('export').addEventListener('click',downloadCSV);
+    $('input').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();analyze()}});
+  </script>
+</body>
+</html>

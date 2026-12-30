@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { createHash, webcrypto } from "node:crypto";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { chromium } from "playwright";
@@ -35,6 +36,9 @@ test("observed email verification DOM selects its password link and never fills 
   try {
     const cases = [
       { name: "Thai email verification", html: form, state: "email_verification_step" },
+      { name: "email verification after TOTP survives reload", html: form, state: "manual_action_required", marker: "job-a", nonce: "job-a", mode: "login", expectedReason: "email_verification_after_totp" },
+      { name: "a different job cannot reuse the TOTP marker", html: form, state: "email_verification_step", marker: "job-a", nonce: "job-b", mode: "login" },
+      { name: "registration ignores the login TOTP marker", html: form, state: "email_verification_step", marker: "job-a", nonce: "job-a", mode: "registration" },
       { name: "English email verification", html: form.replace(thaiLabel, "Continue with password"), state: "email_verification_step" },
       { name: "Vietnamese email verification", html: form.replace(thaiLabel, "Tiếp tục với mật khẩu"), state: "email_verification_step" },
       { name: "missing password alternative", html: form.replace(/<a.*?<\/a>/, ""), state: "manual_action_required" },
@@ -50,7 +54,19 @@ test("observed email verification DOM selects its password link and never fills 
         const page = await context.newPage();
         await page.route("**/*", route => route.fulfill({ contentType: "text/html; charset=utf-8", body: fixture.html }));
         await page.goto("https://auth.openai.com/email-verification");
-        const result = await page.evaluate(({ detector, rendered, elementText, challenges, passwordLabel, totp, selectors }) => {
+        if (fixture.marker) {
+          await page.evaluate(async marker => {
+            const bytes = new TextEncoder().encode(`gla-login-totp:${marker}`);
+            const digest = await crypto.subtle.digest("SHA-256", bytes);
+            const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+            sessionStorage.setItem("gla_login_totp_submitted_marker", hex);
+          }, fixture.marker);
+          await page.reload();
+        }
+        const result = await page.evaluate(async ({ detector, rendered, elementText, challenges, passwordLabel, totp, selectors, nonce, mode }) => {
+          const markerBytes = nonce ? new TextEncoder().encode(`gla-login-totp:${nonce}`) : null;
+          const markerDigest = markerBytes ? await crypto.subtle.digest("SHA-256", markerBytes) : null;
+          const markerHex = markerDigest ? Array.from(new Uint8Array(markerDigest), byte => byte.toString(16).padStart(2, "0")).join("") : "";
           const setup = `
             const SELECTORS = ${JSON.stringify(selectors)};
             ${challenges}
@@ -71,7 +87,8 @@ test("observed email verification DOM selects its password link and never fills 
               return hit === element || element.contains(hit);
             };
             const authorizeUntilStoppedAction = async () => true;
-            const notes = [], config = {};
+            const notes = [], config = { nonce: ${JSON.stringify(nonce)}, mode: ${JSON.stringify(mode)}, loginTotpMarker: ${JSON.stringify(markerHex)} };
+            let activeConfig = config;
             let clicks = 0, codeRequests = 0;
             const sendState = async (_config, _state, note) => notes.push(note);
             const requestTotpCode = async () => { codeRequests++; throw new Error("Email codes must not request TOTP"); };
@@ -86,7 +103,7 @@ test("observed email verification DOM selects its password link and never fills 
             };
             ${detector}
             ${totp}
-            return { detectState, continueLoginWithPassword, fillTotpStep, config, counts: () => ({ clicks, codeRequests, notes }) };
+            return { detectState, continueLoginWithPassword, fillTotpStep, config, counts: () => ({ clicks, codeRequests, notes, reason: lastManualActionReason }) };
           `;
           return (async () => {
             const api = new Function(setup)();
@@ -96,13 +113,14 @@ test("observed email verification DOM selects its password link and never fills 
             const next = await api.continueLoginWithPassword(api.config, {});
             return { initial, refusedTotp, emailCodeValue, next, ...api.counts() };
           })();
-        }, { detector, rendered, elementText, challenges: source.slice(challengesStart, challengesEnd), passwordLabel, totp, selectors: CHATGPT_EXTENSION_SELECTORS });
+        }, { detector, rendered, elementText, challenges: source.slice(challengesStart, challengesEnd), passwordLabel, totp, selectors: CHATGPT_EXTENSION_SELECTORS, nonce: fixture.nonce, mode: fixture.mode });
         assert.equal(result.initial, fixture.state);
         assert.equal(result.refusedTotp, fixture.state);
         assert.equal(result.emailCodeValue, "");
         assert.equal(result.codeRequests, 0);
         assert.equal(result.next, fixture.state === "email_verification_step" ? "password_step" : fixture.state);
         assert.equal(result.clicks, fixture.state === "email_verification_step" ? 1 : 0);
+        if (fixture.expectedReason) assert.equal(result.reason, fixture.expectedReason);
       } finally { await context.close(); }
     });
   } finally { await browser.close(); }
@@ -162,4 +180,134 @@ test("navigation to email verification while waiting for an OTP input releases n
     requestTotpCode: async () => assert.fail("The email verification input must not request an authenticator code")
   });
   assert.equal(await api.fillTotpStep({}, false, {}), "email_verification_step");
+});
+
+
+test("TOTP login marks the job before dispatch and keeps it across navigation", async () => {
+  const saved = new Map<string, string>();
+  const input = { value: "", isConnected: true };
+  let submitted = 0;
+  const config = { mode: "login", nonce: "job-a" };
+  const api = runInNewContext(`${totp}\n({fillTotpStep})`, {
+    detectState: () => "totp_step",
+    SELECTORS: { totpInput: [] }, TIMEOUTS: { totpStepMs: 1 },
+    waitForVisible: async () => input,
+    loginPreDispatchExhausted: async () => false,
+    requestTotpCode: async () => "123456",
+    fillInput: async (element: typeof input, value: string) => { element.value = value; return true; },
+    authorizeUntilStoppedAction: async () => true,
+    loginTotpMarkerFor: async () => "job-hash",
+    submitClaimedLoginStep: async () => {
+      submitted++;
+      assert.equal(saved.get("gla_login_totp_submitted_marker"), "job-hash");
+      return true;
+    },
+    waitForState: async () => "manual_action_required",
+    loginStateWaitOptions: () => ({}), loginTransitionTimeout: () => 1, sendState: async () => undefined,
+    sendAutomationSubmitReceipt: async () => true,
+    automationOwnershipLost: false,
+    window: { sessionStorage: { setItem: (key: string, value: string) => saved.set(key, value), getItem: (key: string) => saved.get(key) } }
+  });
+  assert.equal(await api.fillTotpStep(config, false, {}), "manual_action_required");
+  assert.equal(submitted, 1);
+  assert.equal(saved.get("gla_login_totp_submitted_marker"), "job-hash");
+});
+
+test("login reports the after-TOTP email verification reason and does not continue", async () => {
+  const start = source.indexOf("  async function runLogin(config) {");
+  const end = source.indexOf("\n  let runInProgress", start);
+  const sent: Array<{state: string; notes: string}> = [];
+  await runInNewContext(`${source.slice(start, end)}\nrunLogin({ loginExpiresAt: 1000, mode: "login" });`, {
+    Date: { now: () => 0 }, TIMEOUTS: { extensionBootMs: 1 },
+    diagnoseLoginWorkerVersion: async () => undefined,
+    waitForState: async () => "manual_action_required", loginStateWaitOptions: () => ({}),
+    sendState: async () => undefined,
+    sendResult: async (_config: unknown, state: string, notes: string) => sent.push({state, notes}),
+    lastManualActionReason: "email_verification_after_totp"
+  });
+  assert.deepEqual(sent, [{state: "manual_action_required", notes: "manual_action:email_verification_after_totp"}]);
+});
+
+
+test("first email verification continues through password and only the second after TOTP stops", async () => {
+  const start = source.indexOf("  async function runLogin(config) {");
+  const end = source.indexOf("\n  let runInProgress", start);
+  const actions: string[] = [];
+  const sent: Array<{state: string; notes: string}> = [];
+  await runInNewContext(`${source.slice(start, end)}\nrunLogin({ loginExpiresAt: 1000, mode: "login" });`, {
+    Date: { now: () => 0 }, TIMEOUTS: { extensionBootMs: 1 },
+    diagnoseLoginWorkerVersion: async () => undefined,
+    waitForState: async () => "email_step", loginStateWaitOptions: () => ({}),
+    sendState: async () => undefined,
+    fillEmailStep: async () => { actions.push("email"); return "email_verification_step"; },
+    continueLoginWithPassword: async () => { actions.push("password_choice"); return "password_step"; },
+    fillPasswordStep: async () => { actions.push("password"); return "totp_step"; },
+    fillTotpStep: async () => { actions.push("totp"); return "manual_action_required"; },
+    sendResult: async (_config: unknown, state: string, notes: string) => sent.push({state, notes}),
+    lastManualActionReason: "email_verification_after_totp"
+  });
+  assert.deepEqual(actions, ["email", "password_choice", "password", "totp"]);
+  assert.deepEqual(sent, [{state: "manual_action_required", notes: "manual_action:email_verification_after_totp"}]);
+});
+
+
+test("TOTP persistence stores a fingerprint, never the login nonce", async () => {
+  const markerFunction = functionSource("loginTotpMarkerFor", "resolveConfig");
+  const markerFor = runInNewContext(`${markerFunction}\nloginTotpMarkerFor`, {
+    crypto: webcrypto, TextEncoder, Uint8Array
+  });
+  const nonce = "distinct-login-job";
+  const marker = await markerFor(nonce);
+  assert.equal(marker, createHash("sha256").update(`gla-login-totp:${nonce}`).digest("hex"));
+  assert.notEqual(marker, nonce);
+  assert.notEqual(marker, await markerFor("other-login-job"));
+});
+
+
+test("TOTP is not submitted if the navigation marker cannot be saved", async () => {
+  let submitted = false;
+  const input = { value: "", isConnected: true };
+  const api = runInNewContext(`${totp}\n({fillTotpStep, reason: () => lastManualActionReason})`, {
+    detectState: () => "totp_step", SELECTORS: { totpInput: [] }, TIMEOUTS: { totpStepMs: 1 },
+    waitForVisible: async () => input, loginPreDispatchExhausted: async () => false,
+    requestTotpCode: async () => "123456", fillInput: async (element: typeof input, value: string) => { element.value = value; return true; },
+    authorizeUntilStoppedAction: async () => true, loginTotpMarkerFor: async () => "job-hash",
+    submitClaimedLoginStep: async () => { submitted = true; return true; },
+    lastManualActionReason: "",
+    window: { sessionStorage: { setItem: () => { throw new Error("unavailable"); } } }
+  });
+  assert.equal(await api.fillTotpStep({ mode: "login", nonce: "job-a" }, false, {}), "manual_action_required");
+  assert.equal(api.reason(), "totp_tracking_unavailable");
+  assert.equal(submitted, false);
+});
+
+
+test("a definite pre-dispatch refusal clears only a newly created TOTP marker", async t => {
+  for (const fixture of [
+    { name: "refused before dispatch", prior: false, refused: true, retained: false },
+    { name: "ambiguous dispatch", prior: false, refused: false, retained: true },
+    { name: "previously submitted", prior: true, refused: true, retained: true }
+  ]) await t.test(fixture.name, async () => {
+    const saved = new Map<string, string>();
+    if (fixture.prior) saved.set("gla_login_totp_submitted_marker", "job-hash");
+    const input = { value: "", isConnected: true };
+    const config: Record<string, unknown> = { mode: "login", nonce: "job-a" };
+    const api = runInNewContext(`${totp}\n({fillTotpStep})`, {
+      detectState: () => "totp_step", SELECTORS: { totpInput: [] }, TIMEOUTS: { totpStepMs: 1 },
+      waitForVisible: async () => input, loginPreDispatchExhausted: async () => false,
+      requestTotpCode: async () => "123456",
+      fillInput: async (element: typeof input, value: string) => { element.value = value; return true; },
+      authorizeUntilStoppedAction: async () => true, loginTotpMarkerFor: async () => "job-hash",
+      submitClaimedLoginStep: async () => { config.loginTotpDefinitelyNotDispatched = fixture.refused; return false; },
+      automationOwnershipLost: false, diagnoseLoginSubmit: async () => "not_dispatched", sendState: async () => undefined,
+      window: { sessionStorage: {
+        setItem: (key: string, value: string) => saved.set(key, value),
+        getItem: (key: string) => saved.get(key),
+        removeItem: (key: string) => saved.delete(key)
+      } }
+    });
+    assert.equal(await api.fillTotpStep(config, false, {}), "totp_submit_failed");
+    assert.equal(saved.has("gla_login_totp_submitted_marker"), fixture.retained);
+    assert.equal(config.loginTotpSubmitted, fixture.retained);
+  });
 });

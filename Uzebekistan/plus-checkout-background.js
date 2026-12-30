@@ -1,8 +1,11 @@
 (() => {
   if (globalThis.__SAF_PLUS_CHECKOUT_BACKGROUND__) return;
 
+  const BASE_STORAGE_KEY = '_safPlusCheckoutWorkflow';
+  let trustedClickQueue = Promise.resolve();
+  function createController(ownerTabId = null) {
   const shared = globalThis.__SAF_PLUS_CHECKOUT_SHARED__;
-  const STORAGE_KEY = '_safPlusCheckoutWorkflow';
+  const STORAGE_KEY = ownerTabId == null ? BASE_STORAGE_KEY : BASE_STORAGE_KEY + ':' + ownerTabId;
   const DUPLICATE_WINDOW_MS = 1200;
   const WORKFLOW_TIMEOUT_MS = 90000;
   const NATIVE_NAVIGATION_GRACE_MS = 2500;
@@ -12,7 +15,6 @@
   let activeRun = null;
   let lastTriggerAt = 0;
   let startInFlight = false;
-  let trustedClickQueue = Promise.resolve();
   let promoContinuation = null;
 
   function getStorage() {
@@ -307,7 +309,16 @@
     const storage = getStorage();
     if (!storage) return null;
     const data = await storage.get(STORAGE_KEY).catch(() => ({}));
-    return data?.[STORAGE_KEY] || null;
+    if (data?.[STORAGE_KEY]) return data[STORAGE_KEY];
+    if (ownerTabId != null) {
+      const legacy = (await storage.get(BASE_STORAGE_KEY))?.[BASE_STORAGE_KEY];
+      if (legacy?.tabId === ownerTabId) {
+        await storage.set({ [STORAGE_KEY]: legacy });
+        await storage.remove(BASE_STORAGE_KEY);
+        return legacy;
+      }
+    }
+    return null;
   }
 
   async function writeLock(run) {
@@ -738,7 +749,7 @@
     if (activeRun?.tabId === tabId) await releaseRun(activeRun, 'CANCELLED');
   }
 
-  globalThis.__SAF_PLUS_CHECKOUT_BACKGROUND__ = Object.freeze({
+  return Object.freeze({
     STORAGE_KEY,
     start,
     handleRuntimeMessage,
@@ -752,5 +763,39 @@
     getActiveRun: () => activeRun,
     isVerifiedCheckoutPage,
     parseCheckoutCandidate: shared.parseCheckoutCandidate
+  });
+  }
+  const controllers = new Map();
+  const utilities = createController();
+  function forTab(tabId) {
+    if (!Number.isInteger(tabId) || tabId <= 0) return null;
+    if (!controllers.has(tabId)) controllers.set(tabId, createController(tabId));
+    return controllers.get(tabId);
+  }
+  globalThis.__SAF_PLUS_CHECKOUT_BACKGROUND__ = Object.freeze({
+    get STORAGE_KEY() {
+      return controllers.size === 1 ? controllers.values().next().value.STORAGE_KEY : BASE_STORAGE_KEY;
+    },
+    storageKeyFor: tabId => BASE_STORAGE_KEY + ':' + tabId,
+    async start(tab, options = {}) {
+      const target = tab?.id ? tab : (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+      return forTab(target?.id)?.start(target, options)
+        || { ok: false, code: 'active_tab_missing', error: 'Active tab was not found.' };
+    },
+    handleRuntimeMessage: (message, sender) =>
+      forTab(sender?.tab?.id)?.handleRuntimeMessage(message, sender) || null,
+    handleTabUpdated: (tabId, change, tab) =>
+      forTab(tabId)?.handleTabUpdated(tabId, change, tab),
+    async handleTabRemoved(tabId) {
+      const controller = forTab(tabId);
+      await controller?.handleTabRemoved(tabId);
+      controllers.delete(tabId);
+    },
+    getActiveRun: tabId => Number.isInteger(tabId)
+      ? controllers.get(tabId)?.getActiveRun() || null
+      : Array.from(controllers.values()).map(controller => controller.getActiveRun()).find(Boolean) || null,
+    clickGradedOffer: utilities.clickGradedOffer,
+    isVerifiedCheckoutPage: utilities.isVerifiedCheckoutPage,
+    parseCheckoutCandidate: utilities.parseCheckoutCandidate
   });
 })();

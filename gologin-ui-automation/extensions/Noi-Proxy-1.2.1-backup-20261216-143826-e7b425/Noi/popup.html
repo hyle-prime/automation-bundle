@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nối • Proxy cho profile</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="model.js"></script>
+  <script defer src="cliproxy.js"></script>
+  <script defer src="popup.js"></script>
+  <script defer src="clip-ui.js"></script>
+</head>
+<body>
+<header>
+  <img alt="" src="icon48.png" width="27" height="27">
+  <h1>Nối</h1>
+  <span class="scope"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18M10 4v5"/></svg> Toàn profile</span>
+</header>
+<main>
+  <section class="status" id="status" aria-live="polite">
+    <div class="info"><span id="flag">ĐANG ĐỌC</span><h2 id="current">Cài đặt proxy</h2><p id="detail">Đợi một chút…</p></div>
+    <svg class="route" id="route" aria-hidden="true" viewBox="0 0 84 76">
+      <circle cx="42" cy="38" r="31"/><ellipse cx="42" cy="38" rx="15" ry="31"/>
+      <path d="M11 38h62M16 21q26 9 52 0M16 55q26-9 52 0"/>
+      <path class="orbit" d="M10 44C-11 83 85 34 81 20q-1-5-11-4"/><circle class="point" cx="67" cy="37" r="4"/>
+    </svg>
+    <button class="release" id="release" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 3v9m-6-6a9 9 0 1 0 12 0"/></svg><span>Tắt</span></button>
+  </section>
+  <div role="alert" id="notice" hidden></div>
+  <div id="orbita" hidden>
+    <p id="orbita-note"></p>
+    <button id="allow-orbita" type="button">Cho phép thử trên profile này</button>
+    <button id="stop-orbita" type="button" hidden>Ngừng cho phép thử</button>
+  </div>
+  <section id="saved" hidden>
+    <div class="heading"><h2>Proxy đã lưu <span id="count"></span></h2><button type="button" class="add" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Thêm</button></div>
+    <div id="list"></div>
+  </section>
+  <form id="editor" autocomplete="off" hidden novalidate>
+    <div class="heading"><h2 id="editor-title">Thêm proxy</h2><button type="button" class="text" id="cancel" hidden>Hủy</button></div>
+    <div class="group">
+      <label for="scheme">Giao thức
+        <select id="scheme">
+          <option value="http">HTTP</option><option value="https">HTTPS</option>
+          <option value="socks4">SOCKS4</option><option value="socks5">SOCKS5</option>
+        </select>
+      </label>
+      <label for="address">Máy chủ và cổng
+        <input id="address" placeholder="proxy.example:8080" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="320" required>
+      </label>
+    </div>
+    <p id="auth"></p>
+    <label for="name">Tên gợi nhớ <span>· Không bắt buộc</span>
+      <input id="name" placeholder="Ví dụ: Văn phòng" maxlength="40" spellcheck="false">
+    </label>
+    <div class="actions">
+      <button type="button" id="save-only">Chỉ lưu</button>
+      <button type="submit" id="apply" class="primary">Lưu và bật</button>
+    </div>
+    <button id="remove" class="text danger" type="button" hidden>Xóa proxy này</button>
+  </form>
+</main>
+<details id="clip-panel">
+  <summary>Lấy proxy từ Cliproxy</summary>
+  <p>Cliproxy nhận IP kết nối và các tùy chọn dưới đây. Lấy danh sách có thể trừ hạn mức. Bạn chọn địa chỉ để điền.</p>
+  <div id="clip-fields">
+    <label for="region">Quốc gia<input id="region" value="Rand" placeholder="VN" maxlength="4" spellcheck="false" autocomplete="off"></label>
+    <label for="quantity">Số lượng<input id="quantity" type="number" min="1" max="10" step="1" value="1"></label>
+    <label for="duration">Phút<input id="duration" type="number" min="1" max="1440" step="1" placeholder="Tùy chọn" value="10"></label>
+    <label for="clip-scheme">Giao thức<select id="clip-scheme"><option value="http">HTTP</option><option value="socks5">SOCKS5</option></select></label>
+  </div>
+  <p class="clip-tip">Rand = ngẫu nhiên, hoặc nhập mã như VN. Chọn giao thức đúng theo gói của bạn.</p>
+  <div class="bridge-actions">
+    <button id="grant" type="button" class="primary">Cấp quyền API</button>
+    <button id="fetch" type="button" class="primary" hidden>Lấy danh sách</button>
+    <button id="ungrant" type="button" hidden>Gỡ quyền</button>
+  </div>
+  <p id="clip-status" role="status">Cấp quyền chưa sử dụng hạn mức.</p>
+  <div id="preview"></div>
+</details>
+<details id="bridge">
+  <summary>Kết nối tiện ích <span id="link-state">Tắt</span></summary>
+  <p>Chỉ cho phép một tiện ích đáng tin cậy chuyển toàn profile sang proxy đã lưu có tên riêng. Để tắt hẳn: ngắt kết nối rồi tắt proxy.</p>
+  <label for="receiver">ID của Nối
+    <input id="receiver" readonly spellcheck="false" autocomplete="off">
+  </label>
+  <label for="sender">ID tiện ích được phép gửi
+    <input id="sender" placeholder="32 ký tự từ a đến p" spellcheck="false" autocapitalize="off" autocomplete="off">
+  </label>
+  <div class="bridge-actions">
+    <button id="allow" class="primary" type="button">Cho phép</button>
+    <button id="revoke" type="button" hidden>Ngắt kết nối</button>
+  </div>
+  <div id="fetch-access" hidden>
+    <p>Quyền bổ sung: mỗi lệnh của tiện ích này có thể tốn hạn mức Cliproxy, đổi proxy của cả profile và gửi lại địa chỉ proxy cho tiện ích đó.</p>
+    <button id="allow-fetch" type="button">Cho phép lấy và đổi proxy</button>
+    <button id="stop-fetch" type="button" hidden>Ngừng cho phép lấy và đổi proxy</button>
+  </div>
+  <p id="bridge-note" role="status"></p>
+</details>
+<details id="help">
+  <summary>Phạm vi và quyền riêng tư</summary>
+  <p>Proxy áp dụng cho kết nối web mới của các tab trong profile này. Cửa sổ ẩn danh có thể kế thừa cài đặt. Kết nối cũ có thể cần mở lại.</p>
+  <p>ON nghĩa là đã đặt cấu hình, không xác nhận IP hay kết nối. Khi tắt, trình duyệt có thể kết nối trực tiếp hoặc dùng proxy khác.</p>
+  <p>Nối lưu tên, giao thức, địa chỉ và ID đã cấp quyền trong profile. GoLogin có thể đồng bộ dữ liệu profile. Không nhập mật khẩu ở đây. Chỉ dùng proxy bạn tin cậy.</p>
+</details>
+<template id="row">
+  <div class="row">
+    <div class="item"><strong></strong><small></small></div>
+    <button type="button" class="edit" aria-label="Sửa"><svg viewBox="0 0 24 24"><path d="m4 15-1 6 6-1 12-12a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0zm9-9 5 5"/></svg></button>
+    <button type="button" class="use">Dùng</button>
+  </div>
+</template>
+</body>
+</html>

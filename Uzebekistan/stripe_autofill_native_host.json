@@ -1,0 +1,9 @@
+{
+    "name":  "com.stripe_autofill_new_site.data_import",
+    "description":  "Stripe Auto-Fill data importer",
+    "path":  "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.exe",
+    "type":  "stdio",
+    "allowed_origins":  [
+                            "chrome-extension://oeiofggfobphplhofdknonobekddbpgm/"
+                        ]
+}

@@ -10,3 +10,10 @@ test("Electron renderer trust uses exact production and development URLs", () =>
   assert.equal(isTrustedRendererUrl("file:///tmp/renderer.html", dev), false);
   assert.throws(() => normalizeTrustedRendererUrl("https://attacker.example/"), /loopback/);
 });
+
+test("production renderer is pinned to the bundled URL", () => {
+  const bundled = "file:///app/renderer/index.html";
+  assert.equal(isTrustedRendererUrl(bundled, bundled), true);
+  assert.equal(isTrustedRendererUrl("file:///app/renderer/other.html", bundled), false);
+  assert.equal(isTrustedRendererUrl("http://localhost:5173/", bundled), false);
+});

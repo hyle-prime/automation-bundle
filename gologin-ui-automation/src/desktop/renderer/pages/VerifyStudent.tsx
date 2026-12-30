@@ -35,7 +35,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return <label className="grid gap-2"><span className="text-xs font-semibold text-[#efe2c2]">{label}</span>{children}</label>;
 }
 export function VerifyStudent() {
-  const [path, setPath] = useState("");
+  const [path, setPath] = useState("C:\\New_folder\\Code\\python\\Uzebekistan\\Student_info.txt");
   const [clientId, setClientId] = useState("");
   const [clientSecret, setClientSecret] = useState("");
   const [oauthConfigured, setOauthConfigured] = useState(false);
@@ -43,7 +43,7 @@ export function VerifyStudent() {
   const [mailProvider,setMailProvider]=useState<'gmail'|'outlook'>('outlook');
   const [configuredMailProvider,setConfiguredMailProvider]=useState<'gmail'|'outlook'>('outlook');
   const [configuredOutlookPath,setConfiguredOutlookPath]=useState('');
-  const [outlookPath,setOutlookPath]=useState('');
+  const [outlookPath,setOutlookPath]=useState('C:\\New_folder\\Code\\python\\Uzebekistan\\kho_outlook.txt');
   const [outlook,setOutlook]=useState<{accounts:number;ready:boolean;error?:string}>({accounts:0,ready:false});
   const [checkEmail,setCheckEmail]=useState('');
   const [mailChecked,setMailChecked]=useState(false);

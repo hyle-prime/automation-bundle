@@ -1,3 +1,56 @@
+Cấu hình hiện tại V16 — chỉ postal bắt đầu3, kết thúc0 (2026-12-13)
+================================================================
+Chỉ chọn dòng catalog có postal5sốASCII khớp 3[0-9]{3}0 (3xxx0).
+Không thay postal của địa danh khác. Catalog hiện có1433xã/phường,
+165huyện/quận,10tỉnh phù hợp. Province/City/Address2/Postal cùng dòng nguồn.
+Giữ chỉ tên2từ, địa chỉ tách trườngV14,7dòngUTF-8 và hai tên file mặc định.
+V16 có fingerprint/review riêng gồm postal_code_pattern và phạm vi đã lọc.
+Các moduleV15 và trước đó giữ byte để đọc queue cũ, không áp filter mới
+lên dữ liệu lịch sử. Không có địa danh phù hợp thì báo lỗi trước ghi.
+Xem THAI_V16_POSTAL_PATTERN_README.md. Các đoạn bên dưới là lịch sử.
+
+Cấu hình hiện tại V15 — chỉ tên hai từ (2026-12-13)
+=================================================
+Mỗi tên gồm một tên riêng nguồn + đúng một khoảng trắng ASCII + một họ
+nguồn đơn nguyên vẹn. Không có danh xưng, tên đệm hoặc họ hai cụm trong
+lô sinh mới. --three-token-percent mặc định 0 và chỉ chấp nhận 0.
+Giữ phong cách ưu tiên token nguồn dài/đa dạng và chống trùng họ tên trong
+lô. Giữ curation, ngưỡng họ1, toàn quốc và cách tách Address1/Address2 V14.
+Output vẫn UZBEKISTAN.txt, address_pattern_log.txt và mỗi bản7dòngUTF-8.
+V15 có fingerprint/review riêng; module V14 và các reader cũ giữ byte để
+đọc lô có tên3từ lịch sử. Không tự chuyển tên trong queue đang dùng.
+Xem THAI_V15_TWO_WORD_NAMES_README.md. Các đoạn bên dưới là lịch sử.
+
+Cấu hình hiện tại V14 — tách địa chỉ theo trường biểu mẫu (2026-12-12)
+=================================================================
+Không lặp tỉnh/huyện/postal/quốc gia trong Address 1/2 vì đã có trường riêng.
+Address 1 chỉ số nhà, Moo/làng đã xử lý, ngõ và đường. Address 2 chỉ dự án,
+tòa/số tòa/tầng/phòng nếu có rồi xã/phường của đúng địa danh catalog.
+Chi tiết tòa/phòng không bị lặp sang Address 1. Không ghi tổng số tầng hoặc
+nhãn dài không cần thiết để ép độ dài. Nhà ít thành phần có Address 2 ngắn.
+Vẫn 7 dòng UTF-8, Thailand dòng 1, Province/City dòng3/4, Postal Code dòng7
+ASCII. Address 1/2 dùng kiểu số đã chọn. Tên V11 và độ phủ toàn quốc giữ nguyên.
+Khóa chống trùng hiển thị dùng cả Address 1 và Address 2 trong địa danh;
+cùng số nhà/đường nhưng khác phòng vẫn được phân biệt. Khóa semantic vẫn
+là thành phần địa chỉ, độc lập profile/chữ số. V13 và module lịch sử giữ byte.
+Xem THAI_V14_FORM_ADDRESS_README.md. Nội dung V13/V12 ở dưới là lịch sử.
+
+Cấu hình hiện tại V13 — Address 1 và Address 2 dài (2026-12-12)
+============================================================
+Mặc định --address-profile detailed. Address 1 dùng nhãn đầy đủ cho các
+thành phần thực có: nhà, dự án, tòa, tầng/tổng tầng, phòng, Moo/làng,
+ngõ và đường. Không thêm Moo, phòng hoặc dự án ngoài metadata.
+Address 2 ghi xã/phường, huyện/quận, tỉnh, postal và ประเทศไทย từ cùng
+dòng catalog. Thông tin hành chính được lặp chủ ý ở dòng này theo yêu
+cầu làm dài hiện tại; không nối nguyên Address 2 vào cuối Address 1.
+Giữ toàn quốc, tên V11, semantic identity, nguồn gốc và hợp đồng 7 dòng.
+Chữ số Address 1/2 theo numeric-style; postal ở dòng 7 luôn 5 số ASCII.
+--address-profile natural hoặc compact vẫn trả dạng ngắn như trước.
+V13 có phiên bản trình bày/fingerprint/hồ sơ duyệt riêng. Các module cũ
+không bị sửa byte; public reader tiếp tục đọc queue V11/V12 và legacy.
+Xem THAI_V13_LONG_ADDRESS_README.md và THAI_CURRENT_README.md. Các đoạn
+ở dưới là ghi chú lịch sử, không phải mặc định hiện tại của V13.
+
 Cấu hình hiện tại — khôi phục địa chỉ đa dạng toàn quốc (2026-12-08)
 =================================================================
 Entrypoint gen_thai.py dùng lại nguyên bộ sinh V11 trên toàn bộ catalog.

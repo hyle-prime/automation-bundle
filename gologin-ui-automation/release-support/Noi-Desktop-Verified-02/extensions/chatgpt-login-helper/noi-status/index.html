@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Gọi Nối</title>
+  <link rel="stylesheet" href="view.css">
+  <script defer src="ready.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Gọi Nối</h1>
+    <section id="report" role="status" aria-live="polite" aria-atomic="true" data-state="checking">
+      <h2 id="summary">Đang kiểm tra kết nối…</h2>
+      <p id="detail">Bước này không lấy proxy và không trừ hạn mức.</p>
+    </section>
+    <button id="refresh" type="button" disabled>Kiểm tra lại miễn phí</button>
+    <fieldset>
+      <legend>Đổi proxy cho profile này</legend>
+      <div class="fields">
+        <label>Quốc gia
+          <input id="region" type="text" placeholder="TH" maxlength="4" autocomplete="off" spellcheck="false" aria-describedby="hint">
+        </label>
+        <label>Giao thức
+          <select id="scheme">
+            <option value="">Chọn…</option>
+            <option value="socks5">SOCKS5</option>
+            <option value="http">HTTP</option>
+          </select>
+        </label>
+      </div>
+      <p id="hint">Nhập mã hai chữ, ví dụ TH, hoặc Rand để chọn ngẫu nhiên.</p>
+      <p id="cost">Mỗi lần bấm có thể trừ hạn mức CliProxy cho tối đa 30 proxy. Nối sẽ áp dụng proxy nhanh nhất cho cả profile.</p>
+      <button id="start" type="button" aria-describedby="cost" disabled>Đo 30 và đổi proxy</button>
+    </fieldset>
+    <footer>
+      <p id="result" role="status" aria-live="polite" aria-atomic="true">Chưa có yêu cầu trong phiên này.</p>
+      <button id="read" type="button" hidden>Đọc lại kết quả miễn phí</button>
+    </footer>
+  </main>
+</body>
+</html>

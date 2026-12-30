@@ -10,7 +10,7 @@ const source = await readFile(
 
 type Stored = Map<string, unknown>;
 
-function documentContext(urlText: string, sessionId: string, stored: Stored) {
+function documentContext(urlText: string, sessionId: string, stored: Stored, navigation?: () => unknown[]) {
   const url = new URL(urlText);
   const logs: string[] = [];
   const listeners = new Map<string, Array<(event: Record<string, unknown>) => void>>();
@@ -25,7 +25,7 @@ function documentContext(urlText: string, sessionId: string, stored: Stored) {
       hash: url.hash
     },
     navigator: { language: "en-US" },
-    performance: { now: () => 10 },
+    performance: { now: () => 10, getEntriesByType: navigation },
     crypto: { randomUUID: () => sessionId },
     console: { log: (value: unknown) => logs.push(String(value)) },
     setTimeout,
@@ -116,4 +116,28 @@ test("browser diagnostic isolates each automation run while retaining redirects 
   assert.equal(JSON.stringify(payload).includes("nonce-beta"), false);
   assert.equal(payload.safety.inputValuesRead, false);
   assert.equal(payload.safety.keyValuesRead, false);
+});
+
+test("navigation diagnostics distinguish reload from navigation in the same session without copying entries", async () => {
+  const stored: Stored = new Map();
+  for (const type of ["navigate", "reload", "back_forward"] as const) {
+    const page = documentContext("https://chatgpt.com/?gla_job=same-job", type, stored,
+      () => [{ type, name: "private-url-marker", serverTiming: ["private-server-marker"] }]);
+    await settle();
+    const record = stored.get("gla_input_automation_diag_v2_record:navigate:" + type) as { navigationType: string };
+    assert.equal(record.navigationType, type);
+    assert.equal(page.logs.join("").includes("private-"), false);
+    assert.equal(JSON.stringify(record).includes("private-"), false);
+  }
+});
+
+test("unsupported, absent or throwing navigation timing leaves the diagnostic usable", async () => {
+  for (const nav of [undefined, () => [], () => [{ type: "private-marker" }], () => { throw Error("private-marker"); }]) {
+    const stored: Stored = new Map();
+    const page = documentContext("https://chatgpt.com/?gla_job=synthetic", "fallback", stored, nav);
+    await settle();
+    const record = stored.get("gla_input_automation_diag_v2_record:fallback:fallback") as { navigationType: string };
+    assert.equal(record.navigationType, "unknown");
+    assert.equal(page.logs.join("").includes("private-marker"), false);
+  }
 });

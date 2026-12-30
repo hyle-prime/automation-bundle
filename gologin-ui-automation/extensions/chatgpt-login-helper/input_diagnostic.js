@@ -223,6 +223,16 @@
     };
   }
 
+  // Navigation Timing describes the document, not who requested a reload.
+  // Never copy the entry itself (it may contain a URL and server metadata).
+  function navigationType() {
+    try {
+      const type = performance.getEntriesByType?.("navigation")?.[0]?.type;
+      if (type === "reload" || type === "navigate" || type === "back_forward") return type;
+    } catch { /* Timing may be unavailable in this document. */ }
+    return "unknown";
+  }
+
   function buildSnapshot(label) {
     const summary = Object.fromEntries(
       Array.from(counts.entries()).sort(([a], [b]) => a.localeCompare(b))
@@ -234,6 +244,7 @@
       startedAt,
       diagnosticSessionId: activeConfig?.sessionId || null,
       documentId,
+      navigationType: navigationType(),
       safety: {
         cookiesRead: false,
         pageStorageRead: false,

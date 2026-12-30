@@ -141,7 +141,7 @@ function responses(child: ChildProcessWithoutNullStreams) {
 test("persistent relay accepts fragmented consecutive frames, rereads rotated auth, and exits on EOF", async () => {
   const folder = await mkdtemp(join(tmpdir(), "gla-persistent-relay-"));
   const authPath = join(folder, "auth.json");
-  const executable = fileURLToPath(new URL("../extensions/chatgpt-login-helper/native-host/gla_chatgpt_native_relay.exe", import.meta.url));
+  const executable = fileURLToPath(new URL("../extensions/chatgpt-login-helper/native-host/gla_chatgpt_native_relay_persistent.exe", import.meta.url));
   const child = spawn(executable, [], { env: { ...process.env, GLA_CHATGPT_BRIDGE_AUTH_PATH: authPath }, windowsHide: true });
   const nextResponse = responses(child);
   let bridge = new ChatGptExtensionBridge({ portRange: [0], nativeAuthStatePath: authPath });

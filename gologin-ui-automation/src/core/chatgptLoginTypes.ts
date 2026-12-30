@@ -23,6 +23,7 @@ export type ChatGptLoginState =
   | "offer_prompt"
   | "logged_in"
   | "manual_action_required"
+  | "offer_missing"
   | "proxy_or_page_slow"
   | "invalid_credentials"
   | "invalid_totp"
@@ -45,6 +46,7 @@ export type ChatGptLoginJobStatus =
   | "claim_offer_waiting_for_user"
   | "claim_offer_completed"
   | "manual_action_required"
+  | "offer_missing"
   | "proxy_slow_rotating"
   | "proxy_slow_retrying"
   | "invalid_credentials"
@@ -71,6 +73,7 @@ export interface CreatedProfileSummary {
   profileId?: string;
   cdpPort?: number;
   extensionNonce?: string;
+  bootstrapAttemptId?: string;
   startupUrl?: string;
 }
 
@@ -82,6 +85,8 @@ export interface ChatGptAutoLoginOptions {
   autoArrangeProfileWindows?: boolean;
   startupUrlBase?: string;
   validationScenario?: "normal" | "pricing-start" | "return-from-facebook" | "resume-password" | "resume-totp" | "stop-start-resume";
+  /** Optional complete owned-window set for continuous Auto Create placement. */
+  placementProfileNames?: string[];
 }
 
 export interface ChatGptLoginRequest {
@@ -98,6 +103,7 @@ export interface ChatGptLoginRequest {
 }
 
 export interface ChatGptLoginResult {
+  reasonCode?: string;
   profile: string;
   username: string;
   status: ChatGptLoginJobStatus;

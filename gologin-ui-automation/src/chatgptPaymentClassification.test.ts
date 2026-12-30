@@ -35,7 +35,8 @@ function detect(options: { text?: string; elements?: ElementFixture[]; profile?:
     hasRendered: (selectors: string[]) => selectors.some(selector => selector === options.auth
       || selector === "profile" && options.profile || selector === "composer" && options.composer || selector === "login" && options.login),
     urlKind: () => "chatgpt", loginEntryCandidates: () => options.login ? [{}] : [],
-    buttonByTextRendered: () => null, hasLoginFormRendered: () => Boolean(options.auth), claimFreeOfferButton: () => null,
+    buttonByTextRendered: () => null, singleRenderedControlByText: () => null,
+    hasLoginFormRendered: () => Boolean(options.auth), claimFreeOfferButton: () => null,
     INVALID_TOTP: /invalid code/i, INVALID_CREDENTIALS: /incorrect password/i,
     ALTERNATE_AUTH_METHOD: /try another method/i, lastManualActionReason: ""
   });

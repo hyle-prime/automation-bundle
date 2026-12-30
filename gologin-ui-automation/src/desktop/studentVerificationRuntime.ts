@@ -14,12 +14,8 @@ import { OutlookPool, parseOutlookPool, type StudentMailbox } from '../core/stud
 export interface StudentOAuthStatus { oauthConfigured: boolean; gmail: { connected: boolean; email?: string }; authorization?: GmailAuthorizationDiagnostic }
 export interface StudentSetupStatus extends StudentOAuthStatus { path: string; automaticRestartLimit: number; flowRunLimit: number; bridgeReady: boolean; mailProvider: 'gmail'|'outlook'; outlookPath: string; outlook: {accounts:number;ready:boolean;error?:string} }
 interface StudentExtensionConfig { path: string; automaticRestartLimit?: number; flowRunLimit?: number; mailProvider?:'gmail'|'outlook'; outlookPath?:string }
-const legacyDataRoot = join("C:\\", "New_folder", "Code", "python", "Uzebekistan");
-export function resolveStudentDataPath(value: string | undefined, filename: string, dataRoot: string): string {
-  // Only relocate the old built-in default; a user-selected custom path stays intact.
-  const legacyDefault = new RegExp(`^c:[\\\\/]new_folder[\\\\/]code[\\\\/]python[\\\\/]uzebekistan[\\\\/]${filename.replace(".", "\\.")}$`, "i");
-  return !value || legacyDefault.test(value) ? join(dataRoot, filename) : value;
-}
+const defaultPath = "C:\\New_folder\\Code\\python\\Uzebekistan\\Student_info.txt";
+const defaultOutlookPath = "C:\\New_folder\\Code\\python\\Uzebekistan\\kho_outlook.txt";
 const terminal = new Set(["verified", "rejected", "manual_required", "unknown", "cancelled", "failed"]);
 function validConfig(value: unknown): value is StudentExtensionConfig {
   if (!value || typeof value !== "object") return false;
@@ -65,16 +61,10 @@ export function createStudentRuntime() {
     return initializingGmail;
   };
   const config = async () => {
-    let dataRoot = legacyDataRoot;
-    if (typeof app.getAppPath === "function") {
-      const siblingRoot = resolve(app.getAppPath(), "..", "Uzebekistan");
-      try { if ((await stat(join(siblingRoot, "manifest.json"))).isFile()) dataRoot = siblingRoot; }
-      catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
-    }
-    const stored = await readJsonStrict(configPath, validConfig) ?? { path: join(dataRoot, "Student_info.txt") };
+    const stored = await readJsonStrict(configPath, validConfig) ?? { path: defaultPath };
     const flowRunLimit = stored.flowRunLimit === undefined
       ? studentAutomaticRestartLimit(stored.automaticRestartLimit) + 1 : studentFlowRunLimit(stored.flowRunLimit);
-    return { path: resolveStudentDataPath(stored.path, "Student_info.txt", dataRoot), automaticRestartLimit: flowRunLimit - 1, flowRunLimit, mailProvider:stored.mailProvider??'outlook' as const, outlookPath:resolveStudentDataPath(stored.outlookPath, "kho_outlook.txt", dataRoot) };
+    return { path: stored.path, automaticRestartLimit: flowRunLimit - 1, flowRunLimit, mailProvider:stored.mailProvider??'outlook' as const, outlookPath:stored.outlookPath??defaultOutlookPath };
   };
   const outlook = new OutlookPool(async()=>(await config()).outlookPath);
   const mailbox = async(email?:string):Promise<StudentMailbox> => {

@@ -17,9 +17,303 @@ import {
 import type { ChatGptAccountInput } from "./core/chatgptLoginTypes.js";
 import type { BrowserProvider } from "./core/browserProviders/types.js";
 import { releasePlacedLoginProfile } from "./core/chatgptLoginBatchService.js";
+import { createLoginReceiptStore } from "./core/autoCreateLoginReceiptStore.js";
 
 const testSecret = "JBSWY3DPEHPK3PXP";
 const nativeAuthSecret = Buffer.alloc(32, 7).toString("base64");
+
+test("workflow prepare waits for durable ownership before acknowledging the companion", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({ profileName: "prepare-fixture", profileId: "b".repeat(24),
+      account: account("prepare@example.invalid", "fixture"), autoCreateOfferGate: true });
+    let entered!: () => void, release!: (value: boolean) => void;
+    const observed = new Promise<void>(resolve => { entered = resolve; });
+    const persisted = new Promise<boolean>(resolve => { release = resolve; });
+    bridge.setAutoCreateWorkflowPrepareHandler(nonce, async () => { entered(); return persisted; });
+    let acknowledged = false;
+    const prepared = nativePost(endpoint, "/extension-event", helperPayload({ type: "state", nonce,
+      state: "logged_in", notes: "auto_create_workflow_prepared" })).then(reply => {
+        acknowledged = true; return reply;
+      });
+    await observed;
+    assert.equal(acknowledged, false);
+    release(true);
+    assert.equal((await prepared).status, 200);
+  });
+});
+
+test("late workflow preparation cannot acknowledge an owner removed during persistence", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({ profileName: "retired-prepare-fixture", profileId: "c".repeat(24),
+      account: account("prepare@example.invalid", "fixture"), autoCreateOfferGate: true });
+    let entered!: () => void, release!: (value: boolean) => void;
+    const observed = new Promise<void>(resolve => { entered = resolve; });
+    const persisted = new Promise<boolean>(resolve => { release = resolve; });
+    bridge.setAutoCreateWorkflowPrepareHandler(nonce, async () => { entered(); return persisted; });
+    const prepared = nativePost(endpoint, "/extension-event", helperPayload({ type: "state", nonce,
+      state: "logged_in", notes: "auto_create_workflow_prepared" }));
+    await observed;
+    bridge.clearNonce(nonce);
+    release(true);
+    assert.equal((await prepared).status, 409);
+  });
+});
+
+test("a terminal result is not acknowledged or emitted before its durable receiver commits", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({ profileName: "receipt-fixture", profileId: "a".repeat(24),
+      account: account("fixture@example.invalid", "fixture"), autoCreateOfferGate: true });
+    let release!: (value: boolean) => void, entered!: () => void;
+    const observed = new Promise<void>(resolve => { entered = resolve; });
+    const pending = new Promise<boolean>(resolve => { release = resolve; });
+    const durable: unknown[] = [];
+    (bridge as any).setAutoCreateLoginReceiptHandler(nonce, async (event: unknown) => {
+      entered(); if (!await pending) return false; durable.push(structuredClone(event)); return true;
+    });
+    const received: unknown[] = [];
+    bridge.on("event", event => { if (event.type === "result") received.push(event); });
+    const result = nativePost(endpoint, "/login-result", helperPayload({ type: "login-result", nonce,
+      state: "logged_in", notes: "login_success" }));
+    await observed;
+    assert.equal(durable.length, 0);
+    assert.equal(received.length, 0);
+    release(true);
+    assert.equal((await result).status, 200);
+    assert.equal(durable.length, 1);
+    assert.equal(received.length, 1);
+  });
+});
+
+test("a failed durable receipt does not acknowledge or emit the terminal result", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({ profileName: "receipt-fixture", profileId: "a".repeat(24),
+      account: account("fixture@example.invalid", "fixture"), autoCreateOfferGate: true });
+    bridge.setAutoCreateLoginReceiptHandler(nonce, async () => { throw new Error("synthetic storage failure"); });
+    const received: unknown[] = [];
+    bridge.on("event", event => { if (event.type === "result") received.push(event); });
+    const response = await nativePost(endpoint, "/login-result", helperPayload({ type: "login-result", nonce,
+      state: "logged_in", notes: "login_success" }));
+    assert.equal(response.status, 503);
+    assert.equal(received.length, 0);
+    assert.equal(bridge.hasNonce(nonce), true);
+  });
+});
+
+test("a receipt completing after its job is removed cannot emit or acknowledge", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({ profileName: "receipt-fixture", profileId: "a".repeat(24),
+      account: account("fixture@example.invalid", "fixture"), autoCreateOfferGate: true });
+    let release!: (value: boolean) => void, entered!: () => void;
+    const pending = new Promise<boolean>(resolve => { release = resolve; });
+    const observed = new Promise<void>(resolve => { entered = resolve; });
+    const durable: string[] = [], emitted: unknown[] = [];
+    bridge.setAutoCreateLoginReceiptHandler(nonce, async event => { entered(); await pending; durable.push(event.profileId); return true; });
+    bridge.on("event", event => { if (event.type === "result") emitted.push(event); });
+    const result = nativePost(endpoint, "/login-result", helperPayload({ type: "login-result", nonce,
+      state: "logged_in", notes: "login_success" }));
+    await observed;
+    bridge.clearNonce(nonce);
+    release(true);
+    assert.equal((await result).status, 503);
+    assert.deepEqual(durable, ["a".repeat(24)]);
+    assert.equal(emitted.length, 0);
+  });
+});
+
+test("WebSocket terminal result is denied when durable receipt fails", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({ profileName: "receipt-fixture", profileId: "a".repeat(24),
+      account: account("fixture@example.invalid", "fixture"), autoCreateOfferGate: true });
+    bridge.setAutoCreateLoginReceiptHandler(nonce, async () => false);
+    const received: unknown[] = [];
+    bridge.on("event", event => { if (event.type === "result") received.push(event); });
+    const socket = await connect(endpoint);
+    try {
+      const response = await request(socket, helperPayload({ type: "result", nonce, state: "logged_in", notes: "login_success" }));
+      assert.equal(response.type, "denied");
+      assert.equal(response.reason, "login_receipt_unconfirmed");
+      assert.equal(received.length, 0);
+      assert.equal(bridge.hasNonce(nonce), true);
+    } finally { socket.close(); }
+  });
+});
+
+test("HTTP terminal ACK follows a receipt that survives a journal restart", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-bridge-receipt-"));
+  try {
+    const path = join(directory, "receipts.json");
+    await withBridge(async (bridge, endpoint) => {
+      const nonce = bridge.registerJob({ profileName: "receipt-fixture", profileId: "a".repeat(24),
+        account: account("fixture@example.invalid", "fixture"), autoCreateOfferGate: true, loginUntilStopped: true });
+      const attemptId = "fixture_attempt_1";
+      assert.equal((await nativePost(endpoint, "/extension-event", helperPayload({ type: "presence", nonce, loginAttemptId: attemptId }))).status, 200);
+      const store = createLoginReceiptStore(path);
+      bridge.setAutoCreateLoginReceiptHandler(nonce, async observation => (await store.record({
+        generation: 1, operationId: "fixture-owner", slot: 1, profileId: observation.profileId,
+        accountCorrelationId: "opaque_account_correlation", attempt: 1, bridgeAttemptId: observation.loginAttemptId!
+      }, observation.state, observation.status)) !== "conflict");
+      const payload = helperPayload({ type: "login-result", nonce, loginAttemptId: attemptId,
+        state: "logged_in", notes: "login_success" });
+      assert.equal((await nativePost(endpoint, "/login-result", payload)).status, 200);
+      const journal = createLoginReceiptStore(path);
+      assert.equal((await journal.list()).length, 1);
+      assert.equal((await nativePost(endpoint, "/login-result", payload)).status, 200);
+      const records = await createLoginReceiptStore(path).list();
+      assert.equal(records.length, 1);
+      assert.equal(records[0]?.operationId, "fixture-owner");
+      assert.doesNotMatch(JSON.stringify(records), /fixture@example|fixture-password|nonce/i);
+    });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("a receipt committed before a lost ACK is retained and accepted only as an identical duplicate", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-bridge-receipt-"));
+  try {
+    const path = join(directory, "receipts.json");
+    await withBridge(async (bridge, endpoint) => {
+      const nonce = bridge.registerJob({ profileName: "receipt-fixture", profileId: "a".repeat(24),
+        account: account("fixture@example.invalid", "fixture"), autoCreateOfferGate: true, loginUntilStopped: true });
+      const attemptId = "fixture_attempt_1";
+      assert.equal((await nativePost(endpoint, "/extension-event", helperPayload({ type: "presence", nonce, loginAttemptId: attemptId }))).status, 200);
+      let loseAck = true;
+      bridge.setAutoCreateLoginReceiptHandler(nonce, async observation => {
+        const result = await createLoginReceiptStore(path).record({ generation: 1, operationId: "fixture-owner", slot: 1,
+          profileId: observation.profileId, accountCorrelationId: "opaque_account_correlation", attempt: 1,
+          bridgeAttemptId: observation.loginAttemptId! }, observation.state, observation.status);
+        if (loseAck) { loseAck = false; throw new Error("synthetic failure after commit"); }
+        return result !== "conflict";
+      });
+      const received: unknown[] = [];
+      bridge.on("event", event => { if (event.type === "result") received.push(event); });
+      const payload = helperPayload({ type: "login-result", nonce, loginAttemptId: attemptId, state: "logged_in" });
+      assert.equal((await nativePost(endpoint, "/login-result", payload)).status, 503);
+      assert.equal(received.length, 0);
+      assert.equal((await createLoginReceiptStore(path).list()).length, 1);
+      assert.equal((await nativePost(endpoint, "/login-result", payload)).status, 200);
+      assert.equal(received.length, 1);
+      assert.equal((await createLoginReceiptStore(path).list()).length, 1);
+    });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("only a verified current Nối bootstrap satisfies startup evidence", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = 'a'.repeat(48), bootstrapAttemptId = 'b'.repeat(48), profileId = 'c'.repeat(24);
+    bridge.registerJob({ noiAuthority: kind => kind === 'proxy', profileName: 'fixture-profile', profileId, nonce,
+      bootstrapAttemptId, account: account('fixture@example.invalid', 'fixture-password'),
+      loginUntilStopped: true, trialNoiNetworkHeld: true });
+    let complete!: (value: boolean) => void;
+    let ready = new Promise<boolean>(resolve => { complete = resolve; });
+    bridge.setTrialNoiBootstrapVerifier(nonce, () => ready);
+    const presence = (documentId: string) => nativePost(endpoint, '/extension-event', helperPayload({
+      type: 'noi_bootstrap_presence', nonce, bootstrapAttemptId, tabId: 1, documentId, gla_port: endpoint.port }));
+    assert.equal(bridge.hasVerifiedNoiBootstrap(nonce), false);
+    await presence('first');
+    assert.equal(bridge.hasVerifiedNoiBootstrap(nonce), false);
+    complete(true);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.equal(bridge.hasVerifiedNoiBootstrap(nonce), true);
+    ready = new Promise<boolean>(resolve => { complete = resolve; });
+    await presence('replacement');
+    assert.equal(bridge.hasVerifiedNoiBootstrap(nonce), false);
+    complete(false);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.equal(bridge.hasVerifiedNoiBootstrap(nonce), false);
+    bridge.clearNonce(nonce);
+    assert.equal(bridge.hasVerifiedNoiBootstrap(nonce), false);
+  });
+});
+
+test("conflicting duplicate Nối result is rejected without changing the accepted receipt", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = 'a'.repeat(48), bootstrapAttemptId = 'b'.repeat(48), profileId = 'c'.repeat(24);
+    const requestId = '11111111-1111-4111-8111-111111111111';
+    bridge.registerJob({ noiAuthority: kind => kind === "proxy", profileName: 'fixture-profile', profileId, nonce, bootstrapAttemptId,
+      account: account('fixture@example.invalid', 'fixture-password'), loginUntilStopped: true, trialNoiNetworkHeld: true });
+    assert.equal(bridge.prepareTrialNoiProxyRequest(nonce, requestId), true);
+    bridge.setTrialNoiBootstrapVerifier(nonce, async () => true);
+    for (let probe = 0; probe < 2; probe++) await nativePost(endpoint, '/extension-event', helperPayload({ type: 'noi_bootstrap_presence',
+      nonce, bootstrapAttemptId, tabId: 1, documentId: 'fixture', gla_port: endpoint.port }));
+    const body = { type: 'noi_bootstrap_proxy_result', tabId: 1, documentId: 'fixture', nonce, bootstrapAttemptId, profileId, requestId,
+      code: 'APPLIED', acceptance: 'ACCEPTED', ok: true };
+    assert.equal((await nativePost(endpoint, '/extension-event', body)).status, 200);
+    assert.equal((await nativePost(endpoint, '/extension-event', { ...body, ok: false })).status, 409);
+    const stored = await bridge.waitForTrialNoiProxyResult(nonce, requestId, new AbortController().signal, 1000);
+    assert.equal(stored.ok, true);
+  });
+});
+
+test("clearing a Nối login job fences an in-flight network verifier and subsequent credentials", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = 'b'.repeat(48), profileId = 'a'.repeat(24), attemptId = '01234567-89ab-4cde-8fab-0123456789ab';
+    bridge.registerJob({ profileName: 'profile-1', profileId, nonce,
+      account: account('fixture@example.invalid', 'fixture-password'), loginUntilStopped: true,
+      trialNoiNetworkHeld: true });
+    let finish!: (value: boolean) => void;
+    let entered!: () => void;
+    const began = new Promise<void>(resolve => { entered = resolve; });
+    const pending = new Promise<boolean>(resolve => { finish = resolve; });
+    bridge.setTrialNoiNetworkVerifier(nonce, async () => { entered(); return pending; });
+    assert.equal((await nativePost(endpoint, '/extension-event', helperPayload({ type: 'presence', nonce,
+      loginAttemptId: attemptId }))).status, 200);
+    const release = bridge.releaseTrialNoiNetworkHold(nonce, attemptId);
+    await began;
+    bridge.clearNonce(nonce);
+    finish(true);
+    assert.equal(await release, false);
+    assert.equal(bridge.hasNonce(nonce), false);
+    const response = await nativePost(endpoint, '/credential-request', helperPayload({ type: 'credential-request',
+      nonce, loginAttemptId: attemptId, state: 'email_step' }));
+    assert.notEqual(response.status, 200);
+  });
+});
+
+test("native proxy readiness evidence remains bounded and cannot release credentials", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = 'b'.repeat(48), bootstrapAttemptId = 'c'.repeat(48), profileId = 'a'.repeat(24);
+    const requestId = '11111111-1111-4111-8111-111111111111';
+    bridge.registerJob({ noiAuthority: kind => kind === "proxy", profileName: 'profile-1', profileId, nonce, bootstrapAttemptId,
+      account: account('fixture@example.invalid', 'fixture-password'), loginUntilStopped: true, trialNoiNetworkHeld: true });
+    assert.equal(bridge.prepareTrialNoiProxyRequest(nonce, requestId), true);
+    bridge.setTrialNoiBootstrapVerifier(nonce, async () => true);
+    for (let probe = 0; probe < 2; probe++) await nativePost(endpoint, '/extension-event', helperPayload({ type: 'noi_bootstrap_presence',
+      nonce, bootstrapAttemptId, tabId: 1, documentId: 'fixture', gla_port: endpoint.port }));
+    const presence = await nativePost(endpoint, '/extension-event', helperPayload({ type: 'noi_bootstrap_presence', nonce,
+      bootstrapAttemptId, tabId: 1, documentId: 'doc', gla_port: endpoint.port }));
+    assert.equal(presence.status, 200);
+    const response = await nativePost(endpoint, '/extension-event', { type: 'noi_bootstrap_proxy_result', tabId: 1, documentId: 'fixture', nonce,
+      bootstrapAttemptId, profileId, requestId, code: 'APP_NOT_READY', acceptance: 'NOT_SENT', ok: false,
+      readinessState: 'WAIT_WINDOWS', probeNative: 'UNCONFIRMED', probeAgeMs: 123, probeRank: 'private-secret' });
+    assert.equal(response.status, 200);
+    const result = await bridge.waitForTrialNoiProxyResult(nonce, requestId, new AbortController().signal, 1000);
+    assert.deepEqual(result.readiness, { readinessState: 'WAIT_WINDOWS', probeNative: 'UNCONFIRMED', probeAgeMs: 123 });
+    const credentials = await nativePost(endpoint, '/credential-request', helperPayload({ type: 'credential-request', nonce, state: 'email_step' }));
+    assert.notEqual(credentials.status, 200);
+    assert.doesNotMatch(JSON.stringify(result), /private-secret|fixture-password/);
+  });
+});
+
+test("Nối request diagnostics survive an unavailable result without exposing unapproved data", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = 'd'.repeat(48), bootstrapAttemptId = 'e'.repeat(48), profileId = 'a'.repeat(24);
+    const requestId = '11111111-1111-4111-8111-111111111111';
+    bridge.registerJob({ noiAuthority: kind => kind === "proxy", profileName: 'profile-1', profileId, nonce, bootstrapAttemptId,
+      account: account('fixture@example.invalid', 'fixture-password'), loginUntilStopped: true, trialNoiNetworkHeld: true });
+    assert.equal(bridge.prepareTrialNoiProxyRequest(nonce, requestId), true);
+    bridge.setTrialNoiBootstrapVerifier(nonce, async () => true);
+    for (let probe = 0; probe < 2; probe++) await nativePost(endpoint, '/extension-event', helperPayload({ type: 'noi_bootstrap_presence',
+      nonce, bootstrapAttemptId, tabId: 1, documentId: 'fixture', gla_port: endpoint.port }));
+    const result = await nativePost(endpoint, '/extension-event', { type: 'noi_bootstrap_proxy_result', tabId: 1, documentId: 'fixture', nonce,
+      bootstrapAttemptId, profileId, requestId, code: 'UNAVAILABLE', acceptance: 'NOT_SENT', ok: false,
+      requestPhase: 'complete', failurePhase: 'dispatch', requestFailure: 'remote_unavailable',
+      queueWaitMs: 345, dispatchWaitMs: 40, password: 'private-password', extra: 'private-data' });
+    assert.equal(result.status, 200);
+    const recorded = await bridge.waitForTrialNoiProxyResult(nonce, requestId, new AbortController().signal, 1000);
+    assert.deepEqual(recorded.readiness, { requestPhase: 'complete', failurePhase: 'dispatch',
+      requestFailure: 'remote_unavailable', queueWaitMs: 345, dispatchWaitMs: 40 });
+    assert.doesNotMatch(JSON.stringify(recorded), /private-password|private-data/);
+  });
+});
 
 async function withBridge(
   run: (bridge: ChatGptExtensionBridge, endpoint: BridgeStartResult) => Promise<void>,
@@ -1513,6 +1807,60 @@ for (const automated of [false, true]) {
   });
 }
 
+test("Auto Create offer gate is delivered to the helper and missing offer is terminal", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({
+      profileName: "auto-create-offer-gate",
+      account: account("offer-gate@example.test", "dummy"),
+      autoCreateOfferGate: true
+    });
+    const presenceResponse = await nativePost(endpoint, "/extension-event", helperPayload({
+      type: "presence",
+      nonce,
+      state: "logged_in"
+    }));
+    const presence = await presenceResponse.json() as Record<string, unknown>;
+    assert.equal(presence.autoCreateOfferGate, true);
+
+    const result = bridge.waitForEvent(event => event.type === "result" && event.nonce === nonce, 1000);
+    await nativePost(endpoint, "/login-result", helperPayload({
+      type: "login-result",
+      nonce,
+      state: "offer_missing",
+      notes: "auto_create_thai_offer_missing"
+    }));
+    assert.equal((await result).status, "offer_missing");
+  });
+});
+
+test("Auto Create bridge accepts payment success after the login terminal result", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = bridge.registerJob({
+      profileName: "payment-success-profile",
+      account: account("payment-success@example.test", "dummy"),
+      loginUntilStopped: true,
+      autoCreateOfferGate: true
+    });
+    const loginAttemptId = "payment_attempt_1234";
+    await nativePost(endpoint, "/extension-event", helperPayload({
+      type: "presence", nonce, state: "logged_in", loginAttemptId
+    }));
+    const loginResult = bridge.waitForEvent(event => event.nonce === nonce && event.type === "result", 1000);
+    await nativePost(endpoint, "/login-result", helperPayload({
+      type: "login-result", nonce, state: "logged_in", notes: "already_logged_in_preexisting", loginAttemptId
+    }));
+    assert.equal((await loginResult).status, "already_logged_in");
+
+    const paymentEvent = bridge.waitForEvent(event => event.nonce === nonce
+      && event.notes === "auto_create_payment_success", 1000);
+    const response = await nativePost(endpoint, "/extension-event", helperPayload({
+      type: "state", nonce, state: "logged_in", notes: "auto_create_payment_success", loginAttemptId
+    }));
+    assert.equal(response.status, 200);
+    assert.equal((await paymentEvent).profileName, "payment-success-profile");
+  });
+});
+
 test("maps manual Claim offer completion to claim_offer_completed", async () => {
   await withBridge(async (bridge, endpoint) => {
     const nonce = bridge.registerJob({
@@ -1649,13 +1997,48 @@ test("HTTP launch gate denies secrets until arrangement release and preserves sc
   });
 });
 
+test("HTTP until-Stop login releases credentials after launch admission without disabling scenario holds", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const loginAttemptId = "attempt_until_stop_http";
+    const post = (nonce: string, path: string, state: string) => nativePost(endpoint, path,
+      helperPayload({ type: path === "/totp-request" ? "totp-request" : "credential-request",
+        source: "gla_chatgpt_helper", nonce, state, loginAttemptId }));
+    const presence = (nonce: string) => nativePost(endpoint, "/extension-event", helperPayload({
+      type: "presence", source: "gla_chatgpt_helper", nonce, state: "email_step", loginAttemptId
+    }));
+    const admitted = bridge.registerJob({ profileName: "until-stop-http", loginUntilStopped: true,
+      launchHeld: true, account: account("fixture@example.test", "fixture-password") });
+    assert.equal((await presence(admitted)).status, 200);
+    assert.equal((await post(admitted, "/credential-request", "email_step")).status, 409);
+    assert.equal(bridge.releaseLaunchHold(admitted), true);
+    assert.equal((await post(admitted, "/credential-request", "email_step")).status, 200);
+    assert.equal((await post(admitted, "/totp-request", "totp_step")).status, 200);
+    assert.equal(bridge.hasNonce(admitted), true, "until-Stop keeps the admitted job alive");
+
+    const scenario = bridge.registerJob({ profileName: "until-stop-scenario-http", loginUntilStopped: true,
+      launchHeld: true, holdState: "password_step",
+      account: account("scenario@example.test", "fixture-password") });
+    assert.equal((await presence(scenario)).status, 200);
+    assert.equal(bridge.releaseLaunchHold(scenario), true);
+    const held = await post(scenario, "/credential-request", "password_step");
+    assert.equal(held.status, 409);
+    assert.equal((await held.json() as Record<string, unknown>).holdState, "password_step");
+    assert.equal(bridge.releaseHold(scenario), true);
+    assert.equal((await post(scenario, "/credential-request", "password_step")).status, 200);
+    bridge.clearNonce(scenario);
+    assert.equal((await post(scenario, "/credential-request", "password_step")).status, 403);
+  });
+});
+
 test("WebSocket launch gate advertises hold, releases secrets only afterward, and respects cancellation", async () => {
   await withBridge(async (bridge, endpoint) => {
     const nonce = bridge.registerJob({ profileName: "arrange-first-ws", launchHeld: true,
-      account: account("fixture@example.test", "fixture-password") });
+      loginUntilStopped: true, account: account("fixture@example.test", "fixture-password") });
     const socket = await connect(endpoint);
     try {
-      const send = (type: string, state = "unknown") => request(socket, helperPayload({ nonce, type, state }));
+      const send = (type: string, state = "unknown") => request(socket, helperPayload({
+        nonce, type, state, loginAttemptId: "attempt_until_stop_ws"
+      }));
       assert.equal((await send("hello")).launchHeld, true);
       const held = await send("state", "launch_ready");
       assert.equal(held.holdState, "launch_ready");
@@ -1670,6 +2053,7 @@ test("WebSocket launch gate advertises hold, releases secrets only afterward, an
       assert.equal((await send("state", "launch_ready")).launchHeld, false);
       assert.equal((await send("account_request", "email_step")).type, "account");
       assert.equal((await send("totp_request", "totp_step")).type, "totp_code");
+      assert.equal(bridge.hasNonce(nonce), true, "until-Stop keeps the admitted WebSocket job alive");
       bridge.clearNonce(nonce);
       assert.equal(bridge.releaseLaunchHold(nonce), false);
       assert.equal((await send("account_request")).reason, "unknown_or_expired_nonce");
@@ -1749,4 +2133,56 @@ test("startup focus cap is separate from post-password focus and uses the nonce 
     assert.equal((await (await request("password_step", "activate_once")).json() as Record<string, unknown>).status, "already_activated_once");
     assert.deepEqual(calls, ["startup-focus-exact", "startup-focus-exact"]);
   }, undefined, async (profileName) => { calls.push(profileName); return { status: "activated", elapsedMs: 1 }; });
+});
+
+test("Nối presence needs committed authority and a verified document, release rechecks revocation", async () => {
+  await withBridge(async (bridge, endpoint) => {
+    const nonce = "c".repeat(48), bootstrapAttemptId = "d".repeat(48), profileId = "e".repeat(24);
+    const requestId = "22222222-2222-4222-8222-222222222222";
+    let phase = "pending";
+    const receiver = { changes: 0, deliveries: 0 };
+    bridge.registerJob({ profileName: "offline", nonce, profileId, bootstrapAttemptId, noiProxyRequestId: requestId,
+      loginUntilStopped: true, trialNoiNetworkHeld: true, account: account("offline@example.invalid", "synthetic"),
+      noiAuthority: (kind: string) => phase === kind });
+    bridge.setTrialNoiBootstrapVerifier(nonce, async () => true);
+    const post = (body: Record<string, unknown>) => nativePost(endpoint, "/extension-event", helperPayload(body));
+    async function probe() {
+      const reply = await (await post({ type: "noi_bootstrap_presence", nonce, bootstrapAttemptId,
+        tabId: 1, documentId: "browser-doc", gla_port: endpoint.port })).json();
+      if (reply.proxyCommand) receiver.changes++;
+    }
+    await probe();
+    assert.equal(receiver.changes, 0);
+    const report = { type: "noi_bootstrap_proxy_result", nonce, bootstrapAttemptId, profileId, requestId,
+      tabId: 1, documentId: "browser-doc", code: "APPLIED", acceptance: "ACCEPTED", ok: true };
+    assert.equal((await post(report)).status, 409);
+    phase = "proxy";
+    assert.equal(bridge.prepareTrialNoiProxyRequest(nonce, requestId), true);
+    await probe(); await probe();
+    assert.equal(receiver.changes, 1);
+    assert.equal((await post({ ...report, documentId: "previous" })).status, 409);
+    assert.equal((await post(report)).status, 200);
+    const loginAttemptId = "01234567-89ab-4cde-8fab-0123456789ab";
+    await post({ type: "presence", nonce, loginAttemptId });
+    let revoke = false;
+    bridge.setTrialNoiNetworkVerifier(nonce, async () => { if (revoke) phase = "stopped"; return true; });
+    const request = async () => {
+      const response = await nativePost(endpoint, "/credential-request", helperPayload({ type: "credential-request",
+        nonce, loginAttemptId, state: "email_step" }));
+      if (response.status === 200 && (await response.json()).username) receiver.deliveries++;
+    };
+    assert.equal(await bridge.releaseTrialNoiNetworkHold(nonce, loginAttemptId), false);
+    await request();
+    phase = "login"; revoke = true;
+    assert.equal(await bridge.releaseTrialNoiNetworkHold(nonce, loginAttemptId), false);
+    await request();
+    assert.equal(receiver.deliveries, 0);
+    phase = "login"; revoke = false;
+    assert.equal(await bridge.releaseTrialNoiNetworkHold(nonce, loginAttemptId), true);
+    await request();
+    assert.equal(receiver.deliveries, 1);
+    phase = "stopped";
+    await request();
+    assert.equal(receiver.deliveries, 1);
+  });
 });

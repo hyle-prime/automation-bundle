@@ -14,9 +14,13 @@ function fixture(count = 3, moduleSource = source) {
   const tabs = new Map(Array.from({ length: count }, (_, i) => [i + 1, {
     id: i + 1, windowId: 7, index: i, url: oaics(i + 1), status: 'complete', autoDiscardable: true
   }]));
-  const calls = { starts: [], messages: [], removes: [], reports: [], injections: [], activations: [], updates: [], writes: 0 };
+  const calls = { starts: [], messages: [], removes: [], reloads: [], reports: [], injections: [], activations: [], updates: [],
+    persistCards: [], persistAccounts: [], writes: 0 };
   const startResults = new Map();
+  const persistResults = [];
+  const accountResults = [];
   let startGate = null, updateFailure = null, storageFailure = null, queryFailure = false;
+  let inspectHook = null;
   const probeFailures = new Set();
   const chrome = {
     runtime: { id: 'fixture-extension' },
@@ -53,13 +57,22 @@ function fixture(count = 3, moduleSource = source) {
         };
         return { ok: true };
       },
+      async reload(id) {
+        calls.reloads.push(id);
+        const tab = tabs.get(id);
+        if (!tab) throw new Error('closed');
+        tabs.set(id, { ...tab, status: 'loading' });
+      },
       async remove(id) { calls.removes.push(id); tabs.delete(id); }
     },
     scripting: { async executeScript(details) {
       calls.injections.push(details);
       if (details.func?.name === 'readPageState') {
         if (probeFailures.has(details.target.tabId)) throw new Error('fixture unresponsive page');
-        return [{ result: states.get(details.target.tabId) || { ok: true, offerUnavailable: false, subscribeReady: false } }];
+        const result = states.get(details.target.tabId)
+          || { ok: true, offerUnavailable: false, subscribeReady: false };
+        if (inspectHook) await inspectHook(details.target.tabId);
+        return [{ result }];
       }
       return [];
     } }
@@ -73,6 +86,14 @@ function fixture(count = 3, moduleSource = source) {
   const factory = context.__SAF_MULTI_TAB_F8_FACTORY__;
   const deps = {
     report: async (...args) => calls.reports.push(args),
+    persistSuccessfulAccount: async (run, tab) => {
+      calls.persistAccounts.push({ runId: run.id, tabId: tab.id });
+      return accountResults.length ? accountResults.shift() : { ok: true, code: 'success_account_saved' };
+    },
+    persistSuccessfulCard: async (run, tab) => {
+      calls.persistCards.push({ runId: run.id, tabId: tab.id });
+      return persistResults.length ? persistResults.shift() : { ok: true, code: 'successful_card_saved' };
+    },
     async startTab(tab, options) {
       calls.starts.push({ tab: { ...tab }, options: { ...options } });
       if (startGate) await startGate;
@@ -81,6 +102,7 @@ function fixture(count = 3, moduleSource = source) {
       if (result?.ok) states.set(tab.id, {
         ok: true, offerUnavailable: false, subscribeReady: false,
         waitingForResult: false, autofillRunning: true, addressReady: true, sessionId: options.sessionId,
+        stopReason: '', finalActionDispatched: false,
         ...(states.get(tab.id) || {})
       });
       return result;
@@ -96,10 +118,13 @@ function fixture(count = 3, moduleSource = source) {
     advance(ms) { now += ms; },
     setState(id, value) { states.set(id, value); },
     setStartResults(id, values) { startResults.set(id, [...values]); },
+    setPersistResults(values) { persistResults.splice(0, persistResults.length, ...values); },
+    setAccountResults(values) { accountResults.splice(0, accountResults.length, ...values); },
     setStartGate(gate) { startGate = gate; },
     setUpdateFailure(value) { updateFailure = value; },
     setStorageFailure(value) { storageFailure = value; },
     setQueryFailure(value) { queryFailure = value; },
+    setInspectHook(value) { inspectHook = value; },
     setProbeFailure(id, failed) { if (failed) probeFailures.add(id); else probeFailures.delete(id); },
     restart() { timers.clear(); workflow = factory.create(deps); },
     cancel(id = 1) { return workflow.cancel(id); }
@@ -122,6 +147,117 @@ test('dispatches exact F8 path sequentially at five-second intervals and confirm
   f.advance(5000); await f.resume();
   assert.equal((await f.active()).phase, 'MONITOR');
   assert.deepEqual((await f.active()).acknowledged, [1, 2, 3]);
+});
+test('retrigger resumes the existing workflow and reports concrete progress', async () => {
+  const f = fixture(2); await f.start(); await f.resume();
+  const result = await f.start();
+  assert.equal(result.code, 'resumed_dispatching');
+  assert.equal(result.phase, 'DISPATCH');
+  assert.equal(result.tabCount, 2);
+  assert.equal(result.acknowledgedCount, 1);
+  assert.equal(result.addressReadyCount, 1);
+  assert.equal(result.addedTabs, 0);
+  assert.equal(result.pumpCode, 'dispatching');
+});
+test('retrigger adopts newly opened checkout tabs without refilling accepted tabs', async () => {
+  const f = fixture(1); await f.start(); await f.resume();
+  f.tabs.set(2, { id: 2, windowId: 7, index: 1, url: oaics(2),
+    status: 'complete', autoDiscardable: true });
+  const result = await f.start();
+  assert.equal(result.code, 'resumed_dispatching');
+  assert.equal(result.addedTabs, 1);
+  assert.deepEqual((await f.active()).tabIds, [1, 2]);
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2]);
+});
+test('missing checkout fields reloads the tab and retries F8 with a fresh session', async () => {
+  const f = fixture(1); await f.start(); await f.resume();
+  const firstSession = (await f.active()).sessionIds['1'];
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+    waitingForTax: false, fillPending: false, acceptedSessionId: firstSession,
+    stopReason: 'checkout_fields_not_found', finalActionDispatched: false,
+    bootId: 'document-one', taxWaitCode: '' });
+  await f.resume();
+  assert.deepEqual(f.calls.reloads, [1]);
+  assert.equal((await f.active()).haltedTabs['1'].stage, 'RELOAD_PENDING');
+
+  f.tabs.set(1, { ...f.tabs.get(1), status: 'complete' });
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+    waitingForTax: false, fillPending: false, acceptedSessionId: null,
+    finalActionDispatched: false, bootId: 'document-two' });
+  await f.resume();
+  await new Promise(resolve => setImmediate(resolve));
+  const retry = await f.active();
+  assert.notEqual(retry.sessionIds['1'], firstSession);
+  assert.equal(retry.haltedTabs['1'], undefined);
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 1]);
+});
+
+test('a reload is not accepted until the checkout document identity changes', async () => {
+  const f = fixture(1); await f.start(); await f.resume();
+  const firstSession = (await f.active()).sessionIds['1'];
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+    waitingForTax: false, fillPending: false, acceptedSessionId: firstSession,
+    stopReason: 'checkout_fields_not_found', finalActionDispatched: false,
+    bootId: 'same-document' });
+  await f.resume();
+  assert.deepEqual(f.calls.reloads, [1]);
+
+  f.tabs.set(1, { ...f.tabs.get(1), status: 'complete' });
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+    waitingForTax: false, fillPending: false, acceptedSessionId: null,
+    stopReason: '', finalActionDispatched: false, bootId: 'same-document' });
+  await f.resume();
+  assert.equal((await f.active()).haltedTabs['1'].stage, 'RELOAD_PENDING');
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1]);
+
+  f.advance(f.factory.LEASE_RECOVERY_MS);
+  await f.resume();
+  assert.deepEqual(f.calls.reloads, [1, 1]);
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1]);
+  await f.cancel();
+});
+test('two failed field reloads isolate only that tab and leave the remaining tabs active', async () => {
+  const f = fixture(2); await f.start(); await f.resume();
+  let documentNumber = 1;
+  const failCurrent = async () => {
+    const session = (await f.active()).sessionIds['1'];
+    f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+      waitingForTax: false, fillPending: false, acceptedSessionId: session,
+      stopReason: 'checkout_fields_not_found', finalActionDispatched: false,
+      bootId: `document-${documentNumber}`, taxWaitCode: '' });
+    await f.resume();
+  };
+  const loadFreshDocument = async () => {
+    const previousSession = (await f.active()).sessionIds['1'];
+    documentNumber += 1;
+    f.tabs.set(1, { ...f.tabs.get(1), status: 'complete' });
+    f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+      waitingForTax: false, fillPending: false, acceptedSessionId: null,
+      finalActionDispatched: false, bootId: `document-${documentNumber}` });
+    await f.resume();
+    await new Promise(resolve => setImmediate(resolve));
+    for (let index = 0; index < 3; index += 1) {
+      const current = await f.active();
+      if (current.sessionIds['1'] && current.sessionIds['1'] !== previousSession) break;
+      f.advance(5000);
+      await f.resume();
+      await new Promise(resolve => setImmediate(resolve));
+    }
+  };
+
+  await failCurrent();
+  await loadFreshDocument();
+  await failCurrent();
+  await loadFreshDocument();
+  await failCurrent();
+
+  assert.deepEqual(f.calls.reloads, [1, 1]);
+  assert.deepEqual(f.calls.removes, []);
+  assert.deepEqual((await f.active()).tabIds, [1, 2]);
+  assert.equal((await f.active()).haltedTabs['1'].stage, 'HALTED_PRE_FINAL');
+  f.advance(5000); await f.resume();
+  assert.ok(f.calls.starts.some(call => call.tab.id === 2));
+  assert.ok(f.calls.reports.some(call => String(call[0]).includes('sau 2 lần reload')));
 });
 test('one hundred simultaneous scan requests share one scan', async () => {
   const f = fixture(6);
@@ -184,9 +320,43 @@ test('success URL wins immediately, preserves its tab and closes all other targe
   f.tabs.set(3, { ...f.tabs.get(3), url: 'https://chatgpt.com/payments/success?session=fixture' });
   await f.resume();
   assert.equal(await f.active(), null);
+  assert.equal(f.calls.persistCards.length, 1);
+  assert.equal(f.calls.persistAccounts.length, 1);
   assert.deepEqual(Array.from(f.tabs.keys()), [3]);
   assert.deepEqual(f.calls.removes.sort((a, b) => a - b), [1, 2, 4]);
   assert.ok(f.calls.reports.some(([text, type]) => type === 'done' && /thành công/.test(text)));
+});
+test('account is saved before a card export failure, and cleanup waits for card recovery', async () => {
+  const f = fixture(2); f.setPersistResults([{ ok: false, code: 'temporary' }, { ok: true }]);
+  await f.start(); await f.resume();
+  f.tabs.set(2, { ...f.tabs.get(2), url: 'https://chatgpt.com/payments/success?session=fixture' });
+  await f.resume();
+  assert.equal((await f.active()).successAccountSaved, true);
+  assert.equal(f.calls.persistAccounts.length, 1);
+  assert.equal(f.calls.persistCards.length, 1);
+  assert.deepEqual(Array.from(f.tabs.keys()), [1, 2]);
+  await f.resume();
+  assert.equal((await f.active()).phase, 'CLOSING');
+  assert.equal(f.calls.persistCards.length, 1, 'retry must respect the persisted backoff');
+  f.advance(5001);
+  await f.resume();
+  assert.equal(await f.active(), null);
+  assert.equal(f.calls.persistAccounts.length, 1);
+  assert.equal(f.calls.persistCards.length, 2);
+  assert.deepEqual(Array.from(f.tabs.keys()), [2]);
+});
+test('success keeps the tabs until the account is saved, including after worker restart', async () => {
+  const f = fixture(2);
+  f.setAccountResults([{ ok: false, code: 'local_write_io_failed' }, { ok: true }]);
+  await f.start(); await f.resume();
+  f.tabs.set(2, { ...f.tabs.get(2), url: 'https://chatgpt.com/payments/success?session=fixture' });
+  await f.resume();
+  assert.equal((await f.active()).phase, 'CLOSING');
+  assert.deepEqual(Array.from(f.tabs.keys()), [1, 2]);
+  f.restart(); await f.resume();
+  assert.equal(await f.active(), null);
+  assert.deepEqual(Array.from(f.tabs.keys()), [2]);
+  assert.equal(f.calls.persistAccounts.length, 2);
 });
 test('lookalike and non-https success URLs cannot win', async () => {
   const f = fixture(2); await f.start(); await f.resume();
@@ -232,13 +402,16 @@ test('runtime wiring invokes the same captured F8 path and packages the coordina
   const background = fs.readFileSync(path.resolve(__dirname, '..', 'background.js'), 'utf8');
   const build = fs.readFileSync(path.resolve(__dirname, '..', 'build-extension.ps1'), 'utf8');
   const sync = fs.readFileSync(path.resolve(__dirname, '..', 'sync-gologin-extension.ps1'), 'utf8');
+  const content = fs.readFileSync(path.resolve(__dirname, '..', 'content.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'manifest.json'), 'utf8'));
   assert.match(background, /startTab:\s*\(tab, options\)\s*=>\s*startWithOaicsCapture\(tab, options, true\)/);
   assert.match(background, /'multi-tab-f8-background\.js'/);
   assert.match(build, /'multi-tab-f8-background\.js'/);
   assert.match(sync, /'multi-tab-f8-background\.js'/);
   assert.equal(Object.values(manifest.commands).filter(command => command.suggested_key).length, 4);
-  assert.match(fs.readFileSync(path.resolve(__dirname, '..', 'content.js'), 'utf8'), /Digit5[\s\S]*?SAF_MULTI_F8_START/);
+  assert.match(content, /Digit5[\s\S]*?SAF_MULTI_F8_START/);
+  assert.match(content, /SUCCESSFUL_PAYMENT_CARD_KEY[\s\S]*?attemptId[\s\S]*?cardNumber[\s\S]*?expiry/);
+  assert.match(background, /appendSuccessfulPaymentCard/);
 });
 test('F8 readiness, not a visually enabled button, owns the active submit tab until result', async () => {
   const f = fixture(3); await f.start(); await f.resume();
@@ -292,9 +465,12 @@ test('a DOM readiness scan never grants submit or drives the separate rotation t
 });
 test('a stopped acknowledged F8 never reimports or refills automatically, even after restart', async () => {
   const f = fixture(1); await f.start(); await f.resume();
+  const session = (await f.active()).sessionIds['1'];
   assert.deepEqual((await f.active()).acknowledged, [1]);
   f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
-    subscribeReady: true, offerUnavailable: false, taxWaitCode: 'tax_settle_timeout' });
+    acceptedSessionId: session, finalActionDispatched: false,
+    stopReason: 'tax_settle_timeout', subscribeReady: true,
+    offerUnavailable: false, taxWaitCode: 'tax_settle_timeout' });
   f.advance(5000); await f.resume();
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(f.calls.starts.length, 1);
@@ -305,6 +481,31 @@ test('a stopped acknowledged F8 never reimports or refills automatically, even a
   assert.equal(f.calls.starts.length, 1);
   const reports = f.calls.reports.filter(([text]) => /F8 đã dừng/.test(text));
   assert.equal(reports.length, 1, 'report once rather than starting another fill loop');
+  await f.cancel();
+});
+
+test('a pre-submit payment-frame timeout releases initialization and the remaining tabs continue', async () => {
+  const f = fixture(3); await f.start(); await f.resume();
+  const firstSession = (await f.active()).sessionIds['1'];
+  f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false,
+    waitingForTax: false, fillPending: false, acceptedSessionId: firstSession,
+    stopReason: 'payment_frame_no_response', finalActionDispatched: false,
+    taxWaitCode: 'unknown' });
+  f.advance(60000);
+  await f.resume();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal((await f.active()).haltedTabs['1'].stage, 'HALTED_PRE_FINAL');
+  assert.notEqual((await f.active()).initializingTabId, 1);
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2]);
+
+  f.restart();
+  f.advance(5000); await f.resume();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [1, 2, 3]);
+  for (let index = 0; index < 5; index += 1) {
+    f.advance(5000); await f.resume();
+  }
+  assert.equal(f.calls.starts.filter(call => call.tab.id === 1).length, 1);
   await f.cancel();
 });
 
@@ -352,7 +553,7 @@ test('a lost acknowledgement cannot cause a second fill of an already accepted s
   assert.equal(f.calls.starts.length, 1);
   await f.cancel();
 });
-test('an orphaned granted turn recovers after grace and grants the next ready tab', async () => {
+test('an orphaned granted turn is retained for verification and never grants the next ready tab', async () => {
   const f = fixture(2); await f.start(); await f.resume();
   f.advance(5000); await f.resume();
   const run = await f.active();
@@ -363,9 +564,76 @@ test('an orphaned granted turn recovers after grace and grants the next ready ta
   f.setState(1, { ok: true, autofillRunning: false, waitingForResult: false });
   f.advance(f.factory.LEASE_RECOVERY_MS);
   await f.resume();
-  assert.equal((await f.active()).submitLease.tabId, 2);
+  assert.equal((await f.active()).submitLease.tabId, 1);
+  assert.equal((await f.active()).submitLease.needsResultVerification, true);
+  assert.equal((await f.active()).readyQueue.some(item => item.tabId === 2), true);
+  assert.equal(f.calls.messages.some(call => call.id === 2
+    && call.message.action === 'SAF_MULTI_F8_SUBMIT_GRANT'), false);
   assert.ok(f.calls.reports.some(([text]) => /Lượt submit cũ/.test(text)));
   await f.cancel();
+});
+
+test('closing a tab with an unresolved submit preserves its lease and cleans tab-local state', async () => {
+  const f = fixture(2); await f.start(); await f.resume();
+  f.advance(5000); await f.resume();
+  const run = await f.active();
+  const first = 'abababab-abab-4bab-8bab-abababababab';
+  const second = 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd';
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], first);
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 2, run.sessionIds['2'], second);
+  await f.submit('SAF_MULTI_F8_SUBMIT_DISPATCHED', 1, run.sessionIds['1'], first);
+
+  f.tabs.delete(1);
+  await f.workflow.handleTabRemoved(1);
+  const after = await f.active();
+  assert.deepEqual(after.tabIds, [2]);
+  assert.equal(after.submitLease.tabId, 1);
+  assert.equal(after.submitLease.needsResultVerification, true);
+  assert.equal(after.submitLease.tabClosed, true);
+  assert.equal(after.sessionIds['1'], undefined);
+  assert.equal(after.readyQueue.some(item => item.tabId === 1), false);
+  assert.equal(f.calls.messages.some(call => call.id === 2
+    && call.message.action === 'SAF_MULTI_F8_SUBMIT_GRANT'), false);
+  await f.cancel();
+});
+
+test('closing the final remaining tab cannot erase an earlier unresolved submit lease', async () => {
+  const f = fixture(2); await f.start(); await f.resume();
+  f.advance(5000); await f.resume();
+  const run = await f.active();
+  const token = 'edededed-eded-4ded-8ded-edededededed';
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], token);
+  await f.submit('SAF_MULTI_F8_SUBMIT_DISPATCHED', 1, run.sessionIds['1'], token);
+
+  f.tabs.delete(1);
+  await f.workflow.handleTabRemoved(1);
+  f.tabs.delete(2);
+  await f.workflow.handleTabRemoved(2);
+  f.restart();
+  const after = await f.active();
+  assert.deepEqual(after.tabIds, []);
+  assert.equal(after.submitLease.tabId, 1);
+  assert.equal(after.submitLease.needsResultVerification, true);
+  assert.equal((await f.workflow.resume()).code, 'needs_result_verification');
+  assert.equal((await f.active()).submitLease.tabId, 1);
+  await f.workflow.cancel();
+});
+
+test('tabs disappearing between inventory passes cannot clear an unresolved submit lease', async () => {
+  const f = fixture(1); await f.start(); await f.resume();
+  const run = await f.active();
+  const token = 'fefefefe-fefe-4efe-8efe-fefefefefefe';
+  await f.submit('SAF_MULTI_F8_SUBMIT_READY', 1, run.sessionIds['1'], token);
+  await f.submit('SAF_MULTI_F8_SUBMIT_DISPATCHED', 1, run.sessionIds['1'], token);
+  f.setInspectHook(async tabId => { f.tabs.delete(tabId); });
+  await f.resume();
+  f.setInspectHook(null);
+  const after = await f.active();
+  assert.deepEqual(after.tabIds, []);
+  assert.equal(after.submitLease.tabId, 1);
+  assert.equal(after.submitLease.needsResultVerification, true);
+  assert.equal(after.submitLease.phase, 'verify_final');
+  await f.workflow.cancel();
 });
 test('activation includes ChatGPT cs_live checkouts and starts without a manual resume', async () => {
   const f = fixture(1);
@@ -396,9 +664,31 @@ test('a suspended old release re-probes its acknowledgements and restarts dispat
     tabIds: [1, 2], acknowledged: [1, 2], sessionIds: { '1': 'old-session' }, attempts: {}, readyTabs: {},
     phase: 'MONITOR', nextDispatchAt: 999999 };
   await f.resume();
-  assert.equal((await f.active()).version, 2);
+  assert.equal((await f.active()).version, 3);
   assert.equal(f.calls.starts.length, 1);
   assert.notEqual(f.calls.starts[0].options.sessionId, 'old-session');
+});
+
+test('version-two migration repairs a halted initialization pointer and dispatches the next tab', async () => {
+  const f = fixture(2);
+  f.stored[f.factory.STORAGE_KEY] = {
+    id: 'v2-halted-pointer', version: 2, anchorTabId: 1,
+    tabIds: [1, 2], acknowledged: [1], acceptedTabs: [1],
+    sessionIds: { '1': 'halted-session' }, attempts: { '1': 1 }, readyTabs: {},
+    addressReady: {}, readyQueue: [], submitLease: null,
+    initializingTabId: 1, dispatchingTabId: null,
+    haltedTabs: { '1': { sessionId: 'halted-session', stage: 'HALTED_PRE_FINAL',
+      reason: 'payment_frame_no_response', at: 1 } },
+    phase: 'DISPATCH', nextDispatchAt: 0
+  };
+  await f.resume();
+  await new Promise(resolve => setImmediate(resolve));
+  const run = await f.active();
+  assert.equal(run.version, 3);
+  assert.equal(run.initializingTabId, 2);
+  assert.deepEqual(f.calls.starts.map(call => call.tab.id), [2]);
+  assert.equal(run.haltedTabs['1'].reason, 'payment_frame_no_response');
+  await f.cancel();
 });
 
 test('background scans leave focus alone while a submit signal can immediately activate its sender', async () => {

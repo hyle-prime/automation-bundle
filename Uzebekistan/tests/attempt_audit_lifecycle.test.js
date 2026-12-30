@@ -84,6 +84,18 @@ test('success logs immediately and F9 still saves a card without another event',
   assert.equal(read().length, 2);
   assert.equal(fs.readFileSync(path.join(root, 'success_card.txt'), 'utf8').trim().split(/\r?\n/).length, 1);
 }));
+test('payment success writes the exact successful card to the_thanh_cong only after its result receipt', () => fixture(({ root, invoke }) => {
+  const id = start(invoke, 'payment-success');
+  const save = { action: 'appendSuccessfulPaymentCard', requestId: 'f9-successful-card-' + id, attemptId: id,
+    cardNumber: '4242424242424242' };
+  assert.equal(invoke(save).code, 'successful_attempt_not_found');
+  assert.equal(fs.existsSync(path.join(root, 'the_thanh_cong.txt')), false);
+  assert.equal(invoke(result(id, 'payment-success', { outcome: 'success', failureReasonRaw: null,
+    failureClass: null, countsAsFailure: false })).ok, true);
+  assert.equal(invoke(save).code, 'successful_card_saved');
+  assert.equal(invoke(save).code, 'successful_card_already_saved');
+  assert.equal(fs.readFileSync(path.join(root, 'the_thanh_cong.txt'), 'utf8').trim(), '4242 4242 4242 4242 12/30');
+}));
 test('old schema records and legacy request retries remain readable', () => fixture(({ file, invoke, read }) => {
   const token = 'hmac-sha256:v1:' + crypto.createHmac('sha256', SECRET).update('pan-token:v1|4242424242424242').digest('hex');
   fs.writeFileSync(file, JSON.stringify({ schema_version: 1, event_sequence: 41, attempt_id: 'att-000041', request_id: 'f9-audit-legacy-request',

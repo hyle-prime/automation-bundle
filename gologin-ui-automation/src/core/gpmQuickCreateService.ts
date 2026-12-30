@@ -346,6 +346,7 @@ async function loginCreatedGpmProfilesUntilStopped(
         account: context.maskedAccount,
         extensionEvent: event.type,
         extensionState: event.state,
+        expectedHelperVersion: EXPECTED_CHATGPT_HELPER_VERSION,
         helperVersion: event.helperVersion,
         loginAttemptId: event.loginAttemptId
       }
@@ -415,7 +416,7 @@ async function loginCreatedGpmProfilesUntilStopped(
       );
       await provider.updateProfile(context.item.profile.profileId, { startup_urls: startupUrl }, signal);
       boundStartupUrl = true;
-      await logger.write({ action: "chatgpt:starting_profile", profile: context.item.profile.name, status: "started", message: "Starting GPM profile with a Stop-bound helper nonce", details: { provider: "gpm", profileId: context.item.profile.profileId } });
+      await logger.write({ action: "chatgpt:starting_profile", profile: context.item.profile.name, status: "started", message: "Starting GPM profile with a Stop-bound helper nonce", details: { provider: "gpm", instanceId: context.item.profile.instanceId, profileId: context.item.profile.profileId } });
       const slot = placementPlan?.slots[context.index];
       try {
         await provider.startProfile(context.item.profile, signal, slot ? {
@@ -616,6 +617,7 @@ export async function loginCreatedGpmProfiles(
         account: context?.maskedAccount,
         extensionEvent: event.type,
         extensionState: event.state,
+        expectedHelperVersion: EXPECTED_CHATGPT_HELPER_VERSION,
         helperVersion: event.helperVersion
       }
     });
@@ -644,7 +646,7 @@ export async function loginCreatedGpmProfiles(
       const startupUrl = chatGptStartupUrl(nonce, endpoint.port, dependencies.startupBaseUrl, dependencies.inputTransport ?? "browser");
       await provider.updateProfile(item.profile.profileId, { startup_urls: startupUrl }, signal);
       boundStartupUrl = true;
-      await logger.write({ action: "chatgpt:starting_profile", profile: item.profile.name, status: "started", message: "Starting GPM profile with a bound helper nonce", details: { provider: "gpm", profileId: item.profile.profileId } });
+      await logger.write({ action: "chatgpt:starting_profile", profile: item.profile.name, status: "started", message: "Starting GPM profile with a bound helper nonce", details: { provider: "gpm", instanceId: item.profile.instanceId, profileId: item.profile.profileId } });
       const eventPromise = waitForBatchEvent(
         (candidate) => candidate.nonce === nonce && (candidate.type === "result" || candidate.status === "extension_not_reloaded"),
         waiterSignal
@@ -692,7 +694,10 @@ export async function loginCreatedGpmProfiles(
         retainedRecoveryNonces.add(nonce);
       }
       results[index] = { profile: item.profile.name, username: maskedUsername(account.username), status, state: event.state ?? "unknown", attempts: 1, proxyRotateUsed: false, message: event.notes };
-      await logger.write({ action: `chatgpt:${status}`, profile: item.profile.name, status: successfulLoginStatus(status) ? "success" : status === "manual_action_required" ? "warning" : "failed", message: successfulLoginStatus(status) ? "ChatGPT login succeeded through the helper in GPM" : event.notes ?? status, details: { provider: "gpm", profileId: item.profile.profileId, helperVersion: event.helperVersion } });
+      await logger.write({ action: `chatgpt:${status}`, profile: item.profile.name, status: successfulLoginStatus(status) ? "success" : status === "manual_action_required" ? "warning" : "failed", message: successfulLoginStatus(status) ? "ChatGPT login succeeded through the helper in GPM" : event.notes ?? status, details: {
+        provider: "gpm", instanceId: item.profile.instanceId, profileId: item.profile.profileId,
+        extensionEvent: event.type, expectedHelperVersion: EXPECTED_CHATGPT_HELPER_VERSION, helperVersion: event.helperVersion
+      } });
     } catch (error) {
       waiterController.abort(error);
       const stopped = Boolean(signal?.aborted);

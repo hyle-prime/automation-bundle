@@ -1,9 +1,7 @@
 import random
 from pathlib import Path
 
-from portable_paths import module_file
-
-OUTPUT_FILE = module_file("UZBEKISTAN.txt")
+OUTPUT_FILE = r"C:\New_folder\Code\python\Uzebekistan\UZBEKISTAN.txt"
 
 last_names = [
     "Sato", "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto",

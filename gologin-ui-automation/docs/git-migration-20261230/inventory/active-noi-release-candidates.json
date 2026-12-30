@@ -1,0 +1,2546 @@
+[
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\adzrzjufsjwzozophpaznbtiyjbwzudn",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\bdwqtzerzjedhuskhtqqspuabaacsqeq",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\cbbbuupjlobfkdcpghxielxmplzarred",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\dshaotcdwdpbpyfjhsohzsboawdmcikv",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\fwaozcfqqjqkfeahnwlqmrvwtmqmrxsc",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\gvxatsfcjoustlyvhwhlawboylrynlvk",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\hgblodldmphdsgldlzowaaskakbirywk",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\ikhfodqcgquwokncxvjzzxtcjubtdrti",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\jgiexyjjupeeeyltponovxngxqwxcypu",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\jqaafojpzwizqnkeycayogjdpseodbwk",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\jzxbifcekgdihqzkqhwtnuqqblqmrruz",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\lhtdjpsjtelhxfwegnnxkqxqbappxszn",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\mkfgmabybbpxjoprlkeycniwrteqatel",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\oapjvkdizftdfafwnrkqbetxjnudolxd",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\oisolntpfiaqlequwazykbzdopffsqwz",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\qiypbzgztgjwoufqgcvyjaxfrnvclvca",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\thwhwisixxvuwtzqxbvdnxpmyjfpyzpw",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\vjgonveqimmxttqxirlfgoqhgzfxjzqj",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\vxocuofqacxfhwxvzxvyubewidczeqge",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\xnolnhumkwmqfitxkajsuxoewuanhyjj",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\xpfwdujebafcdyjrqmhvvnbtrysiqvgm",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\ykkzipgtgrizwmlzycrtluirhdpqrgdt",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\yrlfpuuwxxsqbzpjxdvloaukfhxpaonv",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  },
+  {
+    "root": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\zghhtjlayfsvehomfystmvixssvtgtzr",
+    "tree_sha256": "af203bde712a43b6b9c3eb188f3d38ce9a283e8127e50d13725ddfe479b97b4f",
+    "files": [
+      {
+        "path": "clip-ui.js",
+        "size": 4597,
+        "sha256": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3"
+      },
+      {
+        "path": "cliproxy.js",
+        "size": 4381,
+        "sha256": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658"
+      },
+      {
+        "path": "icon128.png",
+        "size": 2804,
+        "sha256": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792"
+      },
+      {
+        "path": "icon16.png",
+        "size": 475,
+        "sha256": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3"
+      },
+      {
+        "path": "icon32.png",
+        "size": 815,
+        "sha256": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257"
+      },
+      {
+        "path": "icon48.png",
+        "size": 1217,
+        "sha256": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821"
+      },
+      {
+        "path": "manifest.json",
+        "size": 1805,
+        "sha256": "42d173f10ee5c4001b739a1c5cb694b2b499157111dc70e752182406a9f0eadb"
+      },
+      {
+        "path": "model.js",
+        "size": 5669,
+        "sha256": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288"
+      },
+      {
+        "path": "noi-dual.js",
+        "size": 12208,
+        "sha256": "af03a9d337a999f9c4b8cdec67632c64255061d940a7296fc4d5daa48cdfbcf6"
+      },
+      {
+        "path": "popup.css",
+        "size": 6380,
+        "sha256": "6529f07b961758e54ceffe4685fa866674ae4a5288c58189b81ca171f313d246"
+      },
+      {
+        "path": "popup.html",
+        "size": 8830,
+        "sha256": "a343a45ca54752bb3a190c0483a9174bd00af5691edff102022536571640ca7f"
+      },
+      {
+        "path": "popup.js",
+        "size": 16236,
+        "sha256": "4cc307ab1c17b8e13ccd553d5bfc9840ef548a9b7b8220819468de220ba96855"
+      },
+      {
+        "path": "rank-external.js",
+        "size": 6466,
+        "sha256": "eb41f390a59c9eeff2027e3ee26fd2b4ad3a172cea814267782f1f3e5973f9c0"
+      },
+      {
+        "path": "rank-local.js",
+        "size": 40847,
+        "sha256": "d7476767dfb9a78e6624cc9e5f6a4865c1ef98981f582bd5994ce6c90aa2b731"
+      },
+      {
+        "path": "rank-popup.js",
+        "size": 7382,
+        "sha256": "aaff7472b3eb5e648f130e7975040ffe6288491b19495185da445775d1cb6473"
+      },
+      {
+        "path": "toast.js",
+        "size": 4269,
+        "sha256": "0eb4fc1ed3cfada24a23d3c190975a8c98bc1d12a7262339ac913e362a567e9d"
+      },
+      {
+        "path": "worker.js",
+        "size": 34323,
+        "sha256": "e8a1f494ac35bd35fe583bbccc0099ba6d589c26e00081e7ce73db034a0bef7c"
+      },
+      {
+        "path": "worker_autoconnect_20261217.js",
+        "size": 116,
+        "sha256": "47b4eff7598618bf2ec64b627854166dff1c3d83eb580d5eb7bf71e76b9b0394"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r2.js",
+        "size": 103,
+        "sha256": "d9cd9acf6ff2bd8f71e7876dedfe6af49c581408986ba341da802cbbec644799"
+      },
+      {
+        "path": "worker_autoconnect_20261217_r3.js",
+        "size": 130,
+        "sha256": "fe9acd7ebf65a3e9ebcf2086a823bbe6ce6c9d8446135e853e44925880d36d66"
+      }
+    ]
+  }
+]

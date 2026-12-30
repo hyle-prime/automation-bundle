@@ -26,6 +26,7 @@ function harness(options: {
   const events: string[] = [];
   const config = { nonce: "fixture", port: 38476 };
   const context = {
+    crypto: globalThis.crypto, TextEncoder,
     Date: { now: () => now },
     LOGIN_JOB_TIMEOUT_MS: 60 * 60_000,
     runInProgress: false,
@@ -57,9 +58,11 @@ function harness(options: {
     runRegistration: async () => { registrationCalls += 1; return {}; }
   };
   const api = runInNewContext([
+    functionSource("loginTotpMarkerFor", "async function resolveConfig"),
     functionSource("sendState", "async function sendAutomationSubmitReceipt"),
     functionSource("waitForHoldRelease", "async function sendResult"),
-    functionSource("ensureRun", "function main"),
+    functionSource("reportAutoCreatePaymentSuccess", "function loginUrlStallDecision"),
+    functionSource("ensureRun", "async function main"),
     "({ ensureRun, waitForHoldRelease, completed: () => runCompleted })"
   ].join("\n"), context) as {
     ensureRun(): Promise<void>;

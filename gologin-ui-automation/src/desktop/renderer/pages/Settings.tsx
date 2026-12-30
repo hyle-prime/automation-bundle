@@ -1,7 +1,8 @@
 import { FloppyDisk } from "@phosphor-icons/react/FloppyDisk";
 import { LockKey } from "@phosphor-icons/react/LockKey";
 import { TestTube } from "@phosphor-icons/react/TestTube";
-import { useEffect, useState } from "react";
+import { editKey, editSection, editSetting, finishSave, readDraft, type SettingsDraft } from "./settingsDraft.js";
+import { useRef, useState } from "react";
 import { DEFAULT_RUNTIME_SETTINGS, type RuntimeSettings } from "../../../core/types.js";
 import { Button, Chip, SectionTitle } from "../components/ui.js";
 import { useAppStore } from "../store/appStore.js";
@@ -36,9 +37,10 @@ export function Settings() {
   const gpmTesting = useAppStore((state) => state.gpmTesting);
   const gpmTestError = useAppStore((state) => state.gpmTestError);
   const gpmTestEndpoint = useAppStore((state) => state.gpmTestEndpoint);
-  const [settings, setSettings] = useState<RuntimeSettings>(stored);
-  const [novProxyApiKeyInput, setNovProxyApiKeyInput] = useState("");
-  const [cliproxyApiKeyInput, setCliproxyApiKeyInput] = useState("");
+  const [draft, setDraft] = useState<SettingsDraft>(() => new Map());
+  const { settings, novProxyApiKeyInput, cliproxyApiKeyInput } = readDraft(stored, draft);
+  const savingRef = useRef(false);
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [novProxyTestResult, setNovProxyTestResult] = useState<string | null>(null);
   const [cliproxyTestResult, setCliproxyTestResult] = useState<string | null>(null);
@@ -54,23 +56,19 @@ export function Settings() {
   const matchingGpmTestError = testedEndpointMatches ? gpmTestError : undefined;
   const matchingGpmTesting = testedEndpointMatches && gpmTesting;
 
-  useEffect(() => setSettings({
-    ...stored,
-    gpm: {
-      ...stored.gpm,
-      groupId: stored.gpm.groupId.trim().toLowerCase() === "all" ? "" : stored.gpm.groupId
-    }
-  }), [stored]);
-
   const update = <K extends keyof RuntimeSettings>(key: K, value: RuntimeSettings[K]) => {
     setSaved(false);
-    setSettings((current) => ({ ...current, [key]: value }));
+    setDraft(current => editSetting(current, key, value));
+  };
+
+  const patchSection = <K extends "gpm" | "novProxy" | "cliproxy">(key: K, patch: Partial<RuntimeSettings[K]>) => {
+    setSaved(false);
+    setDraft(current => editSection(current, key, patch));
   };
 
   const selectGpmApiVersion = (apiVersion: RuntimeSettings["gpm"]["apiVersion"]) => {
     const switchingToLegacy = apiVersion === "v3";
-    update("gpm", {
-      ...settings.gpm,
+    patchSection("gpm", {
       apiVersion,
       port: switchingToLegacy ? 19995 : 9495,
       instanceId: switchingToLegacy ? "gpm-v4-local" : DEFAULT_RUNTIME_SETTINGS.gpm.instanceId,
@@ -80,7 +78,9 @@ export function Settings() {
   };
 
   const save = async () => {
-    if (!validGpmPort) return;
+    if (!validGpmPort || savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
     setSaved(false);
     try {
       await saveSettings({
@@ -94,11 +94,14 @@ export function Settings() {
           apiKey: cliproxyApiKeyInput.trim() || settings.cliproxy.apiKey
         }
       });
-      setNovProxyApiKeyInput("");
-      setCliproxyApiKeyInput("");
+      setDraft(current => finishSave(current, draft, true));
       setSaved(true);
     } catch {
+      setDraft(current => finishSave(current, draft, false));
       setSaved(false);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
   };
 
@@ -126,8 +129,8 @@ export function Settings() {
         title="Local runtime settings"
         description="Configure the GoLogin executable, loopback CDP endpoint, artifact locations, timeouts, retries and batch behavior."
         action={
-          <Button disabled={!validGpmPort} onClick={() => void save()}>
-            <FloppyDisk size={16} />{saved ? "Saved" : "Save settings"}
+          <Button disabled={saving || !validGpmPort} onClick={() => void save()}>
+            <FloppyDisk size={16} />{saving ? "Saving..." : saved && draft.size === 0 ? "Saved" : "Save settings"}
           </Button>
         }
       />
@@ -168,17 +171,17 @@ export function Settings() {
           <div className="min-w-0">
           <input className="control h-10 px-3 text-sm" type="number" min={1024} max={65535} step={1} value={settings.gpm.port}
             aria-invalid={!validGpmPort}
-            onChange={(event) => update("gpm", { ...settings.gpm, port: Number(event.target.value) })} />
+            onChange={(event) => patchSection("gpm", { port: Number(event.target.value) })} />
           {!validGpmPort && <p className="mt-2 text-xs text-red-200">Enter a whole-number port from 1024 to 65535.</p>}
           </div>
         </Field>
         <Field label="Instance ID" description="Stable local identity used to keep profile mappings separate.">
           <input className="control h-10 px-3 text-sm" value={settings.gpm.instanceId}
-            onChange={(event) => update("gpm", { ...settings.gpm, instanceId: event.target.value })} />
+            onChange={(event) => patchSection("gpm", { instanceId: event.target.value })} />
         </Field>
         <Field label="Default group" description={matchingGpmConnection ? `${matchingGpmConnection.groups} group(s) reported by the read-only preflight.` : "Run the connection test to load GPM groups."}>
           <select className="control h-10 min-w-0 px-3 text-sm" value={settings.gpm.groupId}
-            onChange={(event) => update("gpm", { ...settings.gpm, groupId: event.target.value })}>
+            onChange={(event) => patchSection("gpm", { groupId: event.target.value })}>
             <option value="">GPM default group</option>
             {matchingGpmConnection?.groupOptions.map((group) => <option key={group.id} value={group.id}>{group.name} · {group.id}</option>)}
             {settings.gpm.groupId && !matchingGpmConnection?.groupOptions.some((group) => group.id === settings.gpm.groupId) && (
@@ -188,8 +191,8 @@ export function Settings() {
         </Field>
         <Field label="Chromium version" description={settings.gpm.apiVersion === "v3" ? "Enter the exact Chromium version installed in GPM 4. Required before creating profiles." : "Options come from the latest read-only GPM preflight. Leave blank to use GPM's configured default."}>
           {settings.gpm.apiVersion === "v3" ? <input className="control h-10 min-w-0 px-3 text-sm" value={settings.gpm.browserVersion}
-            placeholder="142.0.7444.163" onChange={(event) => update("gpm", { ...settings.gpm, browserVersion: event.target.value.trim() })} /> : <select className="control h-10 min-w-0 px-3 text-sm" value={settings.gpm.browserVersion}
-            onChange={(event) => update("gpm", { ...settings.gpm, browserVersion: event.target.value })}>
+            placeholder="142.0.7444.163" onChange={(event) => patchSection("gpm", { browserVersion: event.target.value.trim() })} /> : <select className="control h-10 min-w-0 px-3 text-sm" value={settings.gpm.browserVersion}
+            onChange={(event) => patchSection("gpm", { browserVersion: event.target.value })}>
             <option value="">GPM default</option>
             {matchingGpmConnection?.chromiumVersions.map((version) => <option key={version} value={version}>{version}</option>)}
             {settings.gpm.browserVersion && !matchingGpmConnection?.chromiumVersions.includes(settings.gpm.browserVersion) && (
@@ -277,7 +280,8 @@ export function Settings() {
               value={novProxyApiKeyInput}
               onChange={(event) => {
                 setSaved(false);
-                setNovProxyApiKeyInput(event.target.value);
+                const input = event.target.value;
+                setDraft(current => editKey(current, "novKey", input));
               }}
               placeholder={settings.novProxy.hasApiKey ? "********" : "NOVPROXY_KEY"}
               autoComplete="off"
@@ -297,28 +301,28 @@ export function Settings() {
             min={1}
             max={65535}
             value={settings.novProxy.startingPort}
-            onChange={(event) => update("novProxy", { ...settings.novProxy, startingPort: Number(event.target.value) })}
+            onChange={(event) => patchSection("novProxy", { startingPort: Number(event.target.value) })}
           />
         </Field>
         <Field label="State">
           <input
             className="control h-10 px-3 text-sm"
             value={settings.novProxy.state}
-            onChange={(event) => update("novProxy", { ...settings.novProxy, state: event.target.value || "Random" })}
+            onChange={(event) => patchSection("novProxy", { state: event.target.value || "Random" })}
           />
         </Field>
         <Field label="City">
           <input
             className="control h-10 px-3 text-sm"
             value={settings.novProxy.city}
-            onChange={(event) => update("novProxy", { ...settings.novProxy, city: event.target.value || "Random" })}
+            onChange={(event) => patchSection("novProxy", { city: event.target.value || "Random" })}
           />
         </Field>
         <Field label="Protocol" description="Default is socks5 for the NovProxy S5 endpoint.">
           <select
             className="control h-10 px-3 text-sm"
             value={settings.novProxy.protocol}
-            onChange={(event) => update("novProxy", { ...settings.novProxy, protocol: event.target.value === "http" ? "http" : "socks5" })}
+            onChange={(event) => patchSection("novProxy", { protocol: event.target.value === "http" ? "http" : "socks5" })}
           >
             <option value="socks5">socks5</option>
             <option value="http">http</option>
@@ -335,7 +339,7 @@ export function Settings() {
 
       <SectionTitle
         title="Cliproxy API"
-        description="Configure SOCKS5 allocation for Quick Create and Proxy Extractor. Cliproxy credentials remain separate from NovProxy."
+        description="Quick Create and Proxy Extractor use the SOCKS5 API. Nối uses Cliproxy with IP allowlisting and does not require an API key."
         action={
           <Button onClick={() => void testCliproxyApi()} variant="secondary">
             <TestTube size={16} />Test API
@@ -355,7 +359,8 @@ export function Settings() {
               value={cliproxyApiKeyInput}
               onChange={(event) => {
                 setSaved(false);
-                setCliproxyApiKeyInput(event.target.value);
+                const input = event.target.value;
+                setDraft(current => editKey(current, "cliKey", input));
               }}
               placeholder={settings.cliproxy.hasApiKey ? "********" : "CLIPROXY_KEY"}
               autoComplete="off"
@@ -370,7 +375,7 @@ export function Settings() {
         </Field>
         <Field label="Reuse stopped profile ports" description="Reuse Cliproxy ports only after the current GoLogin UI confirms their profiles are stopped. Old profiles may need a new proxy when reopened. Running and uncertain profiles remain protected.">
           <input type="checkbox" checked={settings.cliproxy.recycleStoppedProfiles === true}
-            onChange={(event) => update("cliproxy", { ...settings.cliproxy, recycleStoppedProfiles: event.target.checked })} />
+            onChange={(event) => patchSection("cliproxy", { recycleStoppedProfiles: event.target.checked })} />
         </Field>
         <Field label="Allocation policy" description="Current Cliproxy API endpoint and type-2 authenticated format.">
           <div className="grid gap-2 text-xs sm:grid-cols-3">

@@ -1,0 +1,13 @@
+{
+  "kind": "REVIEW-ONLY-UNSIGNED-SIDECAR",
+  "expectedName": "NoiIdentityProvision.exe",
+  "exePath": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\release-tools\\provision-final\\ProvisionPack-USckYH\\packages\\gologin-ui-automation-win32-x64\\NoiIdentityProvision.exe",
+  "asarPath": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\release-tools\\provision-final\\ProvisionPack-USckYH\\packages\\gologin-ui-automation-win32-x64\\resources\\app.asar",
+  "exeSha256": "167323e2f3a83ee33f6142db3fb419ab2e7ac746d562d9ea53419167ca85b21c",
+  "asarSha256": "f0012d1298475c31078005662bff59e289b07c6a78158e6c4f2a474eec7773de",
+  "asarHeaderSha256": "06666a0e97ce65db33559386d93a82c28d20252c4890d734048f89b15264a267",
+  "approvalPublicFingerprint": "83b2b9a02234b074b0c440cb06cd9a140687a4a9460ea21c68dd82167026b8ef",
+  "windowsRun": false,
+  "signedConsent": false,
+  "authenticodeSigned": false
+}

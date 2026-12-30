@@ -90,7 +90,7 @@ export class WorkspaceOwnership {
       this.state = "held";
       signalAcquired();
       await gate;
-    }, { timeoutMs: this.options.timeoutMs });
+    }, { timeoutMs: this.options.timeoutMs, taskTimeoutMs: null });
     // Separate acquisition from the lifetime gate; waiters must never wait for release.
     void done.catch(failAcquired);
     this.cycle = { acquired, done, openGate };

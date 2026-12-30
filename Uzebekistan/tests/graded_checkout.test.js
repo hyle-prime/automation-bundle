@@ -8,6 +8,7 @@ const { webcrypto } = require('node:crypto');
 const source = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 const checkout = index => 'https://chatgpt.com/checkout/openai_llc/oaics_' + String(index).padStart(32, 'a');
+const csLive = index => 'https://chatgpt.com/checkout/openai_llc/cs_live_fixture_' + index;
 
 function fixture() {
   let now = 1000000, nextId = 12, timerId = 0;
@@ -17,7 +18,7 @@ function fixture() {
   const summaryStates = new Map();
   const tabs = new Map([[11, { id: 11, windowId: 7, url: 'https://chatgpt.com/', status: 'complete' }]]);
   const calls = { messages: [], updates: [], creates: [], clicks: [], reports: [], injections: [], grades: 0,
-    multiStarts: [] };
+    multiStarts: [], closeProfiles: [] };
   const multiStartResults = [];
   const chrome = {
     runtime: { id: 'fixture-extension' },
@@ -76,6 +77,10 @@ function fixture() {
       const result = multiStartResults.length ? multiStartResults.shift() : { ok: true, code: 'started' };
       if (result instanceof Error) throw result;
       return result;
+    },
+    closeProfile: async (run, tab, candidate) => {
+      calls.closeProfiles.push({ runId: run.id, tabId: tab.id, identifier: candidate.identifier });
+      return { ok: true, code: 'profile_close_scheduled' };
     },
     clickOffer: async (run, message) => { calls.clicks.push({ ...message }); if (clickGate) await clickGate; return clickResult; }
   };
@@ -141,6 +146,29 @@ test('Digit9 opens five completed tabs then starts multi-tab F8 exactly once', a
   assert.equal(f.calls.messages.some(m => /WAIT_BACK|F8/.test(m.action)), false);
 });
 
+test('a page error waits more than fifteen seconds before retrying navigation', async () => {
+  const f = fixture(); await f.start(); await f.pricing();
+  await f.workflow.handleNavigationError({ tabId: 11, frameId: 0, error: 'net::ERR_TIMED_OUT' });
+  const updates = f.calls.updates.length;
+  f.advance(15001); await f.workflow.resume();
+  assert.equal(f.calls.updates.length, updates);
+  f.advance(4999); await f.workflow.resume();
+  assert.equal(f.calls.updates.length, updates + 1);
+  await f.cancel();
+});
+
+test('Ctrl+Shift+9 closes the profile immediately when checkout resolves to cs_live', async () => {
+  const f = fixture();
+  await f.start(); await f.pricing(); await f.click();
+  const result = await f.ready(csLive(1), 'loading');
+  assert.equal(result.code, 'cslive_profile_close_scheduled');
+  assert.equal(await f.workflow.getActive(), null);
+  assert.deepEqual(f.calls.closeProfiles.map(item => item.tabId), [11]);
+  assert.match(f.calls.closeProfiles[0].identifier, /^cs_live_/);
+  assert.equal(f.calls.creates.length, 0);
+  assert.equal(f.calls.multiStarts.length, 0);
+});
+
 test('multi-tab F8 handoff survives failure and worker restart without creating a sixth tab', async () => {
   const f = fixture();
   f.setMultiStartResults([{ ok: false, code: 'temporary' }, { ok: true, code: 'already_running' }]);
@@ -167,7 +195,7 @@ test('timeout retries indefinitely in the same tab until checkout completes', as
     f.advance(f.factory.STEP_TIMEOUT_MS);
     await f.workflow.handleAlarm({ name: f.factory.ALARM_NAME });
     assert.equal(f.current().state, 'RETRY');
-    f.advance(f.factory.RETRY_DELAY_MS);
+    f.advance(f.factory.PAGE_RETRY_DELAY_MS);
     await f.workflow.resume();
     assert.equal(f.current().tabId, original);
     assert.equal(f.calls.creates.length, 0);
@@ -197,12 +225,12 @@ test('a completed tab reloading keeps its slot, including across a worker restar
 
 test('a previously completed tab navigating elsewhere is repaired without an extra tab', async () => {
   const f = fixture(); await f.start(); await f.ready(checkout(1));
-  f.tabs.get(11).url = 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing';
+  f.tabs.get(11).url = 'https://chatgpt.com/?cta_tab=personal&highlight_plan=plus&promo_campaign=plus-1-month-free#pricing';
   await f.ready(checkout(2));
   assert.equal(f.current().tabId, 11);
   assert.equal(f.calls.creates.length, 1);
   f.advance(f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
-  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  f.advance(f.factory.PAGE_RETRY_DELAY_MS); await f.workflow.resume();
   assert.equal(f.calls.updates.at(-1).tabId, 11);
   assert.equal(f.calls.creates.length, 1);
   await f.cancel();
@@ -310,7 +338,7 @@ test('persistent pricing error respects backoff and retries on the same tab', as
   assert.equal(f.current().state, 'RETRY');
   await f.workflow.resume();
   assert.equal(f.calls.injections.at(-1).args[2], false);
-  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  f.advance(f.factory.PAGE_RETRY_DELAY_MS); await f.workflow.resume();
   assert.equal(f.current().state, 'WAIT_OFFER');
   assert.equal(f.calls.updates.at(-1).tabId, 11);
   assert.equal(f.calls.creates.length, 0);
@@ -322,7 +350,7 @@ test('persistent summary failure eventually restarts pricing in the same tab', a
   f.summaryStates.set(11, 'retry_pending'); await f.ready(checkout(1));
   f.advance(f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
   assert.equal(f.current().state, 'RETRY');
-  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  f.advance(f.factory.PAGE_RETRY_DELAY_MS); await f.workflow.resume();
   assert.equal(f.current().state, 'WAIT_OFFER');
   assert.equal(f.calls.updates.at(-1).tabId, 11);
   assert.equal(f.calls.updates.at(-1).url, 'https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing');
@@ -356,12 +384,12 @@ test('page failures and injection failures retry rather than abandon the batch',
   const f = fixture(); await f.start(); f.setListener(false); f.setInjectionFails(true);
   await f.pricing();
   assert.equal(f.current().state, 'RETRY');
-  f.advance(f.factory.RETRY_DELAY_MS); f.setInjectionFails(false);
+  f.advance(f.factory.PAGE_RETRY_DELAY_MS); f.setInjectionFails(false);
   await f.workflow.resume(); await f.pricing();
   assert.ok(f.calls.injections.length >= 2);
   await f.workflow.handleNavigationError({ tabId: 11, frameId: 0, error: 'net::ERR_TIMED_OUT' });
   assert.equal(f.current().state, 'RETRY');
-  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume();
+  f.advance(f.factory.PAGE_RETRY_DELAY_MS); await f.workflow.resume();
   assert.equal(f.current().tabId, 11);
   await f.cancel();
 });
@@ -433,7 +461,7 @@ test('stale attempts and untrusted senders cannot click or restart a current att
   assert.equal(f.calls.clicks.length, 0);
   const old = f.current().attemptId;
   f.advance(f.factory.STEP_TIMEOUT_MS); await f.workflow.resume();
-  f.advance(f.factory.RETRY_DELAY_MS); await f.workflow.resume(); await f.pricing();
+  f.advance(f.factory.PAGE_RETRY_DELAY_MS); await f.workflow.resume(); await f.pricing();
   assert.notEqual(f.current().attemptId, old);
   assert.equal((await f.click({ attemptId: old })).code, 'workflow_changed');
   await f.cancel();
@@ -497,8 +525,8 @@ test('supported checkout URLs are matched structurally, without score or UUID-ve
 
 test('Ctrl+Shift+9 recognizes only the Plus one-month promo pricing route', () => {
   const f = fixture();
-  assert.equal(f.factory.isPricingUrl('https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing'), true);
-  assert.equal(f.factory.isPricingUrl('https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing&source=retry'), true);
+  assert.equal(f.factory.isPricingUrl('https://chatgpt.com/?cta_tab=personal&highlight_plan=plus&promo_campaign=plus-1-month-free#pricing'), true);
+  assert.equal(f.factory.isPricingUrl('https://chatgpt.com/?cta_tab=personal&highlight_plan=plus&promo_campaign=plus-1-month-free#pricing&source=retry'), true);
   for (const url of [
     'https://chatgpt.com/#pricing',
     'https://chatgpt.com/?promo_campaign=other#pricing',
@@ -528,4 +556,102 @@ test('manifest and runtime wiring expose the new batch while preserving shortcut
   assert.doesNotMatch(source('background.js'), /'checkout-grade\.js'|gradeCheckoutUrl/);
   assert.match(source('background.js'), /startMultiTab:[\s\S]*?MULTI_TAB_F8_BACKGROUND\.start\(anchor\)/);
   assert.match(source('content.js'), /isSaveLiveCardHotkey[\s\S]*?SAF_RUN_F9_WORKFLOW/);
+});
+
+test('durable Auto Create receipt binds one run across lost response and worker restart', async () => {
+  const f=fixture(), local={}, tab=f.tabs.get(11);
+  const handoff={jobId:'fixture_nonce',profileId:'a'.repeat(24),requestId:'request-one',documentId:'doc',tabId:11,loginAttemptId:'login-one',expiresAt:1035000};
+  const options={handoff, current:async()=>true, ledger:{
+    async get(k){return {[k]:clone(local[k])}},async set(v){Object.assign(local,clone(v))}
+  }};
+  const first=await f.workflow.start(tab,options);
+  assert.equal(first.code,'created');
+  assert.equal(Object.values(local)[0].runId,f.current().id);
+  f.restart();
+  assert.equal((await f.workflow.start(tab,options)).code,'same_run');
+  assert.equal((await f.workflow.start(tab,{...options,handoff:{...handoff,documentId:'other'}})).ok,false);
+  assert.equal(f.calls.updates.length,1);
+  f.advance(35001);
+  assert.equal((await f.workflow.start(tab,options)).ok,false);
+});
+
+for (const fault of ['cancel','storage','lost']) test('handoff fails closed on '+fault, async () => {
+  const f=fixture(), local={}, tab=f.tabs.get(11);
+  let current=true;
+  const handoff={jobId:'fixture_nonce',profileId:'a'.repeat(24),requestId:'request-one',documentId:'doc',tabId:11,loginAttemptId:'login-one',expiresAt:1035000};
+  const options={handoff, current:async()=>current, ledger:{
+    async get(k){return {[k]:clone(local[k])}},async set(v){
+      if(fault==='storage') throw Error('disk');
+      Object.assign(local,clone(v));
+      if(fault==='lost') throw Error('lost');
+      current=false;
+    }
+  }};
+  assert.equal((await f.workflow.start(tab,options).catch(()=>({ok:false}))).ok,false);
+  f.restart();
+  current=true;
+  assert.equal((await f.workflow.start(tab,{...options,queryOnly:true})).ok,false);
+  assert.equal(f.calls.updates.length,0);
+});
+
+test('pending handoff survives restart and navigation errors without redispatch', async () => {
+  const f = fixture(), local = {};
+  const handoff = {jobId:'pending',tabId:11,requestId:'req',expiresAt:1035000};
+  const ledger = {async get(k){return {[k]:local[k]}},async set(v){
+    Object.assign(local,clone(v));
+    if (Object.values(v)[0].state === 'created') throw Error('crash');
+  }};
+  const options = {handoff,ledger,current:async()=>true};
+  await assert.rejects(f.workflow.start(f.tabs.get(11), options), /crash/);
+  f.restart();
+  await f.workflow.handleNavigationError({tabId:11,frameId:0});
+  await f.workflow.resume();
+  assert.equal(f.current().state,'HANDOFF_PENDING');
+  assert.equal((await f.workflow.start(f.tabs.get(11), options)).ok,false);
+  assert.equal(f.calls.updates.length,0);
+});
+
+function cancellationHandoff(jobId, records, current = async () => true) {
+  return { handoff: { jobId, profileId: 'a'.repeat(24), requestId: 'request-' + jobId,
+    documentId: 'doc', tabId: 11, loginAttemptId: 'login-' + jobId, expiresAt: 1035000 },
+    current, ledger: {
+      async get(key) { return { [key]: clone(records[key]) }; },
+      async set(values) { Object.assign(records, clone(values)); }
+    } };
+}
+
+test('handoff cancellation permits an independent job only after stop and never replays the old owner', async () => {
+  const f = fixture(), records = {}, tab = f.tabs.get(11);
+  const first = cancellationHandoff('first', records), second = cancellationHandoff('second', records);
+  assert.equal((await f.workflow.start(tab, first)).code, 'created');
+  const stopping = f.cancel(11);
+  const queued = f.workflow.start(tab, second);
+  assert.equal((await stopping).code, 'cancelled');
+  assert.equal((await queued).code, 'handoff_unconfirmed');
+  assert.equal(f.current(), undefined);
+  assert.equal((await f.workflow.start(tab, first)).code, 'handoff_unconfirmed');
+  assert.equal((await f.workflow.start(tab, { ...second, queryOnly: true })).code, 'handoff_unconfirmed');
+  assert.equal(f.calls.updates.length, 1);
+  assert.equal((await f.workflow.start(tab, second)).code, 'created');
+  assert.equal(f.calls.updates.length, 2);
+  assert.equal(f.current().handoff.jobId, 'second');
+  f.restart();
+  assert.equal((await f.workflow.start(tab, first)).code, 'handoff_unconfirmed');
+  assert.equal(f.calls.updates.length, 2);
+});
+
+test('handoff cancellation after reservation suppresses navigation and keeps the cancelled receipt', async () => {
+  const f = fixture(), records = {}, tab = f.tabs.get(11);
+  let stopping;
+  const first = cancellationHandoff('first', records, async () => {
+    if (f.current() && !stopping) stopping = f.cancel(11);
+    return true;
+  });
+  assert.equal((await f.workflow.start(tab, first)).code, 'handoff_unconfirmed');
+  assert.equal((await stopping).code, 'cancelled');
+  assert.equal(records.graded_receipt_v1_first.state, 'reserved');
+  assert.equal((await f.workflow.start(tab, first)).code, 'handoff_unconfirmed');
+  assert.equal(f.calls.updates.length, 0);
+  assert.equal((await f.workflow.start(tab, cancellationHandoff('second', records))).code, 'created');
+  assert.equal(f.calls.updates.length, 1);
 });

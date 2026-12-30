@@ -14,81 +14,10 @@
 const http = require('http');
 const fs   = require('fs');
 const path = require('path');
-const { execFile } = require('child_process');
+const { exec } = require('child_process');
 
-const BUNDLE_ROOT = path.resolve(__dirname, '..', '..');
-const PORT = Number(process.env.CHKRR_PORT || 3000);
-
-if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
-  throw new Error(`Invalid CHKRR_PORT: ${process.env.CHKRR_PORT}`);
-}
-
-function resolveBundleOverride(value, fallback) {
-  const configured = String(value || '').trim();
-  if (!configured) return fallback;
-  return path.resolve(BUNDLE_ROOT, configured);
-}
-
-const RESULTS_FILE = resolveBundleOverride(
-  process.env.SAF_RESULTS_CARD_FILE,
-  path.join(__dirname, 'results.txt'),
-);
-
-function pythonCandidates() {
-  const configured = resolvePythonExecutable(process.env.SAF_PYTHON_EXE);
-  if (configured) return [{ executable: configured, args: [] }];
-  return process.platform === 'win32'
-    ? [
-        { executable: 'py', args: ['-3'] },
-        { executable: 'python', args: [] },
-      ]
-    : [
-        { executable: 'python3', args: [] },
-        { executable: 'python', args: [] },
-      ];
-}
-
-function resolvePythonExecutable(value) {
-  const configured = String(value || '').trim();
-  if (!configured || path.isAbsolute(configured)) return configured;
-  if (configured.includes('/') || configured.includes('\\')) {
-    return path.resolve(BUNDLE_ROOT, configured);
-  }
-  return configured;
-}
-
-function runPythonScript(scriptPath, callback, candidateIndex = 0, failures = []) {
-  const candidates = pythonCandidates();
-  const candidate = candidates[candidateIndex];
-  if (!candidate) {
-    const detail = failures.filter(Boolean).join('; ') || 'no Python candidate was available';
-    callback(new Error(detail), '', '');
-    return;
-  }
-
-  execFile(
-    candidate.executable,
-    [...candidate.args, '-B', scriptPath],
-    {
-      cwd: path.dirname(scriptPath),
-      windowsHide: true,
-      env: {
-        ...process.env,
-        PYTHONIOENCODING: 'utf-8',
-        PYTHONUTF8: '1',
-        PYTHONDONTWRITEBYTECODE: '1',
-      },
-    },
-    (error, stdout, stderr) => {
-      if (!error) {
-        callback(null, stdout, stderr);
-        return;
-      }
-      failures.push(`${candidate.executable}: ${stderr.trim() || error.message}`);
-      runPythonScript(scriptPath, callback, candidateIndex + 1, failures);
-    },
-  );
-}
+const PORT         = 3000;
+const RESULTS_FILE = path.join(__dirname, 'results.txt');
 
 // In-memory mirror for reporting. The file is still the source of truth.
 const savedSet = new Set();
@@ -260,7 +189,7 @@ const server = http.createServer((req, res) => {
       console.error('[Server] Could not refresh results count:', e.message);
     }
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ service: 'chkrr', status: 'running', totalSaved: savedSet.size }));
+    res.end(JSON.stringify({ status: 'running', totalSaved: savedSet.size }));
     return;
   }
 
@@ -280,13 +209,10 @@ const server = http.createServer((req, res) => {
       global.isPythonRunning = true;
       const task = global.pythonQueue.shift();
 
-      const pythonScript = resolveBundleOverride(
-        process.env.SAF_UZBEKISTAN_SCRIPT,
-        path.join(BUNDLE_ROOT, 'Uzebekistan', 'UZBEKISTAN.py'),
-      );
-      const cardsFile = path.join(path.dirname(pythonScript), 'UZBEKISTAN_card.txt');
+      const pythonScript = path.join(__dirname, '..', '..', 'Uzebekistan', 'UZBEKISTAN.py');
+      const cardsFile = path.join(__dirname, '..', '..', 'Uzebekistan', 'UZBEKISTAN_card.txt');
       
-      runPythonScript(pythonScript, (error, stdout, stderr) => {
+      exec(`python "${pythonScript}"`, (error, stdout, stderr) => {
         if (error) {
           console.error(`[Server] Lỗi khi chạy Python: ${error.message}`);
           task.res.writeHead(500, { 'Content-Type': 'application/json' });
@@ -325,17 +251,15 @@ const server = http.createServer((req, res) => {
 
 // ── Start ────────────────────────────────────────────────────────────────────
 
-if (require.main === module) {
-  loadExisting();
+loadExisting();
 
-  server.listen(PORT, '127.0.0.1', () => {
-    console.log(`[Server] Running at http://localhost:${PORT}`);
-    console.log(`[Server] Results file : ${RESULTS_FILE}`);
-    console.log(`[Server] Endpoint     : POST http://localhost:${PORT}/save`);
-    console.log(`[Server]               body: { "result": "cardnumber|mm/yy|cvv" }`);
-    console.log(`[Server] Health check : GET  http://localhost:${PORT}/`);
-  });
-}
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`[Server] Running at http://localhost:${PORT}`);
+  console.log(`[Server] Results file : ${RESULTS_FILE}`);
+  console.log(`[Server] Endpoint     : POST http://localhost:${PORT}/save`);
+  console.log(`[Server]               body: { "result": "cardnumber|mm/yy|cvv" }`);
+  console.log(`[Server] Health check : GET  http://localhost:${PORT}/`);
+});
 
 server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') {
@@ -348,9 +272,3 @@ server.on('error', (e) => {
   }
   process.exit(1);
 });
-
-module.exports = {
-  BUNDLE_ROOT,
-  resolveBundleOverride,
-  resolvePythonExecutable,
-};

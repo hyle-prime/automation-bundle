@@ -8,7 +8,7 @@ import { GPM_CHATGPT_HELPER_EXTENSION_ID, prepareGpmLegacyHelper, syncChatGptExt
 
 async function writeExtension(path: string, serviceWorker: string, diagnostic = "diagnostic", key?: string): Promise<void> {
   await mkdir(path, { recursive: true });
-  await writeFile(join(path, "manifest.json"), JSON.stringify({ name: "ChatGPT Login Helper", version: "1.0.0", ...(key ? { key } : {}) }));
+  await writeFile(join(path, "manifest.json"), JSON.stringify({ name: "ChatGPT Login Helper", version: "1.0.0", background: { service_worker: "noi-autoconnect-20261217-r2.js" }, ...(key ? { key } : {}) }));
   await writeFile(join(path, "input_diagnostic.js"), diagnostic);
   await writeFile(join(path, "content.js"), 'const HELPER_VERSION = "test-build";');
   await writeFile(join(path, "service_worker.js"), serviceWorker);
@@ -20,10 +20,13 @@ async function writeExtension(path: string, serviceWorker: string, diagnostic = 
   await writeFile(join(path, "service_worker_20261017_bootstrap_tab_ready.js"), `bootstrap-entry:${serviceWorker}`);
   await writeFile(join(path, "service_worker_20261017_shared_click_lease.js"), `lease-entry:${serviceWorker}`);
   await writeFile(join(path, "service_worker_20261130_native_pipeline.js"), `pipeline-entry:${serviceWorker}`);
+  await writeFile(join(path, "service_worker_20261216_account_binding.js"), `account-binding-entry:${serviceWorker}`);
   await writeFile(join(path, "native_bridge_client.js"), `native-client:${serviceWorker}`);
   await writeFile(join(path, "trusted_input.js"), `trusted:${serviceWorker}`);
   for (const name of ["extension_adapter.js", "student_pdf_native_adapter.js", "student_workflow.js", "student_content.js", "student_observer.js", "student_popup.html", "student_popup.js"]) await writeFile(join(path, name), `student:${name}:${serviceWorker}`);
   await writeFile(join(path, "README.md"), "readme");
+  await mkdir(join(path, "noi-status"), { recursive: true });
+  for (const name of ["noi-autoconnect-20261217-r2.js", "noi-free-worker.js", "noi-bootstrap.html", "noi-bootstrap.js", "noi-bootstrap-worker.js", "noi-proxy-worker-api.js", "noi-auto-offer-rotation.js", "noi-status/index.html", "noi-status/ready.js", "noi-status/view.js", "noi-status/view.css"]) await writeFile(join(path, name), `noi:${name}:${serviceWorker}`);
 }
 
 test("legacy helper preparation validates bundle and runtime without installing into another GPM", async () => {
@@ -55,6 +58,7 @@ test("extension sync detects mixed builds and swaps all required files atomicall
     await writeExtension(source, "source-worker", "source-diagnostic");
     await writeExtension(target, "mixed-old-worker", "old-diagnostic");
     await writeFile(join(target, "preserved.local"), "keep-me");
+    await writeFile(join(target, "noi-status", "profile.local"), "nested-keep-me");
     const result = await syncChatGptExtensionToGoLoginUserExtensions({ cwd: project, userProfile });
     assert.equal(result.targets[0]?.status, "copied");
     assert.equal(await readFile(join(target, "input_diagnostic.js"), "utf8"), "source-diagnostic");
@@ -64,6 +68,10 @@ test("extension sync detects mixed builds and swaps all required files atomicall
     assert.equal(await readFile(join(target, "service_worker_20261017_public_pointer_focus.js"), "utf8"), "focus-entry:source-worker");
     assert.equal(await readFile(join(target, "trusted_input.js"), "utf8"), "trusted:source-worker");
     assert.equal(await readFile(join(target, "preserved.local"), "utf8"), "keep-me");
+    assert.equal(await readFile(join(target, "noi-status", "profile.local"), "utf8"), "nested-keep-me");
+    assert.equal(await readFile(join(target, "noi-free-worker.js"), "utf8"), "noi:noi-free-worker.js:source-worker");
+    assert.equal(await readFile(join(target, "noi-autoconnect-20261217-r2.js"), "utf8"), "noi:noi-autoconnect-20261217-r2.js:source-worker");
+    assert.equal(await readFile(join(target, "noi-status", "ready.js"), "utf8"), "noi:noi-status/ready.js:source-worker");
     assert.equal((await readdir(targetParent)).some((name) => name.includes(".gla-sync-") || name.includes(".gla-backup-")), false);
   } finally {
     await rm(directory, { recursive: true, force: true });
@@ -109,6 +117,7 @@ test("extension sync upgrades a legacy installed copy missing required transport
     await writeExtension(source, "new-worker");
     await writeExtension(target, "legacy-worker");
     await rm(join(target, "trusted_input.js"));
+    await rm(join(target, "noi-status"), { recursive: true });
     await rm(join(target, "service_worker_20261012_formless_school_rebind.js"));
     await writeFile(join(target, "preserved.local"), "keep-me");
     const result = await syncChatGptExtensionToGoLoginUserExtensions({ cwd: project, userProfile, expectedBuildId: "test-build" });
@@ -296,7 +305,12 @@ test("extension sync handles every matching target across discovery batches and 
     assert.equal(result.targets.filter((target) => target.status === "already_current").length, 1);
     for (let index = 0; index < 9; index++) {
       const target = join(parent, `helper-${index}`);
-      for (const file of await readdir(source)) assert.deepEqual(await readFile(join(target, file)), await readFile(join(source, file)));
+      for (const file of await readdir(source, { recursive: true, withFileTypes: true })) {
+        if (file.isFile()) {
+          const sourceFile = join(file.parentPath, file.name);
+          assert.deepEqual(await readFile(join(target, sourceFile.slice(source.length + 1))), await readFile(sourceFile));
+        }
+      }
       assert.equal(await readFile(join(target, "local", "config.json"), "utf8"), `config-${index}`);
     }
     assert.deepEqual(JSON.parse(await readFile(join(unrelated, "manifest.json"), "utf8")), { name: "Other extension" });
@@ -383,6 +397,96 @@ test("extension sync skips linked GoLogin targets and refuses linked legacy GPM 
     await writeFile(settingsPath, JSON.stringify({ ProfileSavePath: profileRoot }));
     await assert.rejects(syncChatGptExtensionToGpmLegacyProfile({ profilePath: "profile-one", helperExtensionPath: source, settingsPath }), /not a safe extension directory/);
     assert.equal(await readFile(join(outside, "service_worker.js"), "utf8"), "outside-worker");
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+for (const fault of ["partial cleanup", "occupied target", "rollback blocked"] as const) {
+  test("extension sync preserves recovery copies on " + fault, async (context) => {
+    const directory = await mkdtemp(join(tmpdir(), "gla-swap-fault-"));
+    const parent = join(directory, ".gologin", "extensions", "user-extensions");
+    const target = join(parent, "helper");
+    const originalRename = fs.rename;
+    const originalRm = fs.rm;
+    try {
+      await writeExtension(join(directory, "extensions", "chatgpt-login-helper"), "new");
+      await writeExtension(target, "old");
+      await writeFile(join(target, "config.local"), "original");
+      context.mock.method(fs, "rm", async (...args: Parameters<typeof fs.rm>) => {
+        if (fault === "partial cleanup" && String(args[0]).includes(".gla-backup-")) {
+          await originalRm(join(String(args[0]), "service_worker.js"));
+          throw new Error("partial cleanup");
+        }
+        return originalRm(...args);
+      });
+      context.mock.method(fs, "rename", async (...args: Parameters<typeof fs.rename>) => {
+        if (fault === "rollback blocked" && String(args[0]).includes(".gla-backup-")) throw new Error("blocked");
+        if (String(args[0]).includes(".gla-sync-") && args[1] === target) {
+          if (fault === "occupied target") {
+            await mkdir(target);
+            await writeFile(join(target, "config.local"), "other");
+            throw new Error("occupied");
+          }
+          await originalRename(...args);
+          if (fault === "rollback blocked") await writeFile(join(target, "service_worker.js"), "corrupt");
+          return;
+        }
+        await originalRename(...args);
+      });
+      syncBuiltinESMExports();
+      const options = { cwd: directory, userProfile: directory };
+      const result = await syncChatGptExtensionToGoLoginUserExtensions(options);
+      const names = await readdir(parent);
+      const backup = names.find(name => name.includes(".gla-backup-"));
+      assert.ok(backup);
+      assert.equal(await readFile(join(parent, backup, "config.local"), "utf8"), "original");
+      if (fault === "partial cleanup") {
+        assert.equal(await readFile(join(target, "service_worker.js"), "utf8"), "new");
+        assert.equal(await readFile(join(target, "config.local"), "utf8"), "original");
+        assert.match(result.targets[0]?.error ?? "", /partial cleanup/);
+      } else {
+        assert.equal(result.targets[0]?.status, "failed");
+        assert.equal(await readFile(join(parent, backup, "service_worker.js"), "utf8"), "old");
+        if (fault === "occupied target") assert.equal(await readFile(join(target, "config.local"), "utf8"), "other");
+        else assert.ok(names.some(name => name.includes(".gla-sync-")));
+      }
+      context.mock.restoreAll();
+      syncBuiltinESMExports();
+      const next = await syncChatGptExtensionToGoLoginUserExtensions(options);
+      assert.deepEqual(next.targets.map(entry => [entry.path, entry.status]), [[target, fault === "partial cleanup" ? "already_current" : "failed"]]);
+      assert.deepEqual(await readdir(parent), names);
+    } finally {
+      context.mock.restoreAll();
+      syncBuiltinESMExports();
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+}
+
+test("GoLogin preparation also restores Uzbekistan without changing helper target counts or its manifest", async () => {
+  const { UZEBEKISTAN_NOI_KEY, UZEBEKISTAN_NOI_STATUS } = await import("./core/uzebekistanNoiStatusAssets.js");
+  const directory = await mkdtemp(join(tmpdir(), "gla-uz-options-gate-"));
+  const project = join(directory, "project"), userProfile = join(directory, "user");
+  const source = join(project, "extensions", "chatgpt-login-helper");
+  const root = join(userProfile, ".gologin", "extensions", "user-extensions");
+  const helper = join(root, "helper"), uzbek = join(root, "uzbek");
+  try {
+    await writeExtension(source, "source-worker");
+    await writeExtension(helper, "source-worker");
+    await mkdir(uzbek);
+    const manifest = JSON.stringify({ name: "Uzebekistan v1.0.83", version: "1.0.83",
+      key: UZEBEKISTAN_NOI_KEY, options_ui: { page: "noi-status/index.html" } });
+    await writeFile(join(uzbek, "manifest.json"), manifest);
+    const result = await syncChatGptExtensionToGoLoginUserExtensions({ cwd: project, userProfile });
+    assert.equal(result.targets.length, 1);
+    assert.equal(result.targets[0]?.path, helper);
+    assert.equal(await readFile(join(uzbek, "manifest.json"), "utf8"), manifest);
+    for (const [name, content] of Object.entries(UZEBEKISTAN_NOI_STATUS)) {
+      assert.equal(await readFile(join(uzbek, "noi-status", name), "utf8"), content);
+    }
+    await writeFile(join(uzbek, "noi-status", "view.js"), "unknown custom bytes");
+    await assert.rejects(syncChatGptExtensionToGoLoginUserExtensions({ cwd: project, userProfile }), /retained unchanged/);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

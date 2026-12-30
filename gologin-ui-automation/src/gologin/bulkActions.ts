@@ -3,7 +3,7 @@ import type { BulkConfig } from "../config/schema.js";
 import type { Logger } from "../utils/logger.js";
 import { capturePage } from "../utils/screenshots.js";
 import { goToProfileList } from "./navigator.js";
-import { actionText, revealProfileRow } from "./selectors.js";
+import { actionText } from "./selectors.js";
 import type { ProxySchema } from "../config/schema.js";
 import type { z } from "zod";
 import { operationOutcome } from "../core/operationOutcome.js";
@@ -13,7 +13,14 @@ type ProxyConfig = z.infer<typeof ProxySchema>;
 
 export function bulkSelectionOutcome(requested: string[], selected: string[]): OperationOutcome {
   const selectedKeys = new Set(selected.map((name) => name.toLocaleLowerCase()));
-  const complete = requested.every((name) => selectedKeys.has(name.toLocaleLowerCase()));
+  const targets = new Set(requested.map(name => name.toLocaleLowerCase()));
+  const ambiguous = targets.size !== requested.length || selectedKeys.size !== selected.length
+    || [...selectedKeys].some(key => !targets.has(key));
+  if (ambiguous) return operationOutcome(requested.map(name => ({
+    id: name, phase: "bulk-selection", status: "failed",
+    error: { code: "BULK_SELECTION_AMBIGUOUS", message: "Cannot verify exact selection.", retryable: false }
+  })));
+  const complete = targets.size === selectedKeys.size;
   return operationOutcome(requested.map((name): ItemOutcome => selectedKeys.has(name.toLocaleLowerCase())
     ? { id: name, phase: "bulk-selection", status: complete ? "success" : "skipped" }
     : {
@@ -24,24 +31,80 @@ export function bulkSelectionOutcome(requested: string[], selected: string[]): O
       }));
 }
 
-async function selectProfiles(page: Page, names: string[], logger: Logger): Promise<string[]> {
+// A filtered or virtualized table may omit checked rows. Require the global
+// selection counter as well as all target identities in the same DOM snapshot.
+async function selectionSnapshot(page: Page) {
+  return page.evaluate(() => {
+    const rows = Array.from(document.querySelectorAll<HTMLElement>("div.gologin-table-row")).map(row => {
+      const boxes = row.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:not([role="switch"])');
+      const cells = row.querySelectorAll("[data-status-cell-id]");
+      const id = cells[0]?.getAttribute("data-status-cell-id") ?? "";
+      return {
+        name: row.innerText.trim().split(/\r?\n/)[0]?.trim() ?? "",
+        id, checked: Array.from(boxes).some(box => box.checked || box.indeterminate),
+        valid: cells.length === 1 && /^[a-f0-9]{24}$/i.test(id) && boxes.length === 1
+          && !boxes[0]?.indeterminate && row.getBoundingClientRect().height > 0
+          && getComputedStyle(row).visibility === "visible"
+      };
+    });
+    const totals = Array.from(document.body.innerText.matchAll(/^\s*Selected\s+(\d+)\s*$/gmi), m => Number(m[1]));
+    return { rows, totals };
+  });
+}
+
+type Guard = () => Promise<void>;
+
+function selectionBox(page: Page, id: string) {
+  return page.locator(`div.gologin-table-row:has([data-status-cell-id="${id}"]) input[type="checkbox"]:not([role="switch"])`);
+}
+
+async function prepareSelection(page: Page, names: string[], owned: Map<string,string>, signal?: AbortSignal): Promise<Guard> {
   await goToProfileList(page);
-  const selected: string[] = [];
+  const expected = new Map<string,string>();
+  const initial = new Set<string>();
+  const verify = async (final: boolean) => {
+    signal?.throwIfAborted();
+    const { rows, totals } = await selectionSnapshot(page);
+    const checked = rows.filter(row => row.checked);
+    if (!names.length || new Set(names.map(name => name.toLocaleLowerCase())).size !== names.length
+      || checked.some(row => !names.includes(row.name))
+      || (checked.length || totals.length || final) && (totals.length !== 1 || totals[0] !== checked.length)
+      || final && checked.length !== names.length) throw new Error("Cannot confirm exact bulk selection.");
+    if (!expected.size) for (const row of checked) initial.add(row.id);
+    for (const name of names) {
+      const matches = rows.filter(row => row.name === name);
+      const row = matches[0];
+      if (!row?.valid || matches.length !== 1 || rows.filter(other => other.id === row.id).length !== 1
+        || expected.has(name) && expected.get(name) !== row.id
+        || (final || initial.has(row.id) || owned.has(row.id)) && !row.checked) throw new Error("Bulk target unavailable or ambiguous.");
+      expected.set(name, row.id);
+    }
+    signal?.throwIfAborted();
+    return checked;
+  };
   for (const name of names) {
-    const row = await revealProfileRow(page, name);
-    if (!row) {
-      await logger.write({ action: "bulk:select", profile: name, status: "warning", message: "Profile is not visible in the current table view" });
-      continue;
-    }
-    const checkbox = row.locator('input[type="checkbox"]').first();
-    if (!(await checkbox.isVisible().catch(() => false))) {
-      await logger.write({ action: "bulk:select", profile: name, status: "warning", message: "Row checkbox was not found" });
-      continue;
-    }
-    await checkbox.check({ force: true });
-    selected.push(name);
+    const checked = await verify(false);
+    if (checked.some(row => row.name === name)) continue;
+    const id = expected.get(name)!;
+    owned.set(id, name);
+    await selectionBox(page, id).check();
   }
-  return selected;
+  await verify(true);
+  return async () => { await verify(true); };
+}
+
+async function restoreSelection(page: Page, owned: Map<string,string>, logger: Logger) {
+  for (const [id, name] of owned) {
+    try {
+      const { rows } = await selectionSnapshot(page);
+      const matches = rows.filter(row => row.id === id);
+      const row = matches[0];
+      if (!row?.valid || row.name !== name || matches.length !== 1) throw new Error("Cannot verify selection owner.");
+      if (row.checked) await selectionBox(page, id).uncheck();
+    } catch {
+      await logger.write({ action: "bulk:restore", status: "warning", message: "Unable to confirm selection cleanup. Inspect table before retrying." });
+    }
+  }
 }
 
 async function clearSelection(page: Page): Promise<void> {
@@ -49,10 +112,12 @@ async function clearSelection(page: Page): Promise<void> {
   while (await checked.count()) await checked.first().uncheck({ force: true });
 }
 
-async function openBulkAction(page: Page, name: string): Promise<boolean> {
+async function openBulkAction(page: Page, name: string, guard?: Guard): Promise<boolean> {
   const action = actionText(page, name);
   if (!(await action.count())) return false;
-  if (await action.isVisible().catch(() => false)) await action.click();
+  const visible = await action.isVisible().catch(() => false);
+  await guard?.();
+  if (visible) await action.click();
   else await action.dispatchEvent("click");
   return true;
 }
@@ -68,8 +133,8 @@ async function visibleModal(page: Page) {
   return page.locator('body > [role="presentation"]:visible').last();
 }
 
-async function runFolderAction(page: Page, folder: string, logger: Logger): Promise<void> {
-  if (!(await openBulkAction(page, "Add to Folder"))) {
+async function runFolderAction(page: Page, folder: string, guard: Guard, logger: Logger): Promise<void> {
+  if (!(await openBulkAction(page, "Add to Folder", guard))) {
     await logger.write({ action: "bulk:folder", status: "warning", message: "Add to Folder is unavailable" });
     return;
   }
@@ -80,6 +145,7 @@ async function runFolderAction(page: Page, folder: string, logger: Logger): Prom
     await page.keyboard.press("Escape");
     return;
   }
+  await guard();
   await option.click();
   await logger.write({ action: "bulk:folder", status: "unknown", message: `Folder action submitted for ${folder}; row-level folder verification is not exposed` });
 }
@@ -88,15 +154,17 @@ async function runTagActions(
   page: Page,
   addTags: string[] | undefined,
   removeTags: string[] | undefined,
+  guard: Guard,
   logger: Logger
 ): Promise<void> {
   if (addTags?.length) {
-    if (!(await openBulkAction(page, "Edit tags"))) {
+    if (!(await openBulkAction(page, "Edit tags", guard))) {
       await logger.write({ action: "bulk:addTags", status: "warning", message: "Edit tags is unavailable" });
     } else {
       const input = page.getByPlaceholder("Add tag...").last();
       for (const tag of addTags) {
         await input.fill(tag);
+        await guard();
         await input.press("Enter");
         const verified = await page.getByText(tag, { exact: true }).last().isVisible().catch(() => false);
         await logger.write({ action: "bulk:addTag", status: verified ? "success" : "unknown", message: verified ? `Tag ${tag} is visible in the editor` : `Could not verify tag ${tag}` });
@@ -117,9 +185,10 @@ async function runProxyAction(
   page: Page,
   proxy: ProxyConfig,
   selectedCount: number,
+  guard: Guard,
   logger: Logger
 ): Promise<void> {
-  if (!(await openBulkAction(page, "Proxy"))) {
+  if (!(await openBulkAction(page, "Proxy", guard))) {
     await logger.write({ action: "bulk:proxy", status: "warning", message: "Proxy action is unavailable" });
     return;
   }
@@ -132,6 +201,7 @@ async function runProxyAction(
   }
   await input.fill(Array.from({ length: selectedCount }, () => formatProxy(proxy)).join("\n"));
   const update = modal.getByRole("button", { name: "Update Proxy", exact: true });
+  await guard();
   await update.click();
   await modal.waitFor({ state: "hidden" }).catch(() => undefined);
   await logger.write({ action: "bulk:proxy", status: "unknown", message: "Proxy update submitted; GoLogin does not expose complete proxy credentials for read-back verification" });
@@ -160,6 +230,7 @@ async function runExtensionAction(
   page: Page,
   addExtensions: string[] | undefined,
   removeExtensions: string[] | undefined,
+  guard: Guard,
   logger: Logger
 ): Promise<void> {
   const requests = [
@@ -167,7 +238,7 @@ async function runExtensionAction(
     ...(removeExtensions ?? []).map((name) => ({ name, desired: "Install", action: "Remove" }))
   ];
   if (!requests.length) return;
-  if (!(await openBulkAction(page, "Edit extensions"))) {
+  if (!(await openBulkAction(page, "Edit extensions", guard))) {
     await logger.write({ action: "bulk:extensions", status: "warning", message: "Edit extensions is unavailable" });
     return;
   }
@@ -192,6 +263,7 @@ async function runExtensionAction(
         await logger.write({ action: `bulk:extension:${request.action.toLowerCase()}`, status: "unknown", message: `${cardName} has a mixed or unsupported state` });
         continue;
       }
+      await guard();
       await control.click();
       const verified = await desired.waitFor({ state: "visible", timeout: 10000 }).then(() => true).catch(() => false);
       await logger.write({ action: `bulk:extension:${request.action.toLowerCase()}`, status: verified ? "success" : "unknown", message: verified ? `${cardName} state verified` : `${cardName} state could not be verified` });
@@ -200,14 +272,15 @@ async function runExtensionAction(
   await page.keyboard.press("Escape");
 }
 
-async function runBookmarksAction(page: Page, bookmarks: string[], logger: Logger): Promise<void> {
-  if (!(await openBulkAction(page, "Edit bookmarks"))) {
+async function runBookmarksAction(page: Page, bookmarks: string[], guard: Guard, logger: Logger): Promise<void> {
+  if (!(await openBulkAction(page, "Edit bookmarks", guard))) {
     await logger.write({ action: "bulk:bookmarks", status: "warning", message: "Edit bookmarks is unavailable" });
     return;
   }
   const modal = await visibleModal(page);
   const input = modal.getByPlaceholder(/folder::name::url/);
   await input.fill(bookmarks.join("\n"));
+  await guard();
   await modal.getByRole("button", { name: "Save", exact: true }).click();
   await modal.waitFor({ state: "hidden" }).catch(() => undefined);
   await logger.write({ action: "bulk:bookmarks", status: "unknown", message: "Bookmarks submitted; the bulk dialog does not provide a read-back view" });
@@ -219,10 +292,10 @@ async function readWorkspaceProfileCount(page: Page): Promise<number | null> {
   return match ? Number(match[1]) : null;
 }
 
-async function runCloneAction(page: Page, count: number, selectedCount: number, logger: Logger): Promise<void> {
+async function runCloneAction(page: Page, count: number, selectedCount: number, guard: Guard, logger: Logger): Promise<void> {
   const before = await readWorkspaceProfileCount(page);
   for (let index = 0; index < count; index += 1) {
-    if (!(await openBulkAction(page, "Clone"))) {
+    if (!(await openBulkAction(page, "Clone", guard))) {
       await logger.write({ action: "bulk:clone", status: "warning", message: "Clone is unavailable" });
       return;
     }
@@ -258,31 +331,23 @@ export async function bulkEdit(
     })));
   }
 
-  const selected = await selectProfiles(page, config.profiles, logger);
-  const selection = bulkSelectionOutcome(config.profiles, selected);
-  if (selected.length !== config.profiles.length) {
-    await clearSelection(page);
-    await logger.write({
-      action: "bulk:selection-incomplete",
-      status: "failed",
-      message: `Bulk action cancelled because only ${selected.length} of ${config.profiles.length} profiles were selected`
-    });
-    return selection;
-  }
-
+  const owned = new Map<string,string>();
+  let prepared = false;
   try {
+    const guard = await prepareSelection(page, config.profiles, owned, signal);
+    prepared = true;
     signal?.throwIfAborted();
-    if (config.actions.folder) await runFolderAction(page, config.actions.folder, logger);
+    if (config.actions.folder) await runFolderAction(page, config.actions.folder, guard, logger);
     signal?.throwIfAborted();
-    await runTagActions(page, config.actions.addTags, config.actions.removeTags, logger);
+    await runTagActions(page, config.actions.addTags, config.actions.removeTags, guard, logger);
     signal?.throwIfAborted();
-    if (config.actions.proxy) await runProxyAction(page, config.actions.proxy, selected.length, logger);
+    if (config.actions.proxy) await runProxyAction(page, config.actions.proxy, config.profiles.length, guard, logger);
     signal?.throwIfAborted();
-    await runExtensionAction(page, config.actions.addExtensions, config.actions.removeExtensions, logger);
-    if (config.actions.bookmarks?.length) await runBookmarksAction(page, config.actions.bookmarks, logger);
-    if (config.actions.clone) await runCloneAction(page, config.actions.clone, selected.length, logger);
+    await runExtensionAction(page, config.actions.addExtensions, config.actions.removeExtensions, guard, logger);
+    if (config.actions.bookmarks?.length) await runBookmarksAction(page, config.actions.bookmarks, guard, logger);
+    if (config.actions.clone) await runCloneAction(page, config.actions.clone, config.profiles.length, guard, logger);
     if (config.actions.updateFingerprint) {
-      const opened = await openBulkAction(page, "Update fingerprint");
+      const opened = await openBulkAction(page, "Update fingerprint", guard);
       await logger.write({ action: "bulk:updateFingerprint", status: opened ? "unknown" : "warning", message: opened ? "Update fingerprint dispatched; fingerprint values are not exposed for deterministic read-back" : "Update fingerprint is unavailable" });
     }
     return operationOutcome(config.profiles.map((profile) => ({
@@ -296,6 +361,14 @@ export async function bulkEdit(
       }
     })));
   } catch (error) {
+    if (!prepared) {
+      signal?.throwIfAborted();
+      await logger.write({ action: "bulk:selection-incomplete", status: "failed", message: "Cannot verify exact bulk selection." });
+      return operationOutcome(config.profiles.map(id => ({
+        id, phase: "bulk-selection", status: "failed",
+        error: { code: "BULK_SELECTION_UNVERIFIED", message: "Cannot verify exact bulk selection.", retryable: false }
+      })));
+    }
     const capture = await capturePage(page, "bulk-edit");
     await logger.write({ action: "bulk:edit", status: "error", message: error instanceof Error ? error.message : String(error), screenshotPath: capture.screenshotPath });
     return operationOutcome(config.profiles.map((profile) => ({
@@ -309,7 +382,7 @@ export async function bulkEdit(
       }
     })));
   } finally {
-    await clearSelection(page);
+    await restoreSelection(page, owned, logger);
   }
 }
 

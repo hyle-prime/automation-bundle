@@ -1,3 +1,26 @@
+Cấu hình hiện tại V16 — chỉ postal bắt đầu3, kết thúc0 (2026-12-13)
+================================================================
+Chỉ chọn dòng catalog có postal5sốASCII khớp 3[0-9]{3}0 (3xxx0).
+Không thay postal của địa danh khác. Catalog hiện có1433xã/phường,
+165huyện/quận,10tỉnh phù hợp. Province/City/Address2/Postal cùng dòng nguồn.
+Giữ chỉ tên2từ, địa chỉ tách trườngV14,7dòngUTF-8 và hai tên file mặc định.
+V16 có fingerprint/review riêng gồm postal_code_pattern và phạm vi đã lọc.
+Các moduleV15 và trước đó giữ byte để đọc queue cũ, không áp filter mới
+lên dữ liệu lịch sử. Không có địa danh phù hợp thì báo lỗi trước ghi.
+Xem THAI_V16_POSTAL_PATTERN_README.md. Các đoạn bên dưới là lịch sử.
+
+Cấu hình hiện tại V15 — chỉ tên hai từ (2026-12-13)
+=================================================
+Mỗi tên gồm một tên riêng nguồn + đúng một khoảng trắng ASCII + một họ
+nguồn đơn nguyên vẹn. Không có danh xưng, tên đệm hoặc họ hai cụm trong
+lô sinh mới. --three-token-percent mặc định 0 và chỉ chấp nhận 0.
+Giữ phong cách ưu tiên token nguồn dài/đa dạng và chống trùng họ tên trong
+lô. Giữ curation, ngưỡng họ1, toàn quốc và cách tách Address1/Address2 V14.
+Output vẫn UZBEKISTAN.txt, address_pattern_log.txt và mỗi bản7dòngUTF-8.
+V15 có fingerprint/review riêng; module V14 và các reader cũ giữ byte để
+đọc lô có tên3từ lịch sử. Không tự chuyển tên trong queue đang dùng.
+Xem THAI_V15_TWO_WORD_NAMES_README.md. Các đoạn bên dưới là lịch sử.
+
 Cấu hình hiện tại V14 — tách địa chỉ theo trường biểu mẫu (2026-12-12)
 =================================================================
 Không lặp tỉnh/huyện/postal/quốc gia trong Address 1/2 vì đã có trường riêng.

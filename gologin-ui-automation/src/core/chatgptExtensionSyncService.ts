@@ -1,5 +1,7 @@
+import { syncUzebekistanNoiStatus } from "./uzebekistanNoiStatusSync.js";
 import { createHash, randomUUID } from "node:crypto";
-import { copyFile, cp, lstat, mkdtemp, readdir, readFile, realpath, rename, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { copyFile, cp, lstat, mkdir, mkdtemp, readdir, readFile, realpath, rename, rm } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
@@ -7,6 +9,13 @@ export const CHATGPT_EXTENSION_NAME = "ChatGPT Login Helper";
 
 const CHATGPT_EXTENSION_FILES = [
   "manifest.json",
+  "noi-autoconnect-20261217-r2.js", "noi-free-worker.js",
+  "noi-bootstrap.html", "noi-bootstrap.js", "noi-bootstrap-worker.js",
+  "noi-proxy-worker-api.js", "noi-auto-offer-rotation.js",
+  "noi-status/index.html",
+  "noi-status/ready.js",
+  "noi-status/view.js",
+  "noi-status/view.css",
   "input_diagnostic.js",
   "content.js",
   "service_worker.js",
@@ -18,6 +27,7 @@ const CHATGPT_EXTENSION_FILES = [
   "service_worker_20261017_bootstrap_tab_ready.js",
   "service_worker_20261017_shared_click_lease.js",
   "service_worker_20261130_native_pipeline.js",
+  "service_worker_20261216_account_binding.js",
   "native_bridge_client.js",
   "trusted_input.js",
   "extension_adapter.js",
@@ -67,7 +77,26 @@ export async function prepareGpmLegacyHelper(options: {
 }
 
 function extensionSourcePath(cwd = process.cwd()): string {
-  return resolve(cwd, "extensions", "chatgpt-login-helper");
+  const bundleName = "chatgpt-login-helper";
+  const candidates = [resolve(cwd, "extensions", bundleName)];
+  const resourcesPath = (process as NodeJS.Process & { resourcesPath?: string }).resourcesPath;
+  if (typeof resourcesPath === "string" && resourcesPath) {
+    candidates.push(
+      join(resourcesPath, "app.asar", "extensions", bundleName),
+      join(resourcesPath, "app", "extensions", bundleName),
+      join(resourcesPath, "..", "extensions", bundleName),
+      join(resourcesPath, "extensions", bundleName)
+    );
+  }
+  const execDirectory = dirname(process.execPath);
+  candidates.push(
+    join(execDirectory, "extensions", bundleName),
+    join(execDirectory, "..", "extensions", bundleName),
+    join(execDirectory, "..", "app", "extensions", bundleName)
+  );
+  // Packaged/portable launches change the working directory (and may run
+  // from an asar), so probe the app's bundled copies before giving up.
+  return candidates.find((candidate) => existsSync(join(candidate, "manifest.json"))) ?? candidates[0]!;
 }
 
 function userExtensionsPath(userProfile = process.env.USERPROFILE || process.env.HOME || ""): string {
@@ -81,9 +110,14 @@ function extractBuildId(content: string): string | undefined {
 
 async function extensionContentHash(path: string): Promise<string> {
   const hash = createHash("sha256");
-  for (const file of CHATGPT_EXTENSION_FILES) {
-    hash.update(file);
-    hash.update(await readFile(join(path, file)));
+  // Read bounded groups concurrently and preserve the canonical hash order.
+  for (let i = 0; i < CHATGPT_EXTENSION_FILES.length; i += 4) {
+    const files = CHATGPT_EXTENSION_FILES.slice(i, i + 4);
+    const contents = await Promise.all(files.map(file => readFile(join(path, file))));
+    files.forEach((file, index) => {
+      hash.update(file);
+      hash.update(contents[index]!);
+    });
   }
   return hash.digest("hex");
 }
@@ -96,13 +130,14 @@ interface ExtensionInfo {
   contentHash?: string;
 }
 
-async function readExtensionInfo(path: string): Promise<ExtensionInfo | null> {
+async function readExtensionInfo(path: string, helperOnly = false): Promise<ExtensionInfo | null> {
   try {
     const manifest = JSON.parse(await readFile(join(path, "manifest.json"), "utf8")) as {
       name?: unknown;
       key?: unknown;
       version?: unknown;
     };
+    if (helperOnly && manifest.name !== CHATGPT_EXTENSION_NAME) return null;
     const content = await readFile(join(path, "content.js"), "utf8").catch(() => "");
     return {
       name: typeof manifest.name === "string" ? manifest.name : undefined,
@@ -176,15 +211,18 @@ async function atomicSyncExtension(sourcePath: string, targetPath: string, sourc
   const temporaryPath = await mkdtemp(join(parent, `.${targetPath.split(/[\\/]/).pop()}.gla-sync-`));
   const backupPath = join(parent, `.${targetPath.split(/[\\/]/).pop()}.gla-backup-${randomUUID()}`);
   let targetMoved = false;
+  let installed = false;
+  let preserveStage = false;
   try {
     // Managed files are replaced below; clone only target-local files and folders.
     await cp(targetPath, temporaryPath, {
       recursive: true,
       force: false,
       errorOnExist: false,
-      filter: (path) => !CHATGPT_EXTENSION_FILES.some((file) => relative(targetPath, path) === file)
+      filter: (path) => !CHATGPT_EXTENSION_FILES.some((file) => relative(targetPath, path).replace(/\\/g, "/") === file)
     });
     for (const file of CHATGPT_EXTENSION_FILES) {
+      await mkdir(dirname(join(temporaryPath, file)), { recursive: true });
       await copyFile(join(sourcePath, file), join(temporaryPath, file));
     }
     // Compare copied bytes with the source verified at the start of this run.
@@ -194,18 +232,33 @@ async function atomicSyncExtension(sourcePath: string, targetPath: string, sourc
     await rename(targetPath, backupPath);
     targetMoved = true;
     await rename(temporaryPath, targetPath);
+    installed = true;
     const installedHash = await extensionContentHash(targetPath);
     if (installedHash !== sourceHash) throw new Error("Extension checksum mismatch after atomic swap.");
-    await rm(backupPath, { recursive: true, force: true });
+    // Cleanup may partially erase the backup. Commit before touching it.
     targetMoved = false;
+    await rm(backupPath, { recursive: true, force: true });
   } catch (error) {
     if (targetMoved) {
-      await rm(targetPath, { recursive: true, force: true }).catch(() => undefined);
-      await rename(backupPath, targetPath).catch(() => undefined);
+      try {
+        // Never remove a directory created by another writer after a failed install.
+        if (installed) await rename(targetPath, temporaryPath);
+        const occupied = await lstat(targetPath).catch((failure: NodeJS.ErrnoException) => {
+          if (failure.code !== "ENOENT") throw failure;
+          return undefined;
+        });
+        if (occupied) throw new Error("Extension directory occupied during recovery.");
+        await rename(backupPath, targetPath);
+      } catch (rollbackError) {
+        preserveStage = true;
+        throw new AggregateError([error, rollbackError], "Extension rollback incomplete. Inspect retained recovery directories.");
+      }
     }
     throw error;
   } finally {
-    await rm(temporaryPath, { recursive: true, force: true }).catch(() => undefined);
+    if (!preserveStage && (!installed || targetMoved)) {
+      await rm(temporaryPath, { recursive: true, force: true });
+    }
   }
 }
 
@@ -343,14 +396,24 @@ export async function syncChatGptExtensionToGoLoginUserExtensions(options: {
     );
   }
 
+  // Auto Create and registration await this gate before creating profiles.
+  // Uzbekistan requires its own options-page identity.
+  await syncUzebekistanNoiStatus(userExtensions);
   const entries = await readdir(userExtensions, { withFileTypes: true });
   const targets: ChatGptExtensionSyncTarget[] = [];
-  const directories = entries.filter((entry) => entry.isDirectory());
+  const recoveryNames = new Set<string>();
+  const directories = entries.filter((entry) => {
+    if (!entry.isDirectory()) return false;
+    const match = /^\.(.+)\.gla-(?:sync|backup)-.+$/i.exec(entry.name);
+    if (!match) return true;
+    if (match[1] !== "." && match[1] !== "..") recoveryNames.add(match[1]!);
+    return false;
+  });
   // Bound independent discovery reads; keep atomic directory mutations sequential.
   for (let offset = 0; offset < directories.length; offset += 4) {
     const candidates = await Promise.all(directories.slice(offset, offset + 4).map(async (entry) => {
       const targetPath = join(userExtensions, entry.name);
-      return { targetPath, targetInfo: await readExtensionInfo(targetPath) };
+      return { targetPath, targetInfo: await readExtensionInfo(targetPath, true) };
     }));
     for (const { targetPath, targetInfo } of candidates) {
       if (targetInfo?.name !== CHATGPT_EXTENSION_NAME) continue;
@@ -385,6 +448,12 @@ export async function syncChatGptExtensionToGoLoginUserExtensions(options: {
     }
   }
 
+  for (const name of recoveryNames) {
+    const path = join(userExtensions, name);
+    if (!targets.some(target => target.path === path)) {
+      targets.push({ path, status: "failed", error: "Helper missing or unreadable. Inspect retained recovery directories." });
+    }
+  }
   return {
     sourcePath,
     sourceVersion: sourceInfo.version,

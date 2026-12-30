@@ -122,7 +122,7 @@ async function readSelectedOption(select: Locator, expected: string): Promise<Ve
   return selected === expected ? "success" : "failed";
 }
 
-export async function setSelectNearLabel(page: Page, label: string, value: string): Promise<VerificationStatus> {
+export async function setSelectNearLabel(page: Page, label: string, value: string, searchText?: string): Promise<VerificationStatus> {
   const select = await selectNearLabel(page, label);
   if (!select || await select.getAttribute("aria-disabled") === "true") return "unknown";
   if (await readSelectedOption(select, value) === "success") return "success";
@@ -133,13 +133,18 @@ export async function setSelectNearLabel(page: Page, label: string, value: strin
   if (!dropdown) { await page.keyboard.press("Escape"); return "unknown"; }
   const options = dropdown.locator('.ant-select-item-option');
   const matching = options.filter({ hasText: new RegExp(`^${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) });
-  await matching.waitFor({ state: "visible", timeout: 3000 }).catch(() => undefined);
   let option = await uniqueVisibleControl(matching);
+  // When a separate search term is supplied, search immediately instead of
+  // waiting for a virtualized option that is not mounted yet.
+  if (!option && searchText === undefined) {
+    await matching.waitFor({ state: "visible", timeout: 3000 }).catch(() => undefined);
+    option = await uniqueVisibleControl(matching);
+  }
   if (!option) {
     // Searchable IANA/GPU selectors may virtualize options until entered.
     const search = await uniqueVisibleControl(select.locator('input[role="combobox"]'));
     if (search && await search.getAttribute("readonly") === null) {
-      await search.fill(value);
+      await search.fill(searchText ?? value);
       await matching.waitFor({ state: "visible", timeout: 3000 }).catch(() => undefined);
       option = await uniqueVisibleControl(matching);
     }
@@ -452,6 +457,24 @@ async function setOptionRadio(page: Page, label: string, value: string): Promise
   return await radio.isChecked() ? "success" : "failed";
 }
 
+// GoLogin hides dependent location fields when Block is chosen. Its profile
+// summary can be inspected later when an explicit settings readback is requested.
+async function readGeolocationBlock(page: Page): Promise<VerificationStatus> {
+  const summaries = page.getByText(/^Geolocation:\s*block$/i);
+  const summary = await uniqueVisibleControl(summaries);
+  if (summary) return "success";
+  const radio = await optionRadio(page, "Block", "block");
+  if (!radio) return "unknown";
+  return radio.isChecked({ timeout: 1000 }).then(checked => checked ? "success" : "failed").catch(() => "unknown" as const);
+}
+
+async function setGeolocationBlock(page: Page): Promise<VerificationStatus> {
+  const radio = await optionRadio(page, "Block", "block");
+  if (!radio || !(await radio.isEnabled())) return "unknown";
+  await clickReadyPolicyControl(radio.locator("xpath=ancestor::label[1]"));
+  return "success"; // Click dispatched; this is not saved-setting verification.
+}
+
 async function readOptionRadio(page: Page, label: string, value: string): Promise<VerificationStatus> {
   const radio = await optionRadio(page, label, value);
   if (!radio) return "unknown";
@@ -481,20 +504,44 @@ export async function verifyProfileOperatingSystem(page: Page, os: keyof typeof 
   return readOptionRadio(page, os === "Windows" || os === "Windows 10" ? "Windows" : os, osValues[os]);
 }
 
+// The GoLogin option displays an offset, while the configuration stores IANA names.
+export function timezoneOptionLabel(value: string): string {
+  return value === "Asia/Bangkok" ? "Asia/Bangkok (+07:00)" : value;
+}
+
+export async function readGeolocationAccuracy(page: Page, expected: number): Promise<VerificationStatus> {
+  // Only the text shown in the supplied GoLogin UI has been observed. Do not
+  // move an unverified slider; reject creation if the required value differs.
+  const label = await uniqueVisibleControl(page.getByText(/^Accuracy \(meters\)\s*\d+(?:\.\d+)?$/, { exact: false }));
+  if (!label) return "unknown";
+  const match = (await label.innerText()).trim().match(/^Accuracy \(meters\)\s*(\d+(?:\.\d+)?)$/);
+  return !match ? "unknown" : Number(match[1]) === expected ? "success" : "failed";
+}
+
 export async function applyLocationPolicyControls(page: Page, name: string, advanced: AdvancedConfig, logger: Logger): Promise<void> {
   if (advanced.timezone !== undefined) {
     enforceRequiredControl("Timezone tab", await openPolicyTab(page, "Timezone") ? "success" : "unknown");
     const basedOnIp = /^(auto|proxy|based-on-ip)$/i.test(advanced.timezone);
     await recordControl(logger, name, "timezoneBasedOnIp", await setSwitchControl(await switchNearLabel(page, "Fill timezone based on the external IP"), basedOnIp), true);
-    if (!basedOnIp) await recordControl(logger, name, "timezone", await setSelectNearLabel(page, "Fill timezone based on the external IP", advanced.timezone), true);
+    if (!basedOnIp) await recordControl(logger, name, "timezone", await setSelectNearLabel(page, "Fill timezone based on the external IP", timezoneOptionLabel(advanced.timezone), advanced.timezone === "Asia/Bangkok" ? advanced.timezone : undefined), true);
   }
-  if (advanced.geolocation !== undefined || advanced.geolocationBasedOnIp !== undefined) {
+  if (advanced.geolocation !== undefined || advanced.geolocationBasedOnIp !== undefined || advanced.geolocationLatitude !== undefined || advanced.geolocationLongitude !== undefined || advanced.geolocationAccuracy !== undefined) {
     enforceRequiredControl("Geolocation tab", await openPolicyTab(page, "Geolocation") ? "success" : "unknown");
     if (advanced.geolocation !== undefined) {
       const label = advanced.geolocation[0]!.toUpperCase() + advanced.geolocation.slice(1);
-      await recordControl(logger, name, "geolocation", await setOptionRadio(page, label, advanced.geolocation), true);
+      const status = advanced.geolocation === "block" ? await setGeolocationBlock(page) : await setOptionRadio(page, label, advanced.geolocation);
+      if (advanced.geolocation === "block") {
+        await logger.write({ action: "advanced:geolocation", profile: name, status,
+          message: status === "success" ? "Block click dispatched; saved-setting readback was not performed" : "Block control unavailable or ambiguous" });
+        enforceRequiredControl("geolocation", status);
+      } else await recordControl(logger, name, "geolocation", status, true);
     }
+    if (advanced.geolocation === "block") return;
     if (advanced.geolocationBasedOnIp !== undefined) await recordControl(logger, name, "geolocationBasedOnIp", await setSwitchControl(await switchNearLabel(page, "Fill geolocation based on the external IP"), advanced.geolocationBasedOnIp), true);
+    for (const [field, label, value] of [["geolocationLatitude", "Latitude", advanced.geolocationLatitude], ["geolocationLongitude", "Longitude", advanced.geolocationLongitude]] as const) {
+      if (value !== undefined) await recordControl(logger, name, field, await setInputControl(await inputNearLabel(page, label), String(value)), true);
+    }
+    if (advanced.geolocationAccuracy !== undefined) await recordControl(logger, name, "geolocationAccuracy", await readGeolocationAccuracy(page, advanced.geolocationAccuracy), true);
   }
 }
 
@@ -510,17 +557,23 @@ export async function verifyLocationPolicyControls(page: Page, advanced: Advance
       const expected = /^(auto|proxy|based-on-ip)$/i.test(advanced.timezone);
       const actual = await readSwitchControl(await switchNearLabel(page, "Fill timezone based on the external IP"));
       await record("timezoneBasedOnIp", actual === null ? "unknown" : actual === expected ? "success" : "failed");
-      if (!expected) await record("timezone", await readSelectNearLabel(page, "Fill timezone based on the external IP", advanced.timezone));
+      if (!expected) await record("timezone", await readSelectNearLabel(page, "Fill timezone based on the external IP", timezoneOptionLabel(advanced.timezone)));
     }
   }
-  if (advanced.geolocation !== undefined || advanced.geolocationBasedOnIp !== undefined) {
+  if (advanced.geolocation !== undefined || advanced.geolocationBasedOnIp !== undefined || advanced.geolocationLatitude !== undefined || advanced.geolocationLongitude !== undefined || advanced.geolocationAccuracy !== undefined) {
     if (!(await openPolicyTab(page, "Geolocation"))) await record("geolocation", "unknown");
     else {
-      if (advanced.geolocation !== undefined) await record("geolocation", await readOptionRadio(page, advanced.geolocation[0]!.toUpperCase() + advanced.geolocation.slice(1), advanced.geolocation));
+      if (advanced.geolocation !== undefined) await record("geolocation", advanced.geolocation === "block"
+        ? await readGeolocationBlock(page) : await readOptionRadio(page, advanced.geolocation[0]!.toUpperCase() + advanced.geolocation.slice(1), advanced.geolocation));
+      if (advanced.geolocation === "block") return statuses;
       if (advanced.geolocationBasedOnIp !== undefined) {
         const actual = await readSwitchControl(await switchNearLabel(page, "Fill geolocation based on the external IP"));
         await record("geolocationBasedOnIp", actual === null ? "unknown" : actual === advanced.geolocationBasedOnIp ? "success" : "failed");
       }
+      for (const [field, label, value] of [["geolocationLatitude", "Latitude", advanced.geolocationLatitude], ["geolocationLongitude", "Longitude", advanced.geolocationLongitude]] as const) {
+        if (value !== undefined) await record(field, await readInputControl(await inputNearLabel(page, label), String(value)));
+      }
+      if (advanced.geolocationAccuracy !== undefined) await record("geolocationAccuracy", await readGeolocationAccuracy(page, advanced.geolocationAccuracy));
     }
   }
   return statuses;

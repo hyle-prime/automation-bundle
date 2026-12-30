@@ -1,16 +1,13 @@
-param([switch]$Apply)
+param(
+  [switch]$Apply,
+  [string]$UserExtensionsPath = (Join-Path $env:USERPROFILE '.gologin\extensions\user-extensions')
+)
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')
 $source = [IO.Path]::GetFullPath((Join-Path $projectRoot 'build\extension')).TrimEnd('\')
-$targetRoot = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE '.gologin\extensions\user-extensions')).TrimEnd('\')
-$assets = @(
-  'manifest.json', 'icon.png', 'background.js', 'content.js', 'iframe-filler.js',
-  'popup.html', 'popup.js', 'clipboard.html', 'clipboard.js', 'page-bridge.js',
-  'billing-trusted-client.js', 'billing-trusted-input.js', 'timing-config.js', 'timing-utils.js',
-  'plus-checkout-background.js', 'plus-checkout-content.js', 'plus-checkout-main.js', 'plus-checkout-shared.js',
-  'checkout-grade.js', 'graded-checkout-background.js', 'multi-tab-f8-background.js'
-)
+$targetRoot = [IO.Path]::GetFullPath($UserExtensionsPath).TrimEnd('\')
+$assets = Get-Content -LiteralPath (Join-Path $projectRoot 'extension-assets.json') -Raw | ConvertFrom-Json
 
 foreach ($path in @($source, $targetRoot)) {
   $item = Get-Item -LiteralPath $path -Force
@@ -18,13 +15,18 @@ foreach ($path in @($source, $targetRoot)) {
     throw 'Extension root must be a real directory.'
   }
 }
-if (@(Get-ChildItem -LiteralPath $source -File -Force).Count -ne $assets.Count) {
+if (@(Get-ChildItem -LiteralPath $source -File -Force -Recurse).Count -ne $assets.Count) {
   throw 'Release package has an unexpected asset count.'
 }
 $sourceManifest = Get-Content -LiteralPath (Join-Path $source 'manifest.json') -Raw | ConvertFrom-Json
-if ($sourceManifest.version -ne '1.0.81' -or -not $sourceManifest.key) {
-  throw 'Expected keyed Uzebekistan v1.0.81 release package.'
+if ($sourceManifest.name -notmatch '^Uzebekistan(?:\s|$)' -or -not $sourceManifest.version -or -not $sourceManifest.key) {
+  throw 'Expected keyed Uzebekistan release package.'
 }
+foreach ($asset in $assets) {
+  if (-not (Test-Path -LiteralPath (Join-Path $source $asset) -PathType Leaf)) { throw "Missing browser asset: $asset" }
+}
+# Publish the manifest after every asset it references exists.
+$assets = @($assets | Where-Object { $_ -ne 'manifest.json' }) + @('manifest.json')
 
 $targets = @()
 foreach ($directory in Get-ChildItem -LiteralPath $targetRoot -Directory -Force) {
@@ -48,7 +50,10 @@ if ($Apply) {
     foreach ($asset in $assets) {
       $from = Join-Path $source $asset
       $to = Join-Path $target $asset
-      $temp = Join-Path $target ('.saf-v1081-' + [Guid]::NewGuid().ToString('N') + '.tmp')
+      $assetParent = Split-Path -Parent $to
+      New-Item -ItemType Directory -Path $assetParent -Force | Out-Null
+      if ((Get-Item -LiteralPath $assetParent -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unsafe asset directory.' }
+      $temp = Join-Path $target ('.saf-sync-' + [Guid]::NewGuid().ToString('N') + '.tmp')
       try {
         [IO.File]::Copy($from, $temp, $false)
         if (Test-Path -LiteralPath $to) { [IO.File]::Replace($temp, $to, [System.Management.Automation.Language.NullString]::Value) }
@@ -60,12 +65,35 @@ if ($Apply) {
   }
 }
 
-$sourceContentHash = (Get-FileHash -LiteralPath (Join-Path $source 'content.js') -Algorithm SHA256).Hash
+function Get-NoiAssetHash([string]$LiteralPath) {
+  $stream = [IO.File]::OpenRead($LiteralPath)
+  $algorithm = [Security.Cryptography.SHA256]::Create()
+  try {
+    $hash = [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '')
+    return [pscustomobject]@{ Hash = $hash }
+  } finally {
+    $algorithm.Dispose()
+    $stream.Dispose()
+  }
+}
+
+$sourceHashes = @{}
+foreach ($asset in $assets) {
+  $sourceHashes[$asset] = (Get-NoiAssetHash -LiteralPath (Join-Path $source $asset)).Hash
+}
 $verified = 0
 foreach ($target in $targets) {
   $manifest = Get-Content -LiteralPath (Join-Path $target 'manifest.json') -Raw | ConvertFrom-Json
-  if (($manifest.version -eq '1.0.81') -and
-    ((Get-FileHash -LiteralPath (Join-Path $target 'content.js') -Algorithm SHA256).Hash -eq $sourceContentHash)) {
+  $allAssetsMatch = $true
+  foreach ($asset in $assets) {
+    $targetAsset = Join-Path $target $asset
+    if (-not (Test-Path -LiteralPath $targetAsset) -or
+      ((Get-NoiAssetHash -LiteralPath $targetAsset).Hash -ne $sourceHashes[$asset])) {
+      $allAssetsMatch = $false
+      break
+    }
+  }
+  if (($manifest.version -eq $sourceManifest.version) -and $allAssetsMatch) {
     $verified++
   }
 }
@@ -73,6 +101,6 @@ foreach ($target in $targets) {
   mode = $(if ($Apply) { 'apply' } else { 'dry-run' })
   targets = $targets.Count
   verified = $verified
-  version = '1.0.81'
+  version = $sourceManifest.version
   requiresBrowserRestart = $true
 } | ConvertTo-Json

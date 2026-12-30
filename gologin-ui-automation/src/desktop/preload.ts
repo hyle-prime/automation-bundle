@@ -1,4 +1,5 @@
 ﻿import { contextBridge, ipcRenderer, webUtils } from "electron";
+import type { NoiLatencyBridgeState } from "./noiLatencyBridge.js";
 import type { CliproxyProgress, RankCliproxyRequest, RankCliproxyResult } from "../core/manualCliproxyLatency.js";
 import type {
   AutoWindowArrangeStatus,
@@ -29,8 +30,17 @@ import type {
   RegistrationEmailProviderId,
   OtpGmailServiceListResult
 } from "../core/chatgptRegistrationTypes.js";
+import type { AutoCreateControlTarget } from "../core/autoCreateCapabilities.js";
+import type { AutoCreateStartRequest, AutoCreateSnapshot } from "../core/autoCreateTypes.js";
 
 export interface DesktopApi {
+  startAutoCreate(request: AutoCreateStartRequest, target: AutoCreateControlTarget): Promise<AutoCreateSnapshot>;
+  resumeAutoCreate(target: AutoCreateControlTarget): Promise<AutoCreateSnapshot>;
+  pauseAutoCreate(target: AutoCreateControlTarget): Promise<AutoCreateSnapshot>;
+  stopAutoCreate(target: AutoCreateControlTarget): Promise<AutoCreateSnapshot>;
+  getAutoCreateSuccessCount(): Promise<number | null>;
+  getAutoCreateStatus(): Promise<AutoCreateSnapshot>;
+  onAutoCreateSnapshot(listener: (snapshot: AutoCreateSnapshot) => void): () => void;
   studentPreview(path: string): Promise<{ records: StudentRecord[]; fingerprints: string[]; gmail: { connected: boolean; email?: string }; oauthConfigured: boolean; jobs: StudentJob[] }>;
   studentSaveOAuth(input: { clientId: string; clientSecret?: string }): Promise<StudentOAuthStatus>;
   studentImportOAuth(): Promise<StudentOAuthStatus | null>;
@@ -46,6 +56,11 @@ export interface DesktopApi {
   testGpm(settings: Partial<RuntimeSettings["gpm"]>): Promise<GpmConnectionInfo>;
   extractProxies(request: ProxyExtractionRequest): Promise<ProxyExtractionResult>;
   rankCliproxy(request: RankCliproxyRequest): Promise<RankCliproxyResult>;
+  noiBridgeStatus(): Promise<NoiLatencyBridgeState>;
+  noiBridgeEnable(): Promise<NoiLatencyBridgeState>;
+  noiBridgeStart(extensionId: string): Promise<NoiLatencyBridgeState>;
+  noiBridgeApprove(clientId: string, fingerprint: string): Promise<NoiLatencyBridgeState>;
+  noiBridgeStop(): Promise<NoiLatencyBridgeState>;
   onCliproxyProgress(listener: (snapshot: CliproxyProgress) => void): () => void;
   copyProxyText(value: string): Promise<{ ok: true }>;
   selectConfig(): Promise<string | null>;
@@ -87,6 +102,17 @@ const channels = {
 } as const;
 
 const api: DesktopApi = {
+  startAutoCreate: (request, target) => ipcRenderer.invoke("auto-create:start", request, target, "start"),
+  resumeAutoCreate: (target) => ipcRenderer.invoke("auto-create:start", undefined, target, "resume"),
+  pauseAutoCreate: (target) => ipcRenderer.invoke("auto-create:pause", target),
+  stopAutoCreate: (target) => ipcRenderer.invoke("auto-create:stop", target),
+  getAutoCreateSuccessCount: () => ipcRenderer.invoke("auto-create:success-count"),
+  getAutoCreateStatus: () => ipcRenderer.invoke("auto-create:status"),
+  onAutoCreateSnapshot: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, snapshot: AutoCreateSnapshot) => listener(snapshot);
+    ipcRenderer.on("auto-create:snapshot", handler);
+    return () => ipcRenderer.removeListener("auto-create:snapshot", handler);
+  },
   studentPreview: (path) => ipcRenderer.invoke("student:preview", path),
   studentSaveOAuth: (input) => ipcRenderer.invoke("student:oauth-save", input),
   studentImportOAuth: () => ipcRenderer.invoke("student:oauth-import"),
@@ -102,6 +128,11 @@ const api: DesktopApi = {
   testGpm: (settings) => ipcRenderer.invoke("gpm:test-api", settings),
   extractProxies: (request) => ipcRenderer.invoke("proxy:extract", request),
   rankCliproxy: (request) => ipcRenderer.invoke("proxy:rank-whitelist", request),
+  noiBridgeStatus: () => ipcRenderer.invoke("noi:latency-status"),
+  noiBridgeEnable: () => ipcRenderer.invoke("noi:latency-enable"),
+  noiBridgeStart: (id) => ipcRenderer.invoke("noi:latency-start", id),
+  noiBridgeApprove: (id, fingerprint) => ipcRenderer.invoke("noi:latency-approve", id, fingerprint),
+  noiBridgeStop: () => ipcRenderer.invoke("noi:latency-stop"),
   onCliproxyProgress: (listener) => {
     const handler = (_event: Electron.IpcRendererEvent, snapshot: CliproxyProgress) => listener(snapshot);
     ipcRenderer.on("proxy:rank-whitelist-progress", handler);

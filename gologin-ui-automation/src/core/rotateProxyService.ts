@@ -1,9 +1,10 @@
 import { AutomationConfigSchema } from "../config/schema.js";
 import {
+  applyAdvancedFields,
   openExistingProfileSettings,
   saveExistingProfileSettings
 } from "../gologin/advancedSettings.js";
-import { startProfile, stopProfile, readProfileRuntime } from "../gologin/profileRuntime.js";
+import { startProfile, stopProfile, stopOwnedVerifiedProfile, readProfileRuntime, readVerifiedProfileIdentity } from "../gologin/profileRuntime.js";
 import { configureProfileProxy, verifyProxyBeforeSave, verifyProxyOnOpenPage } from "../gologin/proxySettings.js";
 import { Logger } from "../utils/logger.js";
 import { atomicWriteFile, readJsonStrict } from "../utils/atomicFile.js";
@@ -20,7 +21,7 @@ import {
   assertProxyPortsMatchReservation,
   reserveProxyPortRange
 } from "./proxyPortReservationService.js";
-import type { ProfileProxyProvider } from "./proxyTypes.js";
+import type { ProfileProxyProvider, ProxyCredential } from "./proxyTypes.js";
 import { sessionManager } from "./session.js";
 import type { RotateProxyRequest, RotateProxyResult, RuntimeSettings } from "./types.js";
 
@@ -360,4 +361,82 @@ export async function rotateProfileProxy(
     logPath: logger.logPath,
     message: `Proxy update ${proxyUpdate}; restart recovery ${restartRecovery}.`
   };
+}
+
+/** Update an exact Auto Create profile while leaving it verified stopped. The caller
+ * owns any subsequent Run/login admission and can therefore register bridge state first. */
+export async function replaceAutoCreateProfileProxy(
+  settings: RuntimeSettings,
+  input: {
+    profileName: string;
+    profileId: string;
+    operationId: string;
+    country: string;
+    protocol: "socks5" | "http";
+    proxy: Pick<ProxyCredential, "host" | "port"> & Partial<Pick<ProxyCredential, "username" | "password">>;
+    startupUrl?: string;
+    shouldMutate?: () => boolean;
+    verifyProcess?: () => Promise<boolean>;
+    verifyAbsent?: () => Promise<boolean>;
+  },
+  logger: Logger,
+  signal?: AbortSignal
+): Promise<{ status: "stopped"; maskedProxy: string }> {
+  if (!/^[a-f0-9]{24}$/.test(input.profileId)) throw new Error("Auto Create proxy replacement requires a confirmed profile ID.");
+  if (!input.operationId) throw new Error("Auto Create proxy replacement requires operation ownership.");
+  const { shouldMutate, verifyProcess, verifyAbsent } = input;
+  if (!shouldMutate || !verifyAbsent) throw new Error("Auto Create proxy replacement requires process and ownership evidence.");
+  const current = () => !signal?.aborted && shouldMutate() === true;
+  const assertCurrent = () => {
+    signal?.throwIfAborted();
+    if (!current()) throw new Error("Auto Create proxy replacement lost its workflow fence.");
+  };
+  const assertAbsent = async () => {
+    assertCurrent();
+    if (await verifyAbsent() !== true) throw new Error("Auto Create proxy replacement requires confirmed process absence.");
+    assertCurrent();
+  };
+  assertCurrent();
+  const { page } = await sessionManager.get(settings, signal);
+  assertCurrent();
+  const before = await readVerifiedProfileIdentity(page, input.profileName, input.profileId, settings.timeoutMs);
+  assertCurrent();
+  if (before.status === "running") {
+    if (!verifyProcess) throw new Error("Auto Create proxy replacement requires verified process ownership.");
+    const stopped = await stopOwnedVerifiedProfile(page, {
+      identity: before, operationToken: input.operationId, startedByOperation: true
+    }, input.operationId, settings.timeoutMs, current, async () => await verifyProcess() === true);
+    if (stopped !== "stopped") throw new Error("Auto Create could not verify stopped state.");
+  } else if (before.status !== "stopped") {
+    throw new Error("Auto Create proxy replacement refused an unknown runtime state.");
+  }
+  await assertAbsent();
+  const assertTarget = () => {
+    assertCurrent();
+    if (new URL(page.url()).hash !== "#/update/" + input.profileId) {
+      throw new Error("Auto Create proxy replacement settings identity mismatch.");
+    }
+  };
+  const profile = AutomationConfigSchema.parse({ profiles: [{
+    name: input.profileName,
+    proxy: { type: input.protocol, host: input.proxy.host, port: input.proxy.port,
+      ...(input.proxy.username ? { username: input.proxy.username } : {}),
+      ...(input.proxy.password ? { password: input.proxy.password } : {}) }
+  }] }).profiles[0]!;
+  if (!(await openExistingProfileSettings(page, profile))) throw new Error(`Could not open settings for ${input.profileName}.`);
+  await assertAbsent();
+  assertTarget();
+  await configureProfileProxy(page, input.profileName, profile.proxy, logger, "auto-create:proxy:update");
+  if (input.startupUrl) {
+    assertTarget();
+    await applyAdvancedFields(page, input.profileName, { startUrl: input.startupUrl }, logger, true);
+  }
+  assertTarget();
+  await saveExistingProfileSettings(page, settings.timeoutMs, { verify: assertAbsent, assertTarget });
+  assertCurrent();
+  const after = await readVerifiedProfileIdentity(page, input.profileName, input.profileId, settings.timeoutMs);
+  if (after.status !== "stopped") throw new Error("Auto Create proxy replacement did not remain stopped after Save.");
+  await assertAbsent();
+  assertCurrent();
+  return { status: "stopped", maskedProxy: `${input.proxy.host}:${input.proxy.port}` };
 }

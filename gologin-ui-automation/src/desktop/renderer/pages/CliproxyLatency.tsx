@@ -1,4 +1,5 @@
 ﻿import { useState, useSyncExternalStore } from "react";
+import { NoiLatencyLink } from "./NoiLatencyLink.js";
 import { formatCliproxyTopNExport } from "../../../core/cliproxyTopNExport.js";
 import { COUNTRY_OPTIONS } from "../../../core/countries.js";
 import { Button, SectionTitle } from "../components/ui.js";
@@ -141,6 +142,7 @@ export function CliproxyLatency() {
       {!request && <p role="alert" className="text-xs text-amber-100">Số mẫu và N từ 1 đến 60, với N không lớn hơn số mẫu.</p>}
       <Button disabled={!request || s.busy} onClick={() => { setCredentialLines(""); void measure(); }}>{s.busy ? (fetching ? "Đang lấy proxy…" : "Đang đo…") : "Lấy " + (qty || "…") + " proxy và đo"}</Button>
     </section>
+    <NoiLatencyLink />
     {(s.busy || progress || s.report || s.error) && <section className="panel space-y-4 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-[#fff1cf]">Tiến độ đo</h2>

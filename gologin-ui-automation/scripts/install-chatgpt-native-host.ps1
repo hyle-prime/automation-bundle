@@ -1,3 +1,4 @@
+param([switch]$AutoCreateNoiCompanion)
 $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -7,6 +8,11 @@ $source = Join-Path $nativeDir "GlaChatGptNativeRelay.cs"
 $exe = Join-Path $nativeDir "gla_chatgpt_native_relay_persistent.exe"
 $manifestPath = Join-Path $nativeDir "gla_chatgpt_native_relay.json"
 $stableExtensionIds = @("mkgohmbhiedjbkcaakpmfkpoffonapeb")
+if ($AutoCreateNoiCompanion) {
+  $hostName = "com.gla_chatgpt_login_bridge_autocreate"
+  $exe = Join-Path $nativeDir "gla_chatgpt_native_relay_autocreate.exe"
+  $manifestPath = Join-Path $nativeDir "gla_chatgpt_native_relay_autocreate.json"
+}
 
 if (!(Test-Path -LiteralPath $source)) {
   throw "Native relay source not found: $source"
@@ -26,7 +32,8 @@ if (!$needsCompile) {
   $needsCompile = (Get-Item -LiteralPath $source).LastWriteTimeUtc -gt (Get-Item -LiteralPath $exe).LastWriteTimeUtc
 }
 if ($needsCompile) {
-  & $compiler /nologo /target:exe /platform:x64 "/out:$exe" /reference:System.Web.Extensions.dll "$source"
+  $definitions = if ($AutoCreateNoiCompanion) { "/define:AUTO_CREATE_NOI_COMPANION" } else { "/define:LEGACY_BRIDGE" }
+  & $compiler /nologo /target:exe /platform:x64 $definitions "/out:$exe" /reference:System.Web.Extensions.dll "$source"
   if ($LASTEXITCODE -ne 0) {
     throw "Failed to compile ChatGPT native relay."
   }
@@ -35,7 +42,7 @@ if ($needsCompile) {
 $extensionIds = New-Object System.Collections.Generic.List[string]
 $stableExtensionIds | ForEach-Object { $extensionIds.Add($_) }
 $userExtensionsRoot = Join-Path $env:USERPROFILE ".gologin\extensions\user-extensions"
-if (Test-Path -LiteralPath $userExtensionsRoot) {
+if (!$AutoCreateNoiCompanion -and (Test-Path -LiteralPath $userExtensionsRoot)) {
   Get-ChildItem -LiteralPath $userExtensionsRoot -Directory | ForEach-Object {
     $manifest = Join-Path $_.FullName "manifest.json"
     if (!(Test-Path -LiteralPath $manifest)) { return }

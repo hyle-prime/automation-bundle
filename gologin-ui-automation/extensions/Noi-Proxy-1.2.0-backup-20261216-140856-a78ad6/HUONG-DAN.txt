@@ -1,0 +1,142 @@
+﻿NỐI 1.2.0  |  Đổi proxy cho một profile GoLogin
+================================================
+
+Nối đặt một proxy chung cho các kết nối web HTTP/HTTPS mới trong
+profile đang mở. Bạn cần có proxy tin cậy hoặc quyền dùng Cliproxy.
+Tiện ích không cung cấp proxy và không thay đổi mạng của cả máy.
+
+CÀI TRÊN WINDOWS
+
+1. Nhấp phải tệp ZIP → Extract All (Giải nén tất cả). Mở thư mục
+   vừa giải nén. Bên trong có thư mục Noi chứa manifest.json.
+2. Trong GoLogin, tại đúng profile chọn ⋯ → Settings → Extensions
+   → Add extensions → Upload custom extension.
+3. Chọn thư mục Noi → Select folder → Save. Không chọn tệp ZIP,
+   tệp manifest.json riêng lẻ hay thư mục cha của Noi.
+4. Mở profile. Trong menu tiện ích (biểu tượng mảnh ghép), chọn
+   Nối • Proxy cho profile. Có thể ghim biểu tượng N lên thanh công cụ.
+   Nếu danh sách đã lưu không còn sau khi mở lại, kiểm tra Settings
+   → Advanced → Storage Options → Enable Extension storage.
+
+Để thử trên Chrome thông thường, nếu chính sách trình duyệt cho
+phép, vào chrome://extensions → Developer mode → Load unpacked
+→ chọn thư mục Noi. Giữ nguyên thư mục sau khi cài theo cách này.
+
+BẬT, ĐỔI VÀ TẮT
+
+• Chọn giao thức của chính máy chủ proxy. Nhập máy-chủ:cổng,
+  ví dụ proxy.example:8080, hoặc dán socks5://proxy.example:1080.
+  Ví dụ chỉ minh họa, không phải proxy hoạt động. Với IPv6 dùng
+  [địa-chỉ]:cổng. Tên miền quốc tế cần dạng ASCII/Punycode.
+• Đặt tên gợi nhớ nếu muốn, rồi chọn Lưu và bật. Chọn Chỉ lưu
+  nếu chưa muốn thay đổi kết nối.
+• Thêm proxy khác bằng nút Thêm. Chọn Dùng ở một dòng đã lưu để
+  chuyển toàn profile sang địa chỉ đó. Không cần đổi riêng từng tab.
+• Tắt gỡ cấu hình của Nối, không ép kết nối trực tiếp. Cấu hình
+  trước đó của trình duyệt, hệ thống hoặc tiện ích khác có thể
+  tiếp tục có hiệu lực. Nếu không còn proxy khác, kết nối có thể
+  đi thẳng qua mạng hiện tại.
+• Bấm biểu tượng bút để sửa hoặc xóa. Phải tắt hoặc đổi sang mục
+  khác trước khi sửa mục đang dùng. Nút xóa cần xác nhận hai lần.
+
+LẤY PROXY TỪ CLIPROXY
+
+1. Mở Lấy proxy từ Cliproxy → Cấp quyền API. Bước cấp quyền không
+   tự gọi dịch vụ. Nếu cửa sổ đóng, mở lại Nối.
+2. Nhập quốc gia (VD: VN, US hoặc Rand để chọn ngẫu nhiên), số lượng
+   1–10 và thời lượng. Nối cho phép bỏ trống thời lượng hoặc nhập
+   1–1440 phút, mặc định 10. Đây là giới hạn nhập của tiện ích;
+   giá trị được hỗ trợ thực tế phụ thuộc gói Cliproxy của bạn.
+3. Chọn giao thức do nhà cung cấp hỗ trợ: HTTP (mặc định) hoặc SOCKS5.
+   API trả về địa chỉ:cổng chứ không cho biết giao thức.
+4. Bấm Lấy danh sách. Nối gửi GET đến https://api.cliproxy.io/white/api
+   theo các tham số region, num, time (nếu có), format=n và type=txt.
+   Mỗi yêu cầu có thể trừ hạn mức. Không gửi mật khẩu hay cookie.
+5. Bấm Chọn tại địa chỉ bạn cần để điền vào biểu mẫu. Đặt tên nếu
+   muốn. Bấm Lưu và bật để áp dụng, hoặc Chỉ lưu để dùng sau.
+
+Nếu dùng chế độ xác thực bằng IP được phép của Cliproxy, dịch vụ
+cần nhận đúng địa chỉ nguồn đã đăng ký. Nếu profile đang qua proxy,
+Cliproxy có thể thấy IP của proxy đó. Nối không sửa danh sách IP
+được phép và không tự tắt proxy để lấy địa chỉ khác.
+
+Khi dùng trực tiếp nút Lưu và bật cho kết quả được chọn hoặc khi
+lệnh lấy và áp dụng từ tiện ích khác thành công, Nối gửi thông báo
+nhỏ, không âm thanh, không hiện IP hoặc quốc gia. Windows, chế độ
+Không làm phiền hoặc trình duyệt có thể ẩn thông báo. Việc xem trước
+hay chỉ lưu không tạo thông báo. Kết quả được kiểm tra trong Nối.
+
+KẾT NỐI TIỆN ÍCH KHÁC
+
+Mặc định tắt. Chọn Kết nối tiện ích để xem ID của Nối và cấp quyền
+cho duy nhất một tiện ích tin cậy. Quyền cơ bản dùng proxy đã lưu.
+Quyền bổ sung Cho phép lấy và đổi proxy cho phép tiện ích đó lấy
+một proxy Cliproxy theo mã quốc gia và áp dụng ngay cho profile.
+Cả hai lệnh phản hồi sau khi xác nhận cấu hình, không xác minh IP.
+Đọc VI-DU-GUI.txt để xem cách thiết lập, ví dụ JavaScript và mã lỗi.
+Để ngừng hẳn: chọn Ngắt kết nối, rồi Tắt proxy nếu đang bật.
+
+GIAO THỨC VÀ ĐĂNG NHẬP
+
+• HTTP cũng có thể dùng để truy cập trang HTTPS. Chỉ chọn HTTPS
+  nếu kết nối đến chính máy chủ proxy dùng TLS theo chỉ dẫn của
+  nhà cung cấp. Proxy HTTP không mã hóa chặng tới proxy, vì vậy
+  không nên dùng mật khẩu nhạy cảm qua kết nối không bảo mật.
+• Nối không nhận chuỗi user:pass@host:port hoặc host:port:user:pass.
+  Với HTTP/HTTPS, nếu trình duyệt hiển thị hộp thoại xác thực proxy,
+  hãy xác nhận đúng máy chủ trước khi nhập thông tin vào hộp thoại.
+  Nối không tự đăng nhập. Nếu trình duyệt không hiện hộp thoại và
+  proxy cần xác thực, dùng trình quản lý proxy của GoLogin thay thế.
+• SOCKS4/SOCKS5: Chromium không hỗ trợ tên đăng nhập/mật khẩu qua
+  cơ chế proxy này. Chỉ dùng SOCKS không yêu cầu xác thực.
+
+KIỂM TRA VÀ GIỚI HẠN
+
+• ON = trình duyệt báo Nối đã đặt cấu hình, không có nghĩa proxy
+  hoạt động hay IP đã thay đổi. Mở trang kiểm tra IP bạn tin cậy
+  trong hai tab của cùng profile, đối chiếu với IP đầu ra do nhà
+  cung cấp cho biết. Sau khi đổi, mở kết nối mới để kiểm tra lại.
+  Hai proxy khác địa chỉ vẫn có thể dùng chung IP đầu ra.
+• Tiện ích đặt cài đặt proxy thông thường (regular). Cửa sổ ẩn danh
+  có thể kế thừa nếu không có quy tắc riêng. Tab đã mở có thể giữ
+  kết nối cũ. Không thay đổi các profile khác, cookie, múi giờ,
+  dấu vân tay trình duyệt hay ô proxy đã lưu trong ứng dụng GoLogin.
+• Đây không phải VPN hay cơ chế chặn rò rỉ IP. Không bảo đảm mọi
+  giao thức đều qua proxy. Ví dụ: localhost, một số địa chỉ nội bộ,
+  WebRTC/UDP hoặc kết nối riêng của trình duyệt có thể đi khác.
+• Nếu thấy dấu !, hãy kiểm tra quyền và trạng thái trước khi dùng.
+  Chính sách, tiện ích khác hoặc cấu hình khi khởi chạy profile có
+  thể ghi đè Nối. Chỉ nên dùng một nơi để điều khiển proxy.
+  Khi bị ghi đè, Gỡ của Nối chỉ gỡ phần Nối đã đặt, không gỡ tiện
+  ích khác và không thay đổi chính sách. Sửa/xóa có thể bị khóa
+  cho đến khi trình duyệt cho phép Nối quản lý trở lại.
+• Nếu trang không tải được, kiểm tra máy chủ, cổng, giao thức và
+  yêu cầu đăng nhập. Đừng tắt proxy nếu kết nối trực tiếp không
+  phù hợp với nhu cầu của bạn.
+
+QUYỀN VÀ DỮ LIỆU
+
+• proxy: đọc, đặt và gỡ cấu hình do Nối quản lý.
+• storage: lưu tên, giao thức, địa chỉ và ID đã cấp quyền trong profile;
+  ghi thời điểm gọi API từ tiện ích khác trong bộ nhớ phiên.
+• notifications: báo khi lấy và áp dụng proxy Cliproxy thành công.
+• Quyền tùy chọn https://api.cliproxy.io/*: chỉ gọi API ở đường dẫn
+  /white/api khi bấm Lấy danh sách hoặc khi có lệnh hợp lệ từ tiện
+  ích được cấp quyền riêng. Gỡ quyền trong mục Cliproxy để thu hồi.
+  Không tự gọi lúc mở profile hay theo lịch. Không gửi danh sách
+  đã lưu cho Cliproxy. Không tự xác minh IP hay quốc gia.
+• GoLogin có thể đồng bộ dữ liệu profile. Không nhập mật khẩu hoặc
+  thông tin nhạy cảm vào tên gợi nhớ.
+
+Thử nghiệm: đã chạy mã giao diện, luồng đổi proxy, phản hồi, thu
+hồi quyền và thông báo với API Chrome và Cliproxy mô phỏng. Chưa
+chạy trên Orbita, chưa dùng hạn mức Cliproxy hoặc qua proxy thật.
+Nên thử trên một profile riêng trước.
+
+Tài liệu tham khảo:
+https://support.gologin.com/en/articles/14404677-installing-custom-extensions
+https://support.gologin.com/en/articles/14854407-advanced-profile-settings
+https://support.gologin.com/en/articles/14404855-profile-synchronization
+https://developer.chrome.com/docs/extensions/reference/api/proxy
+https://developer.chrome.com/docs/extensions/reference/api/types
+https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md

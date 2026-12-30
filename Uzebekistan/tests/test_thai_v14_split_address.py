@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import gen_thai as g
+import thai_generator_v14 as g  # Frozen mixed-name V14; public V15 is strictly two words.
 import thai_generator_v14 as core
 import thai_address_profiles_v14 as address
 import thai_address_profiles_v9 as base

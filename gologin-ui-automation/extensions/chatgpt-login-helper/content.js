@@ -5,12 +5,13 @@
   window.__GLA_CHATGPT_HELPER__ = true;
 
   const SOURCE = "gla_chatgpt_helper";
-  const HELPER_VERSION = "v0.1.155 build 20261130-native-pipeline";
+  const HELPER_VERSION = "v0.1.211 build 20261221-windows-readiness";
   const SESSION_KEY = "gla_chatgpt_helper_nonce";
   const SESSION_PORT_KEY = "gla_chatgpt_helper_port";
   const SESSION_PHASE_KEY = "gla_chatgpt_helper_phase";
   const SESSION_TRANSPORT_KEY = "gla_chatgpt_helper_input_transport";
   const SESSION_REGISTRATION_ACTION_KEY = "gla_chatgpt_helper_registration_action";
+  const NOI_PROXY_RELOADED_KEY = "gla_noi_proxy_applied_reloaded_v1";
   const MARKER_ID = "gla-chatgpt-helper-marker";
   const DEFAULT_BRIDGE_PORT = 38476;
   const markerStatus = {
@@ -32,6 +33,22 @@
   };
   const LOGIN_JOB_TIMEOUT_MS = 60 * 60 * 1000;
   const LOGIN_PRESENCE_POLL_MS = 5_000;
+  const LOGIN_URL_STALL_MS = 30_000;
+  const LOGIN_URL_STALL_MAX_RELOADS = 3;
+  const LOGIN_URL_STALL_STORAGE_KEY = "gla_chatgpt_login_url_stall_v1";
+  const SESSION_STORAGE_ACK_MS = 1_500;
+  const AUTO_CREATE_OFFER_GATE_MS = 30_000;
+  const NOI_OFFER_ROTATION_KEY = "gla_noi_offer_rotation_count_v1";
+  const NOI_OFFER_ROTATION_LIMIT = 4;
+  const AUTO_CREATE_GRADED_REQUEST_EVENT = "gla:auto-create-graded-request";
+  const AUTO_CREATE_GRADED_COMMIT_EVENT = "gla:auto-create-graded-commit";
+  const AUTO_CREATE_GRADED_CANCEL_EVENT = "gla:auto-create-graded-cancel";
+  const AUTO_CREATE_GRADED_RESULT_EVENT = "gla:auto-create-graded-result";
+  const AUTO_CREATE_GRADED_REQUEST_ATTR = "data-gla-auto-create-graded-request";
+  const AUTO_CREATE_GRADED_COMMIT_ATTR = "data-gla-auto-create-graded-commit";
+  const AUTO_CREATE_GRADED_CANCEL_ATTR = "data-gla-auto-create-graded-cancel";
+  const AUTO_CREATE_GRADED_RESULT_ATTR = "data-gla-auto-create-graded-result";
+  const AUTO_CREATE_GRADED_STATUS_ATTR = "data-gla-auto-create-graded-status";
   let documentLoginAttemptId = "";
 
   function newLoginAttemptId() {
@@ -78,9 +95,13 @@
     emailInput: [
       "input[name=\"login_hint\"]",
       "input[name=\"email\"]",
+      "input[name=\"username\"]",
       "input[type=\"email\"]",
+      "input[autocomplete=\"username\"]",
+      "input[autocomplete=\"email\"]",
       "input[aria-label=\"Email address\"]",
       "input[placeholder=\"Email address\"]",
+      "input[placeholder=\"อีเมล\"]",
       "#email"
     ],
     passwordInput: [
@@ -448,41 +469,54 @@
     if (delayMs > 0) await sleep(delayMs);
   }
 
-  async function sessionGet(key) {
+  function settleWithin(promise, timeoutMs, fallback) {
+    let timer;
+    return Promise.race([
+      Promise.resolve(promise).catch(() => fallback),
+      new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), timeoutMs); })
+    ]).finally(() => clearTimeout(timer));
+  }
+
+  async function sessionGet(key, expectedNonce) {
+    if (key === NOI_OFFER_ROTATION_KEY) {
+      const result = await sendRuntime("gla_chatgpt_offer_rotation_get", { nonce: expectedNonce });
+      if (result?.ok !== true) throw new Error("Offer rotation state unavailable");
+      return result.count;
+    }
     if (chrome.storage?.session?.get) {
       try {
-        const value = await chrome.storage.session.get(key);
+        const value = await settleWithin(chrome.storage.session.get(key), SESSION_STORAGE_ACK_MS, {});
         if (value[key] !== undefined) return value[key];
       } catch {
         // Content scripts may need service-worker mediation for storage.session.
       }
     }
     if (key === SESSION_PORT_KEY) {
-      return sendRuntime("gla_chatgpt_port_get", {}).then((response) =>
-        Number.isInteger(Number(response.port)) ? Number(response.port) : undefined
-      );
+      const response = await settleWithin(sendRuntime("gla_chatgpt_port_get", {}), SESSION_STORAGE_ACK_MS, {});
+      return Number.isInteger(Number(response.port)) ? Number(response.port) : undefined;
     }
     if (key === SESSION_PHASE_KEY) {
-      return sendRuntime("gla_chatgpt_phase_get", {}).then((response) =>
-        typeof response.phase === "string" ? response.phase : undefined
-      );
+      const response = await settleWithin(sendRuntime("gla_chatgpt_phase_get", {}), SESSION_STORAGE_ACK_MS, {});
+      return typeof response.phase === "string" ? response.phase : undefined;
     }
     if (key === SESSION_TRANSPORT_KEY) {
-      return sendRuntime("gla_chatgpt_transport_get", {}).then((response) =>
-        response.transport === "dom" ? "dom" : "browser"
-      );
+      const response = await settleWithin(sendRuntime("gla_chatgpt_transport_get", {}), SESSION_STORAGE_ACK_MS, {});
+      return response.transport === "dom" ? "dom" : "browser";
     }
     if (key === SESSION_REGISTRATION_ACTION_KEY) {
-      return sendRuntime("gla_chatgpt_registration_action_get", {}).then((response) =>
-        response?.action && typeof response.action === "object" ? response.action : undefined
-      );
+      const response = await settleWithin(sendRuntime("gla_chatgpt_registration_action_get", {}), SESSION_STORAGE_ACK_MS, {});
+      return response?.action && typeof response.action === "object" ? response.action : undefined;
     }
-    return sendRuntime("gla_chatgpt_nonce_get", {}).then((response) =>
-      typeof response.nonce === "string" ? response.nonce : undefined
-    );
+    const response = await settleWithin(sendRuntime("gla_chatgpt_nonce_get", {}), SESSION_STORAGE_ACK_MS, {});
+    return typeof response.nonce === "string" ? response.nonce : undefined;
   }
 
-  async function sessionSet(key, value) {
+  async function sessionSet(key, value, expectedNonce) {
+    if (key === NOI_OFFER_ROTATION_KEY) {
+      const result = await sendRuntime("gla_chatgpt_offer_rotation_set", { count: value, nonce: expectedNonce });
+      if (result?.ok !== true) throw new Error("Offer rotation state could not be saved");
+      return;
+    }
     const writes = [];
     if (chrome.storage?.session?.set) {
       writes.push(chrome.storage.session.set({ [key]: value }).catch(() => undefined));
@@ -498,10 +532,15 @@
     } else {
       writes.push(sendRuntime("gla_chatgpt_nonce_set", { nonce: value }).then(() => undefined));
     }
-    await Promise.allSettled(writes);
+    await Promise.allSettled(writes.map((write) => settleWithin(write, SESSION_STORAGE_ACK_MS, undefined)));
   }
 
-  async function sessionRemove(key) {
+  async function sessionRemove(key, expectedNonce) {
+    if (key === NOI_OFFER_ROTATION_KEY) {
+      const result = await sendRuntime("gla_chatgpt_offer_rotation_remove", { nonce: expectedNonce });
+      if (result?.ok !== true) throw new Error("Offer rotation state could not be cleared");
+      return;
+    }
     const removes = [];
     if (chrome.storage?.session?.remove) {
       removes.push(chrome.storage.session.remove(key).catch(() => undefined));
@@ -517,11 +556,12 @@
     } else {
       removes.push(sendRuntime("gla_chatgpt_nonce_remove", {}).then(() => undefined));
     }
-    await Promise.allSettled(removes);
+    await Promise.allSettled(removes.map((remove) => settleWithin(remove, SESSION_STORAGE_ACK_MS, undefined)));
   }
 
   async function clearStoredConfig() {
     cleanUrlAfterNonce();
+    clearLoginUrlReloadState();
     await Promise.allSettled([
       sessionRemove(SESSION_KEY),
       sessionRemove(SESSION_PORT_KEY),
@@ -536,6 +576,105 @@
     if (location.hostname === "auth.openai.com") return "auth";
     if (location.hostname === "127.0.0.1") return "self_test";
     return "other";
+  }
+
+  function explicitLoginSuccessRoute(href = location.href) {
+    try {
+      const url = new URL(href);
+      if (url.username || url.password) return null;
+      const route = `${url.origin}${url.pathname}${url.search}`;
+      const routeType = route === "https://chatgpt.com/"
+        ? "root"
+        : route === "https://chatgpt.com/?mweb_fallback=1" ? "mweb_fallback" : null;
+      if (!routeType) return null;
+      if (!url.hash) return routeType;
+      const hash = new URLSearchParams(url.hash.slice(1));
+      const allowed = new Set(["gla_job", "gla_port", "gla_transport"]);
+      if ([...hash.keys()].some((key) => !allowed.has(key))) return null;
+      if ([...allowed].some((key) => hash.getAll(key).length > 1)) return null;
+      const nonce = hash.get("gla_job") || "";
+      const port = Number(hash.get("gla_port"));
+      const transport = hash.get("gla_transport");
+      return /^[A-Za-z0-9_-]{8,256}$/.test(nonce)
+        && Number.isInteger(port) && port > 0 && port <= 65535
+        && (transport === null || transport === "dom") ? routeType : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function isExplicitLoginSuccessUrl(href = location.href) {
+    return explicitLoginSuccessRoute(href) !== null;
+  }
+
+  function isAutoCreatePaymentSuccessUrl(href = location.href) {
+    try {
+      const url = new URL(href);
+      return url.protocol === "https:" && url.hostname === "chatgpt.com"
+        && !url.username && !url.password && !url.port
+        && url.pathname === "/payments/success";
+    } catch {
+      return false;
+    }
+  }
+
+  async function reportAutoCreatePaymentSuccess(config) {
+    if (!config?.nonce || config.mode !== "login" || config.autoCreateOfferGate !== true
+      || !isAutoCreatePaymentSuccessUrl() || config.paymentSuccessReported === true) return false;
+    config.paymentSuccessReported = true;
+    const response = await sendState(config, "logged_in", "auto_create_payment_success").catch(() => null);
+    if (response?.ok !== true) {
+      config.paymentSuccessReported = false;
+      return false;
+    }
+    updateMarker({ state: "logged_in", reason: "auto_create_payment_success_reported" });
+    return true;
+  }
+
+  function loginUrlStallDecision({ active, terminal, href, observedHref, state, observedState,
+    elapsedMs, reloadCount }) {
+    if (!active || terminal) return "inactive";
+    if (href !== observedHref || state !== observedState) return "progress";
+    if (elapsedMs < LOGIN_URL_STALL_MS) return "wait";
+    if (reloadCount >= LOGIN_URL_STALL_MAX_RELOADS) return "limit";
+    return "reload";
+  }
+
+  function opaqueLoginWatchKey(value) {
+    let hash = 2166136261;
+    for (let index = 0; index < value.length; index += 1) {
+      hash ^= value.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16);
+  }
+
+  function readLoginUrlReloadCount(jobKey) {
+    try {
+      const stored = JSON.parse(window.sessionStorage.getItem(LOGIN_URL_STALL_STORAGE_KEY) || "null");
+      return stored?.jobKey === jobKey
+        && Number.isInteger(stored.count) && stored.count >= 0 ? stored.count : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function writeLoginUrlReloadCount(jobKey, count) {
+    try {
+      window.sessionStorage.setItem(LOGIN_URL_STALL_STORAGE_KEY, JSON.stringify({ jobKey, count }));
+      return true;
+    } catch {
+      // Without session storage, this watchdog stays disabled to avoid an unbounded reload loop.
+      return false;
+    }
+  }
+
+  function clearLoginUrlReloadState() {
+    try {
+      window.sessionStorage.removeItem(LOGIN_URL_STALL_STORAGE_KEY);
+    } catch {
+      // The stored values are opaque counters and may safely expire with the tab session.
+    }
   }
 
   function domain() {
@@ -596,6 +735,7 @@
       url.searchParams.delete("gla_job");
       url.searchParams.delete("gla_port");
       url.searchParams.delete("gla_transport");
+      url.searchParams.delete("gla_boot");
       const hash = url.hash.startsWith("#") ? url.hash.slice(1) : url.hash;
       const hashParts = hash
         .split("&")
@@ -649,22 +789,137 @@
     return { nonce, port: normalizedPort, transport: normalizedTransport };
   }
 
+  function showNoiProxyBanner(message, tone = "info") {
+    const id = "gla-noi-proxy-banner";
+    let banner = document.getElementById(id);
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = id;
+      banner.setAttribute("role", "status");
+      banner.style.cssText = [
+        "position:fixed", "left:16px", "bottom:64px", "z-index:2147483647",
+        "max-width:360px", "padding:12px 16px", "border-radius:10px",
+        "font:600 14px/1.4 system-ui,sans-serif", "box-shadow:0 8px 24px rgba(0,0,0,.35)",
+        "color:#fff", "transition:opacity .2s ease"
+      ].join(";");
+      (document.body || document.documentElement).appendChild(banner);
+    }
+    banner.style.background = tone === "success" ? "#087f5b" : tone === "danger" ? "#b42318" : "#1d4ed8";
+    banner.textContent = message;
+    return banner;
+  }
+
+  function noiProxyWasReloaded() {
+    try { return sessionStorage.getItem(NOI_PROXY_RELOADED_KEY) === "1"; } catch { return false; }
+  }
+
+  function markNoiProxyReloaded() {
+    try { sessionStorage.setItem(NOI_PROXY_RELOADED_KEY, "1"); return noiProxyWasReloaded(); }
+    catch { return false; }
+  }
+
+  // Orbita blocks direct navigation to unpacked chrome-extension:// pages.
+  // The normal ChatGPT login page can still hand the exact scoped bootstrap
+  // tuple to the extension worker before the login state machine starts.
+  async function notifyNoiBootstrapPresenceFromUrl() {
+    if (location.protocol !== "https:" || location.hostname !== "chatgpt.com") return { present: false, applied: true };
+    let nonce = "", bootstrapAttemptId = "", port = 0;
+    try {
+      const url = new URL(location.href);
+      nonce = url.searchParams.get("gla_job") || "";
+      bootstrapAttemptId = url.searchParams.get("gla_boot") || "";
+      port = Number(url.searchParams.get("gla_port"));
+      if (!nonce || !bootstrapAttemptId || !Number.isInteger(port) || port < 1 || port > 65535) return { present: false, applied: true };
+    } catch {
+      return { present: false, applied: true };
+    }
+    if (noiProxyWasReloaded()) {
+      updateMarker({ state: "proxy_applied_reloaded", reason: "noi_proxy_already_applied" });
+      return { present: true, applied: true, reloaded: false, alreadyReloaded: true };
+    }
+    showNoiProxyBanner("Đang kết nối proxy Thái Lan cho profile…");
+    updateMarker({ state: "proxy_waiting", reason: "noi_proxy_bootstrap_wait" });
+    const documentId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    // The Operator can still be committing the profile binding while this
+    // first document is already visible. Keep the scoped presence handshake
+    // alive until the command UUID is actually issued, rather than treating a
+    // successful bridge response with no command as completion.
+    const deadline = Date.now() + 480_000;
+    for (let attempt = 0; attempt < 2400 && Date.now() < deadline; attempt += 1) {
+      const response = await new Promise((resolve) => {
+        let settled = false;
+        const finish = (value) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(replyTimer);
+          resolve(value);
+        };
+        const replyTimer = setTimeout(() => finish({ ok: false }), Math.min(90_000, deadline - Date.now()));
+        try { chrome.runtime.sendMessage({
+          type: "NOI_BOOTSTRAP_PRESENCE",
+          nonce,
+          bootstrapAttemptId,
+          documentId,
+          gla_port: port
+        }, (value) => finish(chrome.runtime.lastError ? { ok: false } : value));
+        } catch { finish({ ok: false }); }
+      }).catch(() => ({ ok: false }));
+      if (response?.ok === true && response.proxyApplied === true) {
+        showNoiProxyBanner("Đã áp dụng proxy Thái Lan; đang tải lại trang đăng nhập…", "success");
+        updateMarker({ state: "proxy_applied", reason: "noi_proxy_applied_reload_pending" });
+        if (!markNoiProxyReloaded()) {
+          showNoiProxyBanner("Đã áp dụng proxy Thái Lan; hãy tải lại trang để tiếp tục.", "success");
+          return { present: true, applied: true, reloaded: false };
+        }
+        await sleep(800);
+        location.reload();
+        return { present: true, applied: true, reloaded: true };
+      }
+      if (response?.ok === true && response?.proxyReady === true && response?.proxyApplied !== false) break;
+      if (attempt < 2399 && Date.now() < deadline) await sleep(500);
+    }
+    // Do not rewrite the URL here. `ensureRun()` must still be able to read
+    // the same nonce/port tuple after this bootstrap notification resolves.
+    // `readConfigFromUrl()` owns the one-time cleanup, after it has persisted
+    // the tuple to session storage. Rewriting here races that read and can
+    // leave a live profile with `nonce=no` and no login job.
+    const applied = noiProxyWasReloaded();
+    if (!applied) {
+      showNoiProxyBanner("Không áp dụng được proxy Thái Lan; profile sẽ dừng để tránh đăng nhập sai.", "danger");
+      updateMarker({ state: "proxy_failed", reason: "noi_proxy_not_applied" });
+    }
+    return { present: true, applied };
+  }
+
   function sendImageBeacon(config, state) {
     void config;
     void state;
   }
 
+  async function loginTotpMarkerFor(nonce) {
+    if (!nonce) return "";
+    try {
+      const bytes = new TextEncoder().encode(`gla-login-totp:${nonce}`);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    } catch {
+      return "";
+    }
+  }
+
   async function resolveConfig() {
     const fromUrl = readConfigFromUrl();
     if (fromUrl.nonce) {
-      await sessionSet(SESSION_KEY, fromUrl.nonce);
-      await sessionSet(SESSION_PORT_KEY, fromUrl.port);
-      await sessionSet(SESSION_TRANSPORT_KEY, fromUrl.transport);
+      await Promise.allSettled([
+        sessionSet(SESSION_KEY, fromUrl.nonce),
+        sessionSet(SESSION_PORT_KEY, fromUrl.port),
+        sessionSet(SESSION_TRANSPORT_KEY, fromUrl.transport)
+      ]);
       return { ...fromUrl, loginAttemptId: currentLoginAttemptId() };
     }
-    const stored = await sessionGet(SESSION_KEY);
-    const storedPort = await sessionGet(SESSION_PORT_KEY);
-    const storedTransport = await sessionGet(SESSION_TRANSPORT_KEY);
+    const [stored, storedPort, storedTransport] = await Promise.all([
+      sessionGet(SESSION_KEY), sessionGet(SESSION_PORT_KEY), sessionGet(SESSION_TRANSPORT_KEY)
+    ]);
     return {
       nonce: typeof stored === "string" ? stored : "",
       port: normalizeBridgePort(storedPort),
@@ -965,11 +1220,41 @@
   function detectState() {
     if (urlKind() === "self_test") return "self_test";
     const text = visibleText();
+    const errorText = typeof visibleErrorText === "function" ? visibleErrorText() : "";
     const hasTotp = hasRendered(SELECTORS.totpInput);
+    const hasPassword = hasRendered(SELECTORS.passwordInput);
+    const hasEmail = hasRendered(SELECTORS.emailInput);
     const emailVerification = /^https:\/\/auth\.openai\.com\/email-verification(?:[/?#]|$)/.test(location.href);
+    if (emailVerification) {
+      try {
+        // The nonce scopes the marker to this login job and sessionStorage survives
+        // same-tab navigation within the authentication origin.
+        const config = typeof activeConfig === "undefined" ? null : activeConfig;
+        if (config?.mode === "login" && config.nonce
+          && (config.loginTotpSubmitted === true || config.loginUrlAfterTotp === true
+            || (config.loginTotpMarker && window.sessionStorage.getItem("gla_login_totp_submitted_marker") === config.loginTotpMarker))) {
+          lastManualActionReason = "email_verification_after_totp";
+          return "manual_action_required";
+        }
+      } catch { /* Storage can be unavailable on restricted pages. */ }
+    }
+    const loginConfig = typeof activeConfig === "undefined" ? null : activeConfig;
+    if (loginConfig?.mode === "login" && loginConfig.nonce
+      && loginConfig.loginUrlAfterTotp === true
+      && (typeof automationOwnershipLost === "undefined" || !automationOwnershipLost)
+      && (!Number.isFinite(loginConfig.loginExpiresAt) || Date.now() < loginConfig.loginExpiresAt)
+      && isExplicitLoginSuccessUrl()) {
+      const routeNonce = new URLSearchParams(new URL(location.href).hash.slice(1)).get("gla_job");
+      if (!routeNonce || routeNonce === loginConfig.nonce) {
+        lastManualActionReason = "";
+        return "logged_in";
+      }
+    }
     const blockingChallenge = HARD_MANUAL_CHALLENGES.find(
       ([reason, pattern]) => reason !== "payment_confirmation"
-        && !(reason === "email_verification" && emailVerification) && pattern.test(text)
+        && !(reason === "email_verification" && emailVerification)
+        && !(reason === "phone_verification" && (hasEmail || hasPassword || hasTotp))
+        && pattern.test(text)
     );
     if (blockingChallenge) {
       lastManualActionReason = blockingChallenge[0];
@@ -986,18 +1271,21 @@
       }
       return "unknown";
     }
-    if (INVALID_TOTP.test(text)) return "invalid_totp";
-    if (INVALID_CREDENTIALS.test(text)) return "invalid_credentials";
-
+    if (hasTotp && INVALID_TOTP.test(errorText)) {
+      return "invalid_totp";
+    }
+    if ((hasPassword || hasEmail) && INVALID_CREDENTIALS.test(errorText)) {
+      return "invalid_credentials";
+    }
     if (hasTotp) {
       lastManualActionReason = "";
       return "totp_step";
     }
-    if (hasRendered(SELECTORS.passwordInput)) {
+    if (hasPassword) {
       lastManualActionReason = "";
       return "password_step";
     }
-    if (hasRendered(SELECTORS.emailInput)) {
+    if (hasEmail) {
       lastManualActionReason = "";
       return "email_step";
     }
@@ -1017,6 +1305,9 @@
     if (loginEntryCandidates().length > 0) {
       return "logged_out_home";
     }
+    // Active login jobs use only the two exact routes after their TOTP submit.
+    // The DOM classifier below remains available to registration and observers.
+    if (loginConfig?.mode === "login") return "unknown";
 
     // A public ChatGPT shell can render a composer. Treat it as authenticated
     // only when the account control and a composer/control are both present.
@@ -1029,6 +1320,16 @@
       && !hasLoginFormRendered();
     if (hasStrongAuthenticatedShell) {
       return claimFreeOfferButton() ? "offer_prompt" : "logged_in";
+    }
+    // Public pages can show a composer or promotion. An authenticated profile
+    // control plus the unique Dots plan button can precede composer hydration.
+    if (hasProfileControl && !hasComposerControl && !hasRenderedLoginAction
+      && typeof activeConfig !== "undefined" && activeConfig?.autoCreateOfferGate === true
+      && autoCreateOfferGateOwned(activeConfig) && explicitLoginSuccessRoute()
+      && !hasLoginFormRendered()) {
+      const plan = autoCreateHeaderPlanControl();
+      if (plan?.classList.contains("text-text-header-upgrade")
+        && /^Try dots for free$/i.test(elementText(plan).trim())) return "logged_in";
     }
     return "unknown";
   }
@@ -1485,6 +1786,8 @@
     return evidence;
   }
 
+  const RUNTIME_REQUEST_TIMEOUT_MS = 15_000;
+
   function sendRuntime(type, payload, bridgePort) {
     const viaServiceWorker = new Promise((resolve) => {
       chrome.runtime.sendMessage({
@@ -1507,6 +1810,78 @@
       if (response?.ok) return response;
       return response || { ok: false, reason: "service_worker_bridge_failed" };
     });
+  }
+
+  // A native/debugger callback can be lost when the profile window is being
+  // attached or reloaded. Never let a login step wait forever. Callers treat
+  // this as an unconfirmed read/dispatch and therefore do not use a DOM
+  // fallback or replay an input whose effect is unknown.
+  function sendRuntimeBounded(type, payload, bridgePort, timeoutMs = RUNTIME_REQUEST_TIMEOUT_MS) {
+    let timer;
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ ok: false, reason: "runtime_request_timeout" }), timeoutMs);
+    });
+    return Promise.race([sendRuntime(type, payload, bridgePort), timeout]).finally(() => {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  async function requestNoiOfferRotation(config, shouldRecheck) {
+    let requestId = crypto.randomUUID();
+    let cooldowns = 0;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (!autoCreateOfferGateOwned(config) || !(await authorizeUntilStoppedAction(config))
+        || !autoCreateOfferGateOwned(config)) return false;
+      // Authorization or a cooldown may have outlived the unobstructed header.
+      // Only a fresh UUID can be deferred. Retries with uncertain acceptance
+      // must keep querying the same receipt, even if a modal has appeared.
+      if (attempt === 0 && shouldRecheck?.()) return "recheck";
+      void sendState(config, "logged_in", "noi_rotation_requested").catch(() => {});
+      const response = await sendRuntimeBounded("gla_noi_request_proxy", {
+        nonce: config.nonce, loginAttemptId: config.loginAttemptId, bridgePort: config.port, requestId
+      }, config.port).catch(() => ({ ok: false, code: "RUNTIME_ERROR" }));
+      if (!autoCreateOfferGateOwned(config)) return false;
+      if (response?.ok === true && response.code === "APPLIED" && response.acceptance === "ACCEPTED"
+        && response.counterCommitted === true && typeof response.receiptRequestId === "string") {
+        void sendState(config, "logged_in", "noi_rotation_applied").catch(() => {});
+        if (response.receiptNeedsAcknowledgement !== true) return "applied";
+        // A newly loaded document must acknowledge the prior receipt before
+        // rechecking the page; this acknowledgement cannot dispatch a proxy.
+        const acknowledgement = await sendRuntimeBounded("gla_noi_ack_proxy", {
+          nonce: config.nonce, loginAttemptId: config.loginAttemptId,
+          bridgePort: config.port, requestId: response.receiptRequestId
+        }, config.port).catch(() => null);
+        return autoCreateOfferGateOwned(config) && acknowledgement?.ok === true
+          && acknowledgement.code === "ACKNOWLEDGED" ? "recheck" : false;
+      }
+      if (response?.code === "PROFILE_RATE_LIMIT" && response.acceptance === "NOT_SENT" && cooldowns < 2) {
+        cooldowns += 1;
+        updateMarker({ state: "logged_in", reason: "noi_rotation_profile_rate_limit" });
+        void sendState(config, "logged_in", "noi_rotation_PROFILE_RATE_LIMIT").catch(() => {});
+        const retryAt = Date.now() + 61_000;
+        while (Date.now() < retryAt) {
+          if (!autoCreateOfferGateOwned(config)) return false;
+          await sleep(Math.min(250, retryAt - Date.now()));
+        }
+        if (!autoCreateOfferGateOwned(config) || !(await authorizeUntilStoppedAction(config))
+          || !autoCreateOfferGateOwned(config)) return false;
+        // The old UUID stores a proven NOT_SENT refusal. A fresh UUID is safe
+        // only after this explicit pre-dispatch rejection and cooldown.
+        requestId = crypto.randomUUID();
+        attempt = -1;
+        continue;
+      }
+      if (attempt === 2) {
+        const code = ["RUNTIME_ERROR", "INVALID_INPUT", "STALE_SESSION", "APP_NOT_READY", "NOT_PAIRED", "UNKNOWN", "PENDING", "BUSY", "PROFILE_RATE_LIMIT"].includes(response?.code)
+          ? response.code : "OTHER";
+        updateMarker({ state: "logged_in", reason: `noi_rotation_${code.toLowerCase()}` });
+        void sendState(config, "logged_in", `noi_rotation_${code}`).catch(() => {});
+      }
+      // Reusing this UUID queries its existing receipt in NoiProxy. Never mint
+      // another UUID for PENDING, UNKNOWN or an unconfirmed accepted effect.
+      if (attempt < 2) await sleep(500 * (attempt + 1));
+    }
+    return false;
   }
 
   function basePayload(config, state) {
@@ -1532,6 +1907,8 @@
       ...basePayload(config, config.loginUntilStopped === true ? detectState() : "boot"),
       type
     }, config.port);
+    config.loginUrlAfterTotp = response?.ok === true && response.terminal !== true
+      && response.mode === "login" && response.loginUrlAfterTotp === true;
     updateMarker({
       state: response?.ok ? "bridge_ok" : "bridge_fail",
       bridge: response?.ok ? (response.transport || "ok") : "fail",
@@ -1661,7 +2038,10 @@
           sessionSet(SESSION_KEY, config.nonce),
           sessionSet(SESSION_PORT_KEY, config.port)
         ]);
-        updateMarker({ reason: "manual_reopen_recovery_ready" });
+        const preservedReason = state === "manual_action_required" && typeof notes === "string"
+          ? notes.split(";")[0].replace(/[^a-z0-9:_-]/gi, "").replace(":", "_").slice(0, 80)
+          : "manual_reopen_recovery_ready";
+        updateMarker({ reason: preservedReason || "manual_reopen_recovery_ready" });
       }
       if (config.mode === "login" && config.loginUntilStopped === true && response?.preserveConfig === true) {
         terminalLoginObservation = captureLoginObservation(state);
@@ -1706,7 +2086,7 @@
 
   async function requestAccount(config, state = "email_step") {
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      const response = await sendRuntime("gla_chatgpt_credential_request", {
+      const response = await sendRuntimeBounded("gla_chatgpt_credential_request", {
         ...basePayload(config, state),
         type: "credential-request"
       }, config.port);
@@ -1716,6 +2096,7 @@
       }
       if (!response.ok || response.nonce !== config.nonce) return null;
       await sessionSet(SESSION_PHASE_KEY, state);
+      updateMarker({ state, reason: "credentials_released" });
       return {
         username: String(response.username || ""),
         password: String(response.password || "")
@@ -1746,7 +2127,7 @@
 
   async function requestTotpCode(config) {
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      const response = await sendRuntime("gla_chatgpt_totp_request", {
+      const response = await sendRuntimeBounded("gla_chatgpt_totp_request", {
         ...basePayload(config, "totp_step"),
         type: "totp-request"
       }, config.port);
@@ -1761,6 +2142,7 @@
         throw new Error("totp_bridge_temporarily_unavailable");
       }
       await sessionSet(SESSION_PHASE_KEY, "totp_step");
+      updateMarker({ state: "totp_step", reason: "credentials_released" });
       return String(response.code || "");
     }
     return "";
@@ -1845,7 +2227,7 @@
     return options.returnLastOnTimeout ? lastState : "proxy_or_page_slow";
   }
 
-  async function performTrustedInput(element, action, parameters = {}) {
+  async function performTrustedInput(element, action, parameters = {}, beforeDispatch) {
     if (automationOwnershipLost || !element?.isConnected || !rendered(element)) {
       return { ok: false, fallbackAllowed: false, inputDispatched: false };
     }
@@ -1854,6 +2236,7 @@
     if (await sessionGet(SESSION_TRANSPORT_KEY) === "dom") {
       return { ok: false, reason: "gpm4_dom_transport", fallbackAllowed: true, inputDispatched: false };
     }
+    if (beforeDispatch && !beforeDispatch()) return { ok: false, inputDispatched: false, fallbackAllowed: false };
     const token = crypto.randomUUID();
     const attribute = "data-gla-trusted-target";
     const previous = element.getAttribute(attribute);
@@ -1883,7 +2266,11 @@
     guardedTypes.forEach((type) => document.addEventListener(type, guard, true));
     countedTypes.forEach((type) => document.addEventListener(type, count, true));
     try {
-      const result = await sendRuntime("gla_chatgpt_trusted_input", request);
+      const result = await sendRuntimeBounded("gla_chatgpt_trusted_input", request).then((response) =>
+        response?.reason === "runtime_request_timeout"
+          ? { ...response, inputDispatched: true, fallbackAllowed: false, reason: "trusted_input_timeout" }
+          : response
+      );
       const outcome = {
         ...result,
         observedEvents: { trusted: counts.trusted, untrusted: counts.untrusted, clicks: counts.clicks },
@@ -2012,10 +2399,12 @@
   async function activateElement(element, metadata = {}) {
     if (!element) return false;
     if (element.disabled || element.getAttribute?.("aria-disabled") === "true") return false;
-    try {
-      element.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
-    } catch {
-      element.scrollIntoView?.();
+    if (!metadata.preserveScroll) {
+      try {
+        element.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      } catch {
+        element.scrollIntoView?.();
+      }
     }
     if (!metadata.immediate) await sleep(100);
     try {
@@ -2029,6 +2418,7 @@
       // layout synchronously; retain a fresh hit test without debugger input.
       if (metadata.immediate) {
         if (automationOwnershipLost || !element.isConnected || element.closest?.("[inert]") || !interactable(element)) return false;
+        if (metadata.beforeDispatch && !metadata.beforeDispatch()) return false;
         element.click();
         return true;
       }
@@ -2042,13 +2432,18 @@
     }
   }
 
-  async function activateLoginPointer(element, captureResult, publicBootstrap = false) {
+  async function activateLoginPointer(element, captureResult, publicBootstrap = false, beforeDispatch, preserveScroll = false) {
     if (!element || automationOwnershipLost || !element.isConnected
       || element.disabled || element.getAttribute?.("aria-disabled") === "true"
       || element.closest?.("[inert]")) return false;
-    if (await sessionGet(SESSION_TRANSPORT_KEY) === "dom") return activateElement(element, { immediate: true });
+    const dom = await sessionGet(SESSION_TRANSPORT_KEY) === "dom";
+    if (beforeDispatch && !beforeDispatch()) {
+      captureResult?.({ ok: false, inputDispatched: false });
+      return false;
+    }
+    if (dom) return activateElement(element, { immediate: true, beforeDispatch, ...(preserveScroll ? { preserveScroll: true } : {}) });
     if (!interactable(element)) return false;
-    const result = await performTrustedInput(element, "click", publicBootstrap ? { publicBootstrap: true } : {});
+    const result = await performTrustedInput(element, "click", publicBootstrap ? { publicBootstrap: true } : {}, beforeDispatch);
     captureResult?.(result);
     // A navigation may close the response channel after mouse press. Observe
     // the resulting page; never turn an uncertain dispatch into another input.
@@ -2578,14 +2973,335 @@
     };
   }
 
+  function exactThaiFreeOfferButton() {
+    const matches = renderedControlsByText(/^ข้อเสนอฟรี$/u, "button");
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function autoCreateHeaderPlanControl() {
+    const styledControls = [...document.querySelectorAll('button[class*="text-text-header-upgrade"]')]
+      .filter(button => rendered(button) && !button.closest?.("[inert]"));
+    const giftControls = [...document.querySelectorAll("button")].filter(button =>
+      rendered(button) && !button.closest?.("[inert]")
+        && [...button.querySelectorAll?.("svg use[href]") || []].some(use =>
+          /(?:^|[#/_-])gift(?:$|[#/_-])/i.test(use.getAttribute("href") || "")));
+    const localized = renderedControlsByText(
+      /(?:ข้อเสนอฟรี|เปลี่ยนแพ็กเกจ|\bfree\b|\bupgrade\b|nâng cấp)/iu,
+      "button"
+    );
+    const matches = [...new Set([...styledControls, ...giftControls, ...localized])].filter(button =>
+      !button.disabled && button.getAttribute?.("aria-disabled") !== "true");
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function autoCreateEligiblePlanControl() {
+    const control = autoCreateHeaderPlanControl();
+    if (!control) return null;
+    const label = elementText(control);
+    if (!label.trim()) return null;
+    return /(?:เปลี่ยนแพ็กเกจ|อัปเกรด|\bupgrade\b|nâng cấp)/iu.test(label) ? null : control;
+  }
+
+  function autoCreateUpgradePlanControl() {
+    const control = autoCreateHeaderPlanControl();
+    if (!control || hasContextualPaymentSurface() || loginHasUnknownBlockingDialog()) return null;
+    return /(?:เปลี่ยนแพ็กเกจ|อัปเกรด|\bupgrade\b|nâng cấp)/iu.test(elementText(control)) ? control : null;
+  }
+
+  function exactThaiMemoryNuxDialog(dialogs) {
+    const dialog = thaiMemoryCandidate(dialogs);
+    if (!dialog || dialog.closest?.('[inert],[aria-hidden="true"]') || dialog.getAttribute("data-state") !== "open") return null;
+    if (dialog.querySelector('input,select,textarea,iframe,[contenteditable="true"],[role="dialog"]')) return null;
+    const headings = thaiMemoryHeadings(dialog);
+    const faqLinks = [...dialog.querySelectorAll("a[href]")].filter(link => {
+      const href = link.getAttribute("href") || "";
+      return /^https:\/\/help\.openai\.com\/en\/articles\/8590148-memory-faq(?:#|$)/i.test(href);
+    });
+    const settings = renderedControlsByText(/^การตั้งค่า$/u, "button", dialog)
+      .filter(button => !button.disabled && button.getAttribute?.("aria-disabled") !== "true");
+    const accepts = renderedControlsByText(/^เข้าใจแล้ว$/u, 'button[type="submit"]', dialog)
+      .filter(button => !button.closest?.("[inert]"));
+    if (headings.length !== 1 || faqLinks.length !== 1 || settings.length !== 1 || accepts.length !== 1) return null;
+    const form = accepts[0].closest?.("form");
+    if (!form || !dialog.contains(form)
+      || ![headings[0], settings[0], accepts[0], faqLinks[0]].every(node => form.contains(node))
+      || accepts[0].form !== form || form.hasAttribute("action") || accepts[0].hasAttribute("formaction")) return null;
+    return dialog;
+  }
+
+  function thaiMemoryModals() {
+    return [...new Set([
+      ...document.querySelectorAll('[role="dialog"][aria-modal="true"]'),
+      ...document.querySelectorAll('dialog:modal, [role="alertdialog"][aria-modal="true"]')
+    ])].filter(rendered);
+  }
+
+  // A matching heading only permits waiting for the rest of the form to render.
+  // Reload requires the full identity check above, even for a disabled submit.
+  function thaiMemoryCandidate(dialogs) {
+    return dialogs.length === 1 && resemblesThaiMemory(dialogs[0]) ? dialogs[0] : null;
+  }
+
+  function resemblesThaiMemory(dialog) {
+    return dialog.getAttribute("role") === "dialog" && dialog.getAttribute("aria-modal") === "true"
+      && thaiMemoryHeadings(dialog).length === 1;
+  }
+
+  function thaiMemoryHeadings(dialog) {
+    return [...dialog.querySelectorAll('h1,h2,h3,[role="heading"]')].filter(element =>
+      rendered(element) && /^คำตอบที่ตรงใจและเฉพาะคุณมากขึ้น$/u.test(elementText(element)));
+  }
+
+  function thaiMemoryOverlays(dialog) {
+    const overlays = [];
+    for (const child of [dialog, dialog.parentElement]) {
+      for (const sibling of child?.parentElement?.children ?? []) {
+        if (sibling !== child && sibling.getAttribute("aria-hidden") === "true"
+          && sibling.getAttribute("data-state") === "open" && rendered(sibling)) overlays.push(sibling);
+      }
+    }
+    return overlays;
+  }
+
+  function thaiMemoryLayerActive(node) {
+    return node?.isConnected && rendered(node)
+      && (node.getAttribute("data-state") !== "closed" || getComputedStyle(node).pointerEvents !== "none");
+  }
+
+  // The document guard covers concurrent observers. Only the bounded counter
+  // survives a same-tab reload. Never persist the raw login nonce in page storage.
+  let memoryNuxReloadPending = false;
+  const MEMORY_NUX_RELOAD_LIMIT = 3;
+  const MEMORY_NUX_CLEAR_MS = 1500;
+
+  function reloadMemoryNux(config) {
+    if (memoryNuxReloadPending) return "memory_nux_reloading";
+    if (!config.loginTotpMarker) return "manual_action_required";
+    try {
+      const key = "gla_memory_nux_reload_v1";
+      const storage = window.sessionStorage;
+      const raw = storage.getItem(key);
+      let count = 0;
+      if (raw !== null) {
+        const previous = JSON.parse(raw);
+        if (!previous?.job || typeof previous.job !== "string"
+          || !Number.isInteger(previous.count) || previous.count < 1) return "manual_action_required";
+        if (previous.job === config.loginTotpMarker) count = previous.count;
+      }
+      if (count >= MEMORY_NUX_RELOAD_LIMIT) {
+        lastManualActionReason = "memory_nux_reload_limit";
+        return "manual_action_required";
+      }
+      const next = JSON.stringify({ job: config.loginTotpMarker, count: count + 1 });
+      storage.setItem(key, next);
+      if (storage.getItem(key) !== next) return "manual_action_required";
+      memoryNuxReloadPending = true;
+      location.reload();
+      return "memory_nux_reloading";
+    } catch {
+      memoryNuxReloadPending = false;
+      return "manual_action_required";
+    }
+  }
+
+  function memoryNuxReloadBlocked() {
+    const text = visibleText();
+    return hasLoginFormRendered() || hasContextualPaymentSurface()
+      || loginEntryCandidates().length > 0 || ALTERNATE_AUTH_METHOD.test(text)
+      || HARD_MANUAL_CHALLENGES.some(([, pattern]) => pattern.test(text));
+  }
+
+  function autoCreateOfferGateBlocked() {
+    return automationOwnershipLost || loginHasUnknownBlockingDialog() || memoryNuxReloadBlocked();
+  }
+
+  function autoCreateOfferGateOwned(config) {
+    return !automationOwnershipLost
+      && activeConfig?.nonce === config.nonce
+      && activeConfig?.mode === "login"
+      && (!Number.isFinite(config.loginExpiresAt) || Date.now() < config.loginExpiresAt);
+  }
+
+  async function waitForAutoCreateOfferGate(config, timeoutMs = AUTO_CREATE_OFFER_GATE_MS) {
+    const deadline = Date.now() + timeoutMs;
+    const layers = new Set();
+    let clearSince;
+    while (true) {
+      if (!autoCreateOfferGateOwned(config)) return "offer_gate_cancelled";
+      if (memoryNuxReloadPending) return "memory_nux_reloading";
+      const dialogs = thaiMemoryModals();
+      const candidate = thaiMemoryCandidate(dialogs);
+      for (const layer of layers) {
+        if (!layer.isConnected) layers.delete(layer);
+      }
+      const state = detectState();
+      if (state !== "logged_in" && state !== "offer_prompt") return state;
+      const now = Date.now();
+      if (candidate) {
+        clearSince = undefined;
+        layers.add(candidate);
+        for (const overlay of thaiMemoryOverlays(candidate)) layers.add(overlay);
+        if (now >= deadline || memoryNuxReloadBlocked()) return "manual_action_required";
+        if (exactThaiMemoryNuxDialog(dialogs)) {
+          if (!await authorizeUntilStoppedAction(config) || !autoCreateOfferGateOwned(config)) return "offer_gate_cancelled";
+          if (memoryNuxReloadPending) return "memory_nux_reloading";
+          if (Date.now() >= deadline) return "manual_action_required";
+          const current = detectState();
+          if (current !== "logged_in" && current !== "offer_prompt") return current;
+          if (exactThaiMemoryNuxDialog(thaiMemoryModals()) === candidate) {
+            if (memoryNuxReloadBlocked()) return "manual_action_required";
+            return reloadMemoryNux(config);
+          }
+          // The authorized node disappeared or was replaced. Inspect the new DOM.
+          continue;
+        }
+      } else if (dialogs.length || loginHasUnknownBlockingDialog()) {
+        return "manual_action_required";
+      } else if (explicitLoginSuccessRoute() === "mweb_fallback" && hasLoginFormRendered()) {
+        if (now >= deadline) return "unknown";
+        clearSince = undefined;
+      } else if (document.readyState !== "complete" || [...layers].some(thaiMemoryLayerActive)) {
+        clearSince = undefined;
+      } else {
+        // A successful URL and the header can precede the onboarding portal.
+        clearSince ??= now;
+        if (now - clearSince >= MEMORY_NUX_CLEAR_MS) {
+          if (autoCreateUpgradePlanControl()) return "offer_upgrade";
+          if (autoCreateOfferGateBlocked()) return "manual_action_required";
+          if (autoCreateEligiblePlanControl()) return "offer_ready";
+          if (now >= deadline) return "offer_unconfirmed";
+        }
+      }
+      if (now >= deadline) return "manual_action_required";
+      await waitForLoginUpdate(Math.min(TIMEOUTS.pollMs, Math.max(0, deadline - Date.now())));
+    }
+  }
+
+  async function requestAutoCreateCtrlShift9(config, timeoutMs = 35_000) {
+    const unknown = { ok: false, reason: "handoff_unconfirmed" };
+    const requestId = crypto.randomUUID();
+    const expiresAt = Math.min(Date.now() + timeoutMs, config.loginExpiresAt ?? Infinity);
+    const current = () => autoCreateOfferGateOwned(config) && Date.now() < expiresAt;
+    let timer;
+    try {
+      if (!current() || !await authorizeUntilStoppedAction(config) || !current()) return unknown;
+      // Only return to observation before any handoff was sent.
+      const dialogs = thaiMemoryModals();
+      if (dialogs.some(resemblesThaiMemory)) return { ok: false, reason: "memory_nux_recheck" };
+      if (dialogs.length || memoryNuxReloadPending) return unknown;
+      // Authorization can outlive the signed-in surface we just observed.
+      if (!["logged_in", "offer_prompt"].includes(detectState()) || autoCreateOfferGateBlocked()
+        || !autoCreateEligiblePlanControl()) return unknown;
+      const response = await Promise.race([
+        chrome.runtime.sendMessage({ type: "gla_verified_handoff", source: SOURCE,
+          payload: { nonce: config.nonce, loginAttemptId: config.loginAttemptId, requestId, expiresAt } }),
+        new Promise(resolve => { timer = setTimeout(() => resolve(null), Math.max(0, expiresAt - Date.now())); })
+      ]);
+      return current() && response?.ok === true && response.requestId === requestId && response.runId
+        && ["created", "same_run"].includes(response.code) ? { ok: true, reason: "accepted" } : unknown;
+    } catch { return unknown; }
+    finally { clearTimeout(timer); }
+  }
+
+  async function reconcileNoiRotationReceipt(config) {
+    if (!autoCreateOfferGateOwned(config) || !(await authorizeUntilStoppedAction(config))
+      || !autoCreateOfferGateOwned(config)) return false;
+    const send = (type, requestId) => sendRuntimeBounded(type, { nonce: config.nonce,
+      loginAttemptId: config.loginAttemptId, bridgePort: config.port,
+      ...(requestId ? { requestId } : {}) }, config.port).catch(() => null);
+    const receipt = await send("gla_noi_rotation_receipt");
+    if (!autoCreateOfferGateOwned(config)) return false;
+    if (receipt?.ok === true && receipt.code === "NONE") return true;
+    if (receipt?.ok !== true || receipt.code !== "APPLIED" || receipt.counterCommitted !== true
+      || typeof receipt.receiptRequestId !== "string") return false;
+    // The effect was applied in this document but its reload never completed.
+    // Reload before a new request. Only a new current document can ACK it.
+    if (receipt.receiptNeedsAcknowledgement === false) return "reload";
+    if (receipt.receiptNeedsAcknowledgement !== true) return false;
+    const acknowledged = await send("gla_noi_ack_proxy", receipt.receiptRequestId);
+    return autoCreateOfferGateOwned(config) && acknowledged?.ok === true && acknowledged.code === "ACKNOWLEDGED";
+  }
+
   async function finishLoggedIn(config) {
     const beforePhaseState = detectState();
     if (beforePhaseState !== "logged_in" && beforePhaseState !== "offer_prompt") return beforePhaseState;
     const phase = await sessionGet(SESSION_PHASE_KEY);
     const currentState = detectState();
     if (currentState !== "logged_in" && currentState !== "offer_prompt") return currentState;
-    // Both states require the account control and composer. Login completes
-    // here; an offer, subscription or checkout does not belong to login.
+    if (config.autoCreateOfferGate === true) {
+      // Keep the extracted login fixture and older cached workers compatible;
+      // the live document receives these helpers from the current bundle.
+      const rotationKey = typeof NOI_OFFER_ROTATION_KEY === "string"
+        ? NOI_OFFER_ROTATION_KEY : "gla_noi_offer_rotation_count_v1";
+      const rotationLimit = typeof NOI_OFFER_ROTATION_LIMIT === "number"
+        ? NOI_OFFER_ROTATION_LIMIT : 4;
+      const rotateProxy = typeof requestNoiOfferRotation === "function"
+        ? requestNoiOfferRotation : async () => false;
+      const removeRotation = typeof sessionRemove === "function"
+        ? sessionRemove : async () => undefined;
+      // Resolve any legacy counter under the current verified owner before
+      // querying the journal, which deliberately refuses unmigrated state.
+      if (!autoCreateOfferGateOwned(config) || !(await authorizeUntilStoppedAction(config))
+        || !autoCreateOfferGateOwned(config)) return "done";
+      await sessionGet(rotationKey, config.nonce);
+      const recoveryDeadline = Date.now() + 4 * 60_000;
+      while (autoCreateOfferGateOwned(config)) {
+        if (Date.now() >= recoveryDeadline) {
+          await sendResult(config, "manual_action_required", "noi_rotation_receipt_unconfirmed");
+          return "done";
+        }
+        const reconciliation = await reconcileNoiRotationReceipt(config);
+        if (reconciliation === "reload") {
+          setTimeout(() => { if (autoCreateOfferGateOwned(config)) { try { location.reload(); } catch { /* page is closing */ } } }, 0);
+          return "done";
+        }
+        if (!reconciliation) {
+          updateMarker({ state: "logged_in", reason: "noi_rotation_receipt_pending" });
+          if (!autoCreateOfferGateOwned(config)) return "done";
+          await sleep(2_500);
+          continue;
+        }
+        const offerState = await waitForAutoCreateOfferGate(config);
+        if (offerState !== "offer_ready") {
+          if (offerState === "offer_gate_cancelled" || offerState === "memory_nux_reloading") return "done";
+          if (offerState !== "offer_upgrade" && offerState !== "offer_unconfirmed") return offerState;
+          const rotations = Number(await sessionGet(rotationKey, config.nonce)) || 0;
+          if (rotations >= rotationLimit) {
+            try { await sendState(config, "logged_in", "offer_rotations_exhausted"); } catch { /* The terminal result remains authoritative. */ }
+            await sendResult(config, "manual_action_required", "auto_create_ctrl_shift_9_exhausted");
+            return "done";
+          }
+          const rotation = await rotateProxy(config, () => memoryNuxReloadPending || thaiMemoryModals().length > 0);
+          if (rotation === "recheck" && autoCreateOfferGateOwned(config)) continue;
+          if (rotation !== "applied") {
+            // The journal keeps the original UUID after any uncertain dispatch.
+            // Recover its receipt before another offer check or proxy request.
+            if (!autoCreateOfferGateOwned(config)) return "done";
+            await sleep(2_500);
+            continue;
+          }
+          setTimeout(() => { if (autoCreateOfferGateOwned(config)) { try { location.reload(); } catch { /* page is closing */ } } }, 0);
+          return "done";
+        }
+        await removeRotation(rotationKey, config.nonce);
+        const graded = await requestAutoCreateCtrlShift9(config);
+        if (graded?.reason === "memory_nux_recheck") continue;
+        if (!graded?.ok || !autoCreateOfferGateOwned(config)) {
+          if (autoCreateOfferGateOwned(config)) {
+            await sendResult(config, "manual_action_required", `auto_create_ctrl_shift_9_${graded?.reason || "rejected"}`);
+          }
+          return "done";
+        }
+        const accepted = await sendResult(config, "logged_in", phase ? "login_success" : "already_logged_in_preexisting");
+        if (accepted?.ok !== true || accepted?.terminal !== true
+          || accepted?.reason === "unknown_or_expired_nonce") return "done";
+        updateMarker({ state: "offer_prompt", reason: "auto_create_ctrl_shift_9_accepted" });
+        return "done";
+      }
+      return "done";
+    }
+    // The active login detector already verified the post-TOTP success route.
+    // Finish ordinary login here. Auto Create uses the offer gate above.
     await sendResult(config, "logged_in", phase ? "login_success" : "already_logged_in_preexisting");
     return "done";
   }
@@ -2695,11 +3411,14 @@
   }
 
   async function submitClaimedLoginStep(config, input, step, rejectedTotpRetry = false) {
+    if (step === "totp_step") config.loginTotpDefinitelyNotDispatched = true;
     const expectedValue = input.value;
     const dom = await sessionGet(SESSION_TRANSPORT_KEY) === "dom";
     config.loginPreDispatchAttempts ||= new WeakMap();
     const attempts = config.loginPreDispatchAttempts.get(input) || 0;
-    if (attempts >= 3) return false;
+    const trustedInputExhausted = !dom && attempts >= 3;
+    config.loginDomFallbackControls ||= new WeakSet();
+    if (trustedInputExhausted && config.loginDomFallbackControls.has(input)) return false;
     const submit = await prepareLoginSubmitControl(input, 5_000);
     if (!submit || !(await authorizeUntilStoppedAction(config, input)) || automationOwnershipLost) return false;
     // Recheck after asynchronous ownership authorization, then claim without
@@ -2710,28 +3429,74 @@
       || fresh.length !== 1 || fresh[0] !== submit || submitForInput(input) !== submit || !interactable(submit)) return false;
     const newlyClaimed = !config.loginSubmittedControls?.has(input);
     if (!claimLoginSubmit(config, input, rejectedTotpRetry)) return false;
-    if (dom) {
-      const dispatched = await activateElement(submit, { immediate: true });
-      if (!dispatched && newlyClaimed) config.loginSubmittedControls.delete(input);
-      return dispatched;
-    }
-    // Missing/covered controls and ownership waits are not pointer attempts.
-    // Only dispatched transport requests consume this bounded retry budget.
-    config.loginPreDispatchAttempts.set(input, attempts + 1);
-    try {
-      const result = await performTrustedInput(submit, "click");
-      if (result?.inputDispatched === false) {
+    let checkpoint = null;
+    const checkpointNonce = config.nonce;
+    let knownDispatch = false;
+    if (step === "totp_step" && config.mode === "login") {
+      checkpoint = await sendRuntimeBounded("gla_chatgpt_login_totp_progress", {
+        nonce: checkpointNonce, action: "prepare", token: crypto.randomUUID(),
+        expiresAt: config.loginExpiresAt
+      }, config.port);
+      if (checkpoint?.ok !== true || !checkpoint.token) {
         if (newlyClaimed) config.loginSubmittedControls.delete(input);
         return false;
       }
-      return result?.ok === true || result?.inputDispatched !== false;
-    } catch { return false; }
+      // Storage acknowledgement can outlive the control or its owner.
+      if (!await authorizeUntilStoppedAction(config)
+        || automationOwnershipLost || activeConfig !== config || config.nonce !== checkpointNonce
+        || Number.isFinite(config.loginExpiresAt) && Date.now() >= config.loginExpiresAt
+        || loginSubmitCandidates(input).length !== 1 || !input.isConnected
+        || input.value !== expectedValue || !submit.isConnected || input.closest("form") !== form
+        || submitForInput(input) !== submit || !interactable(submit)) {
+        if (!checkpoint.prior) await sendRuntimeBounded("gla_chatgpt_login_totp_progress", {
+          nonce: checkpointNonce, action: "rollback", token: checkpoint.token
+        }, config.port);
+        if (newlyClaimed) config.loginSubmittedControls.delete(input);
+        return false;
+      }
+    }
+    try {
+      if (dom || trustedInputExhausted) {
+        if (trustedInputExhausted) config.loginDomFallbackControls.add(input);
+        if (step === "totp_step") config.loginTotpDefinitelyNotDispatched = false;
+        const dispatched = await activateElement(submit, { immediate: true });
+        knownDispatch = dispatched === true;
+        if (!dispatched && step === "totp_step") config.loginTotpDefinitelyNotDispatched = true;
+        if (!dispatched && newlyClaimed) config.loginSubmittedControls.delete(input);
+        return dispatched;
+      }
+      // Missing/covered controls and ownership waits are not pointer attempts.
+      // Only dispatched transport requests consume this bounded retry budget.
+      config.loginPreDispatchAttempts.set(input, attempts + 1);
+      try {
+        if (step === "totp_step") config.loginTotpDefinitelyNotDispatched = false;
+        const result = await performTrustedInput(submit, "click", checkpoint ? { loginTotpToken: checkpoint.token } : {});
+        knownDispatch = result?.ok === true && result?.inputDispatched !== false;
+        if (result?.inputDispatched === false) {
+          if (step === "totp_step") config.loginTotpDefinitelyNotDispatched = true;
+          if (newlyClaimed) config.loginSubmittedControls.delete(input);
+          return false;
+        }
+        return result?.ok === true || result?.inputDispatched !== false;
+      } catch { return false; }
+    } finally {
+      if (checkpoint?.ok === true) {
+        config.loginUrlAfterTotp = knownDispatch || checkpoint.prior === true;
+        if (knownDispatch || config.loginTotpDefinitelyNotDispatched === true && !checkpoint.prior) {
+          await sendRuntimeBounded("gla_chatgpt_login_totp_progress", {
+            nonce: checkpointNonce, action: knownDispatch ? "commit" : "rollback", token: checkpoint.token
+          }, config.port);
+        }
+      }
+    }
   }
 
   async function loginPreDispatchExhausted(config, input) {
-    if ((config.loginPreDispatchAttempts?.get(input) || 0) < 3) return false;
-    await sendState(config, "manual_action_required", "login_submit_blocked:predispatch_exhausted");
-    return true;
+    // submitClaimedLoginStep owns the bounded DOM fallback after three failed
+    // trusted dispatches. Reaching the native cap is not a manual terminal.
+    void config;
+    void input;
+    return false;
   }
 
   function claimLoginSubmit(config, input, rejectedTotpRetry = false) {
@@ -2959,7 +3724,36 @@
     if (!filled || !valueMatches) return "totp_input_missing";
     if (!(await authorizeUntilStoppedAction(config, totpInput))) return "totp_code_unavailable";
     if (rejectedRetry && (!ownsRetryControl() || !["invalid_totp", "totp_step"].includes(detectState()))) return "unknown";
+    // Record before dispatch, since submitting may navigate and tear down this document.
+    let newTotpMarker = "";
+    let priorTotpMarker = false;
+    if (config.mode === "login" && config.nonce) {
+      const marker = config.loginTotpMarker || await loginTotpMarkerFor(config.nonce);
+      let stored = false;
+      try {
+        if (marker) {
+          priorTotpMarker = window.sessionStorage.getItem("gla_login_totp_submitted_marker") === marker;
+          window.sessionStorage.setItem("gla_login_totp_submitted_marker", marker);
+          stored = window.sessionStorage.getItem("gla_login_totp_submitted_marker") === marker;
+          newTotpMarker = marker;
+        }
+      } catch { /* Do not submit if the post-navigation state cannot be tracked. */ }
+      if (!stored) {
+        lastManualActionReason = "totp_tracking_unavailable";
+        return "manual_action_required";
+      }
+      config.loginTotpSubmitted = true;
+    }
     if (!(await submitClaimedLoginStep(config, totpInput, "totp_step", rejectedRetry))) {
+      // Clear only an unambiguously unsubmitted marker from this attempt.
+      if (config.loginTotpDefinitelyNotDispatched === true && newTotpMarker && !priorTotpMarker) {
+        try {
+          if (window.sessionStorage.getItem("gla_login_totp_submitted_marker") === newTotpMarker) {
+            window.sessionStorage.removeItem("gla_login_totp_submitted_marker");
+            config.loginTotpSubmitted = false;
+          }
+        } catch { /* Preserve the conservative marker on storage uncertainty. */ }
+      }
       await diagnoseLoginSubmit(config, totpInput, "totp_step");
       return "totp_submit_failed";
     }
@@ -5758,12 +6552,41 @@
         }
       }
 
+      if (state === "manual_action_required") {
+        const authLoginRoute = typeof location !== "undefined"
+          && ((location.hostname === "chatgpt.com" && location.pathname === "/auth/login")
+            || (location.hostname === "auth.openai.com" && /^\/log-in(?:\/|$)/.test(location.pathname)));
+        if (authLoginRoute) {
+          const currentText = typeof visibleText === "function" ? visibleText() : "";
+          const hard = typeof HARD_MANUAL_CHALLENGES !== "undefined"
+            ? HARD_MANUAL_CHALLENGES.find(([reason, pattern]) =>
+                ["human_verification", "security_review", "email_verification"].includes(reason)
+                && pattern.test(currentText))
+            : undefined;
+          if (hard) {
+            lastManualActionReason = hard[0];
+          } else if (!lastManualActionReason || lastManualActionReason === "unknown"
+            || lastManualActionReason === "alternate_auth_method_without_login_field") {
+            const suppressed = String(lastManualActionReason || "unknown").replace(/[^a-z0-9_-]/gi, "").slice(0, 64) || "unknown";
+            await sendState(config, "unknown", `auth_login_manual_suppressed:${suppressed}`);
+            state = "unknown";
+            lastStateSent = "";
+            await sleep(TIMEOUTS.pollMs);
+            continue;
+          }
+        }
+      }
+
+      const observedManualReason = state === "manual_action_required"
+        ? (lastManualActionReason || "unknown")
+        : "";
+
       if (lastStateSent !== state) {
         await sendState(
           config,
           state,
           state === "manual_action_required"
-            ? `manual_action:${lastManualActionReason || "unknown"}${lastManualActionReason === "payment_confirmation" ? `;${loginTransitionSnapshot()}` : ""}`
+            ? `manual_action:${observedManualReason}${observedManualReason === "payment_confirmation" ? `;${loginTransitionSnapshot()}` : ""}`
             : "resume_detected_current_page"
         );
         lastStateSent = state;
@@ -5790,7 +6613,7 @@
           config,
           state,
           state === "manual_action_required"
-            ? `manual_action:${lastManualActionReason || "unknown"}${lastManualActionReason === "payment_confirmation" ? `;${loginTransitionSnapshot()}` : ""}`
+            ? `manual_action:${observedManualReason}${observedManualReason === "payment_confirmation" ? `;${loginTransitionSnapshot()}` : ""}`
             : undefined
         );
         return;
@@ -5876,6 +6699,7 @@
 
   let runInProgress = false;
   let runCompleted = false;
+  let staleNonceAwaitingReplacement = "";
   let scheduled = false;
   let scheduledRunTimer = null;
   let triggersDisposed = false;
@@ -5885,6 +6709,113 @@
   let activeConfig = null;
   let terminalLoginObservation = null;
   let presencePollInProgress = false;
+  let loginWatchObservedHref = location.href;
+  let loginWatchObservedState = "";
+  let loginWatchProgressAt = Date.now();
+  let loginReloadInProgress = false;
+  let loginWatchJobKey = "";
+
+  function resetLoginUrlWatchProgress() {
+    loginWatchObservedHref = location.href;
+    loginWatchObservedState = activeConfig?.mode === "login" ? detectState() : "";
+    loginWatchProgressAt = Date.now();
+  }
+
+  function loginUrlReloadStillValid({ active, currentNonce, scheduledNonce, href, scheduledHref,
+    state, scheduledState, terminal }) {
+    return active
+      && currentNonce === scheduledNonce
+      && href === scheduledHref
+      && state === scheduledState
+      && !terminal;
+  }
+
+  function loginUrlReloadBudgetShouldClear({ jobEnded, previousJobKey, currentJobKey }) {
+    return jobEnded || Boolean(previousJobKey && currentJobKey && previousJobKey !== currentJobKey);
+  }
+
+  function maybeReloadStalledLoginUrl() {
+    if (loginReloadInProgress) return;
+    const active = Boolean(
+      activeConfig?.mode === "login"
+      && activeConfig?.nonce
+      && activeConfig.loginLaunchHeld !== true
+      && !runCompleted
+      && !automationOwnershipLost
+    );
+    const state = active ? detectState() : "";
+    const terminal = ["logged_in", "offer_prompt", "manual_action_required", "invalid_credentials", "invalid_totp"].includes(state);
+    const jobKey = active ? opaqueLoginWatchKey(String(activeConfig.nonce)) : "";
+    if (loginUrlReloadBudgetShouldClear({
+      jobEnded: false,
+      previousJobKey: loginWatchJobKey,
+      currentJobKey: jobKey
+    })) clearLoginUrlReloadState();
+    if (jobKey) loginWatchJobKey = jobKey;
+    const reloadCount = active ? readLoginUrlReloadCount(jobKey) : 0;
+    const decision = loginUrlStallDecision({
+      active,
+      terminal,
+      href: location.href,
+      observedHref: loginWatchObservedHref,
+      state,
+      observedState: loginWatchObservedState,
+      elapsedMs: Date.now() - loginWatchProgressAt,
+      reloadCount
+    });
+    if (decision === "inactive") {
+      resetLoginUrlWatchProgress();
+      return;
+    }
+    if (decision === "progress") {
+      resetLoginUrlWatchProgress();
+      return;
+    }
+    if (decision === "wait") return;
+    if (decision === "limit") {
+      updateMarker({ state, reason: "login_url_stall_reload_limit" });
+      loginWatchProgressAt = Date.now();
+      return;
+    }
+    const nextReloadCount = reloadCount + 1;
+    if (!writeLoginUrlReloadCount(jobKey, nextReloadCount)) {
+      updateMarker({ state, reason: "login_url_stall_storage_unavailable" });
+      loginWatchProgressAt = Date.now();
+      return;
+    }
+    loginReloadInProgress = true;
+    updateMarker({ state, reason: `login_url_stall_reload_${nextReloadCount}` });
+    void sendState(activeConfig, "unknown", `login_url_stall_reload_${nextReloadCount}`).catch(() => undefined);
+    const scheduledNonce = String(activeConfig.nonce);
+    const scheduledHref = location.href;
+    const scheduledState = state;
+    setTimeout(() => {
+      const currentActive = Boolean(
+        activeConfig?.mode === "login"
+        && activeConfig?.nonce
+        && activeConfig.loginLaunchHeld !== true
+        && !runCompleted
+        && !automationOwnershipLost
+      );
+      const currentState = currentActive ? detectState() : "";
+      const currentTerminal = ["logged_in", "offer_prompt", "manual_action_required", "invalid_credentials", "invalid_totp"].includes(currentState);
+      if (!loginUrlReloadStillValid({
+        active: currentActive,
+        currentNonce: String(activeConfig?.nonce || ""),
+        scheduledNonce,
+        href: location.href,
+        scheduledHref,
+        state: currentState,
+        scheduledState,
+        terminal: currentTerminal
+      })) {
+        loginReloadInProgress = false;
+        resetLoginUrlWatchProgress();
+        return;
+      }
+      location.reload();
+    }, 0);
+  }
 
   function loginObservationControl(state) {
     if (state === "email_step") return singleWritableBySelector(SELECTORS.emailInput);
@@ -5920,13 +6851,16 @@
     if (presencePollInProgress || !activeConfig?.nonce || activeConfig.loginUntilStopped !== true) return;
     presencePollInProgress = true;
     try {
+      if (await reportAutoCreatePaymentSuccess(activeConfig)) return;
       const response = await sendPresence(activeConfig);
       if (response?.ok) {
         activeConfig.loginExpiresAt = response.loginExpiresAt;
         activeConfig.loginUntilStopped = response.loginUntilStopped === true;
+        activeConfig.autoCreateOfferGate = response.autoCreateOfferGate === true;
         return;
       }
       if (response?.reason === "unknown_or_expired_nonce") {
+        staleNonceAwaitingReplacement = activeConfig?.nonce || "";
         automationOwnershipLost = true;
         runCompleted = true;
         terminalLoginObservation = null;
@@ -5963,8 +6897,14 @@
     const onVisibilityChange = () => {
       if (!document.hidden) scheduleRun();
     };
+    const onLoginInputProgress = () => {
+      if (activeConfig?.mode === "login") resetLoginUrlWatchProgress();
+    };
     window.addEventListener("pageshow", scheduleRun);
     document.addEventListener("visibilitychange", onVisibilityChange);
+    document.addEventListener("input", onLoginInputProgress, true);
+    document.addEventListener("change", onLoginInputProgress, true);
+    document.addEventListener("submit", onLoginInputProgress, true);
     window.addEventListener("focus", scheduleRun);
     window.addEventListener("popstate", scheduleRun);
     window.addEventListener("hashchange", scheduleRun);
@@ -5995,9 +6935,11 @@
     const navigationInterval = setInterval(() => {
       if (location.href !== lastHref) {
         lastHref = location.href;
+        resetLoginUrlWatchProgress();
         scheduleRun();
         return;
       }
+      maybeReloadStalledLoginUrl();
       scheduleRun();
     }, TIMEOUTS.pollMs);
     const presenceInterval = setInterval(() => {
@@ -6018,6 +6960,9 @@
       window.removeEventListener("popstate", scheduleRun);
       window.removeEventListener("hashchange", scheduleRun);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      document.removeEventListener("input", onLoginInputProgress, true);
+      document.removeEventListener("change", onLoginInputProgress, true);
+      document.removeEventListener("submit", onLoginInputProgress, true);
       document.removeEventListener("DOMContentLoaded", observe);
       historyRestorers.forEach((restore) => restore());
       if (disposeTriggers === dispose) disposeTriggers = null;
@@ -6028,13 +6973,33 @@
 
   async function ensureRun() {
     if (runInProgress) return;
-    if (runCompleted && activeConfig?.loginUntilStopped !== true) return;
     runInProgress = true;
     try {
+    if (runCompleted && staleNonceAwaitingReplacement) {
+      const url = new URL(location.href);
+      const urlNonce = url.searchParams.get("gla_job") || new URLSearchParams(url.hash.slice(1)).get("gla_job") || "";
+      if (urlNonce === staleNonceAwaitingReplacement) return;
+      const candidate = await resolveConfig();
+      if (!candidate.nonce || candidate.nonce === staleNonceAwaitingReplacement) return;
+      staleNonceAwaitingReplacement = "";
+      activeConfig = null;
+      automationOwnershipLost = false;
+      lastBridgeRetryAt = 0;
+      runCompleted = false;
+    }
+    if (runCompleted && activeConfig?.loginUntilStopped !== true) return;
+    if (runCompleted && await reportAutoCreatePaymentSuccess(activeConfig)) return;
       addMarker();
       const config = await resolveConfig();
+      config.loginTotpMarker = await loginTotpMarkerFor(config.nonce);
       updateMarker({ nonce: Boolean(config.nonce), port: config.port, state: "boot" });
       if (urlKind() === "self_test") return;
+      if (noiBootstrapState.present && !noiBootstrapState.applied && config.nonce) {
+        await sendState(config, "proxy_or_page_slow", "noi_proxy_not_applied").catch(() => undefined);
+        updateMarker({ state: "proxy_failed", reason: "noi_proxy_not_applied" });
+        runCompleted = true;
+        return;
+      }
       if (!config.nonce) {
         const currentState = detectState();
         updateMarker({
@@ -6063,14 +7028,21 @@
         config.mode = "login";
         config.loginExpiresAt = resumedPresence.loginExpiresAt;
         config.loginUntilStopped = resumedPresence.loginUntilStopped === true;
+        config.autoCreateOfferGate = resumedPresence.autoCreateOfferGate === true;
         config.loginLaunchReady = false;
+        config.loginLaunchHeld = resumedPresence.launchHeld === true;
         if (resumedPresence.launchHeld === true) {
           await sendState(config, "launch_ready", "login_waiting_for_window_arrangement");
           config.loginLaunchReady = true;
+          config.loginLaunchHeld = false;
         }
         terminalLoginObservation = null;
         runCompleted = false;
         updateMarker({ reason: "login_form_changed_new_attempt" });
+        if (await reportAutoCreatePaymentSuccess(config)) {
+          runCompleted = true;
+          return;
+        }
         const resumedResult = await runLogin(config);
         runCompleted = resumedResult?.retryable !== true;
         return;
@@ -6093,6 +7065,7 @@
           return;
         }
         if (presence?.reason === "unknown_or_expired_nonce") {
+          staleNonceAwaitingReplacement = config.nonce;
           await clearStoredConfig();
           updateMarker({
             nonce: false,
@@ -6115,10 +7088,13 @@
       if (config.mode === "login") {
         config.loginExpiresAt = presence.loginExpiresAt;
         config.loginUntilStopped = presence.loginUntilStopped === true;
+        config.autoCreateOfferGate = presence.autoCreateOfferGate === true;
+        config.loginLaunchHeld = presence.launchHeld === true;
         const initialState = detectState();
         if (presence.launchHeld === true || ["logged_out_home", "email_step", "email_verification_step", "password_step", "totp_step", "offer_prompt"].includes(initialState)) {
           await sendState(config, "launch_ready", "login_launch_ready");
           config.loginLaunchReady = true;
+          config.loginLaunchHeld = false;
         }
       }
       if (config.mode === "registration") {
@@ -6127,6 +7103,10 @@
         config.registrationOtpRetryCount = presence.registrationOtpRetryCount;
       }
       updateMarker({ reason: `job_mode_${config.mode}` });
+      if (config.mode === "login" && await reportAutoCreatePaymentSuccess(config)) {
+        runCompleted = true;
+        return;
+      }
       if (config.mode === "registration") {
         const result = await runRegistration(config);
         runCompleted = result?.retryable !== true;
@@ -6153,10 +7133,16 @@
     }
   }
 
-  function main() {
+  let noiBootstrapState = { present: false, applied: true };
+
+  async function main() {
     addMarker();
     updateMarker({ state: "boot" });
     restoreRegistrationSuccessBanner();
+    // Bootstrap owns the initial URL until proxy status is settled. The login
+    // triggers can otherwise consume its parameters and reload during polling.
+    noiBootstrapState = await notifyNoiBootstrapPresenceFromUrl();
+    if (noiBootstrapState.reloaded) return;
     installTriggers();
     scheduleRun();
   }

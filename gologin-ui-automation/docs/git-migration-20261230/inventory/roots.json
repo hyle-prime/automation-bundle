@@ -1,0 +1,92 @@
+{
+  "operator": {
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation",
+    "exists": true,
+    "enumerated_files": 27283
+  },
+  "uzbekistan": {
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan",
+    "exists": true,
+    "enumerated_files": 27349
+  },
+  "noi-verified": {
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02",
+    "exists": true,
+    "enumerated_files": 116
+  },
+  "noi-release": {
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c",
+    "exists": true,
+    "enumerated_files": 3852
+  },
+  "identity-vault": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Local\\NoiIdentityVault-01",
+    "exists": true,
+    "enumerated_files": 1
+  },
+  "operator-runtime": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Local\\GoLogin UI Automation",
+    "exists": true,
+    "enumerated_files": 486
+  },
+  "operator-userdata": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation",
+    "exists": true,
+    "enumerated_files": 38
+  },
+  "companion-userdata": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service",
+    "exists": true,
+    "enumerated_files": 27
+  },
+  "gologin-local": {
+    "path": "C:\\Users\\HuyHaySuy\\.gologin",
+    "exists": true,
+    "enumerated_files": 25152
+  },
+  "gologin-userdata": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin",
+    "exists": true,
+    "enumerated_files": 92
+  },
+  "gologin-install": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Local\\Programs\\GoLogin",
+    "exists": true,
+    "enumerated_files": 77
+  },
+  "gpm-settings": {
+    "path": "C:\\Users\\HuyHaySuy\\Documents\\GPMLogin",
+    "exists": true,
+    "enumerated_files": 22
+  },
+  "gpm-userdata": {
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GPMLogin",
+    "exists": false,
+    "enumerated_files": 0
+  },
+  "link-pay": {
+    "path": "C:\\New_folder\\Code\\python\\Link_pay",
+    "exists": true,
+    "enumerated_files": 161
+  },
+  "card-results": {
+    "path": "C:\\New_folder\\Code\\python\\chkrr\\chrome-extension-project",
+    "exists": true,
+    "enumerated_files": 11
+  },
+  "document-bridge": {
+    "path": "C:\\Users\\HuyHaySuy\\Documents\\ChatGPT\\VER STUDENT\\transcript_tool",
+    "exists": false,
+    "enumerated_files": 0
+  },
+  "stripe-reuse": {
+    "path": "C:\\New_folder\\Code\\python\\stripe-autofill-reuse-billing",
+    "exists": true,
+    "enumerated_files": 2
+  },
+  "paypal": {
+    "path": "C:\\New_folder\\Code\\python\\Paypal",
+    "exists": true,
+    "enumerated_files": 17
+  }
+}

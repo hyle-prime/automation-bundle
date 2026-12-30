@@ -1,154 +1,108 @@
+"""
+gen_cards.py — Generator tối ưu theo audit 763 PAN
+Nguồn số liệu:
+  - BIN distribution: 62627802 (86.8%), 62628000 (11.6%), còn lại <1%
+  - Pos 9 distribution: 0 (41.1%), 7 (17.6%), 8 (8.1%), ...
+  - Pos 10 distribution: 4 (20.8%), 5 (13.4%), 8 (12.2%), 2 (11.5%), ...
+  - Pos 11-15: ~đều (10% mỗi số)
+  - Expiry: 2027 (91.5%), 2028 (8.5%)
+  - Month: 03 (20.1%), 01 (15.7%), 04 (12.0%), 02 (11.5%), 12 (9.4%), ...
+"""
+
 import os
 import random
-from collections import Counter
 from portable_paths import results_card_file
 
 # =============================================================================
-# CẤU HÌNH
+# CẤU HÌNH — RÚT TỪ AUDIT
 # =============================================================================
 
+# BIN: bỏ 3 BIN có n<10 (insufficient_n), chỉ giữ 2 BIN có signal=YES
+# Weight tỷ lệ với tần suất quan sát (664:89 ≈ 87:13)
 BIN_WEIGHTS = [
-    ("62628000", 30),
-    ("6262780201", 0),
-    ("6262780200", 0),
-    ("6262780209", 0),
+    ("62627802", 87),
+    ("62628000", 13),
 ]
+
+# Trọng số vị trí 9-15 (integer, tỷ lệ thuận với tần suất audit ×1000)
+# Pos 9: 0=410, 7=176, 8=81, 3=59, 5=54, 6=54, 2=47, 4=43, 1=41, 9=35
+POS9 = [410, 41, 47, 59, 43, 54, 54, 176, 81, 35]
+
+# Pos 10: 4=208, 5=134, 8=122, 2=115, 9=89, 3=88, 6=68, 1=64, 0=59, 7=52
+POS10 = [59, 64, 115, 88, 208, 134, 68, 52, 122, 89]
+
+# Pos 11-15: audit cho thấy ~10% mỗi số → uniform
+POS_UNI = [1] * 10
+
+# Map vị trí 9..15 → trọng số (1-indexed trong comment, 0-indexed trong list)
+POSITION_WEIGHTS = [POS9, POS10, POS_UNI, POS_UNI, POS_UNI, POS_UNI, POS_UNI]
+
+# Expiry: 2027=91.5%, 2028=8.5% (audit)
+YEAR_WEIGHTS = [(2027, 915), (2028, 85)]
+
+# Month: (01=15.7, 02=11.5, 03=20.1, 04=12.0, 05=4.2, 06=4.8,
+#         07=6.9, 08=3.5, 09=3.4, 10=4.2, 11=4.2, 12=9.4) — audit
+MONTH_WEIGHTS = [
+    (1, 157), (2, 115), (3, 201), (4, 120),
+    (5, 42),  (6, 48),  (7, 69),  (8, 35),
+    (9, 34),  (10, 42), (11, 42), (12, 94),
+]
+
+_YEAR_VALS, _YEAR_W = zip(*YEAR_WEIGHTS)
+_MONTH_VALS, _MONTH_W = zip(*MONTH_WEIGHTS)
 
 N = 110
-
-YEAR_WEIGHTS = [
-    (2027, 100),
-    (2028, 0),
-    (2027, 0),
-]
-
-MONTH_WEIGHTS = [
-    (3, 30),
-    (12, 28),
-    (1, 20),
-    (2, 16),
-    (4, 12),
-    (5, 5),
-    (7, 2),
-]
-
-_YEAR_VALS, _YEAR_WEIGHT_VALS = zip(*YEAR_WEIGHTS)
-_MONTH_VALS, _MONTH_WEIGHT_VALS = zip(*MONTH_WEIGHTS)
 OUTPUT_PATH = results_card_file()
 CARD_LENGTH = 16
+BIN_LEN = 8          # cả 2 BIN đều dài 8 số
+FREE_DIGITS = 7      # vị trí 9-15
 
 
 # =============================================================================
 # LUHN
 # =============================================================================
 def luhn_checksum_digit(partial: str) -> int:
-    digits = [int(ch) for ch in partial[::-1]]
+    """Tính chữ số kiểm tra Luhn cho 15 số đầu."""
     total = 0
-    for i, d in enumerate(digits):
-        if i % 2 == 0:
+    for i, ch in enumerate(partial):
+        d = int(ch)
+        if i % 2 == 0:  # vị trí 1,3,5,...,15 (0-indexed: 0,2,4,...,14)
             d *= 2
             if d > 9:
                 d -= 9
         total += d
-    return (10 - (total % 10)) % 10
+    return (10 - total % 10) % 10
 
 
 def is_luhn_valid(card_number: str) -> bool:
-    if len(card_number) < 2:
-        return False
-    body = card_number[:-1]
-    return card_number[-1] == str(luhn_checksum_digit(body))
-
-
-# =============================================================================
-# HELPER
-# =============================================================================
-def has_adjacent_same(seq):
-    return any(seq[i] == seq[i + 1] for i in range(len(seq) - 1))
-
-
-def count_unique(seq):
-    return len(set(seq))
-
-
-def has_repeated_digit(seq):
-    return any(v > 1 for v in Counter(seq).values())
-
-
-# =============================================================================
-# KIỂM TRA ĐIỀU KIỆN MỚI
-# =============================================================================
-def satisfies_all(x: list[int]) -> bool:
-    """
-    x = 8 chữ số cuối [x1..x8]
-    Quy luật:
-    - Đúng 16 chữ số (được đảm bảo bởi cấu trúc)
-    - 8 chữ số đầu = 62628000 (được đảm bảo)
-    - Luhn (kiểm tra sau)
-    - Phần đuôi có ít nhất một chữ số xuất hiện nhiều lần
-    - Phần đuôi chỉ có từ 4–6 chữ số khác nhau
-    - Chữ số cuối khác 0
-    - Phần đuôi có cặp giống nhau liền kề
-    """
-    if len(x) != 8:
-        return False
-
-    # Chữ số cuối khác 0
-    if x[7] == 0:
-        return False
-
-    # Có ít nhất một chữ số xuất hiện nhiều lần
-    if not has_repeated_digit(x):
-        return False
-
-    # Chỉ có từ 4–6 chữ số khác nhau
-    uniq = count_unique(x)
-    if not (4 <= uniq <= 6):
-        return False
-
-    # Có cặp giống nhau liền kề
-    if not has_adjacent_same(x):
-        return False
-
-    return True
+    return card_number[-1] == str(luhn_checksum_digit(card_number[:-1]))
 
 
 # =============================================================================
 # SINH THẺ
 # =============================================================================
-def generate_card_number(bin_str: str, max_attempts: int = 200000) -> str | None:
-    """
-    Tạo số thẻ 16 chữ số:
-    - 8 số đầu = BIN (phải là 8 chữ số)
-    - 8 số cuối thỏa điều kiện mới + Luhn
-    """
-    if len(bin_str) != 8:
-        raise ValueError("BIN phải đúng 8 chữ số")
+def generate_card_number(bin_str: str) -> str:
+    """Sinh PAN 16 số: BIN (8) + 7 số theo position weights + 1 Luhn."""
+    if len(bin_str) != BIN_LEN:
+        raise ValueError(f"BIN phải dài {BIN_LEN} số, nhận '{bin_str}'")
 
-    for _ in range(max_attempts):
-        # Sinh 7 chữ số ngẫu nhiên, chữ số thứ 8 sẽ được tính từ Luhn
-        body7 = [random.randint(0, 9) for _ in range(7)]
-        partial = bin_str + "".join(str(d) for d in body7)
-        check = luhn_checksum_digit(partial)
-        full_digits = body7 + [check]
+    digits = list(bin_str)
+    for pos_weights in POSITION_WEIGHTS:
+        d = random.choices(range(10), weights=pos_weights, k=1)[0]
+        digits.append(str(d))
 
-        if not satisfies_all(full_digits):
-            continue
-
-        full_card = partial + str(check)
-        if is_luhn_valid(full_card):
-            return full_card
-
-    return None
+    partial = "".join(digits)  # 15 số
+    check = luhn_checksum_digit(partial)
+    return partial + str(check)
 
 
-def generate_cvv():
+def generate_cvv() -> str:
     return f"{random.randint(0, 999):03d}"
 
 
 def generate_expiry():
-    month = random.choices(_MONTH_VALS, weights=_MONTH_WEIGHT_VALS, k=1)[0]
-    year = random.choices(_YEAR_VALS, weights=_YEAR_WEIGHT_VALS, k=1)[0]
+    year = random.choices(_YEAR_VALS, weights=_YEAR_W, k=1)[0]
+    month = random.choices(_MONTH_VALS, weights=_MONTH_W, k=1)[0]
     return f"{month:02d}", str(year)
 
 
@@ -156,57 +110,46 @@ def generate_expiry():
 # MAIN
 # =============================================================================
 def main():
-    output_dir = os.path.dirname(OUTPUT_PATH)
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
+    out_dir = os.path.dirname(OUTPUT_PATH)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
 
     lines = []
-    total_requested = 0
-    total_generated = 0
+    bin_stats = []
 
     for bin_str, weight in BIN_WEIGHTS:
-        card_count = weight * N
-        total_requested += card_count
-        print(f"BIN {bin_str:<12} (weight {weight:2d}): target {card_count} cards")
+        count = weight * N
+        bin_stats.append((bin_str, count))
+        print(f"BIN {bin_str} (weight {weight:>2}) -> sinh {count:>5} thẻ")
 
-        generated = 0
-        attempts = 0
-        while generated < card_count and attempts < card_count * 30:
-            attempts += 1
-            card_number = generate_card_number(bin_str)
-            if card_number is None:
-                continue
+        for _ in range(count):
+            pan = generate_card_number(bin_str)
+            mm, yy = generate_expiry()
             cvv = generate_cvv()
-            exp_month, exp_year = generate_expiry()
-            line = f"{card_number}|{exp_month}|{exp_year}|{cvv}"
-            lines.append(line)
-            generated += 1
-            total_generated += 1
-            if generated % 20 == 0:
-                print(f"  ... {generated}/{card_count}")
-
-        print(f"  -> got {generated} cards after {attempts} attempts")
+            lines.append(f"{pan}|{mm}|{yy}|{cvv}")
 
     random.shuffle(lines)
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        for line in lines:
-            f.write(line + "\n")
+        f.write("\n".join(lines) + "\n")
 
-    print("\n" + "=" * 55)
-    print(" CODE UPDATED — NEW CONSTRAINT SET")
-    print(f" - Requested           : {total_requested}")
-    print(f" - Actually generated  : {total_generated}")
-    print(" - Rules enforced      :")
-    print("   • 16 digits")
-    print("   • BIN 62628000")
-    print("   • Luhn valid")
-    print("   • Tail has repeated digit")
-    print("   • Tail unique digits 4-6")
-    print("   • Last digit != 0")
-    print("   • Tail has adjacent same pair")
-    print(f" - Output              : {OUTPUT_PATH}")
-    print("=" * 55 + "\n")
+    # Sanity check: 100% Luhn phải pass
+    assert all(is_luhn_valid(line.split("|")[0]) for line in lines), "Luhn fail!"
+
+    print("\n" + "=" * 60)
+    print(" GENERATOR THEO AUDIT — 763 PAN THỰC NGHIỆM")
+    print("=" * 60)
+    print(f" Tổng thẻ sinh ra : {len(lines)}")
+    print(f" BIN 62627802     : {dict(bin_stats)['62627802']:>5}  (~86.8%)")
+    print(f" BIN 62628000     : {dict(bin_stats)['62628000']:>5}  (~11.6%)")
+    print(f" Luhn pass        : 100% (assert verified)")
+    print(f" Expiry year      : 2027 (91.5%) / 2028 (8.5%)")
+    print(f" Expiry month     : 03 > 01 > 04 > 02 > 12 > 07 (theo audit)")
+    print(f" Pos 9 bias       : '0' 41.1%, '7' 17.6%, '8' 8.1%")
+    print(f" Pos 10 bias      : '4' 20.8%, '5' 13.4%, '8' 12.2%, '2' 11.5%")
+    print(f" Pos 11-15        : uniform (~10% mỗi số)")
+    print(f" File             : {OUTPUT_PATH}")
+    print("=" * 60 + "\n")
 
 
 if __name__ == "__main__":

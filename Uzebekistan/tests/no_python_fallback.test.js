@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-process.env.SAF_NATIVE_HOST_EXE ||= path.resolve(__dirname, '..', 'stripe_autofill_native_host.exe');
+assert.ok(process.env.SAF_NATIVE_HOST_EXE, 'Set SAF_NATIVE_HOST_EXE to the compiled test host');
 
 function fixture(run) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'saf-no-generator-'));

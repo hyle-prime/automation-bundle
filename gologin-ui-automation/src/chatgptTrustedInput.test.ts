@@ -305,7 +305,7 @@ test("service-worker authorization requires the owner, nonce, allowed HTTPS orig
     authorizeTrustedInput: undefined as unknown as (payload: unknown, sender: unknown) => Promise<Result>
   };
   const start = workerSource.indexOf("const GLA_SOURCE");
-  const end = workerSource.indexOf("\ntry {\n  chrome.storage");
+  const end = workerSource.search(/\r?\ntry \{\r?\n  chrome\.storage/);
   assert.ok(start >= 0 && end > start);
   runInNewContext(workerSource.slice(start, end), context);
   const authorize = context.authorizeTrustedInput;

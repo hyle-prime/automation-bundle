@@ -1,15 +1,58 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  ChatGptHelperStartupError, isChatGptHelperDispatchEvidenceEvent, isChatGptHelperStartupEvent,
+  autoCreateStartupFailureStatus, ChatGptHelperStartupError,
+  isChatGptHelperDispatchEvidenceEvent, isChatGptHelperStartupEvent,
   monitorChatGptHelperStartup, reconcileProfileStartDispatchWithHelper
 } from "./core/chatgptLoginBatchService.js";
 import { EXPECTED_CHATGPT_HELPER_VERSION, type ChatGptExtensionEvent } from "./core/chatgptExtensionBridge.js";
 import type { Locator, Page } from "playwright";
 import { chromium } from "playwright";
 import { existsSync } from "node:fs";
-import { ProfileStartClickError, requestProfileStart, type ProfileStartDispatch } from "./gologin/profileRuntime.js";
+import { discoverUniqueProfileIdentityByName, ProfileStartClickError, requestProfileStart,
+  type ProfileStartDispatch } from "./gologin/profileRuntime.js";
 import type { WorkerPoolItemResult } from "./core/workerPool.js";
+
+test("only a browser which failed to remain running requests a new proxy", () => {
+  assert.equal(autoCreateStartupFailureStatus(new ChatGptHelperStartupError("PROFILE_START_FAILED")), "proxy_or_page_slow");
+  assert.equal(autoCreateStartupFailureStatus(new ChatGptHelperStartupError("PROFILE_START_IDENTITY_UNAVAILABLE")), "failed");
+  assert.equal(autoCreateStartupFailureStatus(new ChatGptHelperStartupError("CHATGPT_EXTENSION_NOT_READY")), "failed");
+  assert.equal(autoCreateStartupFailureStatus(new Error("selector failed")), "failed");
+});
+
+test("lost Create confirmation recovers only one exact named row and its persistent ID", async () => {
+  const executablePath = [chromium.executablePath(), "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(existsSync);
+  assert.ok(executablePath);
+  const browser = await chromium.launch({ executablePath, headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.route("**/*", route => route.fulfill({ contentType: "text/html", body: `<body>
+      <div class="gologin-table-row"><div>profile-recovered</div>
+        <div data-status-cell-id="1234567890abcdef12345678"><button>Run</button><div>ready</div></div></div>
+    </body>` }));
+    await page.goto("https://fixture.invalid/#/profileList");
+    const identity = await discoverUniqueProfileIdentityByName(page, "profile-recovered", 1_000);
+    assert.equal(identity.profileId, "1234567890abcdef12345678");
+    assert.equal(identity.profileName, "profile-recovered");
+    assert.equal(identity.status, "stopped");
+  } finally { await browser.close(); }
+});
+
+test("lost Create confirmation refuses duplicate exact names", async () => {
+  const executablePath = [chromium.executablePath(), "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(existsSync);
+  assert.ok(executablePath);
+  const browser = await chromium.launch({ executablePath, headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.route("**/*", route => route.fulfill({ contentType: "text/html", body: `<body>
+      <div class="gologin-table-row"><div>profile-duplicate</div><div data-status-cell-id="1234567890abcdef12345678"><button>Run</button></div></div>
+      <div class="gologin-table-row"><div>profile-duplicate</div><div data-status-cell-id="abcdef1234567890abcdef12"><button>Run</button></div></div>
+    </body>` }));
+    await page.goto("https://fixture.invalid/#/profileList");
+    await assert.rejects(discoverUniqueProfileIdentityByName(page, "profile-duplicate", 1_000),
+      /More than one exact row|unique exact Create row ID/);
+  } finally { await browser.close(); }
+});
 
 test("a retried Run lookup waits for the newly created exact row to render", async () => {
   const executablePath = [chromium.executablePath(), "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(existsSync);

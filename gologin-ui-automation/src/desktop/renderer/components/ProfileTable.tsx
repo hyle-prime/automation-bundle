@@ -8,6 +8,7 @@ import { WarningCircle } from "@phosphor-icons/react/WarningCircle";
 import { XCircle } from "@phosphor-icons/react/XCircle";
 import type { ProfileRunStatus } from "../../../core/types.js";
 import { cn } from "../lib/cn.js";
+import { profileTableRows } from "./profileTableRows.js";
 import { useAppStore } from "../store/appStore.js";
 
 const statusMeta: Record<ProfileRunStatus, { label: string; icon: typeof Circle; className: string }> = {
@@ -31,19 +32,7 @@ export function ProfileTable({
   const config = useAppStore((state) => state.config);
   const results = useAppStore((state) => state.profiles);
   const resultValues = Object.values(results);
-  const rows = !resultsOnly && config?.rows
-    ? config.rows.map((row) => ({
-        index: row.index,
-        name: row.name,
-        invalid: row.status === "invalid",
-        result: resultValues.find((profile) => profile.name === row.name)
-      }))
-    : resultValues.map((result, index) => ({
-        index: index + 1,
-        name: result.name,
-        invalid: false,
-        result
-      }));
+  const rows = profileTableRows(resultsOnly ? undefined : config?.rows, resultValues);
 
   return (
     <div className="table-shell">

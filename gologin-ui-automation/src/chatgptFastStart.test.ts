@@ -1553,6 +1553,8 @@ test("production helper clears an unknown or expired stored nonce and stops retr
   const removed = new Set<string>();
   const historyPaths: string[] = [];
   let bridgeRequests = 0;
+  const intervals: Array<() => void> = [];
+  const observedNonces: unknown[] = [];
   const sessionValues = new Map<string, unknown>();
   const location = {
     href: "https://chatgpt.com/?gla_job=stale-nonce&gla_port=38476",
@@ -1620,7 +1622,10 @@ test("production helper clears an unknown or expired stored nonce and stops retr
       ) {
         if (message.type === "gla_chatgpt_extension_event") {
           bridgeRequests += 1;
-          callback({ ok: false, reason: "unknown_or_expired_nonce" });
+          if (message.payload?.type === "presence") observedNonces.push(message.payload?.nonce);
+          callback(message.payload?.nonce === "stale-nonce"
+            ? { ok: false, reason: "unknown_or_expired_nonce" }
+            : { ok: true });
           return;
         }
         if (message.type?.endsWith("_remove")) {
@@ -1638,6 +1643,17 @@ test("production helper clears an unknown or expired stored nonce and stops retr
     }
   }
 
+  // The production scheduler is debounced. Run exactly one turn per trigger,
+  // even when a slow CI host would coalesce both 120ms and 350ms timers.
+  const timers = new Map<number, () => void>();
+  let sequence = 0;
+  async function flushScheduledRun() {
+    await new Promise<void>(resolve => setImmediate(resolve));
+    const jobs = [...timers];
+    assert.ok(jobs.length);
+    for (const [id, run] of jobs) if (timers.delete(id)) run();
+    await new Promise<void>(resolve => setImmediate(resolve));
+  }
   runInNewContext(source, {
     window,
     document,
@@ -1648,12 +1664,12 @@ test("production helper clears an unknown or expired stored nonce and stops retr
     URL,
     URLSearchParams,
     crypto: { randomUUID: () => "11111111-1111-4111-8111-111111111111" },
-    setTimeout,
-    clearTimeout,
-    setInterval: () => 1,
+    setTimeout(callback: () => void) { timers.set(++sequence, callback); return sequence; },
+    clearTimeout(id: number) { timers.delete(id); },
+    setInterval: (callback: () => void) => { intervals.push(callback); return intervals.length; },
     console
   });
-  await new Promise((resolve) => setTimeout(resolve, 350));
+  await flushScheduledRun();
 
   assert.equal(bridgeRequests, 1);
   assert.match(historyPaths[0] ?? "", /#gla_job=stale-nonce&gla_port=38476$/);
@@ -1665,4 +1681,11 @@ test("production helper clears an unknown or expired stored nonce and stops retr
   assert.match(marker.textContent, /bridge=idle/);
   assert.match(marker.textContent, /state=idle/);
   assert.match(marker.textContent, /reason=stale_nonce_cleared/);
+
+  location.href = "https://chatgpt.com/?gla_job=fresh-job-nonce&gla_port=38476";
+  location.search = "?gla_job=fresh-job-nonce&gla_port=38476";
+  intervals[0](); intervals[0]();
+  await flushScheduledRun();
+
+  assert.equal(observedNonces.filter((nonce) => nonce === "fresh-job-nonce").length, 1);
 });

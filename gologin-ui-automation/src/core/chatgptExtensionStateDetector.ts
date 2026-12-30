@@ -49,9 +49,13 @@ export const CHATGPT_EXTENSION_SELECTORS = {
   emailInput: [
     "input[name=\"login_hint\"]",
     "input[name=\"email\"]",
+    "input[name=\"username\"]",
     "input[type=\"email\"]",
+    "input[autocomplete=\"username\"]",
+    "input[autocomplete=\"email\"]",
     "input[aria-label=\"Email address\"]",
     "input[placeholder=\"Email address\"]",
+    "input[placeholder=\"อีเมล\"]",
     "#email"
   ],
   passwordInput: [

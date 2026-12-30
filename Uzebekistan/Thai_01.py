@@ -3,8 +3,7 @@ import itertools
 from pathlib import Path
 
 
-from portable_paths import results_card_file
-OUTPUT_PATH = results_card_file()
+OUTPUT_PATH = Path(r"C:\New_folder\Code\python\chkrr\chrome-extension-project\results.txt")
 
 def get_luhn_check_digit(number_str):
     LUHN_LOOKUP = [0, 2, 4, 6, 8, 1, 3, 5, 7, 9]

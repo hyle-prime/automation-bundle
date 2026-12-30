@@ -1,0 +1,7404 @@
+{
+  "seed": 20261125,
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "source_sha256": "d9e3bee53418bbaaafbe70682b87eb1c58d9afa3fd3def0034ed0944096bee18",
+  "active_count": 47,
+  "active_success": 27,
+  "historical_count": 49,
+  "excluded_count": 2,
+  "verified_training_snapshots": 33,
+  "rule_count": 1927,
+  "candidate_count": 108,
+  "trace_count": 25,
+  "trace_success": 11,
+  "development_count": 17,
+  "holdout_count": 8,
+  "holdout_batches": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "development_winner": {
+    "name": "category_p26_a2",
+    "kind": "category",
+    "position": 25,
+    "alpha": 2,
+    "complexity": 2
+  },
+  "one_se_winner": {
+    "name": "category_p26_a2",
+    "kind": "category",
+    "position": 25,
+    "alpha": 2,
+    "complexity": 2
+  },
+  "rule_challenger": {
+    "name": "rules_k16_c0.01",
+    "kind": "rules",
+    "k": 16,
+    "C": 0.01,
+    "penalty": "l2",
+    "complexity": 4
+  },
+  "ranking": [
+    {
+      "candidate": {
+        "name": "category_p26_a2",
+        "kind": "category",
+        "position": 25,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.585402118453513,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2028310723617269,
+        "log_loss": 0.5911851509158208,
+        "above_60": {
+          "n": 8,
+          "success": 6
+        },
+        "above_50": {
+          "n": 10,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.038527405582226615,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.47352845800598203,
+        "success_rate": 0.25,
+        "brier": 0.25251918724078426,
+        "log_loss": 0.6861503600535044,
+        "above_60": {
+          "n": 4,
+          "success": 1
+        },
+        "above_50": {
+          "n": 4,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.549602547110303,
+        "success_rate": 0.44,
+        "brier": 0.2187312691230253,
+        "log_loss": 0.6215740178398796,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p03_a2",
+        "kind": "category",
+        "position": 2,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5406840084173484,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.21177265685865435,
+        "log_loss": 0.6096562030614695,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 11,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.03713699131263636,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5751877819984708,
+        "success_rate": 0.25,
+        "brier": 0.3025117664602309,
+        "log_loss": 0.813347678035295,
+        "above_60": {
+          "n": 4,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5517252159633077,
+        "success_rate": 0.44,
+        "brier": 0.24080917193115883,
+        "log_loss": 0.6748374750530937,
+        "above_60": {
+          "n": 12,
+          "success": 6
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p26_a8",
+        "kind": "category",
+        "position": 25,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5936904520986864,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.21992696235876405,
+        "log_loss": 0.6303820810790937,
+        "above_60": {
+          "n": 9,
+          "success": 7
+        },
+        "above_50": {
+          "n": 15,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.023797705776445677,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5084268698206859,
+        "success_rate": 0.25,
+        "brier": 0.23779657486862502,
+        "log_loss": 0.6667112945372318,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 4,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5664061057697263,
+        "success_rate": 0.44,
+        "brier": 0.22564523836191952,
+        "log_loss": 0.642007429385698,
+        "above_60": {
+          "n": 11,
+          "success": 8
+        },
+        "above_50": {
+          "n": 19,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p03_a8",
+        "kind": "category",
+        "position": 2,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5742884548372702,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.22510487784602287,
+        "log_loss": 0.6424410232328412,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 15,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.024063627219967416,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5483466086408291,
+        "success_rate": 0.25,
+        "brier": 0.2706054702303786,
+        "log_loss": 0.7352090627108452,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5659870640544091,
+        "success_rate": 0.44,
+        "brier": 0.23966506740901675,
+        "log_loss": 0.6721267958658025,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 22,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p30_a8",
+        "kind": "category",
+        "position": 29,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5322324070206527,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.22564863637885396,
+        "log_loss": 0.6422113884849435,
+        "above_60": {
+          "n": 5,
+          "success": 4
+        },
+        "above_50": {
+          "n": 10,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.02925388675325834,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5070101048439903,
+        "success_rate": 0.25,
+        "brier": 0.28105632773182365,
+        "log_loss": 0.7568801759780253,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5241612703241207,
+        "success_rate": 0.44,
+        "brier": 0.24337909761180426,
+        "log_loss": 0.6789054004827296,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "hamming_knn_11",
+        "kind": "knn",
+        "k": 11,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.579185520361991,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2265924121127741,
+        "log_loss": 0.6449206938485826,
+        "above_60": {
+          "n": 11,
+          "success": 7
+        },
+        "above_50": {
+          "n": 13,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.03485623386951543,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5961538461538461,
+        "success_rate": 0.25,
+        "brier": 0.334319526627219,
+        "log_loss": 0.8963217639592449,
+        "above_60": {
+          "n": 5,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5846153846153846,
+        "success_rate": 0.44,
+        "brier": 0.2610650887573965,
+        "log_loss": 0.7253690362839946,
+        "above_60": {
+          "n": 16,
+          "success": 8
+        },
+        "above_50": {
+          "n": 19,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p20_a2",
+        "kind": "category",
+        "position": 19,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6255415277773775,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.23137428522285464,
+        "log_loss": 0.6655348435453416,
+        "above_60": {
+          "n": 10,
+          "success": 7
+        },
+        "above_50": {
+          "n": 13,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.04561861538582067,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.542836615639307,
+        "success_rate": 0.25,
+        "brier": 0.3539977539637475,
+        "log_loss": 0.9298261299847063,
+        "above_60": {
+          "n": 4,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.599075955893195,
+        "success_rate": 0.44,
+        "brier": 0.27061379521994033,
+        "log_loss": 0.7501080552059384,
+        "above_60": {
+          "n": 14,
+          "success": 7
+        },
+        "above_50": {
+          "n": 18,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p30_a2",
+        "kind": "category",
+        "position": 29,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.4692251033489151,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2319891011340868,
+        "log_loss": 0.6535939541621874,
+        "above_60": {
+          "n": 5,
+          "success": 4
+        },
+        "above_50": {
+          "n": 7,
+          "success": 4
+        }
+      },
+      "development_batch_se": 0.05656744477394591,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.47789219279347384,
+        "success_rate": 0.25,
+        "brier": 0.3323967182023005,
+        "log_loss": 0.8810411180248182,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.47199857197117395,
+        "success_rate": 0.44,
+        "brier": 0.2641195385959152,
+        "log_loss": 0.7263770465982291,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 11,
+          "success": 4
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p20_a8",
+        "kind": "category",
+        "position": 19,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6085978907431265,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2365705317445613,
+        "log_loss": 0.6662783188152952,
+        "above_60": {
+          "n": 10,
+          "success": 7
+        },
+        "above_50": {
+          "n": 16,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.029560476856567642,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.53629200278002,
+        "success_rate": 0.25,
+        "brier": 0.28745163126911705,
+        "log_loss": 0.7717602756805275,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5854600065949325,
+        "success_rate": 0.44,
+        "brier": 0.25285248359241913,
+        "log_loss": 0.7000325450121696,
+        "above_60": {
+          "n": 11,
+          "success": 7
+        },
+        "above_50": {
+          "n": 21,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p01_a2",
+        "kind": "category",
+        "position": 0,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.556474230281534,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.23742050830342323,
+        "log_loss": 0.6679195455086678,
+        "above_60": {
+          "n": 6,
+          "success": 3
+        },
+        "above_50": {
+          "n": 11,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.034186319705157155,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.46774302663646616,
+        "success_rate": 0.25,
+        "brier": 0.3421294501340826,
+        "log_loss": 0.8940243543943012,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5280802451151123,
+        "success_rate": 0.44,
+        "brier": 0.2709273696892342,
+        "log_loss": 0.7402730843520703,
+        "above_60": {
+          "n": 8,
+          "success": 3
+        },
+        "above_50": {
+          "n": 15,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p01_a8",
+        "kind": "category",
+        "position": 0,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5759409412238184,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.23747836329749775,
+        "log_loss": 0.6679422075208451,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.021289712853961588,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5040149233665834,
+        "success_rate": 0.25,
+        "brier": 0.286523568478249,
+        "log_loss": 0.7671450206772088,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5529246155095033,
+        "success_rate": 0.44,
+        "brier": 0.2531728289553381,
+        "log_loss": 0.6996871077308814,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 19,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p29_a8",
+        "kind": "category",
+        "position": 28,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5966482268161736,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2381042016949679,
+        "log_loss": 0.6668172269177197,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.02790922591492619,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.52145062821224,
+        "success_rate": 0.25,
+        "brier": 0.2910234413170506,
+        "log_loss": 0.7756431447189154,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 6,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5725849952629148,
+        "success_rate": 0.44,
+        "brier": 0.2550383583740344,
+        "log_loss": 0.7016415206141023,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 21,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p08_a2",
+        "kind": "category",
+        "position": 7,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5384136839590384,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.23819847294664936,
+        "log_loss": 0.6683639249920835,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 9,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.044712987194487165,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.6184604420151556,
+        "success_rate": 0.25,
+        "brier": 0.3030935467276388,
+        "log_loss": 0.8113044656717855,
+        "above_60": {
+          "n": 6,
+          "success": 2
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5640286465369959,
+        "success_rate": 0.44,
+        "brier": 0.25896489655656596,
+        "log_loss": 0.7141048980095881,
+        "above_60": {
+          "n": 13,
+          "success": 7
+        },
+        "above_50": {
+          "n": 16,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_legacy20_c0.3",
+        "kind": "lr",
+        "features": "legacy20",
+        "C": 0.3,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5739676521848652,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2385592585929117,
+        "log_loss": 0.6691117356781119,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.025370399647648617,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4651334440698164,
+        "success_rate": 0.25,
+        "brier": 0.23378940085427452,
+        "log_loss": 0.6612466154909775,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5391407055880496,
+        "success_rate": 0.44,
+        "brier": 0.23703290411654776,
+        "log_loss": 0.666594897218229,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p08_a8",
+        "kind": "category",
+        "position": 7,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5683762801115304,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24043492185825124,
+        "log_loss": 0.67265543250932,
+        "above_60": {
+          "n": 6,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.024147136893059487,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5725997609975355,
+        "success_rate": 0.25,
+        "brier": 0.27739408267391447,
+        "log_loss": 0.7491590142738269,
+        "above_60": {
+          "n": 5,
+          "success": 2
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.569727793995052,
+        "success_rate": 0.44,
+        "brier": 0.2522618533192635,
+        "log_loss": 0.6971365786739622,
+        "above_60": {
+          "n": 11,
+          "success": 6
+        },
+        "above_50": {
+          "n": 21,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_legacy20_c0.1",
+        "kind": "lr",
+        "features": "legacy20",
+        "C": 0.1,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5841696079195916,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24114690583349963,
+        "log_loss": 0.674860707110929,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.02145504331705463,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4948170324287865,
+        "success_rate": 0.25,
+        "brier": 0.2422475789682757,
+        "log_loss": 0.6780463401621091,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5555767837625339,
+        "success_rate": 0.44,
+        "brier": 0.24149912123662798,
+        "log_loss": 0.6758801096873066,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 20,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p31_a8",
+        "kind": "category",
+        "position": 30,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5860782113610886,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2416293504183735,
+        "log_loss": 0.6749103184790445,
+        "above_60": {
+          "n": 8,
+          "success": 6
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.028298403826302894,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5276864449808053,
+        "success_rate": 0.25,
+        "brier": 0.3186849529884115,
+        "log_loss": 0.8327447676510593,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.567392846119398,
+        "success_rate": 0.44,
+        "brier": 0.2662871432407856,
+        "log_loss": 0.7254173422140892,
+        "above_60": {
+          "n": 9,
+          "success": 6
+        },
+        "above_50": {
+          "n": 19,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "blend_lr20_0.75",
+        "kind": "blend",
+        "weight": 0.75,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5866265200030704,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24257504450398043,
+        "log_loss": 0.6777910003263401,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.021445508182940404,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5039354066741244,
+        "success_rate": 0.25,
+        "brier": 0.2458690332788757,
+        "log_loss": 0.685279247225255,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5601653637378077,
+        "success_rate": 0.44,
+        "brier": 0.24362912091194694,
+        "log_loss": 0.680187239333993,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 20,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "naive_bayes_a8",
+        "kind": "nb",
+        "alpha": 8,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5638521667840348,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24351072552406822,
+        "log_loss": 0.680790684148938,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 12,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.047811237042628366,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5447157935914532,
+        "success_rate": 0.25,
+        "brier": 0.4564678872544524,
+        "log_loss": 1.1641416409145144,
+        "above_60": {
+          "n": 4,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5577285273624087,
+        "success_rate": 0.44,
+        "brier": 0.31165701727779116,
+        "log_loss": 0.8354629903139223,
+        "above_60": {
+          "n": 12,
+          "success": 4
+        },
+        "above_50": {
+          "n": 16,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p21_a8",
+        "kind": "category",
+        "position": 20,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5810646202390048,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2436620763941336,
+        "log_loss": 0.6796042227627175,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.03069076369321832,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.507152247186776,
+        "success_rate": 0.25,
+        "brier": 0.25494126203290673,
+        "log_loss": 0.7031470660047706,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5574126608622916,
+        "success_rate": 0.44,
+        "brier": 0.24727141579854103,
+        "log_loss": 0.6871379326001744,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 18,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p31_a2",
+        "kind": "category",
+        "position": 30,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5762742015520934,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24414722889905804,
+        "log_loss": 0.6849436814015792,
+        "above_60": {
+          "n": 9,
+          "success": 6
+        },
+        "above_50": {
+          "n": 12,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.049667640767786944,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5293457494615714,
+        "success_rate": 0.25,
+        "brier": 0.39843928988268446,
+        "log_loss": 1.0176536215275611,
+        "above_60": {
+          "n": 3,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5612570968831264,
+        "success_rate": 0.44,
+        "brier": 0.29352068841381845,
+        "log_loss": 0.7914108622418934,
+        "above_60": {
+          "n": 12,
+          "success": 6
+        },
+        "above_50": {
+          "n": 17,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "blend_lr20_0.5",
+        "kind": "blend",
+        "weight": 0.5,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5890834320865491,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2442227940157134,
+        "log_loss": 0.6811754428840087,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.021822960078050287,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5130537809194621,
+        "success_rate": 0.25,
+        "brier": 0.24982151737266406,
+        "log_loss": 0.693126806830467,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5647539437130812,
+        "success_rate": 0.44,
+        "brier": 0.2460143854899376,
+        "log_loss": 0.6849998793468752,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 21,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p19_a8",
+        "kind": "category",
+        "position": 18,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5891839028983794,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24462574298687514,
+        "log_loss": 0.6827221138524456,
+        "above_60": {
+          "n": 8,
+          "success": 3
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.030283633086556173,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.570500137619434,
+        "success_rate": 0.25,
+        "brier": 0.2800633100233711,
+        "log_loss": 0.7579575929275252,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5832050980091168,
+        "success_rate": 0.44,
+        "brier": 0.25596576443855384,
+        "log_loss": 0.7067974671564713,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 20,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_legacy20_c0.03",
+        "kind": "lr",
+        "features": "legacy20",
+        "C": 0.03,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5936255104272126,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24535807144944483,
+        "log_loss": 0.6834762392215626,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.022952471258119514,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5177581327243217,
+        "success_rate": 0.25,
+        "brier": 0.2519175680447239,
+        "log_loss": 0.6972731630947508,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5693479495622874,
+        "success_rate": 0.44,
+        "brier": 0.24745711035993412,
+        "log_loss": 0.6878912548609827,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 21,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p22_a8",
+        "kind": "category",
+        "position": 21,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5974196342507464,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2456295859432215,
+        "log_loss": 0.6845806535036397,
+        "above_60": {
+          "n": 8,
+          "success": 6
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.025199565614279117,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5524763869280951,
+        "success_rate": 0.25,
+        "brier": 0.24966277648851704,
+        "log_loss": 0.6925499732865116,
+        "above_60": {
+          "n": 3,
+          "success": 2
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5830377951074979,
+        "success_rate": 0.44,
+        "brier": 0.2469202069177161,
+        "log_loss": 0.6871308358341587,
+        "above_60": {
+          "n": 11,
+          "success": 8
+        },
+        "above_50": {
+          "n": 21,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_legacy20_c1",
+        "kind": "lr",
+        "features": "legacy20",
+        "C": 1,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5695910879200643,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24603459688844959,
+        "log_loss": 0.6818428351678858,
+        "above_60": {
+          "n": 6,
+          "success": 4
+        },
+        "above_50": {
+          "n": 11,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.03847352819301531,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.44012475373589466,
+        "success_rate": 0.25,
+        "brier": 0.23639657921175752,
+        "log_loss": 0.6734645927567349,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.52816186098113,
+        "success_rate": 0.44,
+        "brier": 0.24295043123190813,
+        "log_loss": 0.6791617975963175,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "blend_lr20_0.25",
+        "kind": "blend",
+        "weight": 0.25,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5915403441700278,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2460901543686985,
+        "log_loss": 0.6850316669315947,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.022582814857056828,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5221721551647999,
+        "success_rate": 0.25,
+        "brier": 0.2541050312496407,
+        "log_loss": 0.7016070492853594,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5693425236883549,
+        "success_rate": 0.44,
+        "brier": 0.2486549149706,
+        "log_loss": 0.6903357892847996,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 22,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_characters_c0.1",
+        "kind": "lr",
+        "features": "characters",
+        "C": 0.1,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5996552652428949,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2463438059495863,
+        "log_loss": 0.6870638459062164,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 15,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.030387869280948852,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.530823485219661,
+        "success_rate": 0.25,
+        "brier": 0.31055635190099995,
+        "log_loss": 0.816865670210853,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5776290956354602,
+        "success_rate": 0.44,
+        "brier": 0.26689182065403866,
+        "log_loss": 0.7286004296837001,
+        "above_60": {
+          "n": 11,
+          "success": 6
+        },
+        "above_50": {
+          "n": 19,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p10_a8",
+        "kind": "category",
+        "position": 9,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6178486663443793,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24648390709386406,
+        "log_loss": 0.6868669957966298,
+        "above_60": {
+          "n": 11,
+          "success": 6
+        },
+        "above_50": {
+          "n": 15,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.03512019637009859,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.558484363156367,
+        "success_rate": 0.25,
+        "brier": 0.2810645665371001,
+        "log_loss": 0.7559729410126479,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5988520893242153,
+        "success_rate": 0.44,
+        "brier": 0.2575497181156996,
+        "log_loss": 0.7089808982657554,
+        "above_60": {
+          "n": 12,
+          "success": 6
+        },
+        "above_50": {
+          "n": 22,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_characters_c0.03",
+        "kind": "lr",
+        "features": "characters",
+        "C": 0.03,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5970593155811387,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24660861327602396,
+        "log_loss": 0.6865755538810752,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 16,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.02574136798530994,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5307313591622931,
+        "success_rate": 0.25,
+        "brier": 0.2789555545530893,
+        "log_loss": 0.7518109744506383,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5758343695271081,
+        "success_rate": 0.44,
+        "brier": 0.25695963448468484,
+        "log_loss": 0.7074508884633353,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 23,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p11_a8",
+        "kind": "category",
+        "position": 10,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6160491233923256,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24675579897493058,
+        "log_loss": 0.6858094975794589,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.03168185637517545,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5617032153510544,
+        "success_rate": 0.25,
+        "brier": 0.28536094720843597,
+        "log_loss": 0.7640304973379435,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 7,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5986584328191189,
+        "success_rate": 0.44,
+        "brier": 0.25910944640965233,
+        "log_loss": 0.7108402175021741,
+        "above_60": {
+          "n": 11,
+          "success": 6
+        },
+        "above_50": {
+          "n": 24,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_summaries_c0.01",
+        "kind": "lr",
+        "features": "summaries",
+        "C": 0.01,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5788948461541874,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24684285681248255,
+        "log_loss": 0.6867868840661299,
+        "above_60": {
+          "n": 6,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.024757767930182403,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5200595653422998,
+        "success_rate": 0.25,
+        "brier": 0.26027195728928393,
+        "log_loss": 0.713996554549921,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5600675562943833,
+        "success_rate": 0.44,
+        "brier": 0.25114016896505903,
+        "log_loss": 0.6954939786209431,
+        "above_60": {
+          "n": 6,
+          "success": 4
+        },
+        "above_50": {
+          "n": 19,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_legacy20_c0.01",
+        "kind": "lr",
+        "features": "legacy20",
+        "C": 0.01,
+        "complexity": 3
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5978002712295125,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2474393379207673,
+        "log_loss": 0.6877920523226017,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.024377639510328366,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5272358324664894,
+        "success_rate": 0.25,
+        "brier": 0.256456006043502,
+        "log_loss": 0.7062781897193116,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5752196508253451,
+        "success_rate": 0.44,
+        "brier": 0.2503246717200424,
+        "log_loss": 0.6937076162895487,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_characters_c0.01",
+        "kind": "lr",
+        "features": "characters",
+        "C": 0.01,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5984288555354779,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2477097361512095,
+        "log_loss": 0.6885375890277712,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.025136674712184042,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5317012169521687,
+        "success_rate": 0.25,
+        "brier": 0.2663525242844246,
+        "log_loss": 0.726222398194968,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.577076011188819,
+        "success_rate": 0.44,
+        "brier": 0.2536754283538383,
+        "log_loss": 0.7005967279612743,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p22_a2",
+        "kind": "category",
+        "position": 21,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5919544349138417,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2478795560866273,
+        "log_loss": 0.6914386730540827,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.03551988080729521,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5696304977003028,
+        "success_rate": 0.25,
+        "brier": 0.2558280489124534,
+        "log_loss": 0.7084171815220823,
+        "above_60": {
+          "n": 5,
+          "success": 2
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5848107750055093,
+        "success_rate": 0.44,
+        "brier": 0.2504230737908916,
+        "log_loss": 0.6968717957638425,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 20,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "baseline",
+        "kind": "baseline",
+        "complexity": 0
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5939972562535065,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24817712556293572,
+        "log_loss": 0.6893812370929802,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.02370303598463379,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5312905294101377,
+        "success_rate": 0.25,
+        "brier": 0.25871957490980557,
+        "log_loss": 0.7107416786591633,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5739311036636285,
+        "success_rate": 0.44,
+        "brier": 0.2515507093539341,
+        "log_loss": 0.6962165783941586,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_characters_c0.003",
+        "kind": "lr",
+        "features": "characters",
+        "C": 0.003,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5996006195952731,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2483695097497336,
+        "log_loss": 0.6897961065182604,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.025234732815747955,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5323578546876222,
+        "success_rate": 0.25,
+        "brier": 0.2614130506718073,
+        "log_loss": 0.7162111411342059,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5780829348248249,
+        "success_rate": 0.44,
+        "brier": 0.2525434428447972,
+        "log_loss": 0.6982489175953629,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k16_c0.01",
+        "kind": "rules",
+        "k": 16,
+        "C": 0.01,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5885856816655958,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24840400038936514,
+        "log_loss": 0.6897031035382656,
+        "above_60": {
+          "n": 9,
+          "success": 6
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.023701399457166185,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5190931835419799,
+        "success_rate": 0.25,
+        "brier": 0.25632372130028314,
+        "log_loss": 0.7060862143000327,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5663480822660387,
+        "success_rate": 0.44,
+        "brier": 0.2509383110808589,
+        "log_loss": 0.6949456989820313,
+        "above_60": {
+          "n": 9,
+          "success": 6
+        },
+        "above_50": {
+          "n": 22,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k8_c0.01",
+        "kind": "rules",
+        "k": 8,
+        "C": 0.01,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5962421453516221,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2485436995048453,
+        "log_loss": 0.6900047036261784,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.024746581919048778,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5245191035359069,
+        "success_rate": 0.25,
+        "brier": 0.2554586903642355,
+        "log_loss": 0.7044490996215735,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5732907719705932,
+        "success_rate": 0.44,
+        "brier": 0.25075649657985016,
+        "log_loss": 0.6946269103447048,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 23,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p13_a8",
+        "kind": "category",
+        "position": 12,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5989335623379256,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.24860280831406534,
+        "log_loss": 0.6902421025973369,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.024987113652756045,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5324975773918372,
+        "success_rate": 0.25,
+        "brier": 0.25912962837431014,
+        "log_loss": 0.7115811242999346,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5776740471551773,
+        "success_rate": 0.44,
+        "brier": 0.2519713907333437,
+        "log_loss": 0.6970705895421682,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p13_a2",
+        "kind": "category",
+        "position": 12,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5998726288956068,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2486818764074709,
+        "log_loss": 0.6904013293347625,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.02524358570559437,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.532655925335326,
+        "success_rate": 0.25,
+        "brier": 0.2591854373373812,
+        "log_loss": 0.7116952591283032,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5783632837563171,
+        "success_rate": 0.44,
+        "brier": 0.2520430159050422,
+        "log_loss": 0.6972153868686956,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p21_a2",
+        "kind": "category",
+        "position": 20,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5641188536667713,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2497442050033258,
+        "log_loss": 0.688654276435798,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 11,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.05068729580525846,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.47913402704573,
+        "success_rate": 0.25,
+        "brier": 0.27885759694687773,
+        "log_loss": 0.7558339492521815,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5369237091480381,
+        "success_rate": 0.44,
+        "brier": 0.2590604904252624,
+        "log_loss": 0.7101517717370407,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 16,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_l1_k16_c0.1",
+        "kind": "rules",
+        "k": 16,
+        "C": 0.1,
+        "penalty": "l1",
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 0,
+          "success": 0
+        }
+      },
+      "development_batch_se": 0.0,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5,
+        "success_rate": 0.25,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 0,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5,
+        "success_rate": 0.44,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599452,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 0,
+          "success": 0
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_l1_k32_c0.1",
+        "kind": "rules",
+        "k": 32,
+        "C": 0.1,
+        "penalty": "l1",
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 0,
+          "success": 0
+        }
+      },
+      "development_batch_se": 0.0,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5,
+        "success_rate": 0.25,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 0,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5,
+        "success_rate": 0.44,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599452,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 0,
+          "success": 0
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p07_a8",
+        "kind": "category",
+        "position": 6,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5846009601777595,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25001103019413035,
+        "log_loss": 0.6943007702099426,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.031178314502947904,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5621818743656297,
+        "success_rate": 0.25,
+        "brier": 0.2885469703197862,
+        "log_loss": 0.7711087716060877,
+        "above_60": {
+          "n": 4,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.577426852717878,
+        "success_rate": 0.44,
+        "brier": 0.2623425310343402,
+        "log_loss": 0.7188793306567091,
+        "above_60": {
+          "n": 12,
+          "success": 5
+        },
+        "above_50": {
+          "n": 19,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_characters_c0.3",
+        "kind": "lr",
+        "features": "characters",
+        "C": 0.3,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6103799504880333,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25004624421575106,
+        "log_loss": 0.6974474913672899,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.040006317117546,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5338422738688042,
+        "success_rate": 0.25,
+        "brier": 0.3573178207054949,
+        "log_loss": 0.9177896025425285,
+        "above_60": {
+          "n": 3,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.58588789396988,
+        "success_rate": 0.44,
+        "brier": 0.2843731486924691,
+        "log_loss": 0.7679569669433662,
+        "above_60": {
+          "n": 13,
+          "success": 6
+        },
+        "above_50": {
+          "n": 18,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k8_c0.1",
+        "kind": "rules",
+        "k": 8,
+        "C": 0.1,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5778177376558629,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2504670313955802,
+        "log_loss": 0.6929344351268272,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.027004034390450904,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.47898993526452255,
+        "success_rate": 0.25,
+        "brier": 0.24001204069154994,
+        "log_loss": 0.6760063753271417,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.546192840890634,
+        "success_rate": 0.44,
+        "brier": 0.2471214343702905,
+        "log_loss": 0.6875174559909277,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p23_a8",
+        "kind": "category",
+        "position": 22,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5789178637677431,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25247534597250615,
+        "log_loss": 0.6990993502536929,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.024308043677966438,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5530169235505058,
+        "success_rate": 0.25,
+        "brier": 0.2903125578240814,
+        "log_loss": 0.7744077735656039,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5706295628982271,
+        "success_rate": 0.44,
+        "brier": 0.26458325376501024,
+        "log_loss": 0.7231980457135044,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 22,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k32_c0.01",
+        "kind": "rules",
+        "k": 32,
+        "C": 0.01,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5822709952477721,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2524889985375429,
+        "log_loss": 0.6979864530047797,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 16,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.02266582373151101,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5238879036788415,
+        "success_rate": 0.25,
+        "brier": 0.2635269661077077,
+        "log_loss": 0.7208316506519058,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5635884059457144,
+        "success_rate": 0.44,
+        "brier": 0.25602114815999566,
+        "log_loss": 0.7052969162518601,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 22,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p12_a8",
+        "kind": "category",
+        "position": 11,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.603042869049522,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.252588564344367,
+        "log_loss": 0.6971066390454085,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.026975164398348357,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.49363791364522813,
+        "success_rate": 0.25,
+        "brier": 0.27792310173068374,
+        "log_loss": 0.7497292881214286,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.568033283320148,
+        "success_rate": 0.44,
+        "brier": 0.2606956163079884,
+        "log_loss": 0.7139458867497348,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 20,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p02_a8",
+        "kind": "category",
+        "position": 1,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5885267087660608,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25303089908214926,
+        "log_loss": 0.6990661723427262,
+        "above_60": {
+          "n": 9,
+          "success": 6
+        },
+        "above_50": {
+          "n": 16,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.026102565385387456,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5410095679132209,
+        "success_rate": 0.25,
+        "brier": 0.26693705109630883,
+        "log_loss": 0.7277465908392851,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5733212236931521,
+        "success_rate": 0.44,
+        "brier": 0.25748086772668033,
+        "log_loss": 0.7082439062616249,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 22,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k8_c0.3",
+        "kind": "rules",
+        "k": 8,
+        "C": 0.3,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5693224672702909,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25519694872046106,
+        "log_loss": 0.7019906992129564,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.03580699598487774,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.43768190316705735,
+        "success_rate": 0.25,
+        "brier": 0.2336792307978825,
+        "log_loss": 0.6706448262945808,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5271974867572562,
+        "success_rate": 0.44,
+        "brier": 0.2483112789852359,
+        "log_loss": 0.6919600198790762,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 12,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p29_a2",
+        "kind": "category",
+        "position": 28,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.588543970632902,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.25595535154180915,
+        "log_loss": 0.7057119256581581,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 11,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.049928378497452366,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5032599689116588,
+        "success_rate": 0.25,
+        "brier": 0.33943063912860755,
+        "log_loss": 0.8811750402848455,
+        "above_60": {
+          "n": 3,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5612530900821042,
+        "success_rate": 0.44,
+        "brier": 0.2826674435695846,
+        "log_loss": 0.761860122338698,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 16,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "extratrees_d2",
+        "kind": "forest",
+        "depth": 2,
+        "complexity": 7
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.565014113511455,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2566549417520918,
+        "log_loss": 0.7090059833009941,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 11,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.03663325857748677,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4749565830233061,
+        "success_rate": 0.25,
+        "brier": 0.2696182132654122,
+        "log_loss": 0.7365666279843546,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5361957037552474,
+        "success_rate": 0.44,
+        "brier": 0.2608031886363543,
+        "log_loss": 0.7178253895996696,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 14,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p05_a8",
+        "kind": "category",
+        "position": 4,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6071902451881186,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2568098907909202,
+        "log_loss": 0.7086089910985636,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 16,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.035036217408032144,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4963077241909019,
+        "success_rate": 0.25,
+        "brier": 0.26978590687030657,
+        "log_loss": 0.7333629974885734,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5717078384690093,
+        "success_rate": 0.44,
+        "brier": 0.2609622159363239,
+        "log_loss": 0.7165302731433667,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 20,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p06_a8",
+        "kind": "category",
+        "position": 5,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6315763776173204,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2570478154408681,
+        "log_loss": 0.7124381869565992,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 16,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.044476791545005015,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5515717386502136,
+        "success_rate": 0.25,
+        "brier": 0.263203150864039,
+        "log_loss": 0.7231076157037486,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6059748931478461,
+        "success_rate": 0.44,
+        "brier": 0.25901752277628276,
+        "log_loss": 0.7158524041556871,
+        "above_60": {
+          "n": 15,
+          "success": 8
+        },
+        "above_50": {
+          "n": 22,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "extratrees_d4",
+        "kind": "forest",
+        "depth": 4,
+        "complexity": 7
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5537132317472602,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2572820352256576,
+        "log_loss": 0.7079449296456314,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 8,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.03733660072585449,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4637142374314032,
+        "success_rate": 0.25,
+        "brier": 0.3116627254625841,
+        "log_loss": 0.8337283221614704,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.524913553566186,
+        "success_rate": 0.44,
+        "brier": 0.2746838561014741,
+        "log_loss": 0.7481956152506999,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p24_a8",
+        "kind": "category",
+        "position": 23,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5876647252002192,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2576248714977601,
+        "log_loss": 0.7084067713670894,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 16,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.02572265025878388,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5250729617339454,
+        "success_rate": 0.25,
+        "brier": 0.2843404988780593,
+        "log_loss": 0.7624173790773515,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5676353608910115,
+        "success_rate": 0.44,
+        "brier": 0.2661738722594558,
+        "log_loss": 0.7256901658343733,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 21,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p28_a8",
+        "kind": "category",
+        "position": 27,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6212721024616381,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2583306993999602,
+        "log_loss": 0.7112305800487239,
+        "above_60": {
+          "n": 13,
+          "success": 7
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.03274010403874057,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5739758683051124,
+        "success_rate": 0.25,
+        "brier": 0.2665946552722157,
+        "log_loss": 0.7256854270448412,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6061373075315499,
+        "success_rate": 0.44,
+        "brier": 0.26097516527908193,
+        "log_loss": 0.7158561310874815,
+        "above_60": {
+          "n": 15,
+          "success": 8
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p27_a8",
+        "kind": "category",
+        "position": 26,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5748822495182859,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2584353648828528,
+        "log_loss": 0.7116289685723446,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.025720297596483706,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5457282506970027,
+        "success_rate": 0.25,
+        "brier": 0.2582711666870561,
+        "log_loss": 0.7104103311892208,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5655529698954753,
+        "success_rate": 0.44,
+        "brier": 0.2583828214601978,
+        "log_loss": 0.7112390046097451,
+        "above_60": {
+          "n": 11,
+          "success": 5
+        },
+        "above_50": {
+          "n": 20,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p04_a8",
+        "kind": "category",
+        "position": 3,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6059736324180252,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2592074413195804,
+        "log_loss": 0.7128075424286183,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 16,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.030359659200605436,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5155642342046511,
+        "success_rate": 0.25,
+        "brier": 0.2618260973973209,
+        "log_loss": 0.7173720736824405,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5770426249897455,
+        "success_rate": 0.44,
+        "brier": 0.2600454112644573,
+        "log_loss": 0.7142681924298414,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 21,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p14_a8",
+        "kind": "category",
+        "position": 13,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6004218867126971,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2594738502913743,
+        "log_loss": 0.7133045799089659,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 16,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.02991401701956948,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5035139352755471,
+        "success_rate": 0.25,
+        "brier": 0.2669355461876646,
+        "log_loss": 0.7273658477063442,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 6,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5694113422528092,
+        "success_rate": 0.44,
+        "brier": 0.2618615929781872,
+        "log_loss": 0.717804185604127,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 22,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_characters_c1",
+        "kind": "lr",
+        "features": "characters",
+        "C": 1,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6281625593368796,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2597459097540078,
+        "log_loss": 0.7255974750204313,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.05288825753778567,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.539208491856407,
+        "success_rate": 0.25,
+        "brier": 0.41855747003033844,
+        "log_loss": 1.0644860209591287,
+        "above_60": {
+          "n": 4,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5996972577431283,
+        "success_rate": 0.44,
+        "brier": 0.31056560904243363,
+        "log_loss": 0.8340418097208144,
+        "above_60": {
+          "n": 14,
+          "success": 6
+        },
+        "above_50": {
+          "n": 18,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k16_c0.1",
+        "kind": "rules",
+        "k": 16,
+        "C": 0.1,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5396571470723187,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2606328217326731,
+        "log_loss": 0.7148065620527976,
+        "above_60": {
+          "n": 5,
+          "success": 3
+        },
+        "above_50": {
+          "n": 11,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.03341391968355131,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.45518249547528244,
+        "success_rate": 0.25,
+        "brier": 0.2549903881345005,
+        "log_loss": 0.7039852508473741,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5126252585612672,
+        "success_rate": 0.44,
+        "brier": 0.2588272429812579,
+        "log_loss": 0.711343742467062,
+        "above_60": {
+          "n": 6,
+          "success": 3
+        },
+        "above_50": {
+          "n": 13,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "tree_d1_leaf5",
+        "kind": "tree",
+        "depth": 1,
+        "leaf": 5,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6010975297035293,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2607354304766711,
+        "log_loss": 0.7416907279587934,
+        "above_60": {
+          "n": 9,
+          "success": 6
+        },
+        "above_50": {
+          "n": 9,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.06246243356565543,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.28454495614035086,
+        "success_rate": 0.25,
+        "brier": 0.24509356989650663,
+        "log_loss": 0.6836164260920543,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 1,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.4998007061633121,
+        "success_rate": 0.44,
+        "brier": 0.25573003509101844,
+        "log_loss": 0.7231069513614369,
+        "above_60": {
+          "n": 10,
+          "success": 6
+        },
+        "above_50": {
+          "n": 10,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p19_a2",
+        "kind": "category",
+        "position": 18,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5808166288002993,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.26087210187471127,
+        "log_loss": 0.7192500020242217,
+        "above_60": {
+          "n": 8,
+          "success": 3
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.049039260418097516,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.6078493408923351,
+        "success_rate": 0.25,
+        "brier": 0.31107386492871314,
+        "log_loss": 0.8472914655562562,
+        "above_60": {
+          "n": 5,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5894670966697507,
+        "success_rate": 0.44,
+        "brier": 0.27693666605199185,
+        "log_loss": 0.7602232703544728,
+        "above_60": {
+          "n": 13,
+          "success": 4
+        },
+        "above_50": {
+          "n": 19,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p10_a2",
+        "kind": "category",
+        "position": 9,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6661400080375864,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.26473243694344345,
+        "log_loss": 0.7378994159719809,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 15,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.05977912755125692,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.6057218371181272,
+        "success_rate": 0.25,
+        "brier": 0.3238125306943448,
+        "log_loss": 0.8514302291585698,
+        "above_60": {
+          "n": 5,
+          "success": 1
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6468061933433594,
+        "success_rate": 0.44,
+        "brier": 0.28363806694373184,
+        "log_loss": 0.7742292761916895,
+        "above_60": {
+          "n": 17,
+          "success": 8
+        },
+        "above_50": {
+          "n": 22,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p11_a2",
+        "kind": "category",
+        "position": 10,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6304895258519876,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2649337108433132,
+        "log_loss": 0.7241649376805059,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.046135588329675896,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.6067773902833226,
+        "success_rate": 0.25,
+        "brier": 0.3313146939509102,
+        "log_loss": 0.858723932932539,
+        "above_60": {
+          "n": 5,
+          "success": 1
+        },
+        "above_50": {
+          "n": 7,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6229016424700148,
+        "success_rate": 0.44,
+        "brier": 0.28617562543774416,
+        "log_loss": 0.7672238161611564,
+        "above_60": {
+          "n": 14,
+          "success": 6
+        },
+        "above_50": {
+          "n": 20,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p15_a8",
+        "kind": "category",
+        "position": 14,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5853276421014104,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2650651838942788,
+        "log_loss": 0.7247117892496636,
+        "above_60": {
+          "n": 6,
+          "success": 3
+        },
+        "above_50": {
+          "n": 16,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.028314483512084803,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5861626095968491,
+        "success_rate": 0.25,
+        "brier": 0.30637111921146254,
+        "log_loss": 0.8093750270066488,
+        "above_60": {
+          "n": 4,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5855948316999509,
+        "success_rate": 0.44,
+        "brier": 0.2782830831957776,
+        "log_loss": 0.7518040253318989,
+        "above_60": {
+          "n": 10,
+          "success": 3
+        },
+        "above_50": {
+          "n": 23,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p17_a8",
+        "kind": "category",
+        "position": 16,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5994469381056526,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.26753456163487754,
+        "log_loss": 0.7351594585382475,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.034589050569227904,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.44111771793890053,
+        "success_rate": 0.25,
+        "brier": 0.251842784980079,
+        "log_loss": 0.7004593576098009,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 1,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5487815876522919,
+        "success_rate": 0.44,
+        "brier": 0.26251319310534205,
+        "log_loss": 0.7240554262411446,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p16_a8",
+        "kind": "category",
+        "position": 15,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6060494942719701,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.26760286739950334,
+        "log_loss": 0.7278884892673022,
+        "above_60": {
+          "n": 11,
+          "success": 6
+        },
+        "above_50": {
+          "n": 15,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.02939959019208672,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5295817411452044,
+        "success_rate": 0.25,
+        "brier": 0.2799175162800324,
+        "log_loss": 0.7550059845831937,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5815798132714051,
+        "success_rate": 0.44,
+        "brier": 0.27154355504127264,
+        "log_loss": 0.7365660877683875,
+        "above_60": {
+          "n": 12,
+          "success": 6
+        },
+        "above_50": {
+          "n": 22,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p18_a8",
+        "kind": "category",
+        "position": 17,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5984904098462216,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2679295703484246,
+        "log_loss": 0.7311170696895021,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 15,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.029330520162453643,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5578830212997543,
+        "success_rate": 0.25,
+        "brier": 0.27376514967137366,
+        "log_loss": 0.742913264303164,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.585496045511352,
+        "success_rate": 0.44,
+        "brier": 0.26979695573176826,
+        "log_loss": 0.7348918519658738,
+        "above_60": {
+          "n": 13,
+          "success": 6
+        },
+        "above_50": {
+          "n": 21,
+          "success": 10
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "tree_d1_leaf3",
+        "kind": "tree",
+        "depth": 1,
+        "leaf": 3,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6348707537881719,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2680756521823496,
+        "log_loss": 0.75972715581006,
+        "above_60": {
+          "n": 11,
+          "success": 7
+        },
+        "above_50": {
+          "n": 11,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.0675563214745278,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.28454495614035086,
+        "success_rate": 0.25,
+        "brier": 0.24509356989650663,
+        "log_loss": 0.6836164260920543,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 1,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5227664985408692,
+        "success_rate": 0.44,
+        "brier": 0.2607213858508798,
+        "log_loss": 0.7353717223002981,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 12,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p02_a2",
+        "kind": "category",
+        "position": 1,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.58181293475606,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2698458582977489,
+        "log_loss": 0.7324659514597546,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.03542942780362209,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5567404762929202,
+        "success_rate": 0.25,
+        "brier": 0.29524352058261916,
+        "log_loss": 0.7950008392653423,
+        "above_60": {
+          "n": 4,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5737897480478553,
+        "success_rate": 0.44,
+        "brier": 0.2779731102289073,
+        "log_loss": 0.7524771155575426,
+        "above_60": {
+          "n": 11,
+          "success": 5
+        },
+        "above_50": {
+          "n": 20,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_summaries_c0.1",
+        "kind": "lr",
+        "features": "summaries",
+        "C": 0.1,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5252888145460806,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.27008724835092884,
+        "log_loss": 0.7447214055289727,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.05310938480818803,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4536565514738089,
+        "success_rate": 0.25,
+        "brier": 0.23089608426159858,
+        "log_loss": 0.6553790396521912,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5023664903629537,
+        "success_rate": 0.44,
+        "brier": 0.2575460758423431,
+        "log_loss": 0.7161318484484026,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 12,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p25_a8",
+        "kind": "category",
+        "position": 24,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5868686700017052,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2713389458153253,
+        "log_loss": 0.7385168801089194,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 8
+        }
+      },
+      "development_batch_se": 0.031048147226916727,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5120961672779004,
+        "success_rate": 0.25,
+        "brier": 0.27099655848912163,
+        "log_loss": 0.735929393118132,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5629414691300877,
+        "success_rate": 0.44,
+        "brier": 0.27122938187094014,
+        "log_loss": 0.7376888842718675,
+        "above_60": {
+          "n": 11,
+          "success": 4
+        },
+        "above_50": {
+          "n": 19,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p12_a2",
+        "kind": "category",
+        "position": 11,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6094896539337852,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2731093165987434,
+        "log_loss": 0.7385821398730579,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.037767018796880235,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4379493898434963,
+        "success_rate": 0.25,
+        "brier": 0.33349233128820865,
+        "log_loss": 0.8811513674373541,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5545967694248927,
+        "success_rate": 0.44,
+        "brier": 0.29243188129937225,
+        "log_loss": 0.7842042926936327,
+        "above_60": {
+          "n": 11,
+          "success": 4
+        },
+        "above_50": {
+          "n": 17,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p32_a8",
+        "kind": "category",
+        "position": 31,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.580474349686043,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2731633762995093,
+        "log_loss": 0.7412365955651364,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.026277623267413376,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5131890882526868,
+        "success_rate": 0.25,
+        "brier": 0.23929850730252994,
+        "log_loss": 0.6712476717937048,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5589430660273689,
+        "success_rate": 0.44,
+        "brier": 0.26232661822047587,
+        "log_loss": 0.7188401399582781,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 20,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "v4_sixth",
+        "kind": "category",
+        "position": 5,
+        "alpha": 2,
+        "complexity": 1
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6142857142857143,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2779905295451514,
+        "log_loss": 0.7756380123592269,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 12,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.06637004228650856,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5485119047619048,
+        "success_rate": 0.25,
+        "brier": 0.26491284013605443,
+        "log_loss": 0.7383404148316115,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 5,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5932380952380953,
+        "success_rate": 0.44,
+        "brier": 0.2738056689342404,
+        "log_loss": 0.76370278115039,
+        "above_60": {
+          "n": 15,
+          "success": 8
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p09_a8",
+        "kind": "category",
+        "position": 8,
+        "alpha": 8,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6070635283321334,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2780642388746161,
+        "log_loss": 0.7517803690535637,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.030977642139797663,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5524969519803653,
+        "success_rate": 0.25,
+        "brier": 0.27239354047538017,
+        "log_loss": 0.7389305625025524,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5896022238995676,
+        "success_rate": 0.44,
+        "brier": 0.2762496153868606,
+        "log_loss": 0.74766843095724,
+        "above_60": {
+          "n": 13,
+          "success": 5
+        },
+        "above_50": {
+          "n": 21,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p23_a2",
+        "kind": "category",
+        "position": 22,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5516545176606419,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2786885056342454,
+        "log_loss": 0.758639952281926,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 11,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.039152779135965626,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5786007307587105,
+        "success_rate": 0.25,
+        "brier": 0.3505775117598554,
+        "log_loss": 0.9069291400888424,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 7,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5602773058520238,
+        "success_rate": 0.44,
+        "brier": 0.30169298759444063,
+        "log_loss": 0.8060924923801395,
+        "above_60": {
+          "n": 11,
+          "success": 5
+        },
+        "above_50": {
+          "n": 18,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p05_a2",
+        "kind": "category",
+        "position": 4,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6254421588704239,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2800482529816429,
+        "log_loss": 0.7707674100946974,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.057767356911388915,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4500461040715005,
+        "success_rate": 0.25,
+        "brier": 0.3008184727833004,
+        "log_loss": 0.8055773561462916,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5693154213347684,
+        "success_rate": 0.44,
+        "brier": 0.2866947233181733,
+        "log_loss": 0.7819065928312077,
+        "above_60": {
+          "n": 11,
+          "success": 5
+        },
+        "above_50": {
+          "n": 17,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p07_a2",
+        "kind": "category",
+        "position": 6,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5724587363795544,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.28021024345966417,
+        "log_loss": 0.7636694310126074,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.05457315621434023,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.6011071710719298,
+        "success_rate": 0.25,
+        "brier": 0.3559277358173358,
+        "log_loss": 0.9279924364559832,
+        "above_60": {
+          "n": 4,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5816262354811145,
+        "success_rate": 0.44,
+        "brier": 0.3044398410141191,
+        "log_loss": 0.8162527927544878,
+        "above_60": {
+          "n": 12,
+          "success": 5
+        },
+        "above_50": {
+          "n": 19,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p04_a2",
+        "kind": "category",
+        "position": 3,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6272447722795901,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2825186079904178,
+        "log_loss": 0.7682774549604557,
+        "above_60": {
+          "n": 11,
+          "success": 5
+        },
+        "above_50": {
+          "n": 14,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.046872577487107166,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4993453080986427,
+        "success_rate": 0.25,
+        "brier": 0.2739498327840745,
+        "log_loss": 0.7483582887851087,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5863169437416871,
+        "success_rate": 0.44,
+        "brier": 0.2797765999243879,
+        "log_loss": 0.7619033217843446,
+        "above_60": {
+          "n": 12,
+          "success": 5
+        },
+        "above_50": {
+          "n": 19,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p06_a2",
+        "kind": "category",
+        "position": 5,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6598202990688082,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2826005183079974,
+        "log_loss": 0.7997889425222781,
+        "above_60": {
+          "n": 12,
+          "success": 7
+        },
+        "above_50": {
+          "n": 12,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.07351989369979972,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5599065595409689,
+        "success_rate": 0.25,
+        "brier": 0.2709255408105723,
+        "log_loss": 0.7596366920824353,
+        "above_60": {
+          "n": 4,
+          "success": 2
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6278479024198996,
+        "success_rate": 0.44,
+        "brier": 0.27886452550882135,
+        "log_loss": 0.7869402223815284,
+        "above_60": {
+          "n": 16,
+          "success": 9
+        },
+        "above_50": {
+          "n": 18,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p17_a2",
+        "kind": "category",
+        "position": 16,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5898734026320577,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.28336189026642267,
+        "log_loss": 0.7804130349613044,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 11,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.046082300416457604,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.3924530605173259,
+        "success_rate": 0.25,
+        "brier": 0.2527263361404617,
+        "log_loss": 0.7069997952674985,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 1,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5266988931553435,
+        "success_rate": 0.44,
+        "brier": 0.27355851294611516,
+        "log_loss": 0.7569207982592866,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 12,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k32_c0.1",
+        "kind": "rules",
+        "k": 32,
+        "C": 0.1,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5248396835222345,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.28426602972884246,
+        "log_loss": 0.7697809505046799,
+        "above_60": {
+          "n": 6,
+          "success": 4
+        },
+        "above_50": {
+          "n": 9,
+          "success": 4
+        }
+      },
+      "development_batch_se": 0.0397225772612292,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.48956207162960086,
+        "success_rate": 0.25,
+        "brier": 0.29971015842946636,
+        "log_loss": 0.8063619775603925,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5135508477165918,
+        "success_rate": 0.44,
+        "brier": 0.2892081509130421,
+        "log_loss": 0.7814868791625079,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 12,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k16_c0.3",
+        "kind": "rules",
+        "k": 16,
+        "C": 0.3,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5123635994329536,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.28431960686933744,
+        "log_loss": 0.7714667203778272,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.052129146032082053,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.407627216340409,
+        "success_rate": 0.25,
+        "brier": 0.26566380688322794,
+        "log_loss": 0.7339666432029475,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.4788479568433395,
+        "success_rate": 0.44,
+        "brier": 0.27834975087378244,
+        "log_loss": 0.7594666956818656,
+        "above_60": {
+          "n": 9,
+          "success": 5
+        },
+        "above_50": {
+          "n": 12,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p27_a2",
+        "kind": "category",
+        "position": 26,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5390058128243456,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.285899936219009,
+        "log_loss": 0.7762121568215951,
+        "above_60": {
+          "n": 6,
+          "success": 2
+        },
+        "above_50": {
+          "n": 11,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.044444000511920004,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5569311544688296,
+        "success_rate": 0.25,
+        "brier": 0.2680227092380099,
+        "log_loss": 0.7331601548443427,
+        "above_60": {
+          "n": 5,
+          "success": 2
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5447419221505804,
+        "success_rate": 0.44,
+        "brier": 0.2801792235850893,
+        "log_loss": 0.7624355161888744,
+        "above_60": {
+          "n": 11,
+          "success": 4
+        },
+        "above_50": {
+          "n": 17,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p28_a2",
+        "kind": "category",
+        "position": 27,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6608420702161921,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2864215603604205,
+        "log_loss": 0.7815891982521184,
+        "above_60": {
+          "n": 13,
+          "success": 7
+        },
+        "above_50": {
+          "n": 17,
+          "success": 9
+        }
+      },
+      "development_batch_se": 0.05143518361062857,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.628619005275525,
+        "success_rate": 0.25,
+        "brier": 0.299878538766678,
+        "log_loss": 0.7938247378279857,
+        "above_60": {
+          "n": 4,
+          "success": 1
+        },
+        "above_50": {
+          "n": 8,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6505306894351787,
+        "success_rate": 0.44,
+        "brier": 0.2907277934504229,
+        "log_loss": 0.785504570916396,
+        "above_60": {
+          "n": 17,
+          "success": 8
+        },
+        "above_50": {
+          "n": 25,
+          "success": 11
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p24_a2",
+        "kind": "category",
+        "position": 23,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5828773193899305,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2885134863078011,
+        "log_loss": 0.7740801744134538,
+        "above_60": {
+          "n": 7,
+          "success": 3
+        },
+        "above_50": {
+          "n": 13,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.03745554648484419,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5244048237980159,
+        "success_rate": 0.25,
+        "brier": 0.33538215219269085,
+        "log_loss": 0.8674172917623596,
+        "above_60": {
+          "n": 4,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5641661208005179,
+        "success_rate": 0.44,
+        "brier": 0.3035114593909658,
+        "log_loss": 0.8039480519651037,
+        "above_60": {
+          "n": 11,
+          "success": 3
+        },
+        "above_50": {
+          "n": 18,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "hamming_knn_5",
+        "kind": "knn",
+        "k": 5,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5630252100840336,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2953181272509004,
+        "log_loss": 0.7917942313862593,
+        "above_60": {
+          "n": 7,
+          "success": 2
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.039687814911525975,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5,
+        "success_rate": 0.25,
+        "brier": 0.3469387755102041,
+        "log_loss": 0.8995338139005438,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5428571428571428,
+        "success_rate": 0.44,
+        "brier": 0.31183673469387757,
+        "log_loss": 0.8262708977908302,
+        "above_60": {
+          "n": 9,
+          "success": 2
+        },
+        "above_50": {
+          "n": 14,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_l1_k16_c1",
+        "kind": "rules",
+        "k": 16,
+        "C": 1,
+        "penalty": "l1",
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5316621798593955,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.2963015612083463,
+        "log_loss": 0.8534606938512479,
+        "above_60": {
+          "n": 7,
+          "success": 5
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.06899049629514091,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.3687546846834113,
+        "success_rate": 0.25,
+        "brier": 0.2651356414427717,
+        "log_loss": 0.778593801712454,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.47953178140308067,
+        "success_rate": 0.44,
+        "brier": 0.2863284668833624,
+        "log_loss": 0.8295032883668338,
+        "above_60": {
+          "n": 8,
+          "success": 5
+        },
+        "above_50": {
+          "n": 12,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p14_a2",
+        "kind": "category",
+        "position": 13,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6113692423244207,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.29714823257469264,
+        "log_loss": 0.7941991243541155,
+        "above_60": {
+          "n": 9,
+          "success": 3
+        },
+        "above_50": {
+          "n": 14,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.04684163348543732,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.47465508703642806,
+        "success_rate": 0.25,
+        "brier": 0.27490881797473493,
+        "log_loss": 0.7467461214256685,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 6,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.567620712632263,
+        "success_rate": 0.44,
+        "brier": 0.29003161990270615,
+        "log_loss": 0.7790141634170127,
+        "above_60": {
+          "n": 9,
+          "success": 3
+        },
+        "above_50": {
+          "n": 20,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p15_a2",
+        "kind": "category",
+        "position": 14,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5740577500645845,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.30123911765505035,
+        "log_loss": 0.8129701372832534,
+        "above_60": {
+          "n": 6,
+          "success": 2
+        },
+        "above_50": {
+          "n": 13,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.04672977658110476,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.6579457983273626,
+        "success_rate": 0.25,
+        "brier": 0.3874072215390678,
+        "log_loss": 1.0085408923655739,
+        "above_60": {
+          "n": 7,
+          "success": 2
+        },
+        "above_50": {
+          "n": 7,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6009019255086735,
+        "success_rate": 0.44,
+        "brier": 0.3288129108979359,
+        "log_loss": 0.875552778909596,
+        "above_60": {
+          "n": 13,
+          "success": 4
+        },
+        "above_50": {
+          "n": 20,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p18_a2",
+        "kind": "category",
+        "position": 17,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6153740415588946,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.3026914202857219,
+        "log_loss": 0.8130151217918088,
+        "above_60": {
+          "n": 10,
+          "success": 5
+        },
+        "above_50": {
+          "n": 13,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.0473003474097657,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5945213180001974,
+        "success_rate": 0.25,
+        "brier": 0.3046557366078562,
+        "log_loss": 0.8358931137739987,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.6087011700201116,
+        "success_rate": 0.44,
+        "brier": 0.30332000150880484,
+        "log_loss": 0.8203360792261097,
+        "above_60": {
+          "n": 13,
+          "success": 6
+        },
+        "above_50": {
+          "n": 19,
+          "success": 8
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_k32_c0.3",
+        "kind": "rules",
+        "k": 32,
+        "C": 0.3,
+        "penalty": "l2",
+        "complexity": 4
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5021356537454036,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.3120536612219572,
+        "log_loss": 0.856486242907873,
+        "above_60": {
+          "n": 6,
+          "success": 4
+        },
+        "above_50": {
+          "n": 9,
+          "success": 4
+        }
+      },
+      "development_batch_se": 0.058893519895732965,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.46393865589359806,
+        "success_rate": 0.25,
+        "brier": 0.33073546270956466,
+        "log_loss": 0.9140669316228431,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.4899126144328258,
+        "success_rate": 0.44,
+        "brier": 0.31803183769799154,
+        "log_loss": 0.8749120632966634,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 12,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p16_a2",
+        "kind": "category",
+        "position": 15,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6237724460962863,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.31787492262345046,
+        "log_loss": 0.8372376330499197,
+        "above_60": {
+          "n": 12,
+          "success": 6
+        },
+        "above_50": {
+          "n": 13,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.051479542397569356,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5326426302293823,
+        "success_rate": 0.25,
+        "brier": 0.31352988323337827,
+        "log_loss": 0.836795858071232,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 7,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.594610905018877,
+        "success_rate": 0.44,
+        "brier": 0.3164845100186274,
+        "log_loss": 0.8370962650567396,
+        "above_60": {
+          "n": 13,
+          "success": 6
+        },
+        "above_50": {
+          "n": 20,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p32_a2",
+        "kind": "category",
+        "position": 31,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5639609146767574,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.3223686616346517,
+        "log_loss": 0.8547531585061997,
+        "above_60": {
+          "n": 6,
+          "success": 2
+        },
+        "above_50": {
+          "n": 13,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.046218517234983304,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4914592623724189,
+        "success_rate": 0.25,
+        "brier": 0.23681860154247336,
+        "log_loss": 0.6584096213062207,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.540760385939369,
+        "success_rate": 0.44,
+        "brier": 0.29499264240515466,
+        "log_loss": 0.7919232266022065,
+        "above_60": {
+          "n": 8,
+          "success": 3
+        },
+        "above_50": {
+          "n": 18,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p25_a2",
+        "kind": "category",
+        "position": 24,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5904805547890026,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.32542079570938526,
+        "log_loss": 0.8659912666061124,
+        "above_60": {
+          "n": 9,
+          "success": 3
+        },
+        "above_50": {
+          "n": 12,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.05258704685893224,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.488695167805844,
+        "success_rate": 0.25,
+        "brier": 0.31017281903936855,
+        "log_loss": 0.828778891574955,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 5,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5579092309543919,
+        "success_rate": 0.44,
+        "brier": 0.32054144317497985,
+        "log_loss": 0.8540833065961421,
+        "above_60": {
+          "n": 11,
+          "success": 3
+        },
+        "above_50": {
+          "n": 17,
+          "success": 7
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "rules_l1_k32_c1",
+        "kind": "rules",
+        "k": 32,
+        "C": 1,
+        "penalty": "l1",
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5913007806686352,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.33360591100806486,
+        "log_loss": 0.92304303958184,
+        "above_60": {
+          "n": 8,
+          "success": 4
+        },
+        "above_50": {
+          "n": 13,
+          "success": 6
+        }
+      },
+      "development_batch_se": 0.06698098979471152,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.3903310930714646,
+        "success_rate": 0.25,
+        "brier": 0.3020557369373129,
+        "log_loss": 0.8962252667556941,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 1,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5269904806375406,
+        "success_rate": 0.44,
+        "brier": 0.32350985530542414,
+        "log_loss": 0.9144613522774732,
+        "above_60": {
+          "n": 9,
+          "success": 4
+        },
+        "above_50": {
+          "n": 14,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "category_p09_a2",
+        "kind": "category",
+        "position": 8,
+        "alpha": 2,
+        "complexity": 2
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.6295690573759288,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.333896895054603,
+        "log_loss": 0.8844228821974942,
+        "above_60": {
+          "n": 10,
+          "success": 4
+        },
+        "above_50": {
+          "n": 15,
+          "success": 7
+        }
+      },
+      "development_batch_se": 0.05146312424354238,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5839484839823674,
+        "success_rate": 0.25,
+        "brier": 0.31382664240418334,
+        "log_loss": 0.8346446137572392,
+        "above_60": {
+          "n": 5,
+          "success": 1
+        },
+        "above_50": {
+          "n": 6,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.614970473889989,
+        "success_rate": 0.44,
+        "brier": 0.3274744142064687,
+        "log_loss": 0.8684938362966126,
+        "above_60": {
+          "n": 15,
+          "success": 5
+        },
+        "above_50": {
+          "n": 21,
+          "success": 9
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "lr_summaries_c1",
+        "kind": "lr",
+        "features": "summaries",
+        "C": 1,
+        "complexity": 5
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5148649982947047,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.3745635955447119,
+        "log_loss": 1.0990767997030275,
+        "above_60": {
+          "n": 8,
+          "success": 3
+        },
+        "above_50": {
+          "n": 9,
+          "success": 4
+        }
+      },
+      "development_batch_se": 0.08659837778051034,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.3901292751037002,
+        "success_rate": 0.25,
+        "brier": 0.13203530374711878,
+        "log_loss": 0.3944861854210344,
+        "above_60": {
+          "n": 4,
+          "success": 2
+        },
+        "above_50": {
+          "n": 4,
+          "success": 2
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.47494956687358325,
+        "success_rate": 0.44,
+        "brier": 0.2969545421694821,
+        "log_loss": 0.8736078031327895,
+        "above_60": {
+          "n": 12,
+          "success": 5
+        },
+        "above_50": {
+          "n": 13,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "naive_bayes_a1",
+        "kind": "nb",
+        "alpha": 1,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.4665920657633715,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.37751618530148673,
+        "log_loss": 1.3858016839916685,
+        "above_60": {
+          "n": 7,
+          "success": 4
+        },
+        "above_50": {
+          "n": 8,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.11268650166824547,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.5579183473731939,
+        "success_rate": 0.25,
+        "brier": 0.7191137962630866,
+        "log_loss": 3.6935807749313883,
+        "above_60": {
+          "n": 4,
+          "success": 0
+        },
+        "above_50": {
+          "n": 4,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.4958164758785147,
+        "success_rate": 0.44,
+        "brier": 0.48682742080919866,
+        "log_loss": 2.124290993092379,
+        "above_60": {
+          "n": 11,
+          "success": 4
+        },
+        "above_50": {
+          "n": 12,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "tree_d2_leaf5",
+        "kind": "tree",
+        "depth": 2,
+        "leaf": 5,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5422087716205363,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.378514409594506,
+        "log_loss": 5.420308666857822,
+        "above_60": {
+          "n": 7,
+          "success": 3
+        },
+        "above_50": {
+          "n": 10,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.08878547141018461,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.48044871794871796,
+        "success_rate": 0.25,
+        "brier": 0.5508144312952006,
+        "log_loss": 7.7401697841881925,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5224455544455544,
+        "success_rate": 0.44,
+        "brier": 0.43365041653872827,
+        "log_loss": 6.16266422440354,
+        "above_60": {
+          "n": 9,
+          "success": 3
+        },
+        "above_50": {
+          "n": 13,
+          "success": 5
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "tree_d3_leaf5",
+        "kind": "tree",
+        "depth": 3,
+        "leaf": 5,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.49103641456582636,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.38226623982926505,
+        "log_loss": 6.9075743897206205,
+        "above_60": {
+          "n": 6,
+          "success": 3
+        },
+        "above_50": {
+          "n": 9,
+          "success": 5
+        }
+      },
+      "development_batch_se": 0.10487393804292999,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.45892857142857146,
+        "success_rate": 0.25,
+        "brier": 0.41170918367346937,
+        "log_loss": 7.35217655191404,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 1
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.4807619047619048,
+        "success_rate": 0.44,
+        "brier": 0.39168798185941045,
+        "log_loss": 7.049847081622514,
+        "above_60": {
+          "n": 7,
+          "success": 3
+        },
+        "above_50": {
+          "n": 12,
+          "success": 6
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "tree_d2_leaf3",
+        "kind": "tree",
+        "depth": 2,
+        "leaf": 3,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5586148629492282,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.4465756035185742,
+        "log_loss": 5.624318549667665,
+        "above_60": {
+          "n": 7,
+          "success": 2
+        },
+        "above_50": {
+          "n": 10,
+          "success": 4
+        }
+      },
+      "development_batch_se": 0.08947651843857424,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.4625915750915751,
+        "success_rate": 0.25,
+        "brier": 0.5176511659890781,
+        "log_loss": 4.529528148083437,
+        "above_60": {
+          "n": 2,
+          "success": 0
+        },
+        "above_50": {
+          "n": 3,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5278874108347792,
+        "success_rate": 0.44,
+        "brier": 0.46931978350913545,
+        "log_loss": 5.273985621160712,
+        "above_60": {
+          "n": 9,
+          "success": 2
+        },
+        "above_50": {
+          "n": 13,
+          "success": 4
+        }
+      }
+    },
+    {
+      "candidate": {
+        "name": "tree_d3_leaf3",
+        "kind": "tree",
+        "depth": 3,
+        "leaf": 3,
+        "complexity": 6
+      },
+      "development": {
+        "n": 17,
+        "success": 9,
+        "mean_probability": 0.5598039215686273,
+        "success_rate": 0.5294117647058824,
+        "brier": 0.48596405228758177,
+        "log_loss": 8.623989800930518,
+        "above_60": {
+          "n": 7,
+          "success": 2
+        },
+        "above_50": {
+          "n": 9,
+          "success": 3
+        }
+      },
+      "development_batch_se": 0.09926376120052027,
+      "holdout": {
+        "n": 8,
+        "success": 2,
+        "mean_probability": 0.23125,
+        "success_rate": 0.25,
+        "brier": 0.4278125,
+        "log_loss": 10.512132284259923,
+        "above_60": {
+          "n": 1,
+          "success": 0
+        },
+        "above_50": {
+          "n": 2,
+          "success": 0
+        }
+      },
+      "all_retrospective": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.45466666666666666,
+        "success_rate": 0.44,
+        "brier": 0.4673555555555556,
+        "log_loss": 9.228195395595929,
+        "above_60": {
+          "n": 8,
+          "success": 2
+        },
+        "above_50": {
+          "n": 11,
+          "success": 3
+        }
+      }
+    }
+  ],
+  "holdout_comparisons_to_lr20": {
+    "rules_k16_c0.01": {
+      "mean_brier_difference": 0.014076142332007435,
+      "descriptive_cluster_95_interval": [
+        -0.029437248533836845,
+        0.03942652185361221
+      ],
+      "batch_count": 5,
+      "assumption": "Batches exchangeable despite overlapping training snapshots; interval is descriptive, not proof."
+    },
+    "category_p26_a2": {
+      "mean_brier_difference": 0.010271608272508542,
+      "descriptive_cluster_95_interval": [
+        -0.10408617609724174,
+        0.22405579820372906
+      ],
+      "batch_count": 5,
+      "assumption": "Batches exchangeable despite overlapping training snapshots; interval is descriptive, not proof."
+    }
+  },
+  "active_repeated_cv": {
+    "baseline": {
+      "mean_brier": 0.2446502196955781,
+      "min_brier": 0.24465021969557804,
+      "max_brier": 0.24465021969557812,
+      "mean_log_loss": 0.682414728830743
+    },
+    "lr_legacy20_c0.1": {
+      "mean_brier": 0.2261115233238321,
+      "min_brier": 0.22185514487367095,
+      "max_brier": 0.23047326763406362,
+      "mean_log_loss": 0.6439849243290984
+    },
+    "v4_sixth": {
+      "mean_brier": 0.22384152276783895,
+      "min_brier": 0.2082260162402372,
+      "max_brier": 0.24476615120722478,
+      "mean_log_loss": 0.6327416612374502
+    },
+    "category_p26_a2": {
+      "mean_brier": 0.25707157455450447,
+      "min_brier": 0.23584000965374827,
+      "max_brier": 0.2708815989174324,
+      "mean_log_loss": 0.7060476654257005
+    },
+    "rules_k16_c0.01": {
+      "mean_brier": 0.24507576586199045,
+      "min_brier": 0.24266009550169723,
+      "max_brier": 0.2477939831324502,
+      "mean_log_loss": 0.6832756547304722
+    }
+  },
+  "active_repeated_cv_detail": {
+    "baseline": [
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5702309252141279,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557804,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5702309252141279,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.682414728830743,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557812,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557812,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557807,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.570230925214128,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24465021969557812,
+        "log_loss": 0.6824147288307431,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      }
+    ],
+    "lr_legacy20_c0.1": [
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5775645498763909,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22768962265584564,
+        "log_loss": 0.6472960973019495,
+        "above_60": {
+          "n": 18,
+          "success": 14
+        },
+        "above_50": {
+          "n": 42,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5749024736553426,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22235155205647167,
+        "log_loss": 0.6361855852481562,
+        "above_60": {
+          "n": 16,
+          "success": 14
+        },
+        "above_50": {
+          "n": 43,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.574190714897143,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2286843100190854,
+        "log_loss": 0.6491870808080306,
+        "above_60": {
+          "n": 17,
+          "success": 13
+        },
+        "above_50": {
+          "n": 42,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5738191674268737,
+        "success_rate": 0.574468085106383,
+        "brier": 0.23047326763406362,
+        "log_loss": 0.6529785553592155,
+        "above_60": {
+          "n": 15,
+          "success": 13
+        },
+        "above_50": {
+          "n": 42,
+          "success": 25
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5766203876276168,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22255752909615464,
+        "log_loss": 0.6366158675927073,
+        "above_60": {
+          "n": 17,
+          "success": 14
+        },
+        "above_50": {
+          "n": 41,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5742563588345919,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22776811927300136,
+        "log_loss": 0.647570769091546,
+        "above_60": {
+          "n": 15,
+          "success": 13
+        },
+        "above_50": {
+          "n": 43,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5770184245548624,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2270993019679893,
+        "log_loss": 0.645944197272259,
+        "above_60": {
+          "n": 15,
+          "success": 13
+        },
+        "above_50": {
+          "n": 42,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5706253714666046,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22759891542123045,
+        "log_loss": 0.6469771495829416,
+        "above_60": {
+          "n": 18,
+          "success": 14
+        },
+        "above_50": {
+          "n": 39,
+          "success": 24
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5737737343269687,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22594651865888765,
+        "log_loss": 0.6435853133614389,
+        "above_60": {
+          "n": 18,
+          "success": 14
+        },
+        "above_50": {
+          "n": 41,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5741509279792752,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2262319608119778,
+        "log_loss": 0.644387527574908,
+        "above_60": {
+          "n": 18,
+          "success": 14
+        },
+        "above_50": {
+          "n": 41,
+          "success": 26
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5777957800394458,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22508203741760685,
+        "log_loss": 0.6418807079891684,
+        "above_60": {
+          "n": 20,
+          "success": 16
+        },
+        "above_50": {
+          "n": 40,
+          "success": 25
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5723736737027227,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22185514487367095,
+        "log_loss": 0.6352102407668596,
+        "above_60": {
+          "n": 16,
+          "success": 15
+        },
+        "above_50": {
+          "n": 40,
+          "success": 25
+        }
+      }
+    ],
+    "v4_sixth": [
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5738558587382776,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22218896419277553,
+        "log_loss": 0.6281953630466841,
+        "above_60": {
+          "n": 19,
+          "success": 13
+        },
+        "above_50": {
+          "n": 24,
+          "success": 15
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5836841240536649,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2082260162402372,
+        "log_loss": 0.597822714650864,
+        "above_60": {
+          "n": 20,
+          "success": 14
+        },
+        "above_50": {
+          "n": 32,
+          "success": 20
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5996009287162702,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24476615120722478,
+        "log_loss": 0.6817840812278172,
+        "above_60": {
+          "n": 21,
+          "success": 15
+        },
+        "above_50": {
+          "n": 32,
+          "success": 17
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5848364441869481,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22261001244878645,
+        "log_loss": 0.6325285783250602,
+        "above_60": {
+          "n": 18,
+          "success": 12
+        },
+        "above_50": {
+          "n": 29,
+          "success": 19
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.6047180919521347,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22955791405351908,
+        "log_loss": 0.6470487389082202,
+        "above_60": {
+          "n": 22,
+          "success": 14
+        },
+        "above_50": {
+          "n": 33,
+          "success": 20
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5761108492911404,
+        "success_rate": 0.574468085106383,
+        "brier": 0.20957383556824086,
+        "log_loss": 0.5988806266210227,
+        "above_60": {
+          "n": 19,
+          "success": 13
+        },
+        "above_50": {
+          "n": 30,
+          "success": 19
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5896884966873769,
+        "success_rate": 0.574468085106383,
+        "brier": 0.21295234203944396,
+        "log_loss": 0.6068382770432463,
+        "above_60": {
+          "n": 20,
+          "success": 15
+        },
+        "above_50": {
+          "n": 31,
+          "success": 19
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5795727818684145,
+        "success_rate": 0.574468085106383,
+        "brier": 0.21448539800362257,
+        "log_loss": 0.6160506608597885,
+        "above_60": {
+          "n": 19,
+          "success": 14
+        },
+        "above_50": {
+          "n": 30,
+          "success": 20
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.6045766371074323,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2414139402632208,
+        "log_loss": 0.6713113679091254,
+        "above_60": {
+          "n": 19,
+          "success": 14
+        },
+        "above_50": {
+          "n": 36,
+          "success": 20
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.582166384909946,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22581111219427918,
+        "log_loss": 0.6351216187038109,
+        "above_60": {
+          "n": 17,
+          "success": 11
+        },
+        "above_50": {
+          "n": 32,
+          "success": 19
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.6090944007517356,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22498241454228868,
+        "log_loss": 0.6338181430579007,
+        "above_60": {
+          "n": 21,
+          "success": 14
+        },
+        "above_50": {
+          "n": 33,
+          "success": 20
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5636846573016786,
+        "success_rate": 0.574468085106383,
+        "brier": 0.22953017246042792,
+        "log_loss": 0.6434997644958624,
+        "above_60": {
+          "n": 21,
+          "success": 15
+        },
+        "above_50": {
+          "n": 26,
+          "success": 16
+        }
+      }
+    ],
+    "category_p26_a2": [
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5832793599870867,
+        "success_rate": 0.574468085106383,
+        "brier": 0.26040059859821274,
+        "log_loss": 0.7205082411057238,
+        "above_60": {
+          "n": 19,
+          "success": 10
+        },
+        "above_50": {
+          "n": 32,
+          "success": 20
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5722208770920976,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2708815989174324,
+        "log_loss": 0.7332694263030657,
+        "above_60": {
+          "n": 21,
+          "success": 12
+        },
+        "above_50": {
+          "n": 33,
+          "success": 18
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.596911413092824,
+        "success_rate": 0.574468085106383,
+        "brier": 0.26338240459632295,
+        "log_loss": 0.71694615523436,
+        "above_60": {
+          "n": 25,
+          "success": 13
+        },
+        "above_50": {
+          "n": 36,
+          "success": 21
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5713472150762182,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2495141466168014,
+        "log_loss": 0.6875526051964931,
+        "above_60": {
+          "n": 17,
+          "success": 10
+        },
+        "above_50": {
+          "n": 32,
+          "success": 19
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5876824753084551,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24796924608474932,
+        "log_loss": 0.6841385477489051,
+        "above_60": {
+          "n": 23,
+          "success": 13
+        },
+        "above_50": {
+          "n": 34,
+          "success": 21
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5772565398545241,
+        "success_rate": 0.574468085106383,
+        "brier": 0.23584000965374827,
+        "log_loss": 0.6589845359073312,
+        "above_60": {
+          "n": 19,
+          "success": 11
+        },
+        "above_50": {
+          "n": 34,
+          "success": 22
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5744706072253665,
+        "success_rate": 0.574468085106383,
+        "brier": 0.25486541201759055,
+        "log_loss": 0.7041155151261682,
+        "above_60": {
+          "n": 18,
+          "success": 10
+        },
+        "above_50": {
+          "n": 34,
+          "success": 21
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5814351865863624,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2506615919910647,
+        "log_loss": 0.6936985038123872,
+        "above_60": {
+          "n": 22,
+          "success": 12
+        },
+        "above_50": {
+          "n": 35,
+          "success": 22
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5947887977563229,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2589872344879003,
+        "log_loss": 0.7098258311546956,
+        "above_60": {
+          "n": 24,
+          "success": 13
+        },
+        "above_50": {
+          "n": 37,
+          "success": 22
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5822881672265771,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2705327859634351,
+        "log_loss": 0.732674346934398,
+        "above_60": {
+          "n": 21,
+          "success": 11
+        },
+        "above_50": {
+          "n": 33,
+          "success": 18
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.579507783259183,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2669621084377989,
+        "log_loss": 0.7313947913577211,
+        "above_60": {
+          "n": 20,
+          "success": 10
+        },
+        "above_50": {
+          "n": 31,
+          "success": 19
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.586856733553262,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2548617572889968,
+        "log_loss": 0.6994634852271563,
+        "above_60": {
+          "n": 21,
+          "success": 12
+        },
+        "above_50": {
+          "n": 36,
+          "success": 21
+        }
+      }
+    ],
+    "rules_k16_c0.01": [
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5768087136422869,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2435787042717304,
+        "log_loss": 0.6802269719676974,
+        "above_60": {
+          "n": 3,
+          "success": 3
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.573557966468954,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24461520150292465,
+        "log_loss": 0.6823727403632933,
+        "above_60": {
+          "n": 1,
+          "success": 1
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5742613069373094,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24311857417823116,
+        "log_loss": 0.6792436315478,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5767993252535409,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2467312475739668,
+        "log_loss": 0.6866923396679431,
+        "above_60": {
+          "n": 2,
+          "success": 1
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5754301007723108,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24608023686144603,
+        "log_loss": 0.6853356620570441,
+        "above_60": {
+          "n": 0,
+          "success": 0
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5759129380940333,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24581605890208758,
+        "log_loss": 0.6847644209920564,
+        "above_60": {
+          "n": 5,
+          "success": 3
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5728382056267692,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24746828733523052,
+        "log_loss": 0.6881882557334349,
+        "above_60": {
+          "n": 3,
+          "success": 1
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.573264347748499,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2452944328139291,
+        "log_loss": 0.6837600266430863,
+        "above_60": {
+          "n": 1,
+          "success": 1
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5733842267916616,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24266009550169723,
+        "log_loss": 0.6783183715072734,
+        "above_60": {
+          "n": 1,
+          "success": 1
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5782965695830876,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2439927407540362,
+        "log_loss": 0.6810330114865484,
+        "above_60": {
+          "n": 5,
+          "success": 3
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5742388457714419,
+        "success_rate": 0.574468085106383,
+        "brier": 0.24375962751615587,
+        "log_loss": 0.680579342532069,
+        "above_60": {
+          "n": 4,
+          "success": 4
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      },
+      {
+        "n": 47,
+        "success": 27,
+        "mean_probability": 0.5769442501791887,
+        "success_rate": 0.574468085106383,
+        "brier": 0.2477939831324502,
+        "log_loss": 0.6887930822674202,
+        "above_60": {
+          "n": 4,
+          "success": 4
+        },
+        "above_50": {
+          "n": 47,
+          "success": 27
+        }
+      }
+    ]
+  },
+  "stored_predictions": {
+    "baseline": {
+      "n": 25,
+      "success": 11,
+      "mean_probability": 0.5739311036636285,
+      "success_rate": 0.44,
+      "brier": 0.2515507093539341,
+      "log_loss": 0.6962165783941586,
+      "above_60": {
+        "n": 8,
+        "success": 5
+      },
+      "above_50": {
+        "n": 25,
+        "success": 11
+      }
+    },
+    "adaptive_v4": {
+      "n": 25,
+      "success": 11,
+      "mean_probability": 0.5932380952380953,
+      "success_rate": 0.44,
+      "brier": 0.2738056689342404,
+      "log_loss": 0.76370278115039,
+      "above_60": {
+        "n": 15,
+        "success": 8
+      },
+      "above_50": {
+        "n": 17,
+        "success": 9
+      }
+    },
+    "logistic": {
+      "n": 25,
+      "success": 11,
+      "mean_probability": 0.5555767837625367,
+      "success_rate": 0.44,
+      "brier": 0.24149912123663128,
+      "log_loss": 0.6758801096873134,
+      "above_60": {
+        "n": 8,
+        "success": 5
+      },
+      "above_50": {
+        "n": 20,
+        "success": 10
+      }
+    }
+  },
+  "frozen_reproduction_error": 6.88338275267597e-14,
+  "elapsed_seconds": 6.179251514000498,
+  "limitations": [
+    "All data were already known; the temporal replay is retrospective, not a new external experiment.",
+    "The newest five batches are not used to rank or tune candidates. Do not change the winner after seeing their results.",
+    "Training snapshots preserve labels as they actually existed, including temporary FAIL labels later corrected.",
+    "Excluded IDs remain in evaluation. Active training includes only currently active labels.",
+    "Feature screening, scaling and fitting never use test IDs or their labels.",
+    "Rule and candidate definitions were designed after earlier work; selection bias is not eliminated by this audit.",
+    "Repeated CV reuses the same active records; repeats are not new independent observations.",
+    "No finite dataset here guarantees that every high-probability link succeeds."
+  ]
+}

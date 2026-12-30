@@ -56,8 +56,7 @@ async function integratedFlow(limit: number, scenario: 'rateLimit' | 'safeFill' 
     webNavigation: { getAllFrames: async () => [{ frameId: 3, url: `https://services.sheerid.com/verify/${programId}/?verificationId=${verificationId()}` }] }
   };
   const source = await readFile(new URL('../extensions/chatgpt-login-helper/student_workflow.js', import.meta.url), 'utf8');
-  runInNewContext(source, { chrome, crypto: { randomUUID }, URL, Date, AbortController, Uint8Array, btoa, setTimeout: (fn: () => void, ms: number) => setTimeout(fn, ms < 10000 ? 1 : ms), clearTimeout, console: { info() {}, log() {}, warn() {}, error() {} },
-    SESSION_TRANSPORT_KEY: 'test.login.transport', storageGet: async () => 'dom' });
+  runInNewContext(source, { chrome, crypto: { randomUUID }, URL, Date, AbortController, Uint8Array, btoa, setTimeout: (fn: () => void, ms: number) => setTimeout(fn, ms < 10000 ? 1 : ms), clearTimeout, console: { info() {}, log() {}, warn() {}, error() {} } });
   await new Promise(resolve => setImmediate(resolve)); hotkey('start-student-verification');
   try {
     let visible: any;

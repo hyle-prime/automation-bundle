@@ -11,7 +11,31 @@ type Internals = {
   nativeAuthRenewalTimer?: NodeJS.Timeout;
   writeNativeAuthState(port: number): Promise<void>;
   removeNativeAuthState(): Promise<void>;
+  replaceNativeAuthState(path: string, replace: (source: string, target: string) => Promise<void>, wait: (milliseconds: number) => Promise<void>): Promise<void>;
 };
+
+test('Windows sharing errors retry atomic state replacement with a bounded delay', async () => {
+  const f = await fixture();
+  const delays: number[] = [];
+  let attempts = 0;
+  await f.internals.replaceNativeAuthState('temporary', async () => {
+    if (++attempts <= 3) throw Object.assign(new Error('locked'), { code: 'EPERM' });
+  }, async delay => { delays.push(delay); });
+  assert.equal(attempts, 4);
+  assert.deepEqual(delays, [25, 50, 100]);
+  attempts = 0;
+  await assert.rejects(f.internals.replaceNativeAuthState('temporary', async () => {
+    attempts++;
+    throw Object.assign(new Error('locked'), { code: 'EPERM' });
+  }, async () => {}), { code: 'EPERM' });
+  assert.equal(attempts, 7);
+  attempts = 0;
+  await assert.rejects(f.internals.replaceNativeAuthState('temporary', async () => {
+    attempts++;
+    throw Object.assign(new Error('missing'), { code: 'ENOENT' });
+  }, async () => {}), { code: 'ENOENT' });
+  assert.equal(attempts, 1);
+});
 async function fixture(ttlMs = 90, persist = true) {
   const folder = await mkdtemp(join(tmpdir(), "gla-native-lifecycle-"));
   const path = join(folder, "auth.json");
@@ -29,7 +53,7 @@ async function absent(path: string) {
   await assert.rejects(readFile(path), { code: "ENOENT" });
 }
 async function relay(path: string): Promise<Record<string, unknown>> {
-  const executable = new URL("../extensions/chatgpt-login-helper/native-host/gla_chatgpt_native_relay.exe", import.meta.url);
+  const executable = new URL("../extensions/chatgpt-login-helper/native-host/gla_chatgpt_native_relay_persistent.exe", import.meta.url);
   const child = spawn(fileURLToPath(executable), [], { env: { ...process.env, GLA_CHATGPT_BRIDGE_AUTH_PATH: path }, windowsHide: true });
   const payload = Buffer.from(JSON.stringify({ path: "/student-workflow", payload: { action: "probe" } }));
   const header = Buffer.alloc(4); header.writeUInt32LE(payload.length);
@@ -67,7 +91,8 @@ test("idle bridge renews auth past its original TTL and the actual native relay 
   await absent(f.path);
 });
 
-test("repeated start keeps one renewal timer and restart renews again", async () => {
+test("repeated start keeps one renewal timer and restart renews again", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.now() });
   const f = await fixture(600);
   try {
     const first = await f.bridge.start();
@@ -80,8 +105,19 @@ test("repeated start keeps one renewal timer and restart renews again", async ()
     await f.bridge.stop(); await absent(f.path);
     assert.equal(f.internals.nativeAuthRenewalTimer, undefined);
     await f.bridge.start();
-    const state = JSON.parse(await readFile(f.path, "utf8"));
-    await until(async () => JSON.parse(await readFile(f.path, "utf8")).createdAt > state.createdAt);
+    const before = JSON.parse(await readFile(f.path, "utf8"));
+    const renewal = t.mock.method(f.internals, "writeNativeAuthState");
+    t.mock.timers.tick(199);
+    assert.equal(renewal.mock.callCount(), 0);
+    t.mock.timers.tick(1);
+    await new Promise<void>(resolve => setImmediate(resolve));
+    assert.equal(renewal.mock.callCount(), 1);
+    await renewal.mock.calls[0]!.result;
+    await new Promise<void>(resolve => setImmediate(resolve));
+    assert.notEqual(f.internals.nativeAuthRenewalTimer, timer);
+    const after = JSON.parse(await readFile(f.path, "utf8"));
+    assert.ok(after.createdAt > before.createdAt);
+    assert.ok(after.expiresAt > before.expiresAt);
     assert.ok(f.internals.nativeAuthRenewalTimer);
   } finally { await f.bridge.stop(); }
 });
@@ -153,6 +189,24 @@ test("auth cleanup failure remains visible and does not prevent a successful res
     assert.equal(state.port, endpoint.port);
     assert.equal((await fetch(`http://${endpoint.host}:${endpoint.port}/health`)).status, 200);
     await until(async () => JSON.parse(await readFile(f.path, "utf8")).createdAt > state.createdAt);
+  } finally { await f.bridge.stop(); }
+  await absent(f.path);
+});
+
+test("concurrent Windows relay snapshots and repeated starts share one valid transport", { timeout: 20000 }, async () => {
+  const f = await fixture(60000);
+  f.bridge.setStudentWorkflowHandler(async () => ({ ok: true, status: "snapshot_probe" }));
+  try {
+    const endpoint = await f.bridge.start();
+    const before = await readFile(f.path, "utf8");
+    const calls = Array.from({ length: 6 }, () => relay(f.path));
+    const replies = await Promise.all(calls);
+    for (const response of replies) {
+      assert.equal(response.httpStatus, 200);
+      assert.equal(response.status, "snapshot_probe");
+    }
+    await Promise.all(Array.from({ length: 9 }, async () => assert.deepEqual(await f.bridge.start(), endpoint)));
+    assert.equal(before === await readFile(f.path, "utf8"), true);
   } finally { await f.bridge.stop(); }
   await absent(f.path);
 });

@@ -18,6 +18,7 @@ const navigation: Array<{ page: AppPage; label: string; icon: typeof CirclesFour
   { page: "config", label: "Config", icon: FolderOpen },
   { page: "dry-run", label: "Dry-run", icon: ListChecks },
   { page: "create", label: "Create", icon: Browsers },
+  { page: "auto-create", label: "Auto Create", icon: ArrowsClockwise },
   { page: "cliproxy-latency", label: "CliProxy · Top N", icon: ChartDonut },
   { page: "register", label: "Register", icon: UserPlus },
   { page: "verify-student", label: "Verify", icon: CheckSquareOffset },
@@ -79,7 +80,7 @@ export function Sidebar() {
       <div className="surface-card relative mt-4 shrink-0 p-4">
         <div className="text-[11px] font-semibold text-[#fff1cf]">Safety boundary</div>
         <p className="mt-2 text-[11px] leading-[1.6] text-[#a99976]">
-          GoLogin uses local UI automation. GPM uses its loopback Local API. Neither provider binds a public debug endpoint or edits profile folders directly.
+          GoLogin uses local UI automation. Auto Create may remove only the verified local cache of an owned, stopped profile; cloud records remain untouched.
         </p>
       </div>
     </aside>

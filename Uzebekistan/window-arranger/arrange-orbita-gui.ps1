@@ -13,7 +13,8 @@ param(
     [int]$MarginBottom = 0,
     [switch]$NoSort,
     [switch]$NoRestore,
-    [switch]$Json
+    [switch]$Json,
+    [switch]$FramedJson
 )
 
 Set-StrictMode -Version 2.0
@@ -1852,7 +1853,9 @@ function Invoke-HeadlessMode {
 
         $result = Convert-HeadlessStateForJson -State $state -RunMode $Mode -MovedWindows $moved
         if ($Json) {
-            Write-Output ($result | ConvertTo-Json -Depth 8)
+            if ($FramedJson) {
+                [Console]::Out.WriteLine('GLA_ARRANGER_RESULT:' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($result | ConvertTo-Json -Depth 8))))
+            } else { Write-Output ($result | ConvertTo-Json -Depth 8) }
         }
         else {
             Write-Output $result
@@ -1869,7 +1872,9 @@ function Invoke-HeadlessMode {
             error        = $_.Exception.Message
         }
         if ($Json) {
-            Write-Output ($result | ConvertTo-Json -Depth 8)
+            if ($FramedJson) {
+                [Console]::Out.WriteLine('GLA_ARRANGER_RESULT:' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($result | ConvertTo-Json -Depth 8))))
+            } else { Write-Output ($result | ConvertTo-Json -Depth 8) }
         }
         else {
             Write-Error $_.Exception.Message

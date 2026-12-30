@@ -1,5 +1,4 @@
 import type { ChatGptAccountInput, SafeChatGptAccountPreview } from "./chatgptLoginTypes.js";
-import { maskEmail } from "../utils/identity.js";
 export { redactChatGptSensitive } from "./chatgptRedaction.js";
 
 const BASE32_TOTP = /^[A-Z2-7]+=*$/;
@@ -44,9 +43,12 @@ export function parseChatGptAccountLines(
   return accounts;
 }
 
+const PREVIEW_EMAIL = /^([a-z0-9])[a-z0-9_%+-]*(?:\.[a-z0-9_%+-]+)*@((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})$/i;
+
 export function safeChatGptAccountPreview(account: ChatGptAccountInput): SafeChatGptAccountPreview {
+  const email = PREVIEW_EMAIL.exec(account.username);
   return {
-    username: maskEmail(account.username),
+    username: email ? `${email[1]}***@${email[2]}` : "***",
     passwordMasked: "***",
     totpSecretMasked: "***"
   };

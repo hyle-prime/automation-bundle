@@ -4,10 +4,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { buildWindowSetMonitorScript } from "./core/autoWindowArrangeWatcher.js";
-import { resolveWindowArrangerDir } from "./core/windowArrangerService.js";
 
 const externalScript = join(
-  resolveWindowArrangerDir(process.cwd(), process.env.WINDOW_ARRANGER_DIR),
+  process.env.WINDOW_ARRANGER_DIR ?? "C:\\New_folder\\Code\\python\\Uzebekistan\\window-arranger",
   "arrange-orbita-gui.ps1"
 );
 

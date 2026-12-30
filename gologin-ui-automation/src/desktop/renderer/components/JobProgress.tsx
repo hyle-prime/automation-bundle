@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAppStore } from "../store/appStore.js";
+import { progressCounts, progressLogMetrics } from "./jobProgressMetrics.js";
 
 function duration(seconds: number): string {
   if (seconds < 60) return `${Math.max(0, Math.round(seconds))}s`;
@@ -9,7 +10,7 @@ function duration(seconds: number): string {
 }
 
 export function JobProgress() {
-  const profiles = Object.values(useAppStore((state) => state.profiles));
+  const profiles = useAppStore((state) => state.profiles);
   const action = useAppStore((state) => state.currentAction);
   const jobStatus = useAppStore((state) => state.jobStatus);
   const startedAt = useAppStore((state) => state.jobStartedAt);
@@ -23,40 +24,19 @@ export function JobProgress() {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, [jobStatus]);
-  const gpmLoginPhase = activeBrowserProvider === "gpm"
-    && currentCommand === "quick-create"
-    && logs.some((record) => record.action.startsWith("chatgpt:"));
-  const terminalLoginProfiles = new Set(logs.flatMap((record) => {
-    const status = record.action.replace("chatgpt:", "");
-    return record.profile && record.action.startsWith("chatgpt:") && [
-      "login_success",
-      "already_logged_in",
-      "claim_offer_waiting_for_user",
-      "claim_offer_completed",
-      "manual_action_required",
-      "invalid_credentials",
-      "invalid_totp",
-      "failed",
-      "stopped"
-    ].includes(status) ? [record.profile] : [];
-  }));
-  const complete = profiles.filter((profile) => {
-    if (!["success", "failed", "skipped", "unknown"].includes(profile.status)) return false;
-    if (!gpmLoginPhase || profile.status !== "success") return true;
-    return terminalLoginProfiles.has(profile.name);
-  }).length;
-  const failed = profiles.filter((profile) => profile.status === "failed").length;
-  const unknown = profiles.filter((profile) => profile.status === "unknown").length;
-  const percent = profiles.length ? Math.round((complete / profiles.length) * 100) : jobStatus === "success" ? 100 : 0;
+  const checkLogin = activeBrowserProvider === "gpm" && currentCommand === "quick-create";
+  const { terminalProfiles, batchMessage } = useMemo(
+    () => progressLogMetrics(logs, checkLogin), [logs, checkLogin]
+  );
+  const { total, complete, failed, unknown, activeIndex } = useMemo(
+    () => progressCounts(profiles, terminalProfiles), [profiles, terminalProfiles]
+  );
+  const percent = total ? Math.round((complete / total) * 100) : jobStatus === "success" ? 100 : 0;
   const elapsedSeconds = startedAt ? ((finishedAt ?? now) - startedAt) / 1000 : 0;
   const averageSeconds = complete ? elapsedSeconds / complete : 0;
-  const remainingSeconds = complete && profiles.length > complete
-    ? averageSeconds * (profiles.length - complete)
+  const remainingSeconds = complete && total > complete
+    ? averageSeconds * (total - complete)
     : 0;
-  const activeIndex = profiles.findIndex((profile) =>
-    ["running", "creating", "verifying"].includes(profile.status)
-  );
-  const batchMessage = [...logs].reverse().find((record) => record.action === "create:batch-capability")?.message;
   const creationMode = activeBrowserProvider === "gpm"
     ? "Local API"
     : batchMessage?.includes("unavailable") ? "Sequential" : "UI session";
@@ -67,7 +47,7 @@ export function JobProgress() {
     ? `${failed} failed`
     : unknown
       ? `${unknown} unknown`
-      : complete === profiles.length && profiles.length
+      : complete === total && total
         ? "All profiles resolved"
         : `${complete} resolved`;
 
@@ -89,14 +69,14 @@ export function JobProgress() {
       </div>
       <div className="mt-3 flex justify-between text-[11px] text-[#8b7d63]">
         <span className={failed ? "text-red-200" : unknown ? "text-amber-200" : undefined}>{summary}</span>
-        <span>{profiles.length} profiles</span>
+        <span>{total} profiles</span>
       </div>
       <div className="mt-4 grid grid-cols-5 gap-2 border-t border-white/[0.065] pt-4 text-[11px]">
         {[
           ["Elapsed", duration(elapsedSeconds)],
           ["Average", complete ? `${averageSeconds.toFixed(1)}s/profile` : "Calculating"],
-          ["Remaining", remainingSeconds ? duration(remainingSeconds) : complete === profiles.length ? "Complete" : "Calculating"],
-          ["Current", activeIndex >= 0 ? `${activeIndex + 1} of ${profiles.length}` : complete === profiles.length ? "Complete" : "Queued"],
+          ["Remaining", remainingSeconds ? duration(remainingSeconds) : complete === total ? "Complete" : "Calculating"],
+          ["Current", activeIndex >= 0 ? `${activeIndex + 1} of ${total}` : complete === total ? "Complete" : "Queued"],
           ["Mode", `${creationMode} / ${verificationMode}`]
         ].map(([label, value]) => (
           <div key={label} className="surface-card px-3 py-2">

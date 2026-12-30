@@ -1,4 +1,5 @@
-import { mkdir } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { mkdir, unlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import type { Page } from "playwright";
 import { atomicWriteFile } from "./atomicFile.js";
@@ -9,6 +10,7 @@ function safeName(value: string): string {
 }
 
 let screenshotRoot = resolve("artifacts", "screenshots");
+const pendingCaptures = new Set<string>();
 
 export function setScreenshotRoot(path: string): void {
   screenshotRoot = resolve(path);
@@ -22,19 +24,34 @@ export async function capturePage(
   const directory = resolve(root);
   await mkdir(directory, { recursive: true });
   await enforceRetention(directory, {
+    kind: "capture",
+    exclude: pendingCaptures,
     maxAgeMs: 14 * 24 * 60 * 60_000,
     maxBytes: 250 * 1024 * 1024
   });
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const base = `${stamp}-${safeName(label)}`;
+  const base = `operator-capture-${randomBytes(16).toString("hex")}-${safeName(label)}`;
   const screenshotPath = join(directory, `${base}.png`);
   const snapshotPath = join(directory, `${base}.json`);
+  pendingCaptures.add(screenshotPath);
+  pendingCaptures.add(snapshotPath);
+  try {
+    return await writeCapture(page, screenshotPath, snapshotPath);
+  } catch (error) {
+    await unlink(screenshotPath).catch(() => undefined);
+    throw error;
+  } finally {
+    pendingCaptures.delete(screenshotPath);
+    pendingCaptures.delete(snapshotPath);
+  }
+}
 
+async function writeCapture(page: Page, screenshotPath: string, snapshotPath: string) {
   let screenshot: string | undefined;
   try {
     await page.screenshot({ path: screenshotPath, animations: "disabled", timeout: 15000 });
     screenshot = screenshotPath;
   } catch {
+    await unlink(screenshotPath).catch(() => undefined);
     screenshot = undefined;
   }
 

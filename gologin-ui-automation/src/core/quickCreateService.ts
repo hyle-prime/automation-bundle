@@ -8,8 +8,10 @@ import {
   buildQuickProfileNames,
   createProfiles,
   readAllProfileNames,
+  type ProfileCreationOutcome,
   type ProfileCreationOptions
 } from "../gologin/profiles.js";
+import { readVerifiedProfileIdentity, type VerifiedProfileIdentity } from "../gologin/profileRuntime.js";
 import { CREATION_ADVANCED_DEFAULTS } from "../gologin/advancedSettings.js";
 import { GoLoginCreationSettingsSchema, resolveGoLoginCreationProfile, goLoginCreationSummary } from "./gologinCreationPolicy.js";
 import { addProfileButton } from "../gologin/selectors.js";
@@ -20,6 +22,7 @@ import {
 } from "./chatgptAccountParser.js";
 import {
   chatGptStartupUrl,
+  DEFAULT_CHATGPT_EXTENSION_BRIDGE_PORT,
   EXPECTED_CHATGPT_HELPER_VERSION,
   generateChatGptLoginNonce,
   maskNonce
@@ -29,9 +32,11 @@ import { loginChatGptForCreatedProfilesBatch } from "./chatgptLoginBatchService.
 import type {
   ChatGptAccountInput,
   ChatGptAutoLoginOptions,
-  ChatGptLoginBatchResult
+  ChatGptLoginBatchResult,
+  CreatedProfileSummary
 } from "./chatgptLoginTypes.js";
 import { reserveAccountAssignments } from "./accountAssignmentLedger.js";
+import type { AccountAssignmentEntry } from "./accountAssignmentLedger.js";
 import { isKnownCountry, normalizeCountryCode } from "./countries.js";
 import {
   fetchCliproxyCredentials,
@@ -93,6 +98,18 @@ export function quickCreateChatGptStartupUrl(
   return chatGptStartupUrl(nonce, undefined, url.toString());
 }
 
+/** Start the scoped Nối bootstrap on the normal ChatGPT origin. Orbita blocks
+ * direct navigation to unpacked chrome-extension:// pages in new profiles;
+ * the content script forwards this tuple through the extension worker. */
+export function quickCreateNoiBootstrapUrl(nonce: string, bootstrapAttemptId: string, port = DEFAULT_CHATGPT_EXTENSION_BRIDGE_PORT): string {
+  if (!/^[a-f0-9]{48}$/.test(nonce) || !/^[a-f0-9]{48}$/.test(bootstrapAttemptId) || nonce === bootstrapAttemptId || !Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("Invalid Nối bootstrap nonce or port.");
+  }
+  const url = new URL("https://chatgpt.com/auth/login");
+  url.search = new URLSearchParams({ gla_job: nonce, gla_boot: bootstrapAttemptId, gla_port: String(port) }).toString();
+  return url.toString();
+}
+
 export const QUICK_CREATE_ACCOUNT_POLICY = {
   allowAccountReuse: true,
   requireUniqueAccount: false
@@ -133,17 +150,54 @@ export interface QuickCreateExecutionPolicy {
   registerFingerprintProfiles?: boolean;
   registrationStartupUrl?: string;
   registrationStartupUrls?: string[];
+  additionalLoginPlacementProfileNames?: string[];
+  loginPlacementRows?: number;
+  /** Stable zero-based slot for a single Auto Create owner. */
+  loginPlacementIndex?: number;
+  /** Auto Create only: require the exact Thai free-offer control after login. */
+  autoCreateOfferGate?: boolean;
+  autoCreateRunId?: string;
+  onAutoCreateWorkflowStarted?: (profile: CreatedProfileSummary, account: ChatGptAccountInput) => void | Promise<void>;
+  onAutoCreateSuccessOwnerReview?: (profile: CreatedProfileSummary) => void | Promise<void>;
+  onAutoCreatePaymentSuccess?: (profile: CreatedProfileSummary, account: ChatGptAccountInput) => void | Promise<void>;
+  /** Observe Success immediately. The receiver must confirm durable output before closing. */
+  onAutoCreateSuccessObserved?: (profile: CreatedProfileSummary, account: ChatGptAccountInput) => void | Promise<void>;
+  onAutoCreateLoginReceipt?: (profile: CreatedProfileSummary,
+    observation: import("./chatgptExtensionBridge.js").AutoCreateLoginReceiptObservation) => Promise<boolean>;
+  onTrialNoiTerminal?: (profile: CreatedProfileSummary, event: import("./autoCreateSupervisor.js").NoiOfferTerminalEvent) => Promise<boolean>;
+  trialNoiNetworkVerifier?: (profile: CreatedProfileSummary, attemptId: string) => Promise<boolean>;
+  /** Stable proxy intent reserved by the Nối owner before the profile opens. */
+  trialNoiProxyRequestId?: string;
+  noiAuthority?: (kind: "proxy" | "login", requestId: string, profileId: string) => boolean;
+  /** Auto Create may skip the redundant post-create settings readback. */
+  skipSettingsReadback?: boolean;
+  trialNoiBootstrapVerifier?: (profile: CreatedProfileSummary, claim: { tabId: number; documentId: string; bootstrapAttemptId: string }) => Promise<boolean>;
+  trialNoiBootstrapObserver?: (profile: CreatedProfileSummary, nonce: string, claim: { tabId: number; documentId: string; bootstrapAttemptId: string }) => Promise<void>;
+  /** Single-profile Auto Create only. Ordinary Quick Create keeps its existing fast path. */
+  autoCreateConfirmation?: {
+    intent: (jobId: string, names: readonly string[]) => Promise<void>;
+    outcome: (jobId: string, outcomes: readonly ProfileCreationOutcome[],
+      readRow: (name: string, id: string) => Promise<VerifiedProfileIdentity>) => Promise<void>;
+  };
+  onRuntimeProfiles?: (profiles: CreatedProfileSummary[]) => void | Promise<void>;
+  onAccountAssignments?: (assignments: AccountAssignmentEntry[]) => void | Promise<void>;
+  onLoginStarted?: (completion: Promise<ChatGptLoginBatchResult>, profiles: CreatedProfileSummary[]) => void;
+  onLoginUiReady?: () => void;
+  onProfileLaunchUiReady?: (profiles: CreatedProfileSummary[]) => void | Promise<void>;
+  postLaunchGoLoginUi?: <T>(task: () => Promise<T>) => Promise<T>;
 }
 
 export function resolveQuickCreateProfileCreationPolicy(
   autoLoginEnabled: boolean,
-  requested?: QuickCreateProfileCreationPolicy
+  requested?: QuickCreateProfileCreationPolicy,
+  requireExactCreateIdentity = false
 ): QuickCreateProfileCreationPolicy {
   if (!autoLoginEnabled) return requested ?? QUICK_CREATE_PROFILE_CREATION_POLICY;
   return {
     ...(requested ?? QUICK_CREATE_AUTO_LOGIN_PROFILE_CREATION_POLICY),
     deferConfirmationUntilBatchEnd: false,
-    skipRowConfirmation: true,
+    // Normal Quick Create uses Run-time lookup; the Auto Create slot needs a bound ID earlier.
+    skipRowConfirmation: !requireExactCreateIdentity,
     reconciliationTimeoutMs: requested?.reconciliationTimeoutMs
       ?? QUICK_CREATE_AUTO_LOGIN_PROFILE_CREATION_POLICY.reconciliationTimeoutMs,
     freshNamesPrevalidatedAtBatchStart: true
@@ -160,6 +214,17 @@ export function isConfirmedQuickCreateProfileOutcome(outcome: {
   if (outcome.status !== "success") return false;
   if (outcome.confirmationSkipped === true) return true;
   return outcome.rowConfirmed === true
+    && /^[a-f0-9]{24}$/.test(outcome.confirmedProfileId ?? "");
+}
+
+/** A trial bootstrap may start only with confirmed identity and row evidence. */
+export function canStartTrialNoiProfile(
+  outcome: Parameters<typeof isConfirmedQuickCreateProfileOutcome>[0],
+  settingsReadbackRequired = true
+): boolean {
+  return isConfirmedQuickCreateProfileOutcome(outcome)
+    && (!settingsReadbackRequired || outcome.settingsVerified === "success")
+    && outcome.rowConfirmed === true
     && /^[a-f0-9]{24}$/.test(outcome.confirmedProfileId ?? "");
 }
 
@@ -378,7 +443,8 @@ function normalizeChatGptAutoLoginOptions(options?: ChatGptAutoLoginOptions): Ch
     allowAccountReuse: QUICK_CREATE_ACCOUNT_POLICY.allowAccountReuse,
     autoArrangeProfileWindows: options?.autoArrangeProfileWindows ?? true,
     startupUrlBase: options?.startupUrlBase,
-    validationScenario: options?.validationScenario
+    validationScenario: options?.validationScenario,
+    placementProfileNames: options?.placementProfileNames
   };
 }
 
@@ -627,6 +693,33 @@ export async function prepareQuickCreateProfiles(
   };
 }
 
+/** Reservation and its owner callback must complete before the caller may issue Create. */
+export async function reserveQuickCreateAssignments(
+  rows: Array<{ account: ChatGptAccountInput; profile: string }>,
+  options: { supervised: boolean; createdJobId: string; autoCreateRunId?: string; allowAccountReuse?: boolean;
+    onAssignments?: QuickCreateExecutionPolicy["onAccountAssignments"] },
+  reserve: typeof reserveAccountAssignments = reserveAccountAssignments
+): Promise<AccountAssignmentEntry[]> {
+  if (options.supervised && (!options.createdJobId.trim()
+    || options.createdJobId === "quick-create-untracked" || !options.onAssignments)) {
+    throw new Error("Supervised Create requires an operation ID and assignment binding callback.");
+  }
+  const assignments = await reserve(rows, {
+    // A supervised owner must reserve atomically; a prior read alone cannot
+    // rule out another concurrent reservation.
+    allowAccountReuse: options.supervised ? false : options.allowAccountReuse,
+    ...(options.supervised ? { jobId: options.createdJobId, autoCreateRunId: options.autoCreateRunId } : {})
+  });
+  if (assignments.length !== rows.length || assignments.some((assignment, index) =>
+    !assignment.correlationId || assignment.profile !== rows[index]!.profile
+    || (options.supervised && (assignment.jobId !== options.createdJobId
+      || (options.autoCreateRunId !== undefined && assignment.autoCreateRunId !== options.autoCreateRunId))))) {
+    throw new Error("Create assignment binding does not match its reserved operation.");
+  }
+  await options.onAssignments?.(assignments.map(assignment => ({ ...assignment })));
+  return assignments;
+}
+
 export async function runQuickCreate(
   quantity: number,
   settings: RuntimeSettings,
@@ -646,8 +739,11 @@ export async function runQuickCreate(
   const autoLogin = mode.chatGptAutoLogin ?? normalizeChatGptAutoLoginOptions();
   const profileCreationPolicy = resolveQuickCreateProfileCreationPolicy(
     autoLogin.enabled,
-    executionPolicy.profileCreation
+    executionPolicy.profileCreation,
+    executionPolicy.autoCreateConfirmation !== undefined
   );
+  const skipSettingsReadback = executionPolicy.skipSettingsReadback === true
+    && executionPolicy.autoCreateConfirmation !== undefined;
   const registerFingerprintProfiles = executionPolicy.registerFingerprintProfiles
     ?? (autoLogin.enabled ? false : shouldRegisterQuickCreateFingerprintProfiles(profileCreationPolicy));
   let accounts: ChatGptAccountInput[] = [];
@@ -770,9 +866,12 @@ export async function runQuickCreate(
     const chatGptNonceMappings = autoLogin.enabled
       ? prepared.names.map((name, index) => {
           const nonce = generateChatGptLoginNonce();
-          logger.registerSecrets([nonce]);
+          const bootstrapAttemptId = executionPolicy.trialNoiNetworkVerifier ? generateChatGptLoginNonce() : undefined;
+          logger.registerSecrets([nonce, bootstrapAttemptId]);
           const profile = prepared.profiles[index]!;
-          const startupUrl = quickCreateChatGptStartupUrl(profile, nonce, autoLogin.startupUrlBase);
+          const startupUrl = executionPolicy.trialNoiNetworkVerifier
+            ? quickCreateNoiBootstrapUrl(nonce, bootstrapAttemptId!)
+            : quickCreateChatGptStartupUrl(profile, nonce, autoLogin.startupUrlBase);
           profile.startUrl = startupUrl;
           profile.advanced = {
             ...profile.advanced,
@@ -782,6 +881,7 @@ export async function runQuickCreate(
             profile: name,
             account: accounts[index]!.username,
             nonce,
+            bootstrapAttemptId,
             startupUrl
           };
         })
@@ -862,18 +962,21 @@ export async function runQuickCreate(
       }
     }
     if (autoLogin.enabled) {
-      const assignments = await reserveAccountAssignments(
+      const effectiveAccountReuse = executionPolicy.autoCreateConfirmation === undefined && Boolean(autoLogin.allowAccountReuse);
+      const assignments = await reserveQuickCreateAssignments(
         prepared.names.map((profile, index) => ({ profile, account: accounts[index]! })),
-        { allowAccountReuse: autoLogin.allowAccountReuse }
+        { supervised: executionPolicy.autoCreateConfirmation !== undefined,
+          createdJobId, autoCreateRunId: executionPolicy.autoCreateRunId, allowAccountReuse: autoLogin.allowAccountReuse,
+          onAssignments: executionPolicy.onAccountAssignments }
       );
       await logger.write({
         action: "chatgpt:account-assignments",
-        status: autoLogin.allowAccountReuse ? "warning" : "success",
-        message: autoLogin.allowAccountReuse
+        status: effectiveAccountReuse ? "warning" : "success",
+        message: effectiveAccountReuse
           ? "Account reuse was explicitly enabled for this Quick Create run"
           : "Account assignments were reserved without storing credentials",
         details: {
-          allowAccountReuse: Boolean(autoLogin.allowAccountReuse),
+          allowAccountReuse: effectiveAccountReuse,
           assignments: assignments.map((assignment) => ({
             profile: assignment.profile,
             correlationId: `${assignment.correlationId.slice(0, 10)}…`
@@ -882,13 +985,21 @@ export async function runQuickCreate(
       });
     }
     await logger.write({ action: "gologin:create-batch-start", status: "started", details: { requested: quantity } });
+    await executionPolicy.autoCreateConfirmation?.intent(createdJobId, prepared.names);
     const result = await createProfiles(page, config, logger, true, signal, {
       verificationMode: mode.proxyMode === "direct" ? "fast-create" : "proxy-pre-submit",
       applyAdvancedDuringCreate: true,
       ...profileCreationPolicy,
-      requireSettingsReadback: false,
+      // Auto Create already applies the complete creation policy before the
+      // submit. Reopening every profile's settings adds a second UI pass and
+      // can delay or lose the exact profile-to-login handoff. Immutable
+      // identity/row evidence remains required; only redundant post-create
+      // settings readback is skipped.
+      requireSettingsReadback: !skipSettingsReadback && Boolean(executionPolicy.trialNoiNetworkVerifier),
       jobId: createdJobId
     });
+    await executionPolicy.autoCreateConfirmation?.outcome(createdJobId, result.outcomes,
+      (name, id) => readVerifiedProfileIdentity(page, name, id, 5_000, true));
     await logger.write({ action: "gologin:create-batch-complete", status: result.failed || result.unknown ? "warning" : "success",
       details: { requested: result.requested, success: result.success, failed: result.failed, unknown: result.unknown } });
     await creationUiTrace?.setPhase("post_creation");
@@ -976,6 +1087,11 @@ export async function runQuickCreate(
       }
     }
     const successfulPairs = result.outcomes.flatMap((outcome) => {
+      // A matching form input is not proof that GoLogin persisted the internal
+      // URL. Auto Create keeps the exact row/ID binding as its start gate;
+      // its policy intentionally skips the redundant settings reopen pass.
+      if (executionPolicy.trialNoiNetworkVerifier
+        && !canStartTrialNoiProfile(outcome, !skipSettingsReadback)) return [];
       if (autoLogin.enabled && !isConfirmedQuickCreateProfileOutcome(outcome)) return [];
       if (outcome.status !== "success") return [];
       const index = prepared.names.indexOf(outcome.name);
@@ -986,6 +1102,7 @@ export async function runQuickCreate(
           name: outcome.name,
           profileId: outcome.confirmedProfileId,
           extensionNonce: mapping?.nonce,
+          bootstrapAttemptId: mapping?.bootstrapAttemptId,
           startupUrl: mapping?.startupUrl
         },
         account: accounts[index]
@@ -993,23 +1110,51 @@ export async function runQuickCreate(
     });
     if (autoLogin.enabled && successfulPairs.length) await creationUiTrace?.setPhase("login");
     actionTrace.setContext({ phase: autoLogin.enabled ? "login" : "post_creation", profile: undefined, attemptId: undefined });
+    if (successfulPairs.length && executionPolicy.onRuntimeProfiles) {
+      await executionPolicy.onRuntimeProfiles(successfulPairs.map((pair) => ({ ...pair.profile })));
+    }
     await logger.write({ action: "gologin:auto-login-plan", status: "planned", details: {
       enabled: autoLogin.enabled, eligibleProfiles: successfulPairs.length, requested: quantity,
       maxParallel: autoLogin.maxParallelLogin
     } });
-    const chatGptLogin = autoLogin.enabled && successfulPairs.length
-      ? await loginChatGptForCreatedProfilesBatch({
+    const chatGptLoginPromise = autoLogin.enabled && successfulPairs.length
+      ? loginChatGptForCreatedProfilesBatch({
           createdProfiles: successfulPairs.map((pair) => pair.profile),
           accounts: successfulPairs.map((pair) => pair.account),
           maxParallel: autoLogin.maxParallelLogin,
-          autoArrangeProfileWindows: true,
+          autoArrangeProfileWindows: autoLogin.autoArrangeProfileWindows,
           validationScenario: autoLogin.validationScenario,
+          autoCreateOfferGate: executionPolicy.autoCreateOfferGate === true,
+          onAutoCreateWorkflowStarted: executionPolicy.onAutoCreateWorkflowStarted,
+          onAutoCreateSuccessOwnerReview: executionPolicy.onAutoCreateSuccessOwnerReview,
+          onAutoCreatePaymentSuccess: executionPolicy.onAutoCreatePaymentSuccess,
+          onAutoCreateLoginReceipt: executionPolicy.onAutoCreateLoginReceipt,
+          onTrialNoiTerminal: executionPolicy.onTrialNoiTerminal,
+          trialNoiNetworkVerifier: executionPolicy.trialNoiNetworkVerifier,
+          noiProxyRequestId: executionPolicy.trialNoiProxyRequestId,
+          noiAuthority: executionPolicy.noiAuthority,
+          trialNoiBootstrapVerifier: executionPolicy.trialNoiBootstrapVerifier,
+          trialNoiBootstrapObserver: executionPolicy.trialNoiBootstrapObserver,
+          onLoginUiReady: executionPolicy.onLoginUiReady,
+          onProfileLaunchUiReady: executionPolicy.onProfileLaunchUiReady,
+          postLaunchGoLoginUi: executionPolicy.postLaunchGoLoginUi,
           settings,
           goLoginPage: page,
           logger,
-          signal
-        })
-      : undefined;
+          signal,
+          placementProfileNames: executionPolicy.loginPlacementIndex === undefined ? [
+            ...(executionPolicy.additionalLoginPlacementProfileNames ?? []),
+            ...successfulPairs.map((pair) => pair.profile.name)
+          ] : successfulPairs.map((pair) => pair.profile.name),
+          fixedPlacementRows: executionPolicy.loginPlacementRows,
+          ...(executionPolicy.loginPlacementIndex === undefined ? {} : {
+            fixedPlacementIndices: Object.fromEntries(successfulPairs.map((pair) =>
+              [pair.profile.name, executionPolicy.loginPlacementIndex!]))
+          })
+        }) : undefined;
+    if (chatGptLoginPromise) executionPolicy.onLoginStarted?.(chatGptLoginPromise,
+      successfulPairs.map((pair) => ({ ...pair.profile })));
+    const chatGptLogin = await chatGptLoginPromise;
     return {
       status: quickCreateCompletionStatus(result, chatGptLogin, signal?.aborted, fingerprintVerification, registerFingerprintProfiles),
       quantity,

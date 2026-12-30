@@ -11,6 +11,8 @@ function fixture(nativeResponse: Record<string,unknown> = { ok: false,reason:'st
   const session: Record<string, unknown> = {};
   const local: Record<string, unknown> = {};
   const calls = { attach: 0, capture: 0, native: 0 };
+  const externalMessages: Array<{ extensionId: string; payload: any }> = [];
+  let externalReply: (payload: any) => unknown = () => ({ ok: false, code: 'fixture_unavailable' });
   let url = 'https://chatgpt.com/';
   let pendingUrl: string | undefined;
   const storage = (values: Record<string, unknown>) => ({
@@ -28,6 +30,10 @@ function fixture(nativeResponse: Record<string,unknown> = { ok: false,reason:'st
       getURL: (path: string) => `chrome-extension://fixture-helper/${path}`,
       onInstalled: { addListener: () => {} },
       onMessage: { addListener: (fn: Function) => listeners.push(fn) },
+      sendMessage: async (extensionId: string, payload: any) => {
+        externalMessages.push({ extensionId, payload });
+        return externalReply(payload);
+      },
       sendNativeMessage: (_host: string, _request: unknown, callback: Function) => {
         calls.native++;
         callback(nativeResponse);
@@ -66,9 +72,30 @@ function fixture(nativeResponse: Record<string,unknown> = { ok: false,reason:'st
     for (const listener of listeners) handled = listener({ source: 'gla_chatgpt_helper', type, payload }, source, resolveMessage) === true || handled;
     if (!handled) reject(new Error('Message was not handled'));
   });
-  return { realm, calls, commands, sender, message,session,local,
+  return { realm, calls, commands, sender, message,session,local,externalMessages,
+    setExternalReply: (reply: (payload: any) => unknown) => { externalReply = reply; },
     navigate: (next: string, pending?: string) => { url = next; pendingUrl = pending; } };
 }
+
+test('Auto Create presence waits for the exact profile binding and does not return the email to the page', async () => {
+  const nonce = 'fixture-nonce-123', profileId = 'a'.repeat(24);
+  const f = fixture({ ok: true, mode: 'login', autoCreateOfferGate: true,
+    autoCreateAccountBinding: { jobId: nonce, profileId, email: 'winner@example.test' },
+    loginExpiresAt: Date.now() + 60_000 });
+  await f.message('gla_chatgpt_nonce_set', { nonce });
+  const payload = { type: 'presence', nonce, domain: 'chatgpt.com', state: 'boot' };
+  assert.equal((await f.message('gla_chatgpt_extension_event', payload)).ok, false);
+  f.setExternalReply((message) => ({ ok: true, profileId: message.profileId, jobId: message.jobId }));
+  const response = await f.message('gla_chatgpt_extension_event', payload);
+  assert.equal(response.ok, true);
+  assert.equal(response.autoCreateAccountBinding, undefined);
+  assert.equal(f.externalMessages.at(-1)?.extensionId, 'oeiofggfobphplhofdknonobekddbpgm');
+  assert.deepEqual(JSON.parse(JSON.stringify(f.local.gla_auto_create_account_binding_v1)), { profileId, jobId: nonce });
+  assert.equal(JSON.stringify(f.local.gla_auto_create_account_binding_v1).includes('@'), false);
+  const count = f.externalMessages.length;
+  assert.equal((await f.message('gla_chatgpt_extension_event', payload)).ok, true);
+  assert.equal(f.externalMessages.length, count);
+});
 
 test('full worker blocks login debugger and screenshots on student pages before attachment', async () => {
   const f = fixture();
@@ -166,8 +193,9 @@ test('shortcut startup with unavailable bridge never attaches debugger or retrie
 test('manifest uses the cache-isolated worker entrypoint containing the crash guard', () => {
   const root = resolve('extensions/chatgpt-login-helper');
   const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'));
-  assert.equal(manifest.version, '0.1.185');
-  assert.equal(manifest.background.service_worker, 'service_worker_20261130_native_pipeline.js');
-  const loader = readFileSync(resolve(root, manifest.background.service_worker), 'utf8');
-  assert.match(loader, /service_worker\.js\?build=20261130-native-pipeline/);
+  assert.equal(manifest.version, '0.1.212');
+  assert.equal(manifest.background.service_worker, 'noi-free-worker.js');
+  assert.ok(readFileSync(resolve(root, manifest.background.service_worker), 'utf8').includes('importScripts("service_worker_20261216_account_binding.js")'));
+  const loader = readFileSync(resolve(root, "service_worker_20261216_account_binding.js"), 'utf8');
+  assert.match(loader, /service_worker\.js\?build=20261216-auto-create-account-binding/);
 });

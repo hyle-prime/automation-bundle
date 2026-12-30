@@ -467,3 +467,27 @@ test('Pro claim cannot borrow adjacent Plus heading and Plus heading cannot bypa
     ? [f.cards[1].claim, f.button] : originalQuery(selector);
   assert.equal(f.hooks.findPromoOffer(), null);
 });
+
+
+test('Thai Plus pricing classification is exact, scoped and never clicks', () => {
+  for (const [label, expected] of [['เริ่มต้นใช้งาน', 'start'], ['รับสิทธิ์ฟรี', 'free']]) {
+    const f = fixture({ legacy: false, cardNames: ['ChatGPT Plus'], claimLabels: [label] });
+    f.show();
+    assert.equal(f.hooks.classifyThaiPlusPricingAction().kind, expected);
+    assert.equal(f.clicks(), 0);
+    f.cards[0].claim.disabled = true;
+    assert.equal(f.hooks.classifyThaiPlusPricingAction(), null);
+    f.cards[0].claim.disabled = false;
+    f.cards[0].claim.getClientRects = () => [];
+    assert.equal(f.hooks.classifyThaiPlusPricingAction(), null);
+  }
+  const other = fixture({ legacy: false, cardNames: ['ChatGPT Pro'], claimLabels: ['เริ่มต้นใช้งาน'] });
+  other.show();
+  assert.equal(other.hooks.classifyThaiPlusPricingAction(), null);
+  const duplicate = fixture({ legacy: false, cardNames: ['ChatGPT Plus', 'ChatGPT Plus'], claimLabels: ['เริ่มต้นใช้งาน', 'รับสิทธิ์ฟรี'] });
+  duplicate.show();
+  assert.equal(duplicate.hooks.classifyThaiPlusPricingAction(), null);
+  const substring = fixture({ legacy: false, cardNames: ['ChatGPT Plus'], claimLabels: ['เริ่มต้นใช้งาน now'] });
+  substring.show();
+  assert.equal(substring.hooks.classifyThaiPlusPricingAction(), null);
+});

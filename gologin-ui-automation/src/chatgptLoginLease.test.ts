@@ -6,6 +6,32 @@ import { ChatGptExtensionBridge, EXPECTED_CHATGPT_HELPER_VERSION, createNativeBr
 const secret = Buffer.alloc(32, 19).toString("base64");
 const account = { username: "lease@example.invalid", password: "fixture-only", totpSecret: "JBSWY3DPEHPK3PXP" };
 
+test("Auto Create presence exposes only the exact bound profile and account to its helper", async () => {
+  const bridge = new ChatGptExtensionBridge({ portRange: [0], persistNativeAuthState: false, nativeAuthSecret: secret });
+  const endpoint = await bridge.start();
+  const profileId = "a".repeat(24);
+  const nonce = bridge.registerJob({ profileName: "fixture", profileId, account,
+    autoCreateOfferGate: true, loginUntilStopped: true });
+  const plainNonce = bridge.registerJob({ profileName: "plain", profileId, account, loginUntilStopped: true });
+  const post = async (value: string) => {
+    const body = JSON.stringify({ nonce: value, loginAttemptId: "fixture-attempt", type: "presence",
+      state: "boot", helperVersion: EXPECTED_CHATGPT_HELPER_VERSION, domain: "chatgpt.com" });
+    const response = await fetch(`http://127.0.0.1:${endpoint.port}/extension-event`, {
+      method: "POST", body, headers: { "content-type": "application/json",
+        ...createNativeBridgeAuthHeaders(secret, "POST", "/extension-event", body) }
+    });
+    assert.equal(response.status, 200);
+    return await response.json() as Record<string, any>;
+  };
+  try {
+    const response = await post(nonce);
+    assert.deepEqual(response.autoCreateAccountBinding, { profileId, jobId: nonce, email: account.username });
+    assert.equal(JSON.stringify(response.autoCreateAccountBinding).includes(account.password), false);
+    assert.equal(JSON.stringify(response.autoCreateAccountBinding).includes(account.totpSecret), false);
+    assert.equal((await post(plainNonce)).autoCreateAccountBinding, undefined);
+  } finally { await bridge.stop(); }
+});
+
 test("Operator login lease survives proxy outages and repeated reopen beyond the old TTL; Stop revokes it", async () => {
   let now = Date.now();
   const bridge = new ChatGptExtensionBridge({ portRange: [0], persistNativeAuthState: false, nativeAuthSecret: secret, now: () => now });

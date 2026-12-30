@@ -17,8 +17,7 @@ import sqlite3
 import time
 import uuid
 
-# The packaged host remains inside the bundle, next to gologin-ui-automation.
-SOURCE = Path(__file__).resolve().parents[4] / 'Uzebekistan' / 'Student_info.txt'
+SOURCE = Path(r'C:\New_folder\Code\python\Uzebekistan\Student_info.txt')
 LEASE_SECONDS = 300  # Exceeds the bounded PDF request timeout plus queue timeout.
 
 

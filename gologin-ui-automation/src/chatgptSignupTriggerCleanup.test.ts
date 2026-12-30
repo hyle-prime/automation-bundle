@@ -4,7 +4,11 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../extensions/chatgpt-login-helper/content.js", import.meta.url), "utf8");
-const runtime = source.slice(source.indexOf("  let runInProgress"), source.lastIndexOf("\n  main();"));
+const runtime = [
+  source.slice(source.indexOf("  async function loginTotpMarkerFor("), source.indexOf("  async function resolveConfig(")),
+  source.slice(source.indexOf("  function isAutoCreatePaymentSuccessUrl("), source.indexOf("  function loginUrlStallDecision(")),
+  source.slice(source.indexOf("  let runInProgress"), source.lastIndexOf("\n  main();"))
+].join("\n");
 type Callback = (...args: any[]) => void;
 
 class Events {
@@ -54,7 +58,8 @@ function fixture(options: { mode?: string; retryable?: boolean; untilStopped?: b
     scheduled: () => scheduled,
     dispose: () => disposeTriggers?.()
   });`, {
-    Date: { now: () => now }, window, document, history,
+    crypto: globalThis.crypto, TextEncoder,
+    Date: { now: () => now }, window, document, history, URL,
     location: { href: "https://chatgpt.com/" },
     MutationObserver: class {
       constructor(fn: Callback) { mutationCallback = fn; }

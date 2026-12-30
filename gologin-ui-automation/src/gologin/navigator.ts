@@ -4,6 +4,7 @@ import { waitForUiSettled } from "../utils/wait.js";
 import { recordCreationUiIntent } from "./creationUiDiagnostics.js";
 
 const BLOCKING_OVERLAY_SELECTOR = '[role="dialog"][aria-modal="true"],[aria-modal="true"],.ant-modal-wrap,.ant-drawer-mask';
+const PROFILE_LIST_CLICK_TIMEOUT_MS = 750;
 
 export class GoLoginNavigationBlockedError extends Error {
   readonly code = "GOLOGIN_NAVIGATION_BLOCKED";
@@ -23,21 +24,29 @@ async function hasVisibleBlockingOverlay(page: Page): Promise<boolean> {
   return false;
 }
 
+async function navigateToProfileListHash(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    if (window.location.hash !== "#/profileList") window.location.hash = "#/profileList";
+  });
+}
+
 export async function goToProfileList(page: Page): Promise<void> {
   if (await hasVisibleBlockingOverlay(page)) throw new GoLoginNavigationBlockedError();
   if (!/#\/profileList/.test(page.url())) {
     const button = page.getByRole("button", { name: uiText.allProfiles, exact: true });
     if (await button.isVisible().catch(() => false)) {
       try {
-        await button.click();
+        // GoLogin can continuously re-layout this navigation control while the
+        // profile grid refreshes. Do not let a read-only inventory wait on the
+        // global 15-second action timeout; the verified hash route below is the
+        // same fallback already used when the control is absent.
+        await button.click({ timeout: PROFILE_LIST_CLICK_TIMEOUT_MS });
       } catch (error) {
         if (await hasVisibleBlockingOverlay(page)) throw new GoLoginNavigationBlockedError();
-        throw error;
+        await navigateToProfileListHash(page);
       }
     } else {
-      await page.evaluate(() => {
-        window.location.hash = "#/profileList";
-      });
+      await navigateToProfileListHash(page);
     }
     await page.waitForURL(/#\/profileList/);
   }

@@ -9,6 +9,7 @@ import { maskPastedProxy, parsePastedProxyLines } from "./core/pastedProxyParser
 import {
   QUICK_CREATE_AUTO_LOGIN_PROFILE_CREATION_POLICY,
   QUICK_CREATE_PROFILE_CREATION_POLICY,
+  canStartTrialNoiProfile,
   isConfirmedQuickCreateProfileOutcome,
   loadChatGptAccountsForQuickCreate,
   prepareQuickCreateProfiles,
@@ -180,12 +181,23 @@ test("Quick Create auto-login accepts skipped confirmation for exact Run-time lo
   assert.equal(isConfirmedQuickCreateProfileOutcome({ status: "unknown", confirmationSkipped: true }), false);
 });
 
+test("Auto Create Nối can start from exact row evidence without settings readback", () => {
+  const outcome = {
+    status: "success" as const,
+    rowConfirmed: true,
+    confirmedProfileId: "0123456789abcdef01234567"
+  };
+  assert.equal(canStartTrialNoiProfile(outcome), false);
+  assert.equal(canStartTrialNoiProfile(outcome, false), true);
+});
+
 test("Quick Create passes a known ID and lets exact Run dispatch resolve a skipped one", async () => {
   const quickCreateSource = await readFile(join(process.cwd(), "src", "core", "quickCreateService.ts"), "utf8");
   const loginBatchSource = await readFile(join(process.cwd(), "src", "core", "chatgptLoginBatchService.ts"), "utf8");
   assert.match(quickCreateSource, /profileId: outcome\.confirmedProfileId/);
   assert.match(loginBatchSource, /expectedProfileId: pair\.profile\.profileId/);
-  assert.match(quickCreateSource, /requireSettingsReadback: false/);
+  assert.match(quickCreateSource, /skipSettingsReadback/);
+  assert.match(quickCreateSource, /requireSettingsReadback: !skipSettingsReadback/);
   assert.match(quickCreateSource, /requiredSettingsReadback: false/);
   assert.doesNotMatch(quickCreateSource, /requireSettingsReadback: true/);
 });

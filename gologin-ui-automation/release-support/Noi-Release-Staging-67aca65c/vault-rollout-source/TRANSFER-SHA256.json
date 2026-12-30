@@ -1,0 +1,91 @@
+{
+  "v": 1,
+  "scope": "reviewed-source-transfer-only",
+  "files": [
+    {
+      "path": "READ-FIRST.md",
+      "size": 2041,
+      "sha256": "af8c395a03fd92798d2b8ee2f1de16fe4355714f72b48da463a747496f1fc11f"
+    },
+    {
+      "path": "app-overlay/merge-ipc.mjs",
+      "size": 1908,
+      "sha256": "554f4dc2a338e810fd99742296a1ff2f23de69d45a9cf7871bea0a613e5872d1"
+    },
+    {
+      "path": "app-overlay/src/desktop/noiCompiledReleaseTrust.ts",
+      "size": 291,
+      "sha256": "5e5eb81f6b08aba27cf5373ed2666ca0cfd64fe699351313950e33a88d77104f"
+    },
+    {
+      "path": "app-overlay/src/desktop/noiLatencyBridge.ts",
+      "size": 25667,
+      "sha256": "2c4c27268a36f9e65aead839648e4e8f539a5e53114c583c130ba8ebc1a88704"
+    },
+    {
+      "path": "app-overlay/src/desktop/noiNativeGateway.ts",
+      "size": 7471,
+      "sha256": "1007c8d3bfa84ab0f354fee87b399cb81a1057c95ee225147099ef3034b4b3ab"
+    },
+    {
+      "path": "app-overlay/src/desktop/noiPinReceipt.mjs",
+      "size": 5360,
+      "sha256": "6185445ef8cc2a46241f5f18c62d5f5eb1be4fde887f1a3ba007c3e1803667f7"
+    },
+    {
+      "path": "app-overlay/src/desktop/noiReleaseGate.d.mts",
+      "size": 570,
+      "sha256": "bf5066a794e376d0fbdcd672e203ac2144619ea9586fe8b1614cfc92165a385c"
+    },
+    {
+      "path": "app-overlay/src/desktop/noiReleaseGate.mjs",
+      "size": 14764,
+      "sha256": "b4a37553671afdb0758f4ef4194c11d43ac445e6bfcf7531cbe8764bbd66fb8a"
+    },
+    {
+      "path": "native/noi-native/NoiNativeHost.cs",
+      "size": 29480,
+      "sha256": "020ac22ac7237bdfee1de15efbcadc55aee0ba08105366ce53fb67330c343764"
+    },
+    {
+      "path": "release-tools/config/configure.mjs",
+      "size": 7961,
+      "sha256": "8aed3df74c4b655c36c1e2ac53852585de6aa82291d72ad9372a6acc882105c4"
+    },
+    {
+      "path": "release-tools/integrity/pin-receipt.mjs",
+      "size": 5360,
+      "sha256": "6185445ef8cc2a46241f5f18c62d5f5eb1be4fde887f1a3ba007c3e1803667f7"
+    },
+    {
+      "path": "release-tools/provision/guarded-provision.cjs",
+      "size": 6860,
+      "sha256": "114dcbdd733d52817d3da81fe3d6fe8eeeebb31799f25db76750661721a89932"
+    },
+    {
+      "path": "release-tools/provision/pack-provision.mjs",
+      "size": 11439,
+      "sha256": "87ba6bba8fbd9138ee4a1612c19ecfdf6512d74b0a7365c23ece388ad95ee146"
+    },
+    {
+      "path": "release-tools/provision/provision-main.cjs",
+      "size": 4489,
+      "sha256": "b93d869298a5e64487a4f796b086cb7200b42076f6217c61bce8f0ad5c4b0a27"
+    },
+    {
+      "path": "release-tools/provision/provision.cjs",
+      "size": 13957,
+      "sha256": "7fa25fb54b597a4ca372c5b95cc36fa4d48093739288ce57b71fec96b9d947fa"
+    },
+    {
+      "path": "side-by-side-build/pack/activation-input.mjs",
+      "size": 5563,
+      "sha256": "0ef3fc0fb9eab5d1218b871264cf6b3e028221b9345b5724209d23531ea41bf1"
+    },
+    {
+      "path": "side-by-side-build/pack/pack-app.mjs",
+      "size": 16542,
+      "sha256": "94586d1653edf3ff4d86d2837cce5ab7cc13f313fbe52e2e62304172aaba2ae5"
+    }
+  ]
+}

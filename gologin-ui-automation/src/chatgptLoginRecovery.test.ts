@@ -237,8 +237,14 @@ test("Login field transitions use remaining time; Register and input timing stay
 
 test("temporary TOTP bridge failure retries without falsely declaring an invalid code", async () => {
   let response: Json = { ok: false, reason: "native_bridge_unreachable" };
-  const request = runInNewContext(`${functionSource("async function requestTotpCode", "async function requestRegistrationOtp")} requestTotpCode;`, {
-    sendRuntime: async () => response, basePayload: () => ({}), sessionSet: async () => {}, SESSION_PHASE_KEY: "phase"
+  const request = runInNewContext([
+    functionSource("function sendRuntimeBounded", "async function requestNoiOfferRotation"),
+    functionSource("async function requestTotpCode", "async function requestRegistrationOtp"),
+    "requestTotpCode;"
+  ].join("\n"), {
+    setTimeout, clearTimeout, RUNTIME_REQUEST_TIMEOUT_MS: 15_000,
+    sendRuntime: async () => response, basePayload: () => ({}), sessionSet: async () => {},
+    updateMarker: () => {}, SESSION_PHASE_KEY: "phase"
   });
   await assert.rejects(request({ nonce: "fixture" }), /totp_bridge_temporarily_unavailable/);
   response = { ok: false, reason: "totp_limit_reached" };

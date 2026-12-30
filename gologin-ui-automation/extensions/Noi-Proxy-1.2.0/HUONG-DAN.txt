@@ -1,0 +1,220 @@
+﻿NỐI 1.3.3  |  Đổi proxy cho một profile GoLogin
+================================================
+
+Nối đặt một proxy chung cho các kết nối web HTTP/HTTPS mới trong
+profile đang mở. Bạn cần có proxy tin cậy hoặc quyền dùng Cliproxy.
+Tiện ích không cung cấp proxy và không thay đổi mạng của cả máy.
+
+CÀI TRÊN WINDOWS
+
+1. Nhấp phải tệp ZIP → Extract All (Giải nén tất cả). Mở thư mục
+   vừa giải nén. Bên trong có thư mục Noi chứa manifest.json.
+2. Trong GoLogin, tại đúng profile chọn ⋯ → Settings → Extensions
+   → Add extensions → Upload custom extension.
+3. Chọn thư mục Noi → Select folder → Save. Không chọn tệp ZIP,
+   tệp manifest.json riêng lẻ hay thư mục cha của Noi.
+4. Mở profile. Trong menu tiện ích (biểu tượng mảnh ghép), chọn
+   Nối • Proxy cho profile. Có thể ghim biểu tượng N lên thanh công cụ.
+   Nếu danh sách đã lưu không còn sau khi mở lại, kiểm tra Settings
+   → Advanced → Storage Options → Enable Extension storage.
+
+Để thử trên Chrome thông thường, nếu chính sách trình duyệt cho
+phép, vào chrome://extensions → Developer mode → Load unpacked
+→ chọn thư mục Noi. Giữ nguyên thư mục sau khi cài theo cách này.
+
+THỬ QUYỀN ĐỔI PROXY TRÊN ORBITA
+
+Chỉ thử trên profile Orbita mới, không đăng nhập tài khoản và không
+dùng profile đang làm việc. Trong cài đặt của chính profile thử, chọn
+Proxy → Without proxy, để trống Launch arguments và chỉ cài Nối.
+GoLogin không bảo đảm extension có quyền quản lý proxy trên Orbita.
+
+Nếu Nối hiện “ORBITA • CHƯA RÕ QUYỀN”, Orbita trả một đối tượng
+trống khi đọc trạng thái. Khi bạn bấm Dùng hoặc Lưu và bật, Nối
+thử đặt cấu hình ngay và kiểm tra lại. Không cần nút cấp quyền
+thử riêng cho thao tác thủ công. Cài đặt, mở Nối, lấy danh sách
+Cliproxy và Chỉ lưu không tự bật proxy.
+
+Nếu trình duyệt báo quyền bị khóa, tiện ích khác đang quản lý hoặc
+trả dữ liệu không hợp lệ, Nối vẫn không đặt proxy. Với lần đặt thử
+không xác nhận được, Nối yêu cầu gỡ riêng cấu hình thử của mình và
+không báo thành công. Nếu trạng thái vẫn không rõ, bạn có thể bấm
+Gỡ của Nối hoặc tắt Nối trong trang tiện ích.
+
+Khi Nối báo “ĐÃ ĐẶT PROXY”, tiện ích đã đọc lại quyền điều khiển và
+đúng giao thức, máy chủ, cổng từ trình duyệt. Kết quả này xác nhận
+cấu hình, chưa xác nhận lưu lượng qua máy chủ proxy.
+
+Bên gửi qua Kết nối tiện ích vẫn cần quyền thử riêng khi Orbita
+trả trạng thái trống. Quyền từ phiên bản 1.2.1 chỉ giữ cho tiện
+ích gửi đã cấp quyền từ trước, nếu có. Muốn ngừng quyền thử của
+bên gửi, bấm Thu hồi quyền thử của bên gửi. Thao tác này không
+tắt proxy đang dùng. Muốn gỡ cấu hình hiện hành hãy bấm Tắt.
+
+BẬT, ĐỔI VÀ TẮT
+
+• Chọn giao thức của chính máy chủ proxy. Nhập máy-chủ:cổng,
+  ví dụ proxy.example:8080, hoặc dán socks5://proxy.example:1080.
+  Ví dụ chỉ minh họa, không phải proxy hoạt động. Với IPv6 dùng
+  [địa-chỉ]:cổng. Tên miền quốc tế cần dạng ASCII/Punycode.
+• Đặt tên gợi nhớ nếu muốn, rồi chọn Lưu và bật. Chọn Chỉ lưu
+  nếu chưa muốn thay đổi kết nối.
+• Thêm proxy khác bằng nút Thêm. Chọn Dùng ở một dòng đã lưu để
+  chuyển toàn profile sang địa chỉ đó. Không cần đổi riêng từng tab.
+• Tắt gỡ cấu hình của Nối, không ép kết nối trực tiếp. Cấu hình
+  trước đó của trình duyệt, hệ thống hoặc tiện ích khác có thể
+  tiếp tục có hiệu lực. Nếu không còn proxy khác, kết nối có thể
+  đi thẳng qua mạng hiện tại.
+• Bấm biểu tượng bút để sửa hoặc xóa. Phải tắt hoặc đổi sang mục
+  khác trước khi sửa mục đang dùng. Nút xóa cần xác nhận hai lần.
+
+LẤY PROXY TỪ CLIPROXY
+
+1. Mở Lấy proxy từ Cliproxy → Cấp quyền API. Bước cấp quyền không
+   tự gọi dịch vụ. Nếu cửa sổ đóng, mở lại Nối.
+2. Nhập quốc gia (VD: VN, US hoặc Rand để chọn ngẫu nhiên), số lượng
+   1–10 và thời lượng. Nối cho phép bỏ trống thời lượng hoặc nhập
+   1–1440 phút, mặc định 10. Đây là giới hạn nhập của tiện ích;
+   giá trị được hỗ trợ thực tế phụ thuộc gói Cliproxy của bạn.
+3. Chọn giao thức do nhà cung cấp hỗ trợ: HTTP (mặc định) hoặc SOCKS5.
+   API trả về địa chỉ:cổng chứ không cho biết giao thức.
+4. Bấm Lấy danh sách. Nối gửi GET đến https://api.cliproxy.io/white/api
+   theo các tham số region, num, time (nếu có), format=n và type=txt.
+   Mỗi yêu cầu có thể trừ hạn mức. Không gửi mật khẩu hay cookie.
+5. Bấm Chọn tại địa chỉ bạn cần để điền vào biểu mẫu. Đặt tên nếu
+   muốn. Bấm Lưu và bật để áp dụng, hoặc Chỉ lưu để dùng sau.
+
+Nếu dùng chế độ xác thực bằng IP được phép của Cliproxy, dịch vụ
+cần nhận đúng địa chỉ nguồn đã đăng ký. Nếu profile đang qua proxy,
+Cliproxy có thể thấy IP của proxy đó. Nối không sửa danh sách IP
+được phép và không tự tắt proxy để lấy địa chỉ khác.
+
+Sau khi đọc lại và xác nhận cấu hình đã đặt, Nối hiện thông báo
+nhỏ ở đầu tab đã mở Nối, nếu trình duyệt cho phép. Thông báo không
+hiện IP hoặc quốc gia; không phải thông báo Windows. Nếu tab đó
+đã đóng, không cho chèn thông báo hoặc lệnh đến từ tiện ích khác
+thì xem huy hiệu ON và trạng thái trong Nối. Chỉ lưu không báo.
+
+ĐO 30 VÀ BẬT NHANH NHẤT VỚI ỨNG DỤNG WINDOWS
+
+Không cần chương trình phụ. Cập nhật cả Nối lẫn ứng dụng Windows.
+Mở Orbita trên cùng máy, không dùng GoLogin Cloud Browser cho bước này.
+Lần đầu (hoặc ID Nối khác): trong CliProxy • Top N > Kết nối với
+Nối, nhập ID hiển thị trong Nối và bấm Thêm ID để ghép. Nếu ID
+đã được app biết thì không cần nhập lại. Nối tự liên lạc sau khi
+mở profile; mở popup để xem mã chờ xác nhận. So hai mã, bấm
+Chấp thuận nếu mã khớp trong app rồi bấm Mã trùng, xác nhận
+trong Nối. Không tự chấp thuận bất kỳ profile nào. Nếu chưa thấy
+mã, hãy kiểm tra app đang bật hoặc bấm Thử ghép nối trong Nối.
+Trình duyệt có thể hỏi quyền khi cài/cập nhật hoặc truy cập mạng
+cục bộ; Nối không tắt hay bỏ qua quyền của trình duyệt.
+
+App mở kết nối nội bộ khi chạy nếu chưa Dừng kết nối. Trước khi
+thêm ID đầu tiên, app không cho bất kỳ profile nào ghép. Profile
+Orbita còn mở vẫn dùng được; mở lại Orbita, nạp lại Nối hoặc
+hết hạn lưu ghép (7 ngày) thì cần xác nhận mã lại. Dừng kết nối
+cũng tắt tự bật lần sau; có thể bấm Bật kết nối để bật lại.
+Ngắt trong Nối tắt tự ghép riêng profile đó cho đến khi bật lại.
+Nếu app không mở được cổng nội bộ, kiểm tra có app khác chạy
+trùng. Mở app, kiểm tra trạng thái hay ghép nối không lấy proxy,
+không chạy đo, không đổi proxy. Lượt đo đang dở khi app đóng bị
+gián đoạn và không tự gửi lại sau khi mở app.
+
+Chọn quốc gia và giao thức trong Nối rồi bấm Đo 30 và bật nhanh
+nhất. Nút này yêu cầu 30 proxy một lượt và có thể tốn hạn mức.
+Ứng dụng xếp hàng các profile, chỉ chạy một lượt đo tại một thời
+điểm và trả kết quả riêng cho profile yêu cầu. Bấm lặp khi đang
+chờ không gửi lượt mới. Nếu API chỉ trả ít địa chỉ hợp lệ hơn,
+Nối báo số thực tế thay vì tự lấy thêm. Lượt đo dài có thể tiếp
+tục khi popup đóng; Nối không gửi lại yêu cầu nếu mất kết nối.
+
+Bộ đo chọn địa chỉ có thời gian đến byte HTTPS đầu tiên thấp nhất
+trong lượt thử, không phải phép đo băng thông. Không có kết quả
+hợp lệ thì giữ cấu hình đang dùng. Nếu bạn tắt/đổi proxy hoặc
+hủy, Nối sẽ không áp dụng kết quả cũ. Hủy lượt đang chạy không
+hoàn lại hạn mức đã dùng. Không cần cấp quyền này nếu vẫn dùng
+nhập tay, Lấy danh sách hoặc lệnh cũ từ tiện ích khác.
+
+KẾT NỐI TIỆN ÍCH KHÁC
+
+Mặc định tắt. Chọn Kết nối tiện ích để xem ID của Nối và cấp quyền
+cho duy nhất một tiện ích tin cậy. Quyền cơ bản dùng proxy đã lưu.
+Quyền bổ sung Cho phép lấy và đổi proxy cho phép tiện ích đó lấy
+một proxy Cliproxy theo mã quốc gia và áp dụng ngay cho profile.
+Cả hai lệnh phản hồi sau khi xác nhận cấu hình, không xác minh IP.
+Đọc VI-DU-GUI.txt để xem cách thiết lập, ví dụ JavaScript và mã lỗi.
+Để ngừng hẳn: chọn Ngắt kết nối, rồi Tắt proxy nếu đang bật.
+
+GIAO THỨC VÀ ĐĂNG NHẬP
+
+• HTTP cũng có thể dùng để truy cập trang HTTPS. Chỉ chọn HTTPS
+  nếu kết nối đến chính máy chủ proxy dùng TLS theo chỉ dẫn của
+  nhà cung cấp. Proxy HTTP không mã hóa chặng tới proxy, vì vậy
+  không nên dùng mật khẩu nhạy cảm qua kết nối không bảo mật.
+• Nối không nhận chuỗi user:pass@host:port hoặc host:port:user:pass.
+  Với HTTP/HTTPS, nếu trình duyệt hiển thị hộp thoại xác thực proxy,
+  hãy xác nhận đúng máy chủ trước khi nhập thông tin vào hộp thoại.
+  Nối không tự đăng nhập. Nếu trình duyệt không hiện hộp thoại và
+  proxy cần xác thực, dùng trình quản lý proxy của GoLogin thay thế.
+• SOCKS4/SOCKS5: Chromium không hỗ trợ tên đăng nhập/mật khẩu qua
+  cơ chế proxy này. Chỉ dùng SOCKS không yêu cầu xác thực.
+
+KIỂM TRA VÀ GIỚI HẠN
+
+• ON = trình duyệt báo Nối đã đặt cấu hình, không có nghĩa proxy
+  hoạt động hay IP đã thay đổi. Mở trang kiểm tra IP bạn tin cậy
+  trong hai tab của cùng profile, đối chiếu với IP đầu ra do nhà
+  cung cấp cho biết. Sau khi đổi, mở kết nối mới để kiểm tra lại.
+  Hai proxy khác địa chỉ vẫn có thể dùng chung IP đầu ra.
+• Tiện ích đặt cài đặt proxy thông thường (regular). Cửa sổ ẩn danh
+  có thể kế thừa nếu không có quy tắc riêng. Tab đã mở có thể giữ
+  kết nối cũ. Không thay đổi các profile khác, cookie, múi giờ,
+  dấu vân tay trình duyệt hay ô proxy đã lưu trong ứng dụng GoLogin.
+• Đây không phải VPN hay cơ chế chặn rò rỉ IP. Không bảo đảm mọi
+  giao thức đều qua proxy. Ví dụ: localhost, một số địa chỉ nội bộ,
+  WebRTC/UDP hoặc kết nối riêng của trình duyệt có thể đi khác.
+• Nếu thấy dấu !, hãy kiểm tra quyền và trạng thái trước khi dùng.
+  Chính sách, tiện ích khác hoặc cấu hình khi khởi chạy profile có
+  thể ghi đè Nối. Chỉ nên dùng một nơi để điều khiển proxy.
+  Khi bị ghi đè, Gỡ của Nối chỉ gỡ phần Nối đã đặt, không gỡ tiện
+  ích khác và không thay đổi chính sách. Sửa/xóa có thể bị khóa
+  cho đến khi trình duyệt cho phép Nối quản lý trở lại.
+• Nếu trang không tải được, kiểm tra máy chủ, cổng, giao thức và
+  yêu cầu đăng nhập. Đừng tắt proxy nếu kết nối trực tiếp không
+  phù hợp với nhu cầu của bạn.
+
+QUYỀN VÀ DỮ LIỆU
+
+• proxy: đọc, đặt và gỡ cấu hình do Nối quản lý.
+• storage: lưu tên, giao thức, địa chỉ, quyền thử của bên gửi và ID cấp quyền;
+  ghi thời điểm gọi API từ tiện ích khác trong bộ nhớ phiên.
+• activeTab + scripting: chỉ hiện thông báo tạm ở tab nơi bạn mở Nối.
+  Không đọc nội dung trang hay xin quyền truy cập mọi trang web.
+• alarms: kiểm tra tình trạng một lượt đo đã được yêu cầu.
+• Quyền lúc cài/cập nhật http://127.0.0.1/*: chỉ kết nối cổng 18479 của
+  app hiện có khi ghép nối hoặc kiểm tra lượt đo bạn đã yêu cầu.
+  Windows bảo vệ khóa đã ghép bằng mã hóa hệ thống; Nối giữ khóa
+  trong phiên Orbita. Khóa không gửi cho Cliproxy, không nằm trong phần
+  đồng bộ dữ liệu của profile. App không tự mở kết nối khi khởi động.
+• Quyền tùy chọn https://api.cliproxy.io/*: chỉ gọi API ở đường dẫn
+  /white/api khi bấm Lấy danh sách hoặc khi có lệnh hợp lệ từ tiện
+  ích được cấp quyền riêng. Gỡ quyền trong mục Cliproxy để thu hồi.
+  Không tự gọi lúc mở profile hay theo lịch. Không gửi danh sách
+  đã lưu cho Cliproxy. Không tự xác minh IP hay quốc gia.
+• GoLogin có thể đồng bộ dữ liệu profile. Không nhập mật khẩu hoặc
+  thông tin nhạy cảm vào tên gợi nhớ.
+
+Thử nghiệm: đã chạy mã giao diện, luồng đổi proxy, phản hồi, thu
+hồi quyền và thông báo với API Chrome, Orbita và Cliproxy mô phỏng.
+Nên thử bản này trên một profile Orbita riêng trước. Chưa xác minh
+bản tiện ích này bằng tài khoản hoặc dịch vụ proxy thật.
+
+Tài liệu tham khảo:
+https://support.gologin.com/en/articles/14404677-installing-custom-extensions
+https://support.gologin.com/en/articles/14854407-advanced-profile-settings
+https://support.gologin.com/en/articles/14404855-profile-synchronization
+https://developer.chrome.com/docs/extensions/reference/api/proxy
+https://developer.chrome.com/docs/extensions/reference/api/types
+https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md
+
+https://support.gologin.com/en/articles/14839275-faq-proxies

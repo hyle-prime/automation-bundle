@@ -96,3 +96,30 @@ test("cURL uses a fixed TLS target, proxy-only path, no redirects, and explicit 
     assert.ok(!args.includes("--insecure") && !args.includes("--location"));
   }
 });
+
+test("canceled Nối request never allocates a Cliproxy pool", async () => {
+  const stop = new AbortController();
+  stop.abort();
+  let calls = 0;
+  await assert.rejects(rankCliproxy(settings, { signal: stop.signal,
+    fetch: async () => { calls++; return new Response("1.1.1.1:80"); },
+    probe: async () => { calls++; return 1; }
+  }));
+  assert.equal(calls, 0);
+});
+
+test("Nối uses only the whitelist pool even with a legacy provider field", async () => {
+  for (const protocol of ["http", "socks5"] as const) {
+    const urls: URL[] = [];
+    const result = await rankCliproxy({ ...settings, region: "vn", protocol, quantity: 20,
+      noiProxy: { provider: "711proxy", password: "stale-secret" } }, {
+      fetch: async url => { urls.push(new URL(String(url))); return new Response("1.1.1.1:80"); },
+      probe: async (host, scheme) => host === "1.1.1.1:80" && scheme === protocol ? 20 : null
+    });
+    assert.equal(urls.length, 1);
+    assert.equal(urls[0].origin + urls[0].pathname, "https://api.cliproxy.io/white/api");
+    assert.deepEqual(Object.fromEntries(urls[0].searchParams), {region:"VN",num:"20",time:"10",format:"n",type:"txt"});
+    assert.deepEqual(result.ranked, [{ proxy: "1.1.1.1:80", ms: 20 }]);
+    assert.equal(latencyCurlArgs("1.1.1.1:80", protocol).includes("--proxy-user"), false);
+  }
+});

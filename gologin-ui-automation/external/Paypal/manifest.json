@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "PayPal Signup Auto-Fill Import Confirm",
+  "version": "1.0.27",
+  "description": "Auto-fill PayPal signup fields with confirmed per-profile import.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmpSyZ9BTfniljIYPMlIIKdmWkDz7dYXLx7CyHRNVYoPMzjjnLOs54yC1y+PtjfrWbiBFIuZvN1cwQTqTsBqJbBtzcjsMvfA39G+zLGTO0uHqfhJj/ot7wPTs3S3cRkLqpWtyyrwX7M3k4Z+m25kOsd8+8E7L8HFoSlW8+pRAsasYPqUqj0Sh8ejiP4S6EG7b/K0S+jQTRkz3WnEXAaEGy37bNQ3zZofVaShwf26xT/QXh60W/QJEvN3nkXTL2nbXSjVTm7Ly5If4hBnqoPBODEpjDPFF53tqUjsub9aS4JnJuUl/eXXW84TxjMDrv+uKUhtv1ym6X02YwxpEbQmZGwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PayPal Signup Auto-Fill Import Confirm"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}

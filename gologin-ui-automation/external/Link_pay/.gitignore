@@ -1,0 +1,7 @@
+.link_pay/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+tests/__pycache__/
+scratch/
+checkout_link_optimized/node_modules/

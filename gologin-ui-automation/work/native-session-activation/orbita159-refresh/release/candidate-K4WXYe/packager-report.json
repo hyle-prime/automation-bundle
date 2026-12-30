@@ -1,0 +1,31 @@
+{
+  "out": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-ng2Gp7\\packages\\gologin-ui-automation-win32-x64",
+  "scratchReceipt": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-ng2Gp7\\SCRATCH-RECEIPT.json",
+  "unsignedDraft": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-ng2Gp7\\UNSIGNED-RECEIPT-DRAFT.json",
+  "v": 1,
+  "kind": "reviewed-native-activation-candidate-unsealed",
+  "artifact": "gologin-ui-automation-win32-x64",
+  "logicalName": "gologin-ui-automation",
+  "appVersion": "0.2.0",
+  "runtime": "42.4.0",
+  "runtimeHash": "ffc056685b4a769d7977ef3d58bdc332446d081f025ee074d77b498d2962e2cd",
+  "files": 14178,
+  "bytes": 92058227,
+  "executableSha256": "9d61b5a51443c8dfe3edb70087b8c0fa44bd337af9bbd65aa88e9037fc47ea2d",
+  "asarSha256": "1ad5952e3de44245b9842125fb95b45ade1f662dd55874c111ea315395d4bc0c",
+  "asarHeaderSha256": "821aebe515165741c998778a97823333b7445f89752d6e526e0eb2547568d4a3",
+  "helperSha256": "01ceb405e3c508c165d4d6957c32e21cf3403dcc97da2cb2104499c41ae75bb4",
+  "expectedPackagedManifestSha256": "2c78877314eb9527afb265397ed5fbacc25ccbd966286d8414a77516709bfbdd",
+  "reviewedInventorySha256": "6fa55fc0d492c5ed844bc903898e697f39d3177b22ae097fa44ada425f3488c9",
+  "fuses": {
+    "asarOnly": true,
+    "embeddedAsarIntegrity": true,
+    "runAsNode": false,
+    "nodeOptions": false,
+    "inspectArgs": false
+  },
+  "nativeActivation": "candidate-unsealed-not-provisioned",
+  "windowsLaunchVerified": false,
+  "authenticodeSigned": false,
+  "installed": false
+}

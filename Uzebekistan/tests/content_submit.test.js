@@ -271,6 +271,7 @@ function createHarness(options = {}) {
     clearInterval() {},
     setTimeout(callback, delay) {
       if (options.onTimeout) options.onTimeout(callback, delay, storage, calls);
+      if (options.deferTimeout?.(callback, delay)) return 1;
       if (options.deferPendingCheck && callback?.name === 'checkPendingCommand') return 1;
       if (options.deferResultTimeout && delay >= 10000) return 1;
       if (options.deferStart && delay === 200) {
@@ -608,6 +609,36 @@ function testBlockReasonsCoverRerenderAndOverlay() {
   const button = new FakeElement();
   const child = new FakeElement({ tagName: 'SPAN', parentElement: button });
   document.hitTarget = child;
+  assert.equal(api.getSubmitBlockReason(button), '');
+}
+
+function testOffscreenSubmitDoesNotProbeViewportEdge() {
+  const { api, document, window } = createHarness();
+  const button = new FakeElement();
+  const edge = new FakeElement({ tagName: 'BODY' });
+  const hits = [];
+  document.elementFromPoint = (x, y) => {
+    hits.push([x, y]);
+    return edge;
+  };
+  for (const [left, top] of [
+    [20, 1500], [20, -21], [20, window.innerHeight - 20],
+    [-101, 20], [window.innerWidth - 100, 20]
+  ]) {
+    button.rect = { left, top, width: 200, height: 40 };
+    assert.equal(api.getSubmitBlockReason(button), 'center-outside-viewport');
+  }
+  assert.deepEqual(hits, [], 'do not hit-test a different point at the viewport edge');
+
+  button.scrollIntoView = ({ behavior, block, inline }) => {
+    assert.equal(block, 'center');
+    assert.equal(inline, 'center');
+    if (behavior === 'instant') button.rect = { left: 20, top: 230, width: 200, height: 40 };
+  };
+  api.centerSubmitButton(button);
+  assert.equal(api.getSubmitBlockReason(button), 'covered');
+  assert.deepEqual(hits, [[120, 250]]);
+  document.elementFromPoint = () => button;
   assert.equal(api.getSubmitBlockReason(button), '');
 }
 
@@ -2144,6 +2175,7 @@ async function main() {
     testSubmitRankingPrefersCheckoutAction,
     testClickMustDispatchAnObservableEvent,
     testBlockReasonsCoverRerenderAndOverlay,
+    testOffscreenSubmitDoesNotProbeViewportEdge,
     testRerenderedSubmitUsesFreshDomElement,
     testRerenderedSubmitMustRestabilizeBeforeClick,
     testCurrentAccessoryTargetFrameIsAddress,

@@ -8,7 +8,6 @@
   "scripts": {
     "ui:dev": "electron-vite dev",
     "ui:build": "tsx scripts/build-ui-direct.ts",
-    "ui:start": "electron .",
     "ui:preview": "electron-vite preview",
     "discover": "tsx src/cli/cli.ts discover",
     "dry-run": "tsx src/cli/cli.ts dry-run",
@@ -22,10 +21,10 @@
     "canary:registration-ui": "tsx scripts/canary-registration-ui.ts",
     "canary:registration-ui-load": "tsx scripts/canary-registration-ui-load.ts",
     "canary:registration-e2e": "tsx scripts/canary-registration-e2e.ts",
-    "test:registration-python": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:PYTHONPATH=(Resolve-Path 'python').Path; $py=if($env:AUTOMATION_BUNDLE_REGISTRATION_PYTHON){$env:AUTOMATION_BUNDLE_REGISTRATION_PYTHON}else{'python/.venv/Scripts/python.exe'}; & $py -B -W error -m unittest discover -s python/tests -v; exit $LASTEXITCODE\"",
+    "test:registration-python": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:PYTHONPATH=(Resolve-Path 'python').Path; & 'python/.venv/Scripts/python.exe' -W error -m unittest discover -s python/tests -v\"",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json",
-    "test": "tsx --test --test-concurrency=1 src/**/*.test.ts",
+    "test": "tsx --test src/**/*.test.ts",
     "mcp:gpm": "tsx src/mcp/main.ts",
     "mcp:gpm:canary": "tsx scripts/gpm-mcp-canary.ts"
   },

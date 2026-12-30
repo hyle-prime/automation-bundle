@@ -27,7 +27,7 @@ test("same persistent extension profile upgrades an old cached worker to the new
     const manifestPath = join(extensionPath, "manifest.json");
     const currentManifest = JSON.parse(await readFile(manifestPath, "utf8"));
     const currentWorker = currentManifest.background.service_worker as string;
-    assert.match(currentWorker, /^service_worker_[a-z0-9_]+\.js$/);
+    assert.equal(currentWorker, "noi-free-worker.js");
     const oldManifest = { ...currentManifest, version: "0.1.124", background: { service_worker: "service_worker.js" } };
     await writeFile(manifestPath, JSON.stringify(oldManifest));
     // A deliberately minimal legacy package fixture makes the stale module

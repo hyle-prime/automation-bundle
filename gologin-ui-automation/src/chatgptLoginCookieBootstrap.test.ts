@@ -404,3 +404,19 @@ test("the observed new Thai cookie dialog releases its focus trap before email i
     assert.deepEqual(await page.evaluate("cookieFixture.calls"), ["ปฏิเสธคุกกี้ที่ไม่จำเป็น", "email_account", "email_fill", "email_submit"]);
   });
 });
+
+test("Thai auth/login in a short window detects a delayed email below provider buttons", async () => {
+  await fixture(async page => {
+    await page.setViewportSize({ width: 620, height: 250 });
+    await page.evaluate(() => {
+      history.replaceState(null, "", "/auth/login?next=%2F");
+      document.body.innerHTML = '<h1>ลงชื่อเข้าใช้หรือสร้างบัญชี</h1><button>Continue with Google</button><div style="height:520px"></div>';
+    });
+    assert.notEqual(await page.evaluate("cookieFixture.detectState()"), "logged_in");
+    await page.evaluate(() => document.body.insertAdjacentHTML("beforeend", '<input type="email" autocomplete="email"><button>ดำเนินการต่อ</button>'));
+    assert.equal(await page.evaluate("cookieFixture.detectState()"), "email_step");
+    await page.evaluate("cookieFixture.configureEmail(); cookieFixture.fillEmailStep(cookieFixture.config)");
+    assert.equal(await page.locator('input').inputValue(), "fixture@example.invalid");
+    assert.equal(await page.evaluate("cookieFixture.calls.filter(x => x === 'email_submit').length"), 1);
+  });
+});

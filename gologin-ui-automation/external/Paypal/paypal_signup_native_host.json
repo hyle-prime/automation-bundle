@@ -1,0 +1,9 @@
+{
+    "name":  "com.paypal_signup.data_import",
+    "description":  "PayPal Signup Auto-Fill data importer",
+    "path":  "C:\\New_folder\\Code\\python\\Paypal\\paypal_signup_native_host.exe",
+    "type":  "stdio",
+    "allowed_origins":  [
+                            "chrome-extension://oeiofggfobphplhofdknonobekddbpgm/"
+                        ]
+}

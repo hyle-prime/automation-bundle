@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { admitLoginBatchAfterArrangement, verifiedLoginWindowPlacement, placedLoginProfileNames,
-  reconcileProfileStartDispatchWithHelper, releasePlacedLoginProfile } from "./core/chatgptLoginBatchService.js";
+  reconcileProfileStartDispatchWithHelper, releasePlacedLoginProfile, attachLoginJobAbort,
+  resolveLoginPlacementNames } from "./core/chatgptLoginBatchService.js";
 import { runWorkerPool } from "./core/workerPool.js";
 import { ProfileStartClickError, type ProfileStartDispatch } from "./gologin/profileRuntime.js";
 import type { WorkerPoolItemResult } from "./core/workerPool.js";
@@ -13,6 +14,32 @@ function deferred<T>() {
   return { promise, resolve };
 }
 const flush = () => new Promise<void>((resolve) => setImmediate(resolve));
+
+test("login batch abort synchronously clears only jobs registered by this batch", () => {
+  const controller = new AbortController(), registered = new Set<string>(), cleared: string[] = [];
+  const detach = attachLoginJobAbort(controller.signal, nonce => cleared.push(nonce), registered);
+  registered.add("job-a"); registered.add("job-b");
+  controller.abort();
+  assert.deepEqual(cleared, ["job-a", "job-b"]);
+  detach();
+  const already = new AbortController(); already.abort();
+  assert.throws(() => attachLoginJobAbort(already.signal, nonce => cleared.push(nonce), new Set()));
+  assert.deepEqual(cleared, ["job-a", "job-b"]);
+});
+
+test("detaching login abort leaves retained jobs untouched by later cancellation", () => {
+  const controller = new AbortController(), cleared: string[] = [];
+  const detach = attachLoginJobAbort(controller.signal, nonce => cleared.push(nonce), new Set(["job-a"]));
+  detach(); controller.abort();
+  assert.deepEqual(cleared, []);
+});
+
+test("continuous Auto Create placement includes existing owned windows and the new login profile", () => {
+  assert.deepEqual(resolveLoginPlacementNames(["new-profile"], ["existing-1", "existing-2", "new-profile"]),
+    ["existing-1", "existing-2", "new-profile"]);
+  assert.throws(() => resolveLoginPlacementNames(["new-profile"], ["existing-1"]), /include every login profile/);
+  assert.throws(() => resolveLoginPlacementNames(["new-profile"], ["new-profile", "new-profile"]), /unique/);
+});
 
 test("all six parallel login workers wait until window arrangement is verified", async () => {
   const placement = deferred<void>();

@@ -106,6 +106,14 @@ test("extension detector finds email step from auth DOM snapshot", () => {
   }), "email_step");
 });
 
+test("extension detector recognizes the current Thai email input", () => {
+  assert.equal(classifyChatGptExtensionSnapshot({
+    url: "https://chatgpt.com/auth/login?next=%2F",
+    bodyText: "ลงชื่อเข้าใช้หรือสร้างบัญชี อีเมล ดำเนินการต่อ",
+    visibleSelectors: ['input[placeholder="อีเมล"]']
+  }), "email_step");
+});
+
 test("extension detector finds password step from auth DOM snapshot", () => {
   assert.equal(classifyChatGptExtensionSnapshot({
     url: "https://auth.openai.com/log-in/password",

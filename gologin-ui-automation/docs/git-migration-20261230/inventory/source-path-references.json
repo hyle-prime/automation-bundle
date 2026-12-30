@@ -1,0 +1,314 @@
+[
+  {
+    "component": "operator",
+    "file": "scripts/benchmark-login-speed.ts",
+    "line": 60,
+    "path_literal": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/benchmark-login-speed.ts",
+    "line": 61,
+    "path_literal": "C:/Program Files/Microsoft/Edge/Application/msedge.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/benchmark-login-speed.ts",
+    "line": 62,
+    "path_literal": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/install-chatgpt-native-host.ps1",
+    "line": 22,
+    "path_literal": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/install-chatgpt-native-host.ps1",
+    "line": 23,
+    "path_literal": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\csc.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/start-noi-companion.cjs",
+    "line": 7,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\Noi-Desktop-Verified-02\\\\gologin-ui-automation.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/start-noi-companion.cjs",
+    "line": 9,
+    "path_literal": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/start-noi-companion.cjs",
+    "line": 23,
+    "path_literal": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\gologin-ui-automation.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/start-noi-companion.cjs",
+    "line": 29,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\AppData\\\\Roaming\\\\gologin-ui-automation-noi-service"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/start-noi-companion.cjs",
+    "line": 59,
+    "path_literal": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\gologin-ui-automation.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/start-noi-companion.cjs",
+    "line": 66,
+    "path_literal": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/validate-registration-mfa-overlay.ts",
+    "line": 190,
+    "path_literal": "C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe"
+  },
+  {
+    "component": "operator",
+    "file": "scripts/validate-registration-mfa-overlay.ts",
+    "line": 191,
+    "path_literal": "C:\\\\Program Files (x86)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/core/autoCreatePaymentSuccess.ts",
+    "line": 5,
+    "path_literal": "C:\\\\New_folder\\\\Code\\\\python\\\\Uzebekistan\\\\success_accounts.txt"
+  },
+  {
+    "component": "operator",
+    "file": "src/core/autoCreateProcessOwnership.ts",
+    "line": 170,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/core/manualCliproxyLatency.ts",
+    "line": 106,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/core/windowArrangerService.ts",
+    "line": 17,
+    "path_literal": "C:\\\\New_folder\\\\Code\\\\python\\\\Uzebekistan\\\\window-arranger"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompanionDrain.ts",
+    "line": 11,
+    "path_literal": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompanionRuntime.mjs",
+    "line": 16,
+    "path_literal": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompanionRuntime.mjs",
+    "line": 17,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\Noi-Desktop-Verified-02\\\\gologin-ui-automation.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompanionRuntime.mjs",
+    "line": 93,
+    "path_literal": "C:\\\\Program Files\\\\nodejs\\\\node.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompiledReleaseTrust.ts",
+    "line": 7,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\.gologin\\\\browser\\\\orbita-browser-156\\\\chrome.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompiledReleaseTrust.ts",
+    "line": 8,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\Noi-Desktop-Verified-02\\\\gologin-ui-automation.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompiledReleaseTrust.ts",
+    "line": 9,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\Noi-Desktop-Verified-02\\\\resources\\\\noi-native\\\\NoiNativeHost.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompiledReleaseTrust.ts",
+    "line": 10,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\Noi-Desktop-Verified-02\\\\resources\\\\app.asar"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiCompiledReleaseTrust.ts",
+    "line": 15,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\AppData\\\\Local\\\\NoiIdentityVault-01"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiNativeSessionLifetime.ts",
+    "line": 34,
+    "path_literal": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiNativeSessionLifetime.ts",
+    "line": 37,
+    "path_literal": "C:\\\\Windows\\\\System32"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiNativeSessionLifetime.ts",
+    "line": 37,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiNativeSessionLifetime.ts",
+    "line": 37,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiProofAdapter.mjs",
+    "line": 15,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\Noi-Release-Staging-67aca65c\\\\release-tools\\\\provision-final\\\\ProvisionPack-USckYH\\\\packages\\\\gologin-ui-automation-win32-x64\\\\provision-runtime\\\\session"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiProofAdapter.mjs",
+    "line": 28,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiReleaseGate.mjs",
+    "line": 17,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiReleaseGate.mjs",
+    "line": 28,
+    "path_literal": "C:\\\\Users\\\\HuyHaySuy\\\\AppData\\\\Local\\\\NoiIdentityVault-01"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiReleaseGate.mjs",
+    "line": 226,
+    "path_literal": "C:\\Users\\HuyHaySuy\\.gologin\\browser\\orbita-browser-159\\chrome.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/noiWindowsPeerTrial.ts",
+    "line": 59,
+    "path_literal": "C:\\\\Windows"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/renderer/pages/Settings.tsx",
+    "line": 211,
+    "path_literal": "C:\\Users\\...\\GoLogin.exe"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/renderer/pages/VerifyStudent.tsx",
+    "line": 38,
+    "path_literal": "C:\\\\New_folder\\\\Code\\\\python\\\\Uzebekistan\\\\Student_info.txt"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/renderer/pages/VerifyStudent.tsx",
+    "line": 46,
+    "path_literal": "C:\\\\New_folder\\\\Code\\\\python\\\\Uzebekistan\\\\kho_outlook.txt"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/studentVerificationRuntime.ts",
+    "line": 17,
+    "path_literal": "C:\\\\New_folder\\\\Code\\\\python\\\\Uzebekistan\\\\Student_info.txt"
+  },
+  {
+    "component": "operator",
+    "file": "src/desktop/studentVerificationRuntime.ts",
+    "line": 18,
+    "path_literal": "C:\\\\New_folder\\\\Code\\\\python\\\\Uzebekistan\\\\kho_outlook.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "Myanmar.py",
+    "line": 42,
+    "path_literal": "C:\\New_folder\\Code\\python\\stripe-autofill-reuse-billing\\Myanmar_card.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "Singapore.py",
+    "line": 48,
+    "path_literal": "C:\\New_folder\\Code\\python\\stripe-autofill-reuse-billing\\Singapore_card.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "Thai_01.py",
+    "line": 6,
+    "path_literal": "C:\\New_folder\\Code\\python\\chkrr\\chrome-extension-project\\results.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "Thailand.py",
+    "line": 47,
+    "path_literal": "C:\\New_folder\\Code\\python\\stripe-autofill-reuse-billing\\Thailand_card.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "gen_myanmar.py",
+    "line": 4,
+    "path_literal": "C:\\New_folder\\Code\\python\\Uzebekistan\\UZBEKISTAN.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "gen_nhat.py",
+    "line": 4,
+    "path_literal": "C:\\New_folder\\Code\\python\\Uzebekistan\\UZBEKISTAN.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "gen_uzerbekistan.py",
+    "line": 4,
+    "path_literal": "C:\\New_folder\\Code\\python\\Uzebekistan\\UZBEKISTAN.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "hot.py",
+    "line": 24,
+    "path_literal": "C:\\New_folder\\Code\\python\\Uzebekistan\\success_card.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "stripe_autofill_native_host.cs",
+    "line": 30,
+    "path_literal": "C:\\New_folder\\Code\\python\\Link_pay\\link_result.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "stripe_autofill_native_host.cs",
+    "line": 31,
+    "path_literal": "C:\\New_folder\\Code\\python\\chkrr\\chrome-extension-project\\results.txt"
+  },
+  {
+    "component": "uzbekistan",
+    "file": "thong_ke_bin.py",
+    "line": 33,
+    "path_literal": "C:\\New_folder\\Code\\python\\Uzebekistan\\success_card.txt"
+  }
+]

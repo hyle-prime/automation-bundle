@@ -5,7 +5,8 @@ import type { ProfileCreationLedgerEntry } from "../core/profileCreationLedger.j
 // Unknown/future fields and explicit clear values must still take the checked path.
 export function needsAdvancedCreationTab(advanced: AdvancedConfig): boolean {
   return Object.entries(advanced).some(([key, value]) =>
-    value !== undefined && key !== "timezone" && key !== "geolocation" && key !== "geolocationBasedOnIp"
+    value !== undefined && !["timezone", "geolocation", "geolocationBasedOnIp",
+      "geolocationLatitude", "geolocationLongitude", "geolocationAccuracy"].includes(key)
   );
 }
 

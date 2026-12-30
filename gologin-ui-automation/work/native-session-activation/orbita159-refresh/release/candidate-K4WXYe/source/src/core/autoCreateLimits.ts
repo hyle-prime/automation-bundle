@@ -1,0 +1,2 @@
+export const DEFAULT_PROXY_BATCH_SIZE = 20;
+export const AUTO_CREATE_SLOT_MAX_AGE_MINUTES = 15;

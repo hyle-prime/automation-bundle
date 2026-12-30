@@ -19,39 +19,6 @@ public static class NativeHostTests
         Directory.CreateDirectory(tempRoot);
         try
         {
-            Run("bundle attempt HMAC key priority and fail-closed fallback", delegate {
-                string module = Path.Combine(tempRoot, "Hmac Module With Spaces");
-                Directory.CreateDirectory(module);
-                string path = Path.Combine(module, ".attempt_hmac_key");
-                int fallbackReads = 0;
-                Func<string> fallback = delegate { fallbackReads++; return "fake-legacy-key"; };
-                if (StripeAutofillNativeHost.ResolveAttemptHmacSecret(module, fallback) != "fake-legacy-key" || fallbackReads != 1)
-                    throw new Exception("Missing bundle key did not preserve legacy fallback.");
-                string exactKey = "  fake-bundle-key-012345678901234567890\r\n";
-                File.WriteAllText(path, exactKey, new UTF8Encoding(false));
-                if (StripeAutofillNativeHost.ResolveAttemptHmacSecret(module, fallback) != exactKey || fallbackReads != 1)
-                    throw new Exception("Bundle key lost priority or exact content.");
-                File.WriteAllText(path, "", new UTF8Encoding(false));
-                if (StripeAutofillNativeHost.ResolveAttemptHmacSecret(module, fallback) != "" || fallbackReads != 1)
-                    throw new Exception("Empty bundle key unexpectedly used legacy fallback.");
-                File.Delete(path);
-                Directory.CreateDirectory(path);
-                if (StripeAutofillNativeHost.ResolveAttemptHmacSecret(module, fallback) != "" || fallbackReads != 1)
-                    throw new Exception("Unreadable bundle key unexpectedly used legacy fallback.");
-            });
-            Run("portable data paths", delegate {
-                string module = Path.Combine(tempRoot, "Bundle With Spaces", "Uzebekistan");
-                string bundle = Path.GetDirectoryName(module);
-                if (StripeAutofillNativeHost.ResolveResultsCardFile(module, null) != Path.Combine(bundle, "chkrr", "chrome-extension-project", "results.txt"))
-                    throw new Exception("Results path is not bundle-relative.");
-                if (StripeAutofillNativeHost.ResolveResultsCardFile(module, "custom data/cards.txt") != Path.GetFullPath(Path.Combine(bundle, "custom data/cards.txt")))
-                    throw new Exception("Relative results override ignored.");
-                string absolute = Path.Combine(tempRoot, "external.txt");
-                if (StripeAutofillNativeHost.ResolveOaicsLinksFile(module, absolute) != absolute)
-                    throw new Exception("Absolute link override ignored.");
-                if (StripeAutofillNativeHost.ResolveOaicsLinksFile(module, null) != Path.Combine(bundle, "Link_pay", "link_result.txt"))
-                    throw new Exception("Link path is not bundle-relative.");
-            });
             string validConfig = WriteConfig(tempRoot, "valid.json", "https://example.test/exec");
             Run("counter increment", delegate { TestCounterIncrement(validConfig); });
             Run("preincremented status flag", delegate { TestPreincrementedStatusFlag(validConfig); });

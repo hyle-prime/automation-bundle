@@ -127,6 +127,15 @@ function message(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+async function readSettingsAfterFailure() {
+  const [preference, runtime] = await Promise.allSettled([
+    Promise.resolve().then(() => window.gologin.getSettings()),
+    Promise.resolve().then(() => window.gologin.getAutoArrangeStatus())
+  ]);
+  return { preference, runtime };
+}
+
+let arrangeRevision = 0;
 let providerSaveTail: Promise<void> = Promise.resolve();
 
 type RendererProfileIdentity = {
@@ -584,13 +593,30 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   saveSettings: async (settings) => {
+    const previous = get().settings;
+    const startRevision = arrangeRevision;
     try {
       const saved = await window.gologin.saveSettings(settings);
-      const autoArrangeStatus = await window.gologin.getAutoArrangeStatus();
-      set({ settings: saved, autoArrangeStatus, error: undefined });
-      set({ browserProvider: saved.browserProvider });
+      const revision = ++arrangeRevision;
+      set({ settings: saved, browserProvider: saved.browserProvider, error: undefined });
+      try {
+        const autoArrangeStatus = await window.gologin.getAutoArrangeStatus();
+        if (arrangeRevision === revision) set({ autoArrangeStatus });
+      } catch {
+        if (arrangeRevision === revision) set({ error: "Settings saved. Automatic arrange status unavailable." });
+      }
     } catch (error) {
-      set({ error: message(error) });
+      const { preference, runtime } = await readSettingsAfterFailure();
+      if (get().settings === previous && startRevision === arrangeRevision) {
+        ++arrangeRevision;
+        set({
+          ...(preference.status === "fulfilled" ? {
+            settings: preference.value, browserProvider: preference.value.browserProvider
+          } : {}),
+          ...(runtime.status === "fulfilled" ? { autoArrangeStatus: runtime.value } : {}),
+          error: message(error)
+        });
+      }
       throw error;
     }
   },
@@ -600,6 +626,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ autoArrangeUpdating: true, error: undefined });
     try {
       const result = await window.gologin.setAutoArrangeEnabled(enabled);
+      ++arrangeRevision;
       set({
         settings: result.settings,
         autoArrangeStatus: result.status,
@@ -607,12 +634,22 @@ export const useAppStore = create<AppState>((set, get) => ({
         error: undefined
       });
     } catch (error) {
-      try {
-        const autoArrangeStatus = await window.gologin.getAutoArrangeStatus();
-        set({ autoArrangeStatus, autoArrangeUpdating: false, error: message(error) });
-      } catch {
-        set({ autoArrangeUpdating: false, error: message(error) });
+      // A rejected response can follow a successful disk commit. A batch
+      // may defer the runtime change, so never infer preference from status.
+      const revision = ++arrangeRevision;
+      const { preference, runtime } = await readSettingsAfterFailure();
+      if (revision !== arrangeRevision) {
+        set({ autoArrangeUpdating: false });
+        return;
       }
+      set({
+        ...(preference.status === "fulfilled" ? {
+          settings: { ...get().settings, autoArrangeEnabled: preference.value.autoArrangeEnabled }
+        } : {}),
+        ...(runtime.status === "fulfilled" ? { autoArrangeStatus: runtime.value } : {}),
+        autoArrangeUpdating: false,
+        error: message(error)
+      });
     }
   }
 }));

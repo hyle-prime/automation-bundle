@@ -45,8 +45,7 @@ def generate_batch(total_cards: int = 50) -> list:
     return cards
 
 if __name__ == "__main__":
-    from portable_paths import module_file
-    output_path = module_file("Singapore_card.txt")
+    output_path = r"C:\New_folder\Code\python\stripe-autofill-reuse-billing\Singapore_card.txt"
     
     # Tạo thư mục nếu chưa tồn tại
     os.makedirs(os.path.dirname(output_path), exist_ok=True)

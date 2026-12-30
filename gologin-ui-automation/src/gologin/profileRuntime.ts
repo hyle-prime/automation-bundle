@@ -243,12 +243,63 @@ export async function readVerifiedProfileIdentity(
   page: Page,
   expectedName: string,
   expectedId?: string,
+  timeoutMs = 30000,
+  requireUniqueCreateRow = false
+): Promise<VerifiedProfileIdentity> {
+  await goToProfileList(page);
+  const row = await revealProfileRow(page, expectedName, timeoutMs);
+  if (!row) throw new ProfileIdentityError("PROFILE_NOT_FOUND", `Profile ${expectedName} was not found.`);
+  if (requireUniqueCreateRow) {
+    // Never infer a Create ID from a URL, a first match, or the number of profiles.
+    const matches = await profileRows(page).evaluateAll((nodes, name) => nodes.flatMap((node) => {
+      if (!node.isConnected) return [];
+      const lines = (node as HTMLElement).innerText?.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      if (lines?.[0] !== name) return [];
+      const cells = [...node.querySelectorAll("[data-status-cell-id]")];
+      const ids = cells.map((cell) => cell.getAttribute("data-status-cell-id"));
+      const running = lines.slice(1).some((value) => /^(?:Stop|Running)$/i.test(value));
+      return [{ ids, running }];
+    }), expectedName);
+    const [match] = matches;
+    if (matches.length !== 1 || !match || !expectedId || !/^[a-f0-9]{24}$/.test(expectedId)
+      || match.ids.length !== 1 || match.ids[0] !== expectedId) {
+      throw new ProfileIdentityError("PROFILE_ID_MISMATCH", "A unique exact Create row was not verified.");
+    }
+    return { profileName: expectedName, profileId: expectedId, status: match.running ? "running" : "unknown" };
+  }
+  return identityFromRow(row, expectedName, expectedId);
+}
+
+/**
+ * Recover the persistent profile ID only when one visible GoLogin row has the
+ * exact previously-persisted name and that row exposes exactly one valid ID.
+ * This is used after Create was submitted but its normal confirmation response
+ * was lost. It never clicks Create or chooses a first/nth ambiguous match.
+ */
+export async function discoverUniqueProfileIdentityByName(
+  page: Page,
+  expectedName: string,
   timeoutMs = 30000
 ): Promise<VerifiedProfileIdentity> {
   await goToProfileList(page);
   const row = await revealProfileRow(page, expectedName, timeoutMs);
   if (!row) throw new ProfileIdentityError("PROFILE_NOT_FOUND", `Profile ${expectedName} was not found.`);
-  return identityFromRow(row, expectedName, expectedId);
+  const matches = await profileRows(page).evaluateAll((nodes, name) => nodes.flatMap((node) => {
+    if (!node.isConnected) return [];
+    const firstLine = (node as HTMLElement).innerText?.split(/\r?\n/).map((line) => line.trim()).find(Boolean);
+    if (firstLine !== name) return [];
+    const ids = [...node.querySelectorAll("[data-status-cell-id]")]
+      .map((cell) => cell.getAttribute("data-status-cell-id"))
+      .filter((value): value is string => Boolean(value));
+    return [{ ids }];
+  }), expectedName);
+  const [match] = matches;
+  const [profileId] = match?.ids ?? [];
+  if (matches.length !== 1 || !match || match.ids.length !== 1
+    || !profileId || !/^[a-f0-9]{24}$/.test(profileId)) {
+    throw new ProfileIdentityError("PROFILE_ID_MISMATCH", "A unique exact Create row ID was not verified.");
+  }
+  return readVerifiedProfileIdentity(page, expectedName, profileId, timeoutMs);
 }
 
 export async function startVerifiedProfile(
@@ -280,7 +331,7 @@ export async function startVerifiedProfile(
       const rows = [...document.querySelectorAll("div.gologin-table-row")];
       return rows.some((item) => {
         const text = (item as HTMLElement).innerText.replace(/\r\n?/g, "\n").split("\n").map((line) => line.trim()).find(Boolean);
-        return text === name && item.outerHTML.includes(id) && /\bStop\b|running|starting/i.test((item as HTMLElement).innerText);
+        return text === name && item.querySelectorAll("[data-status-cell-id]").length === 1 && item.querySelector("[data-status-cell-id]")?.getAttribute("data-status-cell-id") === id && /\bStop\b|running|starting/i.test((item as HTMLElement).innerText);
       });
     },
     { name: expected.profileName, id: expected.profileId },
@@ -293,42 +344,101 @@ export async function stopOwnedVerifiedProfile(
   page: Page,
   owned: OwnedProfileStart,
   operationToken: string,
-  timeoutMs: number
+  timeoutMs: number,
+  shouldStop?: () => boolean,
+  verifyProcess?: () => Promise<boolean>
 ): Promise<RuntimeState> {
-  if (!owned.startedByOperation || owned.operationToken !== operationToken) {
-    throw new ProfileIdentityError("PROFILE_NOT_OWNED", `Refusing to stop ${owned.identity.profileName}: operation ownership was not verified.`);
+  if (!owned.startedByOperation || !owned.operationToken || owned.operationToken !== operationToken) {
+    throw new ProfileIdentityError("PROFILE_NOT_OWNED", `Refusing to stop ${owned.identity.profileName}: ownership was not verified.`);
   }
-  await goToProfileList(page);
-  const row = await revealProfileRow(page, owned.identity.profileName, timeoutMs);
-  if (!row) throw new ProfileIdentityError("PROFILE_NOT_FOUND", `Owned profile ${owned.identity.profileName} was not found before stop.`);
-  const initialSnapshot = await snapshotProfileRow(row);
-  identityFromProfileRowSnapshot(initialSnapshot, owned.identity.profileName, owned.identity.profileId);
-  const fresh = await freshVerifiedRow(page, {
-    profileId: owned.identity.profileId,
-    profileName: owned.identity.profileName
-  }, initialSnapshot, timeoutMs);
-  const current = fresh.identity;
-  if (current.status === "stopped") return "stopped";
-  if (current.status !== "running") {
-    throw new ProfileIdentityError("PROFILE_RUNTIME_UNKNOWN", `Refusing to stop ${owned.identity.profileName}: runtime state is unknown.`);
+  return stopSelectedVerifiedProfile(page, owned.identity, timeoutMs, shouldStop, verifyProcess);
+}
+
+// Execute in a single renderer task so a virtualized locator cannot retarget
+// between the last identity check and dispatch.
+export function clickBoundStop(control: Element, expected: { name: string; id: string }): boolean {
+  const row = control.closest<HTMLElement>("div.gologin-table-row");
+  if (!row?.isConnected || !control.isConnected || control.matches(":disabled,[aria-disabled=true]")) return false;
+  const rows = [...row.ownerDocument.querySelectorAll<HTMLElement>("div.gologin-table-row")];
+  const same = rows.filter(item => item.innerText.split(/\r?\n/).map(line => line.trim()).find(Boolean) === expected.name);
+  const ids = [...row.querySelectorAll("[data-status-cell-id]")];
+  if (same.length !== 1 || same[0] !== row || ids.length !== 1 || ids[0]?.getAttribute("data-status-cell-id") !== expected.id
+      || [...row.querySelectorAll("a[href*='#/update/']")].some(link => link.getAttribute("href")?.split("#/update/")[1]?.split(/[/?#]/)[0] !== expected.id)
+      || (control as HTMLElement).innerText.trim() !== "Stop" || !control.getClientRects().length) return false;
+  (control as HTMLElement).click();
+  return true;
+}
+
+export class StopNotDispatchedError extends Error {
+  readonly code = "AUTO_CREATE_STOP_NOT_DISPATCHED";
+  constructor(cause: unknown) {
+    super("Auto Create Stop was not dispatched.", { cause });
   }
-  const stop = await rowButton(fresh.row, "Stop");
-  if (!stop) throw new ProfileIdentityError("PROFILE_RUNTIME_UNKNOWN", `Stop control for ${owned.identity.profileName} was not found.`);
-  const beforeClick = await snapshotProfileRow(fresh.row);
-  validateFreshProfileRowSnapshots(initialSnapshot, beforeClick, owned.identity.profileName, owned.identity.profileId);
-  await stop.click();
-  await page.waitForFunction(
-    ({ name, id }) => {
-      const rows = [...document.querySelectorAll("div.gologin-table-row")];
-      return rows.some((item) => {
-        const text = (item as HTMLElement).innerText.replace(/\r\n?/g, "\n").split("\n").map((line) => line.trim()).find(Boolean);
-        return text === name && item.outerHTML.includes(id) && /\bRun\b|\bready\b|stopped/i.test((item as HTMLElement).innerText);
-      });
-    },
-    { name: owned.identity.profileName, id: owned.identity.profileId },
-    { timeout: Math.max(30000, timeoutMs) }
-  );
-  return "stopped";
+}
+
+export async function stopSelectedVerifiedProfile(
+  page: Page,
+  identity: VerifiedProfileIdentity,
+  timeoutMs: number,
+  shouldStop: (() => boolean) | undefined,
+  verifyProcess: (() => Promise<boolean>) | undefined
+): Promise<RuntimeState> {
+  // A failed renderer request may already have clicked. Only failures before
+  // entering that request (or an explicit false response) prove non-dispatch.
+  let dispatchAttempted = false;
+  try {
+    await goToProfileList(page);
+    const row = await revealProfileRow(page, identity.profileName, timeoutMs);
+    if (!row) throw new ProfileIdentityError("PROFILE_NOT_FOUND", `Owned profile ${identity.profileName} was not found before stop.`);
+    const initialSnapshot = await snapshotProfileRow(row);
+    identityFromProfileRowSnapshot(initialSnapshot, identity.profileName, identity.profileId);
+    const fresh = await freshVerifiedRow(page, {
+      profileId: identity.profileId,
+      profileName: identity.profileName
+    }, initialSnapshot, timeoutMs);
+    const current = fresh.identity;
+    if (current.status === "stopped") return "stopped";
+    if (current.status !== "running") {
+      throw new ProfileIdentityError("PROFILE_RUNTIME_UNKNOWN", `Refusing to stop ${identity.profileName}: runtime state is unknown.`);
+    }
+    const stop = await rowButton(fresh.row, "Stop");
+    if (!stop) throw new ProfileIdentityError("PROFILE_RUNTIME_UNKNOWN", `Stop control for ${identity.profileName} was not found.`);
+    const beforeClick = await snapshotProfileRow(fresh.row);
+    validateFreshProfileRowSnapshots(initialSnapshot, beforeClick, identity.profileName, identity.profileId);
+    if ((verifyProcess && !await verifyProcess()) || (shouldStop && !shouldStop())) {
+      throw new ProfileIdentityError("PROFILE_NOT_OWNED", `Refusing to stop ${identity.profileName}: workflow fence changed.`);
+    }
+    dispatchAttempted = true;
+    if (verifyProcess) {
+      const clicked = await stop.evaluate(clickBoundStop, { name: identity.profileName, id: identity.profileId });
+      if (clicked === false) {
+        dispatchAttempted = false;
+        throw new ProfileIdentityError("PROFILE_NOT_OWNED", "Stop target changed before dispatch.");
+      }
+      if (clicked !== true) throw new Error("Stop renderer acknowledgement is missing.");
+    } else {
+      await stop.click();
+    }
+    await page.waitForFunction(
+      ({ name, id }) => {
+        const rows = [...document.querySelectorAll("div.gologin-table-row")];
+        return rows.some((item) => {
+          const text = (item as HTMLElement).innerText.replace(/\r\n?/g, "\n").split("\n").map((line) => line.trim()).find(Boolean);
+          return text === name && item.querySelectorAll("[data-status-cell-id]").length === 1 && item.querySelector("[data-status-cell-id]")?.getAttribute("data-status-cell-id") === id && /\bRun\b|\bready\b|stopped/i.test((item as HTMLElement).innerText);
+        });
+      },
+      { name: identity.profileName, id: identity.profileId },
+      { timeout: Math.max(30000, timeoutMs) }
+    );
+    return "stopped";
+  } catch (error) {
+    if (!dispatchAttempted) throw new StopNotDispatchedError(error);
+    // Never let an error from the renderer or ACK carry a retry authorization.
+    if (error instanceof Error && "code" in error && error.code === "AUTO_CREATE_STOP_NOT_DISPATCHED") {
+      throw new Error("Stop dispatch is unconfirmed.", { cause: error });
+    }
+    throw error;
+  }
 }
 
 export async function stopProfile(page: Page, profile: string, timeoutMs: number): Promise<RuntimeState> {
@@ -619,19 +729,19 @@ export async function requestProfileStart(
       // Drop both locators and require two fresh exact-name/ID snapshots.
       const firstRow = await revealProfileRow(page, profile, { expectedId: options.expectedProfileId, timeoutMs: 0, signal: options.signal });
       if (!firstRow) return finish({ profile, profileId: options.expectedProfileId, status: "unavailable",
-        errorCode: "PROFILE_NOT_FOUND", retryable: false });
+        errorCode: "PROFILE_NOT_FOUND", retryable: true });
       const firstSnapshot = await snapshotProfileRow(firstRow);
       validateFreshProfileRowSnapshots(initialSnapshot, firstSnapshot, profile, options.expectedProfileId);
       const secondRow = await revealProfileRow(page, profile, { expectedId: options.expectedProfileId, timeoutMs: 0, signal: options.signal });
       if (!secondRow) return finish({ profile, profileId: options.expectedProfileId, status: "unavailable",
-        errorCode: "PROFILE_NOT_FOUND", retryable: false });
+        errorCode: "PROFILE_NOT_FOUND", retryable: true });
       fresh = { row: secondRow, identity: validateFreshProfileRowSnapshots(firstSnapshot, await snapshotProfileRow(secondRow), profile, options.expectedProfileId) };
       if (fresh.identity.status === "running") return finish({ profile, profileId: fresh.identity.profileId, status: "already_running" });
       if (fresh.identity.status !== "stopped") return finish({ profile, profileId: fresh.identity.profileId,
         status: "unavailable", errorCode: "PROFILE_RUNTIME_UNKNOWN", retryable: false });
       run = await rowButton(fresh.row, "Run");
       if (!run) return finish({ profile, profileId: fresh.identity.profileId, status: "unavailable",
-        errorCode: "RUN_CONTROL_UNAVAILABLE", runControlReason: "missing", retryable: false });
+        errorCode: "RUN_CONTROL_UNAVAILABLE", runControlReason: "missing", retryable: true });
       const finalIdentity = validateFreshProfileRowSnapshots(firstSnapshot, await snapshotProfileRow(fresh.row), profile, options.expectedProfileId);
       if (finalIdentity.status === "running") return finish({ profile, profileId: finalIdentity.profileId, status: "already_running" });
       if (finalIdentity.status !== "stopped") return finish({ profile, profileId: finalIdentity.profileId,
@@ -646,7 +756,9 @@ export async function requestProfileStart(
       status: "unavailable",
       errorCode: "RUN_CONTROL_UNAVAILABLE",
       runControlReason: clickReady,
-      retryable: !footerRecoveryAttempted
+      // No Run has been dispatched. A bounded retry can re-query the exact
+      // stopped owner after the virtual table finishes rendering.
+      retryable: true
     });
   }
   options.signal?.throwIfAborted();

@@ -2,7 +2,11 @@ importScripts("extension_adapter.js", "student_pdf_native_adapter.js", "student_
 importScripts("trusted_input.js?build=20261130-native-pipeline");
 
 const GLA_SOURCE = "gla_chatgpt_helper";
-const NATIVE_HOST = "com.gla_chatgpt_login_bridge";
+const LEGACY_NATIVE_HOST = "com.gla_chatgpt_login_bridge";
+const COMPANION_NATIVE_HOST = "com.gla_chatgpt_login_bridge_autocreate";
+const SAF_EXTENSION_ID = "oeiofggfobphplhofdknonobekddbpgm";
+const AUTO_CREATE_BINDING_KEY = "gla_auto_create_account_binding_v1";
+let verifiedAutoCreateBinding = "";
 const DEFAULT_BRIDGE_PORT = 38476;
 const SESSION_KEY = "gla_chatgpt_helper_nonce";
 const SESSION_PORT_KEY = "gla_chatgpt_helper_port";
@@ -21,8 +25,12 @@ let memoryRegistrationAction = null;
 let automationOwnerTabId = null;
 let automationOwnerNonce = "";
 let automationOwnerDomain = "";
+let verifiedNoiLoginAttempt = null;
+let noiPresenceRevision = 0;
+function clearNoiLoginAttempt() { verifiedNoiLoginAttempt = null; noiPresenceRevision += 1; }
 
 function clearAutomationOwner() {
+  clearNoiLoginAttempt();
   automationOwnerTabId = null;
   automationOwnerNonce = "";
   automationOwnerDomain = "";
@@ -127,6 +135,7 @@ function authorizeAutomationTab(message, sender, allowPresenceTransfer = false) 
     && domain === "chatgpt.com"
     && registrationCanReturnToChatGpt();
   if (!enteringAuth && !returningToChatGpt) return { ok: false, reason: "tab_not_owner" };
+  clearNoiLoginAttempt();
   automationOwnerTabId = tabId;
   automationOwnerDomain = domain;
   return { ok: true };
@@ -216,6 +225,7 @@ function normalizeBridgePort(value) {
 
 async function storageSet(key, value) {
   if (key === SESSION_KEY && value !== await storageGet(SESSION_KEY)) {
+    clearNoiLoginAttempt();
     await Promise.allSettled([
       chrome.storage?.local?.remove?.([LOCAL_LOGIN_DEADLINE_KEY, LOCAL_REGISTRATION_DEADLINE_KEY, SESSION_REGISTRATION_ACTION_KEY]),
       chrome.storage?.session?.remove?.(SESSION_REGISTRATION_ACTION_KEY)
@@ -280,14 +290,14 @@ async function storageRemove(key) {
   ]);
 }
 
-const nativeBridgeTransport = GlaNativeBridgeClient.createNativeBridgeTransport({
-  runtime: chrome.runtime,
-  hostName: NATIVE_HOST,
-  maxPending: 64
-});
+const nativeBridgeTransports = new Map([LEGACY_NATIVE_HOST, COMPANION_NATIVE_HOST].map(hostName => [hostName,
+  GlaNativeBridgeClient.createNativeBridgeTransport({ runtime: chrome.runtime, hostName, maxPending: 64 })
+]));
 
-function postBridgeNative(path, payload) {
-  return nativeBridgeTransport.request(path, payload);
+async function postBridgeNative(path, payload) {
+  const port = Number(await storageGet(SESSION_PORT_KEY));
+  const hostName = port === 38477 ? COMPANION_NATIVE_HOST : LEGACY_NATIVE_HOST;
+  return nativeBridgeTransports.get(hostName).request(path, payload);
 }
 
 async function postBridgeWithFallback(path, payload) {
@@ -298,6 +308,35 @@ async function postBridgeWithFallback(path, payload) {
     ok: false,
     reason: nativeFirst?.reason || "native_bridge_unreachable"
   };
+}
+
+// A presence response belongs to the exact Operator job and contains only the
+// account address, never a password or TOTP. Do not begin Auto Create login
+// until the companion extension has durably associated that job and profile.
+async function ensureAutoCreateAccountBinding(binding, expectedJobId) {
+  const jobId = String(binding?.jobId || "");
+  const profileId = String(binding?.profileId || "");
+  const email = String(binding?.email || "").trim();
+  if (jobId !== expectedJobId || !/^[A-Za-z0-9_-]{8,100}$/.test(jobId)
+    || !/^[a-f0-9]{24}$/.test(profileId)
+    || !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
+    return { ok: false, reason: "account_binding_invalid" };
+  }
+  const key = `${profileId}:${jobId}:${email}`;
+  if (verifiedAutoCreateBinding === key) return { ok: true };
+  try {
+    const result = await chrome.runtime.sendMessage(SAF_EXTENSION_ID, {
+      action: "SAF_AUTO_CREATE_BIND_ACCOUNT", profileId, jobId, email
+    });
+    if (result?.ok !== true || result.profileId !== profileId || result.jobId !== jobId) {
+      return { ok: false, reason: String(result?.code || "account_binding_unconfirmed").slice(0, 80) };
+    }
+    await chrome.storage.local.set({ [AUTO_CREATE_BINDING_KEY]: { profileId, jobId } });
+    verifiedAutoCreateBinding = key;
+    return { ok: true };
+  } catch {
+    return { ok: false, reason: "account_binding_unavailable" };
+  }
 }
 
 function createLoginInputInteraction(payload, sender) {
@@ -378,8 +417,117 @@ function captureVisibleTabPng(ownerTab) {
   });
 }
 
+let offerRotationStorageTail = Promise.resolve();
+async function offerRotationBindingCurrent(sender, nonce) {
+  const owns = () => Number.isInteger(automationOwnerTabId)
+    && sender?.tab?.id === automationOwnerTabId && nonce === automationOwnerNonce;
+  if (sender?.id !== chrome.runtime.id || sender.frameId !== 0 || !Number.isInteger(sender.tab?.id)
+    || typeof sender.documentId !== "string" || !sender.documentId || typeof nonce !== "string" || !nonce
+    || !owns()) return false;
+  if (await storageGet(SESSION_KEY) !== nonce || !owns()) return false;
+  const frame = await chrome.webNavigation.getFrame({ tabId: sender.tab.id, frameId: 0 });
+  return frame?.documentId === sender.documentId && await storageGet(SESSION_KEY) === nonce
+    && owns();
+}
+async function verifyNoiLoginAttempt(sender, payload) {
+  const binding = verifiedNoiLoginAttempt;
+  if (!binding || !payload || binding.nonce !== payload.nonce || binding.loginAttemptId !== payload.loginAttemptId
+    || binding.tabId !== sender?.tab?.id || binding.documentId !== sender?.documentId) return false;
+  return await offerRotationBindingCurrent(sender, payload.nonce) && verifiedNoiLoginAttempt === binding;
+}
+Object.defineProperty(globalThis, "verifyNoiLoginAttempt", { value: verifyNoiLoginAttempt, writable: false });
+
+// Job and tab scoped TOTP boundary survives cross-origin navigation and worker restarts.
+// No code, credential, page content or account identifier is stored.
+let loginTotpProgressTail = Promise.resolve();
+function loginTotpProgressKey(nonce, tabId) {
+  return "gla_login_totp_progress_v1:" + nonce + ":" + tabId;
+}
+async function loginTotpProgress(message, sender) {
+  const p = message.payload || {};
+  if (!await offerRotationBindingCurrent(sender, p.nonce)) return { ok: false };
+  const key = loginTotpProgressKey(p.nonce, sender.tab.id);
+  const row = (await chrome.storage.local.get(key))[key];
+  if (!await offerRotationBindingCurrent(sender, p.nonce)) return { ok: false };
+  if (p.action === "read") {
+    return { ok: true, loginUrlAfterTotp: Boolean(row && row.expiresAt > Date.now()
+      && row.status === "committed") };
+  }
+  if (p.action === "prepare") {
+    if (typeof p.token !== "string" || !/^[a-f0-9-]{36}$/i.test(p.token)
+      || !Number.isFinite(p.expiresAt) || p.expiresAt <= Date.now()) return { ok: false };
+    if (row && row.expiresAt > Date.now()
+      && row.status === "committed") {
+      return { ok: true, token: row.token, prior: true };
+    }
+    await chrome.storage.local.set({ [key]: {
+      token: p.token, documentId: sender.documentId, status: "pending", expiresAt: p.expiresAt
+    } });
+    return { ok: await offerRotationBindingCurrent(sender, p.nonce), token: p.token, prior: false };
+  }
+  if (!row || row.token !== p.token || row.documentId !== sender.documentId) return { ok: false };
+  if (p.action === "rollback" && row.status === "pending") await chrome.storage.local.remove(key);
+  else if (p.action === "commit") await chrome.storage.local.set({ [key]: { ...row, status: "committed" } });
+  else return { ok: false };
+  return { ok: await offerRotationBindingCurrent(sender, p.nonce) };
+}
+function queueLoginTotpProgress(message, sender) {
+  const operation = loginTotpProgressTail.catch(() => undefined).then(() => loginTotpProgress(message, sender));
+  loginTotpProgressTail = operation.then(() => undefined, () => undefined);
+  return operation;
+}
+
+function queueLoginTotpDispatch(payload, sender, interaction) {
+  const operation = loginTotpProgressTail.catch(() => undefined).then(async () => {
+    const denied = { ok: false, inputDispatched: false, fallbackAllowed: false };
+    if (payload.action !== "click" || payload.loginInteraction !== true
+      || !await offerRotationBindingCurrent(sender, payload.nonce)) return denied;
+    const key = loginTotpProgressKey(payload.nonce, sender.tab.id);
+    const row = (await chrome.storage.local.get(key))[key];
+    if (!row || row.token !== payload.loginTotpToken || row.expiresAt <= Date.now()
+      || !await offerRotationBindingCurrent(sender, payload.nonce)) return denied;
+    const result = await GlaTrustedInput.dispatch(payload, sender, authorizeTrustedInput, undefined, interaction);
+    // The initiating document can disappear after the click. Its persisted token
+    // and tab/job ownership fence this completion without requiring that document.
+    if (result?.ok === true && result.inputDispatched !== false
+      && automationOwnerTabId === sender.tab.id && automationOwnerNonce === payload.nonce
+      && await storageGet(SESSION_KEY) === payload.nonce) {
+      const current = (await chrome.storage.local.get(key))[key];
+      if (current?.token === row.token) {
+        await chrome.storage.local.set({ [key]: { ...current, status: "committed" } });
+      }
+    } else if (result?.inputDispatched === false && row.status === "pending") {
+      await chrome.storage.local.remove(key);
+    }
+    return result;
+  });
+  loginTotpProgressTail = operation.then(() => undefined, () => undefined);
+  return operation;
+}
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || message.source !== GLA_SOURCE) return false;
+
+  if (message.type === "gla_chatgpt_login_totp_progress") {
+    void queueLoginTotpProgress(message, sender).then(sendResponse, () => sendResponse({ ok: false }));
+    return true;
+  }
+  if (message.type === "gla_verified_handoff") {
+    (async () => {
+      const p = message.payload;
+      const binding = (await chrome.storage.local.get(AUTO_CREATE_BINDING_KEY))[AUTO_CREATE_BINDING_KEY];
+      if (!binding || binding.jobId !== p.nonce || !await verifyNoiLoginAttempt(sender, p)) return { ok: false };
+      const owner = { jobId: binding.jobId, profileId: binding.profileId, tabId: sender.tab.id,
+        documentId: sender.documentId, loginAttemptId: p.loginAttemptId, requestId: p.requestId, expiresAt: p.expiresAt };
+      const send = queryOnly => chrome.runtime.sendMessage(SAF_EXTENSION_ID, { action: "SAF_VERIFIED_HANDOFF", owner, queryOnly });
+      const receipt = await send(false).catch(() => send(true));
+      if (!receipt?.ok || !["created", "same_run"].includes(receipt.code) || !receipt.runId ||
+          JSON.stringify(receipt.owner) !== JSON.stringify(owner) || !await verifyNoiLoginAttempt(sender, p)
+          || Date.now() >= owner.expiresAt) return { ok: false };
+      return { ok: true, requestId: p.requestId, runId: receipt.runId, code: receipt.code };
+    })().then(sendResponse, () => sendResponse({ ok: false }));
+    return true;
+  }
 
   if (message.type === "gla_chatgpt_trusted_input") {
     (async () => {
@@ -396,6 +544,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
       const interaction = message.payload?.loginInteraction === true && message.payload?.action === "click"
         ? createLoginInputInteraction(message.payload, sender) : undefined;
+      if (message.payload?.loginTotpToken) return queueLoginTotpDispatch(message.payload, sender, interaction);
       return GlaTrustedInput.dispatch(message.payload, sender, authorizeTrustedInput, undefined, interaction);
     })()
       .then(sendResponse)
@@ -442,6 +591,55 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ ok: false, reason: "capture_visible_tab_error" });
       }
     })();
+    return true;
+  }
+  // Rotation counters belong to the current login job, never the nonce key.
+  if (["gla_chatgpt_offer_rotation_get", "gla_chatgpt_offer_rotation_set", "gla_chatgpt_offer_rotation_remove"].includes(message.type)) {
+    const operation = offerRotationStorageTail.catch(() => undefined).then(async () => {
+      const nonce = message.payload?.nonce;
+      const current = () => offerRotationBindingCurrent(sender, nonce);
+      if (!await current()) return { ok: false, reason: "stale_rotation_binding" };
+      // Each job has its own storage address. Even a write completing after
+      // navigation cannot overwrite the next job's counter.
+      const key = `gla_noi_offer_rotation_count_v1:${nonce}`;
+      if (message.type === "gla_chatgpt_offer_rotation_remove") {
+        // The receipt lane owns the monotonic counter. A cached document may
+        // request removal but must never reset the applied-effect budget.
+        return { ok: true };
+      }
+      if (message.type === "gla_chatgpt_offer_rotation_set") {
+        const count = message.payload?.count;
+        if (!Number.isInteger(count) || count < 0 || count > 4) return { ok: false, reason: "invalid_rotation_count" };
+        const row = (await chrome.storage.local.get(key))[key];
+        if (!await current()) return { ok: false, reason: "stale_rotation_binding" };
+        return row?.nonce === nonce && row.count === count ? { ok: true }
+          : { ok: false, reason: "rotation_counter_receipt_owned" };
+      }
+      let row = (await chrome.storage.local.get(key))[key];
+      if (!await current()) return { ok: false, reason: "stale_rotation_binding" };
+      if (row === undefined) {
+        const legacy = (await chrome.storage.session.get("gla_noi_offer_rotation_count_v1"))["gla_noi_offer_rotation_count_v1"];
+        if (!await current()) return { ok: false, reason: "stale_rotation_binding" };
+        if (legacy !== undefined) {
+          if (!legacy || typeof legacy !== "object" || legacy.nonce !== nonce
+            || !Number.isInteger(legacy.count) || legacy.count < 0 || legacy.count > 5) {
+            return { ok: false, reason: "rotation_legacy_state_unconfirmed" };
+          }
+          row = { nonce, count: legacy.count };
+          // This per-nonce write cannot reset another job, even if ownership
+          // changes while storage completes. Keep legacy evidence intact.
+          await chrome.storage.local.set({ [key]: row });
+        }
+      }
+      if (!await current()) return { ok: false, reason: "stale_rotation_binding" };
+      if (row === undefined) return { ok: true, count: 0 };
+      if (row?.nonce !== nonce || !Number.isInteger(row.count) || row.count < 0 || row.count > 5) {
+        return { ok: false, reason: "rotation_counter_unconfirmed" };
+      }
+      return { ok: true, count: row.count };
+    });
+    offerRotationStorageTail = operation.then(() => undefined, () => undefined);
+    void operation.then(sendResponse, () => sendResponse({ ok: false, reason: "rotation_storage_failed" }));
     return true;
   }
   if (message.type === "gla_chatgpt_nonce_set") {
@@ -581,6 +779,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse(ownership);
     return true;
   }
+  const noiPresence = message.type === "gla_chatgpt_extension_event" && message.payload?.type === "presence";
+  const presenceRevision = noiPresence ? ++noiPresenceRevision : 0;
 
   (async () => {
     const interaction = message.type === "gla_chatgpt_registration_window_activation" && message.payload?.loginInteraction === true
@@ -595,6 +795,31 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (!valid.ok) { sendResponse(valid); return; }
       }
       const result = await postBridgeWithFallback(route, message.payload || {});
+      if (noiPresence && result?.ok === true && result.terminal !== true && result.mode === "login") {
+        const progress = await queueLoginTotpProgress({
+          payload: { nonce: message.payload.nonce, action: "read" }
+        }, sender).catch(() => ({ ok: false }));
+        result.loginUrlAfterTotp = progress.ok === true && progress.loginUrlAfterTotp === true;
+      }
+
+      if (noiPresence && presenceRevision === noiPresenceRevision) {
+        const payload = message.payload;
+        if (result?.ok === true && result.terminal !== true && result.mode === "login"
+          && result.autoCreateOfferGate === true && typeof payload.loginAttemptId === "string"
+          && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(payload.loginAttemptId)
+          && await offerRotationBindingCurrent(sender, payload.nonce) && presenceRevision === noiPresenceRevision) {
+          verifiedNoiLoginAttempt = { nonce: payload.nonce, loginAttemptId: payload.loginAttemptId,
+            tabId: sender.tab.id, documentId: sender.documentId };
+        } else if (presenceRevision === noiPresenceRevision) verifiedNoiLoginAttempt = null;
+      }
+      if (message.type === "gla_chatgpt_extension_event"
+        && message.payload?.type === "presence" && result?.ok
+        && result.mode === "login" && result.autoCreateOfferGate === true) {
+        const binding = await ensureAutoCreateAccountBinding(result.autoCreateAccountBinding, message.payload.nonce);
+        if (!binding.ok) { sendResponse(binding); return; }
+        // The page-facing content script needs the login state, not the email.
+        delete result.autoCreateAccountBinding;
+      }
       const deadlineKey = result?.mode === "registration" ? LOCAL_REGISTRATION_DEADLINE_KEY : LOCAL_LOGIN_DEADLINE_KEY;
       const expiresAt = result?.mode === "registration" ? result.registrationExpiresAt : result?.loginExpiresAt;
       if (

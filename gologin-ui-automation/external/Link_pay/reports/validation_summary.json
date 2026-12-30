@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-25",
+  "new_unittest_checks": {
+    "passed": 15,
+    "failed": 0
+  },
+  "original_mocked_node_checks": {
+    "passed": 40,
+    "failed": 0,
+    "does_not_contact_checkout": true
+  },
+  "javascript_syntax": {
+    "file": "web/app.js",
+    "passed": true
+  },
+  "source_and_supplied_sqlite_unchanged": true,
+  "frozen_old_inference_checks": {
+    "snapshots": 33,
+    "identifiers": 49,
+    "cases": 1617,
+    "max_absolute_change": 0
+  },
+  "original_pytest_suite": {
+    "run": false,
+    "reason": "pytest unavailable; package repository access denied"
+  },
+  "rendered_browser_checks": {
+    "run": false,
+    "reason": "Chromium executable unavailable"
+  },
+  "primary_policy_unchanged": "lr20-v2",
+  "shadow_model_key": "shadow_rules_v1",
+  "future_accuracy_improvement_demonstrated": false
+}

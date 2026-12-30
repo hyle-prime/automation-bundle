@@ -1,0 +1,301 @@
+{
+  "generated_at": "2026-12-30T13:41:31.626292+00:00",
+  "metadata_only": true,
+  "live_snapshot_consistent": false,
+  "roots": 18,
+  "files": 84686,
+  "omitted_subtrees": 332,
+  "issues": [
+    {
+      "component": "gpm-userdata",
+      "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GPMLogin",
+      "error": "ROOT_MISSING_OR_OPTIONAL_NOT_INSTALLED"
+    },
+    {
+      "component": "document-bridge",
+      "path": "C:\\Users\\HuyHaySuy\\Documents\\ChatGPT\\VER STUDENT\\transcript_tool",
+      "error": "ROOT_MISSING_OR_OPTIONAL_NOT_INSTALLED"
+    }
+  ],
+  "bytes": 29529901469,
+  "counts": {
+    "operator": 27283,
+    "uzbekistan": 27349,
+    "noi-verified": 116,
+    "noi-release": 3852,
+    "identity-vault": 1,
+    "operator-runtime": 486,
+    "operator-userdata": 38,
+    "companion-userdata": 27,
+    "gologin-local": 25152,
+    "gologin-userdata": 92,
+    "gologin-install": 77,
+    "gpm-settings": 22,
+    "link-pay": 161,
+    "card-results": 11,
+    "stripe-reuse": 2,
+    "paypal": 17
+  },
+  "large_files": [
+    {
+      "component": "gologin-install",
+      "relative_path": "Gologin.exe",
+      "size": 210896448
+    },
+    {
+      "component": "gologin-install",
+      "relative_path": "resources/app.asar",
+      "size": 427248903
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-140/140.0.7339.127/chrome.dll",
+      "size": 309014080
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-149/149.0.7827.102/chrome.dll",
+      "size": 334209088
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-149/orbita-browser/149.0.7827.102/chrome.dll",
+      "size": 334209088
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-150/150.0.7871.47/chrome.dll",
+      "size": 340352576
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-150/orbita-browser/150.0.7871.47/chrome.dll",
+      "size": 340352576
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-151/151.0.7922.173/chrome.dll",
+      "size": 352498240
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-152/152.0.7977.82/chrome.dll",
+      "size": 350048320
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-153/153.0.8010.52/chrome.dll",
+      "size": 359341120
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-154/154.0.8037.97/chrome.dll",
+      "size": 361240640
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-156/156.0.8078.47/chrome.dll",
+      "size": 365691456
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-157/157.0.8103.39/AIEmbeddings/model.tflite",
+      "size": 218328608
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-157/157.0.8103.39/chrome.dll",
+      "size": 369108032
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-157/orbita-browser/157.0.8103.39/AIEmbeddings/model.tflite",
+      "size": 218328608
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-157/orbita-browser/157.0.8103.39/chrome.dll",
+      "size": 369108032
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-158/158.0.8127.36/AIEmbeddings/model.tflite",
+      "size": 218328608
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-158/158.0.8127.36/chrome.dll",
+      "size": 375445568
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-159/159.0.8154.58/AIEmbeddings/model.tflite",
+      "size": 218328608
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-159/159.0.8154.58/chrome.dll",
+      "size": 376021568
+    },
+    {
+      "component": "gologin-local",
+      "relative_path": "browser/orbita-browser-latest.zip",
+      "size": 232408684
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-1G5ayy/previous-installed/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-MJapxb/previous-installed/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-QDNCsG/previous-installed/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-VKQ5Sr/replacement/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-a1ILIH/previous-installed/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-cakQqQ/previous-installed/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "activation-session-zTYgNr/previous-installed/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "auth-prod-noi-vault-01-reseal-1797453782415/prior-inactive-verified-02/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-7O4jv3/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-OyUqeg/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-QfSAeT/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-RKNRDp/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-XgPR0Y/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-d3a13K/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-ng2Gp7/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/policy/production-vault-package/pack/NoiPack-xPc50w/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "portable-e4b28bdc876f/portable-cutover-01/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "production-vault-package/pack/NoiPack-PGPktI/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "production-vault-package/pack/NoiPack-QNYurx/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "production-vault-package/pack/NoiPack-bTPKgG/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "release-tools/provision-final/ProvisionPack-USckYH/packages/gologin-ui-automation-win32-x64/NoiIdentityProvision.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "release-tools/vendor/electron-v42.4.0-win32-x64.zip",
+      "size": 147994294
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "side-by-side-build/pack/NoiPack-TAbHdh/packages/gologin-ui-automation-win32-x64/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-release",
+      "relative_path": "unsigned-vault-candidate-QNYurx-preserved/gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "noi-verified",
+      "relative_path": "gologin-ui-automation.exe",
+      "size": 232267264
+    },
+    {
+      "component": "uzbekistan",
+      "relative_path": "thai_addresses.sqlite3",
+      "size": 1030242304
+    },
+    {
+      "component": "uzbekistan",
+      "relative_path": "work/thai-refill-20261227-133502/before/thai_addresses.sqlite3",
+      "size": 167432192
+    },
+    {
+      "component": "uzbekistan",
+      "relative_path": "work/thai-v18-20261228-003230/thai-after-v18-audit.sqlite3",
+      "size": 979017728
+    },
+    {
+      "component": "uzbekistan",
+      "relative_path": "work/thai-v18-20261228-003230/thai-before-v18.sqlite3",
+      "size": 977981440
+    },
+    {
+      "component": "uzbekistan",
+      "relative_path": "work/thai-v18-20261228-003230/v18-final.sqlite3",
+      "size": 966287360
+    },
+    {
+      "component": "uzbekistan",
+      "relative_path": "work/thai-v18-20261228-003230/v18-staged.sqlite3",
+      "size": 149975040
+    }
+  ]
+}

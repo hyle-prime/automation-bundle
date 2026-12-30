@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayPal Signup Auto-Fill Import Confirm</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #121217;
+      --field: #0d0d12;
+      --border: rgba(214, 174, 74, 0.2);
+      --border-strong: rgba(214, 174, 74, 0.42);
+      --accent: #d6ae4a;
+      --accent-light: #f4d77b;
+      --text: #f5efe0;
+      --muted: #a99c82;
+      --muted-2: #726954;
+      --danger: #f0a278;
+      --success: #8fd49b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 430px;
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .shell {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+
+    header {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(214, 174, 74, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 5px;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    textarea,
+    input[type="number"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--field);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      min-height: 270px;
+      padding: 10px 11px;
+      resize: vertical;
+      font: 12px/1.55 Consolas, "SFMono-Regular", Menlo, monospace;
+      white-space: pre;
+    }
+
+    input[type="number"] {
+      height: 36px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+
+    textarea:focus,
+    input[type="number"]:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(214, 174, 74, 0.1);
+    }
+
+    textarea::placeholder {
+      color: var(--muted-2);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .check-row {
+      margin-top: 10px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--field);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      min-height: 38px;
+      padding: 0 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font: 700 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: transform 0.12s, border-color 0.12s, background 0.12s;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .secondary {
+      border-color: var(--border);
+      background: #181820;
+      color: var(--muted);
+    }
+
+    .secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      color: #171104;
+    }
+
+    .danger {
+      border-color: rgba(240, 162, 120, 0.35);
+      background: rgba(240, 162, 120, 0.1);
+      color: var(--danger);
+    }
+
+    #btnImport,
+    #btnStart {
+      grid-column: span 2;
+    }
+
+    #status {
+      min-height: 42px;
+      margin-top: 12px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--field);
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    #status.running {
+      border-color: var(--border-strong);
+      color: var(--accent-light);
+    }
+
+    #status.done {
+      border-color: rgba(143, 212, 155, 0.35);
+      color: var(--success);
+    }
+
+    #status.error,
+    #status.stopped {
+      border-color: rgba(240, 162, 120, 0.38);
+      color: var(--danger);
+    }
+
+    #debugLog {
+      min-height: 120px;
+      height: 120px;
+      margin-top: 10px;
+      font: 11px/1.35 Consolas, "Courier New", monospace;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1>PayPal Signup Auto-Fill Import Confirm</h1>
+      <div class="subtitle">Fills signup steps, creates the account, waits 5 seconds, then opens PayPal home.</div>
+    </header>
+
+    <label for="profileText">Profile key=value block</label>
+    <textarea id="profileText" spellcheck="false" placeholder="email=test@example.com
+phone=901234567
+password=YourPassword123
+lastName=Nguyen
+middleName=Van
+firstName=A
+nationality=VN
+idType=NATIONAL_ID
+idNumber=012345678901
+dob=01/01/1995
+address1=123 Nguyen Trai
+address2=Ward 1
+city=Ho Chi Minh
+state=Ho Chi Minh
+postalCode=700000"></textarea>
+
+    <div class="row">
+      <div>
+        <label>Delay between fields (ms)</label>
+        <div class="range-row">
+          <input id="delayMinMs" type="number" min="0" max="3000" step="50" value="1000" placeholder="Min" aria-label="Minimum field delay">
+          <input id="delayMaxMs" type="number" min="0" max="3000" step="50" value="3000" placeholder="Max" aria-label="Maximum field delay">
+        </div>
+      </div>
+      <div>
+        <label>Typing delay per character (ms)</label>
+        <div class="range-row">
+          <input id="typingDelayMinMs" type="number" min="0" step="5" value="300" placeholder="Min" aria-label="Minimum typing delay">
+          <input id="typingDelayMaxMs" type="number" min="0" step="5" value="450" placeholder="Max" aria-label="Maximum typing delay">
+        </div>
+      </div>
+    </div>
+
+    <div class="check check-row">
+      <input id="autoClickNext" type="checkbox" checked>
+      <span>Auto-click intermediate Next buttons</span>
+    </div>
+
+    <div class="actions">
+      <button id="btnSave" class="secondary" type="button">Save</button>
+      <button id="btnImport" class="secondary" type="button">Import Ctrl+Shift+7</button>
+      <button id="btnStart" class="primary" type="button">Start Ctrl+Shift+8</button>
+      <button id="btnStop" class="danger" type="button">Stop</button>
+      <button id="btnClear" class="secondary" type="button">Clear</button>
+    </div>
+
+    <div id="status">Ready</div>
+
+    <div class="actions">
+      <button id="btnRefreshDebugLog" class="secondary" type="button">Refresh Debug Log</button>
+      <button id="btnCopyDebugLog" class="secondary" type="button">Copy Debug Log</button>
+      <button id="btnClearDebugLog" class="secondary" type="button">Clear Debug Log</button>
+    </div>
+    <textarea id="debugLog" spellcheck="false" readonly placeholder="Debug log will appear here."></textarea>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

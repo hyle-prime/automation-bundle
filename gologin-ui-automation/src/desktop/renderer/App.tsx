@@ -6,6 +6,7 @@ import { Dashboard } from "./pages/Dashboard.js";
 import { ConfigImport } from "./pages/ConfigImport.js";
 import { DryRun } from "./pages/DryRun.js";
 import { CreateProfiles } from "./pages/CreateProfiles.js";
+import { AutoCreate } from "./pages/AutoCreate.js";
 import { RegisterChatGpt } from "./pages/RegisterChatGpt.js";
 import { VerifyStudent } from "./pages/VerifyStudent.js";
 import { ProxyExtractor } from "./pages/ProxyExtractor.js";
@@ -22,6 +23,7 @@ const pages = {
   config: ConfigImport,
   "dry-run": DryRun,
   create: CreateProfiles,
+  "auto-create": AutoCreate,
   register: RegisterChatGpt,
   "verify-student": VerifyStudent,
   "proxy-extractor": ProxyExtractor,

@@ -19,15 +19,7 @@ test("legacy provider synchronizes the persisted helper before launch and reuses
   const bundle = async (path: string, worker: string) => {
     await mkdir(path, { recursive: true });
     await writeFile(join(path, "manifest.json"), JSON.stringify({ name: "ChatGPT Login Helper", version: "1.0.0", key: "same-identity" }));
-    for (const name of [
-      "input_diagnostic.js", "service_worker.js", "service_worker_20261008.js",
-      "service_worker_20261008_dom_guard.js", "service_worker_20261012_formless_school_rebind.js",
-      "service_worker_20261017_public_pointer_focus.js", "service_worker_20261017_click_pointer_focus.js",
-      "service_worker_20261017_bootstrap_tab_ready.js", "service_worker_20261017_shared_click_lease.js",
-      "service_worker_20261130_native_pipeline.js", "native_bridge_client.js", "trusted_input.js",
-      "extension_adapter.js", "student_pdf_native_adapter.js", "student_workflow.js",
-      "student_content.js", "student_observer.js", "student_popup.html", "student_popup.js", "README.md"
-    ]) await writeFile(join(path, name), worker);
+    for (const name of ["input_diagnostic.js", "service_worker.js", "service_worker_20261008.js", "trusted_input.js", "README.md"]) await writeFile(join(path, name), worker);
     await writeFile(join(path, "content.js"), 'const HELPER_VERSION = "test-build";');
   };
   try {

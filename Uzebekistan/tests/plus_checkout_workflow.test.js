@@ -49,6 +49,7 @@ function loadBackground(stored = {}, options = {}) {
       },
       async sendMessage(_tabId, message) {
         if (message.action === 'SAF_PLUS_CHECKOUT_PING') return options.ping?.() ?? { ok: true };
+        if (message.action === 'PING') return options.toastPing?.() ?? { pong: true };
         if (message.action === 'SAF_PLUS_CHECKOUT_BEGIN') return { ok: true, code: options.beginCode };
         return { ok: true };
       }
@@ -79,7 +80,8 @@ function loadBackground(stored = {}, options = {}) {
     TextEncoder,
     setTimeout: (callback, ms) => { timers.push(ms); return setTimeout(callback, ms); },
     clearTimeout,
-    chrome
+    chrome,
+    __SAF_THAI_ADDRESS_RUNTIME__: options.billingRuntime
   });
   for (const file of ['plus-checkout-shared.js', 'plus-checkout-background.js']) {
     vm.runInContext(fs.readFileSync(path.join(PROJECT_ROOT, file), 'utf8'), context, { filename: file });
@@ -250,7 +252,7 @@ test('promo page resumes a persisted workflow after an MV3 worker restart', asyn
   assert.equal(result.ok, true);
   assert.equal(result.code, 'started');
   assert.equal(fixture.hookInstallations, 1);
-  assert.equal(stored._safPlusCheckoutWorkflow.state, 'WAITING_CHECKOUT_RESPONSE');
+  assert.equal(stored[fixture.api.storageKeyFor(tabId)].state, 'WAITING_CHECKOUT_RESPONSE');
 });
 
 test('a ten-minute offer wait survives worker restart and keeps the same workflow identity', async () => {
@@ -267,8 +269,8 @@ test('a ten-minute offer wait survives worker restart and keeps the same workflo
   const resumed = await f.api.handleRuntimeMessage({ action: 'SAF_PLUS_CHECKOUT_RESUME_PROMO' }, { id: 'fixture-extension', tab: { id: 303 } });
   assert.equal(resumed.ok, true);
   assert.equal(f.api.getActiveRun().id, runId);
-  assert.equal(stored._safPlusCheckoutWorkflow.state, 'WAITING_OFFER');
-  assert.equal(stored._safPlusCheckoutWorkflow.waitWithoutDeadline, true);
+  assert.equal(stored[f.api.storageKeyFor(303)].state, 'WAITING_OFFER');
+  assert.equal(stored[f.api.storageKeyFor(303)].waitWithoutDeadline, true);
   assert.equal(f.timers.includes(90_000), false);
   await f.api.handleTabRemoved(303);
   assert.equal(f.api.getActiveRun(), null);
@@ -299,7 +301,10 @@ test('an old indefinite wait blocks a duplicate trigger only while its tab exist
   const saved = { id: 'old-wait', tabId: 303, state: 'WAITING_OFFER', startedAt: Date.now() - 600_000,
     updatedAt: Date.now() - 600_000, waitWithoutDeadline: true };
   const active = loadBackground({ _safPlusCheckoutWorkflow: saved }, { initialTabs: [{id:303,url:'https://chatgpt.com/'}] });
-  assert.equal((await active.api.start(tab)).code, 'workflow_already_running');
+  assert.equal((await active.api.start({ id: 303, url: 'https://chatgpt.com/' })).code, 'workflow_already_running');
+  assert.equal((await active.api.start(tab)).ok, true, 'another tab may start independently');
+  await active.api.handleTabRemoved(tab.id);
+  await active.api.handleTabRemoved(303);
   const closed = loadBackground({ _safPlusCheckoutWorkflow: saved });
   assert.equal((await closed.api.start(tab)).ok, true);
   await closed.api.handleTabRemoved(tab.id);
@@ -666,4 +671,70 @@ test('semantic action scoring accepts the Thai free-offer CTA only on the canoni
   window.location.href = 'https://chatgpt.com/';
   assert.equal(hooks.scorePlusAction(offer), 0);
   assert.equal(hooks.isPromoEntryAction(offer), false);
+});
+
+test('two tabs keep independent Ctrl+Shift+8 workflows without allocating F8 addresses', async () => {
+  const prepared = [];
+  const fixture = loadBackground({}, { billingRuntime: { async prepareTab(tabId, runId) {
+    prepared.push({ tabId, runId });
+  } } });
+  const results = await Promise.all([
+    fixture.api.start({ id: 21, url: 'https://chatgpt.com/' }, { report: fixture.report }),
+    fixture.api.start({ id: 22, url: 'https://chatgpt.com/' }, { report: fixture.report })
+  ]);
+  assert.ok(results.every(result => result.ok), JSON.stringify(results));
+  assert.deepEqual(prepared, []);
+  assert.notEqual(results[0].runId, results[1].runId);
+  assert.equal(fixture.api.getActiveRun(21).tabId, 21);
+  assert.equal(fixture.api.getActiveRun(22).tabId, 22);
+  assert.ok(fixture.stored[fixture.api.storageKeyFor(21)]);
+  assert.ok(fixture.stored[fixture.api.storageKeyFor(22)]);
+  await fixture.api.handleTabRemoved(21);
+  assert.equal(fixture.api.getActiveRun(21), null);
+  assert.equal(fixture.api.getActiveRun(22).tabId, 22);
+  await fixture.api.handleTabRemoved(22);
+});
+
+test('Ctrl+Shift+8 keeps creating checkout when the F8 address store is unavailable', async () => {
+  let allocations = 0;
+  const fixture = loadBackground({}, { billingRuntime: { async prepareTab() {
+    allocations++;
+    throw new Error('store unavailable');
+  } } });
+  const result = await fixture.api.start(tab, { report: fixture.report });
+  assert.equal(result.ok, true);
+  assert.equal(allocations, 0);
+  assert.ok(fixture.hookInstallations > 0);
+  await fixture.api.handleTabRemoved(tab.id);
+});
+
+test('Ctrl+Shift+8 does not wait for the F8 toast receiver', { timeout: 2000 }, async () => {
+  let pings = 0, allocations = 0;
+  const fixture = loadBackground({}, {
+    toastPing: () => { pings++; return new Promise(() => {}); },
+    billingRuntime: { async prepareTab() { allocations++; } }
+  });
+  const result = await fixture.api.start(tab, { report: fixture.report });
+  assert.equal(result.ok, true);
+  assert.equal(pings, 0);
+  assert.equal(allocations, 0);
+  await fixture.api.handleTabRemoved(tab.id);
+});
+
+test('cancelling Ctrl+Shift+8 during promo readiness never allocates an F8 address', async () => {
+  let ready, entered;
+  const waiting = new Promise(resolve => { entered = resolve; });
+  const receiver = new Promise(resolve => { ready = resolve; });
+  let allocations = 0;
+  const fixture = loadBackground({}, {
+    ping: () => { entered(); return receiver; },
+    billingRuntime: { async prepareTab() { allocations++; } }
+  });
+  const pending = fixture.api.start(tab, { report: fixture.report });
+  await waiting;
+  await fixture.api.handleTabRemoved(tab.id);
+  ready({ ok: true });
+  await pending;
+  assert.equal(allocations, 0);
+  assert.equal(fixture.hookInstallations, 0);
 });

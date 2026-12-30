@@ -13,13 +13,15 @@ const dispatch = source.slice(source.indexOf("  async function submitClaimedLogi
 function fixture(outcome: unknown, retry = false) {
   const form = { querySelectorAll: () => [submit] }, input = { isConnected: true, closest: () => form }, submit = { isConnected: true, closest: (selector: string) => selector === "form" ? form : null, getAttribute: () => null };
   const config = { loginSubmittedControls: new WeakSet(retry ? [input] : []), loginTotpRetryControl: input, loginTotpRetryUsed: retry, loginTotpRetryClaimed: false };
-  let presses = 0, prepared = true;
+  let presses = 0, domClicks = 0, prepared = true;
   const globals = { rendered: () => true, automationOwnershipLost: false, sessionGet: async () => "browser", SESSION_TRANSPORT_KEY: "transport",
     prepareLoginSubmitControl: async () => prepared ? submit : null, authorizeUntilStoppedAction: async () => true,
     submitForInput: () => submit, loginSubmitCandidates: () => [submit], interactable: () => true,
+    activateElement: async () => { domClicks++; return true; },
     performTrustedInput: async () => { presses++; if (outcome instanceof Error) throw outcome; return outcome; } };
   const api = runInNewContext(`${dispatch}\n({submitClaimedLoginStep})`, globals);
-  return { config, input, api, presses: () => presses, setPrepared: (value: boolean) => { prepared = value; } };
+  return { config, input, api, presses: () => presses, domClicks: () => domClicks,
+    setPrepared: (value: boolean) => { prepared = value; } };
 }
 test("readiness refusals do not claim or consume the three pointer attempts", async () => {
   const f = fixture({ ok: false, inputDispatched: false });
@@ -29,7 +31,8 @@ test("readiness refusals do not claim or consume the three pointer attempts", as
   f.setPrepared(true);
   for (let i = 0; i < 4; i++) await f.api.submitClaimedLoginStep(f.config, f.input, "email_step");
   assert.equal(f.presses(), 3);
-  assert.equal(f.config.loginSubmittedControls.has(f.input), false);
+  assert.equal(f.domClicks(), 1);
+  assert.equal(f.config.loginSubmittedControls.has(f.input), true);
 });
 for (const outcome of [{ ok: false, inputDispatched: true }, { ok: false }, new Error("lost response")]) {
   test(`uncertain pointer retains claim and never dispatches twice: ${String(outcome)}`, async () => {
@@ -95,35 +98,12 @@ test("nested scroll clipping is repaired even when submit center is inside the v
   } finally { await browser.close(); }
 });
 
-for (const step of ["email", "password", "totp"] as const) {
-  test(`${step} exhausted predispatch budget blocks further credential requests and fills`, async () => {
-    const startName = step === "email" ? "fillEmailStep" : step === "password" ? "fillPasswordStep" : "fillTotpStep";
-    const nextName = step === "email" ? "diagnoseLoginSubmit" : step === "password" ? "fillTotpStep" : "createRegistrationTransitionWatch";
-    const start = source.indexOf(`  async function ${startName}`);
-    const end = source.indexOf(step === "totp" ? `  function ${nextName}` : `  async function ${nextName}`, start);
-    const exhausted = source.slice(source.indexOf("  async function loginPreDispatchExhausted"), source.indexOf("  function claimLoginSubmit"));
-    const input = { isConnected: true, value: "", closest: () => null };
-    const config = { loginPreDispatchAttempts: new WeakMap([[input, 3]]) };
-    let requests = 0, fills = 0, notes = 0;
-    const api = runInNewContext(`${exhausted}\n${source.slice(start, end)}\n({${startName}})`, {
-      SELECTORS: { emailInput: [], passwordInput: [], totpInput: [] }, TIMEOUTS: {},
-      detectState: () => `${step}_step`,
-      waitForVisible: async () => input, loginCookieConsentDialogs: () => [],
-      requestAccount: async () => { requests++; return {}; }, requestTotpCode: async () => { requests++; return "123456"; },
-      fillInput: async () => { fills++; return true; },
-      sendState: async (_config: unknown, state: string, note: string) => {
-        assert.equal(state, "manual_action_required"); assert.equal(note, "login_submit_blocked:predispatch_exhausted"); notes++;
-      }
-    });
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const result = step === "totp" ? await api[startName](config, false, {}) : await api[startName](config, {});
-      assert.equal(result, "manual_action_required");
-    }
-    assert.equal(requests, 0);
-    assert.equal(fills, 0);
-    assert.equal(notes, 4);
-  });
-}
+test("the trusted pointer cap falls back to one DOM submit and never repeats it", async () => {
+  const f = fixture({ ok: false, inputDispatched: false });
+  for (let attempt = 0; attempt < 5; attempt++) await f.api.submitClaimedLoginStep(f.config, f.input, "email_step");
+  assert.equal(f.presses(), 3);
+  assert.equal(f.domClicks(), 1);
+});
 
 test("observed password form validates the password when an implicit submit offers an email code", async () => {
   const browser = await chromium.launch({ executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", headless: true });

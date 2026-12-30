@@ -291,6 +291,40 @@
     })}`);
   }
 
+  // Pure inspection for the graded pricing page. It never activates controls.
+  function classifyThaiPlusPricingAction() {
+    const matches = [];
+    for (const element of document.querySelectorAll('button, [role="button"]')) {
+      const label = normalizeText(element.textContent);
+      const kind = label === 'เริ่มต้นใช้งาน' ? 'start' : label === 'รับสิทธิ์ฟรี' ? 'free' : '';
+      if (!kind || !isVisible(element) || isDisabled(element)) continue;
+      const dialog = element.closest?.('[role="dialog"]');
+      if (!isOfferDialogRendered(dialog)) continue;
+      let visibleAncestors = true;
+      for (let ancestor = element; ancestor && ancestor !== dialog; ancestor = ancestor.parentElement) {
+        const style = window.getComputedStyle?.(ancestor);
+        if (ancestor.hidden || ancestor.getAttribute?.('aria-hidden') === 'true'
+          || ancestor.hasAttribute?.('inert') || style?.display === 'none'
+          || ['hidden', 'collapse'].includes(style?.visibility)) { visibleAncestors = false; break; }
+      }
+      if (!visibleAncestors) continue;
+      for (let card = element.parentElement, depth = 0; card && card !== dialog && depth < 6; depth++, card = card.parentElement) {
+        const headings = Array.from(card.querySelectorAll('h3[data-testid="pricing-column-plan-name"]'));
+        const names = headings.length === 1
+          ? Array.from(headings[0].querySelectorAll(':scope > span:not([data-testid="pricing-column-badge"])')) : [];
+        const isPlus = headings.length
+          ? headings.length === 1 && names.length === 1 && /^(?:chatgpt\s+)?plus$/.test(normalizeText(names[0].textContent))
+          : /^chatgpt\s+plus\b/.test(normalizeText(card.textContent));
+        const actions = Array.from(card.querySelectorAll('button,[role="button"]'));
+        if (isPlus && actions.length === 1 && actions[0] === element) {
+          matches.push({ kind, element });
+          break;
+        }
+      }
+    }
+    return matches.length === 1 ? matches[0] : null;
+  }
+
   function findPromoOffer() {
     const legacy = Array.from(document.querySelectorAll('button[data-testid="select-plan-button-plus-upgrade"]'))
       .filter(isVisible);
@@ -818,6 +852,7 @@
       waitForStableSelector,
       waitForStableFinder,
       findPromoOffer,
+      classifyThaiPlusPricingAction,
       startGradedOffer,
       gradedCheckoutId,
       isGradedPricingUrl,

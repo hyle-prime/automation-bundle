@@ -1,0 +1,146 @@
+--- baseline
++++ candidate
+@@ -45,6 +45,11 @@
+         internal int Inherit;
+     }
+ 
++    [StructLayout(LayoutKind.Sequential)]
++    private struct ProcessFileTime
++    {
++        internal uint Low, High;
++    }
+     private static class Kernel
+     {
+         [DllImport("kernel32.dll", SetLastError=true)] internal static extern IntPtr GetStdHandle(int which);
+@@ -56,6 +61,9 @@
+         [DllImport("kernel32.dll", SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
+         internal static extern bool ProcessIdToSessionId(uint pid, out uint session);
+         [DllImport("kernel32.dll", SetLastError=true)] internal static extern SafeFileHandle OpenProcess(int access, bool inherit, uint pid);
++        [DllImport("kernel32.dll", SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
++        internal static extern bool GetProcessTimes(SafeFileHandle process, out ProcessFileTime created,
++            out ProcessFileTime exited, out ProcessFileTime kernel, out ProcessFileTime user);
+         [DllImport("kernel32.dll", SetLastError=true)] internal static extern uint WaitForSingleObject(SafeFileHandle process, uint wait);
+         [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
+         internal static extern bool QueryFullProcessImageName(SafeFileHandle process, int flags, StringBuilder name, ref int size);
+@@ -358,7 +366,26 @@
+             // rejects a recycled PID after the original process has exited.
+             if(identify()!=pid || Kernel.WaitForSingleObject(process,0)!=StillRunning)throw Reject();
+         }
++        internal uint VerifiedPid { get { EnsureLive(); return pid; } }
++        internal string VerifiedCreated
++        {
++            get
++            {
++                EnsureLive();
++                string created=ProcessCreated(process);
++                EnsureLive();
++                return created;
++            }
++        }
+         public void Dispose(){process.Dispose();}
++    }
++    private static string ProcessCreated(SafeFileHandle process)
++    {
++        ProcessFileTime created,exited,kernel,user;
++        if(!Kernel.GetProcessTimes(process,out created,out exited,out kernel,out user))throw Reject();
++        ulong ticks=((ulong)created.High<<32)|created.Low;
++        if(ticks==0 || ticks>Int64.MaxValue)throw Reject();
++        return ticks.ToString(CultureInfo.InvariantCulture);
+     }
+     private static Peer StandardPeer(string expected,string hash)
+     {
+@@ -612,6 +639,19 @@
+         return d;
+     }
+ 
++    private static Dictionary<string,object> BrokerRequest(object value)
++    {
++        var d=Fields(value,"v","op","clientId","hello","browserPid","browserCreated");
++        NativeRequest(new Dictionary<string,object>{{"v",d["v"]},{"op",d["op"]},
++            {"clientId",d["clientId"]},{"hello",d["hello"]}});
++        if(!(d["browserPid"] is int) || (int)d["browserPid"]<=0)throw Reject();
++        string created=Str(d,"browserCreated");
++        long ticks;
++        if(created.Length<1 || created.Length>19 || created[0]=='0' ||
++           !Int64.TryParse(created,NumberStyles.None,CultureInfo.InvariantCulture,out ticks) || ticks<=0 ||
++           ticks.ToString(CultureInfo.InvariantCulture)!=created)throw Reject();
++        return d;
++    }
+     private static object Reply(object value)
+     {
+         var d=value as Dictionary<string,object>;
+@@ -639,7 +679,13 @@
+                 using(var broker=new Peer(()=>ServerPid(pipe.SafePipeHandle.DangerousGetHandle()),ownPath,ownHash))
+                 {
+                     browser.EnsureLive();broker.EnsureLive();
+-                    Write(pipe,new {v=1,op="enroll",clientId=Str(d,"clientId"),hello=Str(d,"hello")});
++                    // Identity comes only from the retained, verified browser handle.
++                    uint browserPid=browser.VerifiedPid;
++                    string browserCreated=browser.VerifiedCreated;
++                    if(browserPid>Int32.MaxValue)throw Reject();
++                    browser.EnsureLive();broker.EnsureLive();
++                    Write(pipe,new {v=1,op="enroll",clientId=Str(d,"clientId"),hello=Str(d,"hello"),
++                        browserPid=browserPid,browserCreated=browserCreated});
+                     object reply=Reply(Read(pipe));
+                     broker.EnsureLive();browser.EnsureLive();
+                     Write(output,reply);
+@@ -668,10 +714,12 @@
+                         // This endpoint has no browser-facing origin-only path.
+                         // Its kernel client is the pinned native helper, which
+                         // already authenticated both inherited Orbita pipes.
+-                        var d=NativeRequest(Read(server));
++                        var d=BrokerRequest(Read(server));
+                         app.EnsureLive();client.EnsureLive();
+                         string requestId=Fresh();
+-                        Write(output,new {v=1,op="verified-native",requestId=requestId,origin=Origin,clientId=Str(d,"clientId"),hello=Str(d,"hello")});
++                        Write(output,new {v=1,op="verified-native",requestId=requestId,origin=Origin,
++                            clientId=Str(d,"clientId"),hello=Str(d,"hello"),
++                            browserPid=(int)d["browserPid"],browserCreated=Str(d,"browserCreated")});
+                         var response=Fields(Read(input),"requestId","response");
+                         if(Str(response,"requestId")!=requestId)throw Reject();
+                         app.EnsureLive();client.EnsureLive();
+@@ -708,9 +756,44 @@
+             @"C:\Test\Orbita.exe",@"C:\Test\app.exe",@"C:\Test\resources\NoiNativeHost.exe",@"C:\Test\resources\app.asar"); } catch { rejected++; }
+         return rejected==4;
+     }
++    private static bool TestBrowserIdentity()
++    {
++        string id=new string('a',32),hello="04"+new string('b',128);
++        Func<object,object,Dictionary<string,object>> packet=(pid,created)=>
++            new Dictionary<string,object>{{"v",1},{"op","enroll"},{"clientId",id},{"hello",hello},
++                {"browserPid",pid},{"browserCreated",created}};
++        BrokerRequest(packet(1,"133000000000000001"));
++        BrokerRequest(packet(Int32.MaxValue,Int64.MaxValue.ToString(CultureInfo.InvariantCulture)));
++        int rejected=0;
++        foreach(object bad in new object[]{0,-1,"1",1.0,2147483648L})
++            try{BrokerRequest(packet(bad,"133000000000000001"));}catch{rejected++;}
++        foreach(object bad in new object[]{"0","01","-1","+1"," 1","1 ","1.0","9223372036854775808",1,null})
++            try{BrokerRequest(packet(1,bad));}catch{rejected++;}
++        try{NativeRequest(packet(1,"133000000000000001"));}catch{rejected++;}
++        var missing=packet(1,"133000000000000001");missing.Remove("browserCreated");
++        try{BrokerRequest(missing);}catch{rejected++;}
++        var extra=packet(1,"133000000000000001");extra.Add("origin",Origin);
++        try{BrokerRequest(extra);}catch{rejected++;}
++        using(var wire=new MemoryStream())
++        {
++            Write(wire,packet(42,"133000000000000001"));wire.Position=0;
++            var restored=BrokerRequest(Read(wire));
++            if((int)restored["browserPid"]!=42 || Str(restored,"browserCreated")!="133000000000000001")return false;
++        }
++        // Inspect only the test's own process; no live browser/user inventory.
++        using(var own=Process.GetCurrentProcess())
++        using(var handle=Kernel.OpenProcess(Query|Sync,false,(uint)own.Id))
++        {
++            string actual=ProcessCreated(handle);
++            if(actual!=own.StartTime.ToUniversalTime().ToFileTimeUtc().ToString(CultureInfo.InvariantCulture))return false;
++        }
++        Console.WriteLine("PASS retained-handle FILETIME identity, broker framing and 18 invalid identity/schema cases");
++        return rejected==18;
++    }
+     private static int SelfTest()
+     {
+         if(!TestReleaseReceipt())return 10;
++        if(!TestBrowserIdentity())return 11;
+         int rejects=0;
+         string id=new string('a',32),p="04"+new string('b',128);
+         object valid=new Dictionary<string,object>{{"v",1},{"op","enroll"},{"clientId",id},{"hello",p}};

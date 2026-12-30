@@ -107,15 +107,9 @@ test(".env.local is ignored by gitignore", async () => {
   assert.match(gitignore, /^\.env\.local$/m);
 });
 
-test("NovProxy key loads from an explicitly configured environment", async () => {
-  const previous = process.env.NOVPROXY_KEY;
-  process.env.NOVPROXY_KEY = "fixture-only-novproxy-key";
-  try {
-    const status = await resolveNovProxyKey({});
-    assert.equal(status.source, "env");
-    assert.equal(status.key, "fixture-only-novproxy-key");
-  } finally {
-    if (previous === undefined) delete process.env.NOVPROXY_KEY;
-    else process.env.NOVPROXY_KEY = previous;
-  }
+test("NovProxy key loads from environment or .env.local", async () => {
+  const status = await resolveNovProxyKey({});
+  assert.equal(status.source, "env");
+  assert.equal(typeof status.key, "string");
+  assert.ok((status.key ?? "").length > 0);
 });

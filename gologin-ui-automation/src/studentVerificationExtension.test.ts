@@ -475,7 +475,7 @@ test('fill detects a rate limit appearing while waiting for a form control', asy
     },
     chrome: { runtime: { id: 'helper',onMessage: { addListener(callback: any) { listener = callback; } } } }
   });
-  const reply = await new Promise<any>(resolve => listener({ namespace: 'operator.student',operation: 'fill',verificationId,programId,fillSessionId: randomUUID(),args: { record: studentRecord } },{ id: 'helper' },resolve));
+  const reply = await new Promise<any>(resolve => listener({ namespace: 'operator.student',operation: 'fill',verificationId,programId,args: { record: studentRecord } },{ id: 'helper' },resolve));
   assert.equal(waits,1); assert.equal(reply.ok,false); assert.equal(reply.code,'student_verification_rate_limited');
 });
 
@@ -714,20 +714,14 @@ test('content cannot retry after submission and preserves terminal SheerID rejec
   const source = await readFile(file('student_content.js'),'utf8');
   let listener: any; let rejected = false; let clicks = 0;
   const location: any = new URL(officialFrame().url);
-  const attributes = new Map<string,string>();
-  const button: any = { id: 'sid-submit-wrapper__collect-info',isConnected: true,form: null,type: 'button',disabled: false,textContent: 'Try again',getClientRects: () => [{}],
-    getAttribute: (name: string) => attributes.get(name) ?? null,setAttribute: (name: string,value: string) => { attributes.set(name,value); },removeAttribute: (name: string) => { attributes.delete(name); },
-    hasAttribute: (name: string) => attributes.has(name),closest: () => null,contains: (el: unknown) => el === button,scrollIntoView() {},getBoundingClientRect: () => ({ left: 0,top: 0,width: 100,height: 20 }),click: () => { clicks++; } };
+  const button = { disabled: false,textContent: 'Try again',getClientRects: () => [{}],getAttribute: () => null,hasAttribute: () => false,click: () => { clicks++; } };
   const heading = { textContent: "We couldn't continue your verification",getClientRects: () => [{}] };
   runInNewContext(source,{
-    location,URL,crypto: { randomUUID },document: { elementFromPoint: () => button,querySelectorAll: (selector: string) => selector === 'h1,[role="heading"]' ? rejected ? [heading] : [] : [button],querySelector: () => button },
+    location,URL,document: { querySelectorAll: (selector: string) => selector === 'h1,[role="heading"]' ? rejected ? [heading] : [] : [button],querySelector: () => button },
     window: { addEventListener() {} },getComputedStyle: () => ({ visibility: 'visible' }),
-    chrome: { runtime: { id: 'helper',onMessage: { addListener: (fn: any) => { listener = fn; } },sendMessage: async (message: any) => {
-      if (message.namespace === 'operator.student.trustedFill') { assert.equal(message.payload.action,'click'); assert.equal(button.getAttribute('data-gla-trusted-target'),message.payload.token); clicks++; }
-      return { ok: true };
-    } } }
+    chrome: { runtime: { id: 'helper',onMessage: { addListener: (fn: any) => { listener = fn; } } } }
   });
-  const invoke = (operation: string) => new Promise<any>(resolve => listener({ namespace: 'operator.student',operation,verificationId,fillSessionId: randomUUID(),allowEntryRetry: true },{ id: 'helper' },resolve));
+  const invoke = (operation: string) => new Promise<any>(resolve => listener({ namespace: 'operator.student',operation,verificationId,allowEntryRetry: true },{ id: 'helper' },resolve));
   assert.equal((await invoke('submit')).ok,true); assert.equal(clicks,1);
   Object.assign(location,{ href: 'https://chatgpt.com/students/claim' });
   assert.equal((await invoke('entryRetry')).result.waiting,true); assert.equal(clicks,1);

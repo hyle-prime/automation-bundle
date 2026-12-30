@@ -88,6 +88,7 @@ test("presence polling observes Stop, clears stored config, and disables further
     presencePollInProgress: false,
     activeConfig: { nonce: "stopped", loginUntilStopped: true, loginAttemptId: "attempt_1234" },
     terminalLoginObservation: { state: "logged_in" }, automationOwnershipLost: false, runCompleted: false,
+    reportAutoCreatePaymentSuccess: async () => false,
     sendPresence: async () => ({ ok: false, reason: "unknown_or_expired_nonce" }),
     clearStoredConfig: async () => { cleared += 1; }, updateMarker: () => undefined
   };

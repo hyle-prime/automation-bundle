@@ -1,7 +1,10 @@
-﻿import { app, clipboard, dialog, ipcMain, safeStorage, shell, type BrowserWindow } from "electron";
-import { readFile, writeFile } from "node:fs/promises";
-import { extname, isAbsolute, relative, resolve } from "node:path";
-import Papa from "papaparse";
+import { reportCsv, writeReportAtomically } from "./reportExport.js";
+import { createSettingsWriter } from "./settingsWriter.js";
+import { createIpcDisposer } from "./ipcDisposal.js";
+import { createDrainCheck, startCompanionDrain } from "./noiCompanionDrain.js";
+import { app, clipboard, dialog, ipcMain, safeStorage, shell, type BrowserWindow } from "electron";
+import { appendFile, open, realpath, stat } from "node:fs/promises";
+import { extname, isAbsolute, join, relative, resolve } from "node:path";
 import { validateConfigFile, maskSecrets } from "../core/configService.js";
 import { autoWindowArrangeControl } from "../core/autoWindowArrangeControl.js";
 import { getAutoWindowArrangeStatus, setAutoWindowArrangeEnabled } from "../core/autoWindowArrangeRuntime.js";
@@ -10,6 +13,19 @@ import { fetchNovProxyCredentials, maskApiKey, resolveNovProxyKey } from "../cor
 import { fetchCliproxyCredentials, resolveCliproxyKey } from "../core/cliproxyService.js";
 import { extractProxyCredentials } from "../core/proxyExtractionService.js";
 import { rankCliproxy } from "../core/manualCliproxyLatency.js";
+import { createNoiLatencyBridge } from "./noiLatencyBridge.js";
+import { startNoiNativeCandidate } from "./noiNativeGateway.js";
+import { createNoiCompanionService } from "./noiCompanionService.js";
+import { PACKAGED_RELEASE_TRUST } from "./noiCompiledReleaseTrust.js";
+import { verifyCompanionInstallation, inspectCompanionListener, launchCompanion } from "./noiCompanionRuntime.mjs";
+import { createSuccessCountReader } from "./autoCreateSuccessCount.js";
+import { currentAutoCreateStatus, startReplacementAutoCreate } from "./autoCreateIpcSession.js";
+import { assertControlTarget, assertStartIntent, safeControl, type AutoCreateControlTarget } from "../core/autoCreateCapabilities.js";
+import { isNoiTransportReady } from "./noiTransportReadiness.js";
+import { assertAutoCreateAdmission } from "../core/autoCreateTransport.js";
+import { createNoiExtensionProxyBridge } from "../core/noiExtensionProxyBridge.js";
+import { acquirePersistentChatGptBridge, peekPersistentChatGptBridge } from "../core/chatgptExtensionBridgeRuntime.js";
+import { makeNoiLatencyStore } from "./noiLatencyStore.js";
 import { scanRunningProfiles } from "../core/runningProfilesService.js";
 import { GoLoginNavigationBlockedError } from "../gologin/navigator.js";
 import { rotateProfileProxy } from "../core/rotateProxyService.js";
@@ -28,8 +44,13 @@ import { isTrustedRendererUrl } from "./electronSecurity.js";
 import { decryptSettingsSecret, encryptSettingsSecret } from "./settingsSecretStorage.js";
 import { GpmApiClient } from "../gpm/apiClient.js";
 import { createStudentRuntime } from "./studentVerificationRuntime.js";
+import { confirmNativeRelease } from "../core/autoCreateNoiProductionBridge.js";
+import { awaitClosedProfileNativeRelease } from "./noiClosedProfileRelease.js";
+import { createAutoCreateProductionSupervisor } from "../core/autoCreateProduction.js";
+import type { AutoCreateStartRequest, AutoCreateSnapshot } from "../core/autoCreateTypes.js";
 import {
   DEFAULT_RUNTIME_SETTINGS,
+  withoutLegacyNoiProxy,
   type CliproxySettings,
   type ExportReportRequest,
   type FingerprintMeasurementRequest,
@@ -128,7 +149,8 @@ export async function readSettings(): Promise<RuntimeSettings> {
       "settings-secret-migration",
       isPersistedSettings,
       () => stateFromSettings(settings),
-      () => stateFromSettings(settings)
+      current => "version" in current && current.version === 4 ? current
+        : stateFromSettings(sanitizeSettings({ ...DEFAULT_RUNTIME_SETTINGS, ...settingsFromState(current) }))
     );
   }
   return settings;
@@ -181,15 +203,15 @@ function sanitizeSettings(input: RuntimeSettings): RuntimeSettings {
   if (!gpmInstanceId) throw new Error("GPM instance ID is required.");
   return {
     ...DEFAULT_RUNTIME_SETTINGS,
-    ...input,
+    ...withoutLegacyNoiProxy(input),
     debugHost: "127.0.0.1",
     browserProvider: input.browserProvider === "gpm" ? "gpm" : "gologin",
     timeoutMs: Math.min(120000, Math.max(1000, Number(input.timeoutMs))),
     retryCount: Math.min(10, Math.max(1, Number(input.retryCount))),
     autoArrangeEnabled: input.autoArrangeEnabled !== false,
     novProxy: sanitizeNovProxySettings(input.novProxy),
-    cliproxy: sanitizeCliproxySettings(input.cliproxy)
-    ,gpm: {
+    cliproxy: sanitizeCliproxySettings(input.cliproxy),
+    gpm: {
       host: "127.0.0.1",
       apiVersion: input.gpm?.apiVersion === "v3" ? "v3" : "v1",
       port: gpmPort,
@@ -246,7 +268,7 @@ function mergeRuntimeSettings(
   });
 }
 
-async function saveSettings(input: RuntimeSettings): Promise<RuntimeSettings> {
+async function saveSettings(input: RuntimeSettings | boolean): Promise<RuntimeSettings> {
   let settings = { ...DEFAULT_RUNTIME_SETTINGS };
   await atomicUpdateJson<PersistedSettings>(
     settingsPath(),
@@ -255,26 +277,19 @@ async function saveSettings(input: RuntimeSettings): Promise<RuntimeSettings> {
     () => stateFromSettings({ ...DEFAULT_RUNTIME_SETTINGS }),
     (state) => {
       const stored = sanitizeSettings({ ...DEFAULT_RUNTIME_SETTINGS, ...settingsFromState(state) });
-      settings = mergeRuntimeSettings(stored, input);
+      settings = typeof input === "boolean"
+        ? { ...stored, autoArrangeEnabled: input }
+        : mergeRuntimeSettings(stored, {
+            ...input,
+            autoArrangeEnabled: typeof input.autoArrangeEnabled === "boolean" ? input.autoArrangeEnabled : stored.autoArrangeEnabled
+          });
       return stateFromSettings(settings);
     }
   );
-  return publicSettings(settings);
+  return settings;
 }
 
-async function saveSettingsWithAutoArrangeRuntime(input: RuntimeSettings): Promise<{
-  settings: RuntimeSettings;
-  status: ReturnType<typeof getAutoWindowArrangeStatus>;
-}> {
-  if (input.autoArrangeEnabled === false) await setAutoWindowArrangeEnabled(false);
-  const stored = await readSettings();
-  const enabled = typeof input.autoArrangeEnabled === "boolean"
-    ? input.autoArrangeEnabled
-    : stored.autoArrangeEnabled;
-  const settings = await saveSettings({ ...input, autoArrangeEnabled: enabled });
-  const status = await setAutoWindowArrangeEnabled(enabled);
-  return { settings, status };
-}
+
 
 async function saveRecentCountry(provider: "novproxy" | "cliproxy", country: string): Promise<void> {
   await atomicUpdateJson<PersistedSettings>(
@@ -308,36 +323,193 @@ function assertRealJob(request: JobRequest): void {
   }
 }
 
-function reportRows(data: unknown): Record<string, unknown>[] {
-  if (Array.isArray(data)) {
-    return data.map((item) =>
-      typeof item === "object" && item !== null ? item as Record<string, unknown> : { value: item }
-    );
-  }
-  if (typeof data === "object" && data !== null) return [data as Record<string, unknown>];
-  return [{ value: data }];
-}
-
 function isInside(parent: string, child: string): boolean {
   const path = relative(resolve(parent), resolve(child));
   return path !== "" && !path.startsWith("..") && !isAbsolute(path);
 }
 
-export function registerIpc(window: BrowserWindow, runner: JobRunner): () => void {
+function localScreenshotPath(value: string): string {
+  if (typeof value !== "string" || !value.trim() || value.includes("\0")) {
+    throw new Error("Invalid screenshot path.");
+  }
+  const path = resolve(value);
+  if (process.platform === "win32" && !/^[a-z]:[\\/][^:]*$/i.test(path)) {
+    throw new Error("A local screenshot path is required.");
+  }
+  return path;
+}
+
+async function screenshotRoot(value: string): Promise<string> {
+  const root = localScreenshotPath(await realpath(localScreenshotPath(value)));
+  if (resolve(root, "..") === root || !(await stat(root)).isDirectory()) {
+    throw new Error("Select a dedicated screenshot folder.");
+  }
+  return root;
+}
+
+async function screenshotFile(value: string, configured: string): Promise<string> {
+  const candidate = localScreenshotPath(value);
+  for (const folder of [configured, resolve("artifacts", "screenshots")]) {
+    if (!folder || !isInside(localScreenshotPath(folder), candidate)) continue;
+    const root = await screenshotRoot(folder);
+    const target = localScreenshotPath(await realpath(candidate));
+    if (isInside(root, target)) return target;
+  }
+  throw new Error("Screenshot path is outside the configured artifact folders.");
+}
+
+export function registerIpc(window: BrowserWindow, runner: JobRunner, expectedUrl: string): () => Promise<void> {
+  const cleanups: Array<() => unknown> = [];
+  let stopSupervisor: (() => Promise<void>) | undefined;
+  const dispose = createIpcDisposer(cleanups, () => stopSupervisor?.());
+  try { stopSupervisor = installIpc(window, runner, expectedUrl, cleanups); }
+  catch (error) { void dispose(); throw error; }
+  return dispose;
+}
+
+function installIpc(window: BrowserWindow, runner: JobRunner, expectedUrl: string,
+    cleanups: Array<() => unknown>): () => Promise<void> {
+  let disposed = false;
+  const registered = new Set<string>();
+  cleanups.push(() => {
+    disposed = true;
+    for (const channel of registered) {
+      try { ipcMain.removeHandler(channel); } catch { /* continue owned handler cleanup */ }
+    }
+    registered.clear();
+  });
+  const trustedFrame = (): Electron.WebFrameMain | undefined => {
+    if (disposed || window.isDestroyed() || window.webContents.isDestroyed()) return;
+    try {
+      const frame = window.webContents.mainFrame;
+      return isTrustedRendererUrl(frame.url, expectedUrl) ? frame : undefined;
+    } catch {
+      return undefined;
+    }
+  };
   const student = createStudentRuntime();
+  cleanups.push(() => student.stop());
   void student.startBridge().catch(() => undefined);
   const unsubscribe = runner.subscribe((event) => {
-    if (!window.isDestroyed()) window.webContents.send("job:event", event);
+    trustedFrame()?.send("job:event", event);
   });
-  type IpcHandler = Parameters<typeof ipcMain.handle>[1];
-  const handle = (channel: string, listener: IpcHandler) => ipcMain.handle(channel, (event, ...args) => {
-    const expectedUrl = window.webContents.getURL();
-    const actualUrl = event.senderFrame?.url ?? "";
-    if (event.sender.id !== window.webContents.id || !isTrustedRendererUrl(actualUrl, expectedUrl)) {
-      throw new Error("IPC sender is not the trusted application renderer.");
+  cleanups.push(unsubscribe);
+  let autoCreateSupervisor: ReturnType<typeof createAutoCreateProductionSupervisor> | undefined;
+  // GoLogin Desktop rejects the per-profile remote-debugging launch flags.
+  // Auto Create therefore uses the installed Helper + Nối extension transport;
+  // the provider is lazy because the persistent ChatGPT bridge is created when
+  // the login batch is opened.
+  const noiExtensionBridge = createNoiExtensionProxyBridge(() => peekPersistentChatGptBridge());
+  const confirmCompanionDrain = createDrainCheck(PACKAGED_RELEASE_TRUST);
+  const companionMode = !app.isPackaged && process.env.NOI_USE_VERIFIED_COMPANION === "1";
+  // Correlate Windows process observations with extension timestamps. A
+  // listener is not proof of a specific profile's paired native session.
+  let lastObservation = "", lastObservationAt = 0;
+  const windowsLog = companionMode ? readSettings().then(settings =>
+    new Logger("noi-windows", settings.logFolder)).catch(() => undefined) : undefined;
+  const companion = companionMode ? createNoiCompanionService({
+    observe(observation) {
+      const now = Date.now();
+      if (lastObservation === observation && now >= lastObservationAt && now - lastObservationAt < 60000) return;
+      lastObservation = observation;
+      lastObservationAt = now;
+      void windowsLog?.then(logger => logger?.write({
+        action: "noi:windows-listener", status: observation === "verified" ? "success" : "warning",
+        details: { observation }
+      })).catch(() => undefined);
+    },
+    verifyInstalled: () => verifyCompanionInstallation(PACKAGED_RELEASE_TRUST),
+    inspect: inspectCompanionListener,
+    recover: async signal => {
+      signal.throwIfAborted();
+      return launchCompanion(join(app.getAppPath(), "scripts", "start-noi-companion.cjs"), true, signal);
+    },
+    launch: async signal => {
+      signal.throwIfAborted();
+      // Bind the one shared Helper port before the installed app starts.
+      await acquirePersistentChatGptBridge();
+      signal.throwIfAborted();
+      return launchCompanion(join(app.getAppPath(), "scripts", "start-noi-companion.cjs"), false, signal);
+    }, timeoutMs: 45_000, pollMs: 1000, healthTtlMs: 10_000
+  }) : undefined;
+  if (companion) {
+    const check = () => void acquirePersistentChatGptBridge().then(() => companion.ensure()).catch(() => undefined);
+    check();
+    const timer = setInterval(check, 10_000);
+    timer.unref();
+    cleanups.push(() => { clearInterval(timer); companion.close(); });
+  }
+  let autoCreatePreviousArrangeEnabled: boolean | undefined;
+  let autoCreateStartInFlight = false;
+  let autoCreateControlTail: Promise<void> = Promise.resolve();
+  const serializeAutoCreate = <T>(task: () => Promise<T>): Promise<T> => {
+    const result = autoCreateControlTail.catch(() => undefined).then(task);
+    autoCreateControlTail = result.then(() => undefined, () => undefined);
+    return result;
+  };
+  let revision = 0;
+  let autoCreateControlEpoch = 0;
+  let pendingPause: { supervisor: NonNullable<typeof autoCreateSupervisor>; target: AutoCreateControlTarget } | undefined;
+  let pendingAdmission: AutoCreateControlTarget | undefined;
+  const stamp = (snapshot: AutoCreateSnapshot) => ({ ...snapshot, revision: ++revision });
+  const stampCurrent = (supervisor: NonNullable<typeof autoCreateSupervisor>) => {
+    if (autoCreateSupervisor !== supervisor) throw new Error("Auto Create state changed. [AC_START_STOPPED]");
+    return stamp(supervisor.snapshot());
+  };
+  const autoCreate = async (fresh = false, expected?: AutoCreateControlTarget, resetting = false) => {
+    if (companion && !resetting) {
+      await acquirePersistentChatGptBridge();
+      await companion.ensure(fresh);
     }
-    return listener(event, ...args);
-  });
+    if (fresh && autoCreateSupervisor) {
+      const previous = autoCreateSupervisor;
+      const snapshot = await previous.status();
+      if (autoCreateSupervisor !== previous) throw new Error("Auto Create state changed. [AC_START_STOPPED]");
+      if (expected) assertStartIntent(snapshot, expected, "start");
+      if (snapshot.stopIncomplete) throw new Error("Retry Stop. [AC_START_STOP_UNCONFIRMED]");
+      if (snapshot.mode !== "stopped") throw new Error("Stop Auto Create before starting a new account queue.");
+      autoCreateSupervisor = undefined;
+    }
+    if (!autoCreateSupervisor) {
+      const settings = await readSettings();
+      if (autoCreateSupervisor) return autoCreateSupervisor;
+      const supervisor = createAutoCreateProductionSupervisor(settings, snapshot => {
+        if (autoCreateSupervisor === supervisor) trustedFrame()?.send("auto-create:snapshot", stamp(snapshot));
+      }, {
+        get available() { return isNoiTransportReady(app.isPackaged, noiNative, companion, noiExtensionBridge.available); },
+        // Companion readiness cannot attest to the state of its remote queue.
+        confirmSessionReleased: async (slot, signal) => companionMode
+          ? confirmCompanionDrain(slot, signal)
+          : confirmNativeRelease(slot, signal, noiNative && {
+          isIdle: noiNative.isIdle, isNativePidDrained: noiBridge.isNativePidDrained
+        }),
+        discardClosedProfile: (slot, signal) => awaitClosedProfileNativeRelease(slot, signal,
+          async (closed, boundedSignal) => {
+            if (companionMode) return confirmCompanionDrain(closed, boundedSignal);
+            await noiNative?.sweepSessions();
+            return confirmNativeRelease(closed, boundedSignal, noiNative && {
+              isIdle: noiNative.isIdle, isNativePidDrained: noiBridge.isNativePidDrained
+            });
+          }),
+        requiresProfileCdp: noiExtensionBridge.requiresProfileCdp,
+        verifyOfferTerminal: noiExtensionBridge.verifyOfferTerminal,
+        forOwner: noiExtensionBridge.forOwner
+      });
+      autoCreateSupervisor = supervisor;
+    }
+    return autoCreateSupervisor;
+  };
+  type IpcHandler = Parameters<typeof ipcMain.handle>[1];
+  const handle = (channel: string, listener: IpcHandler) => {
+    ipcMain.handle(channel, (event, ...args) => {
+      const frame = trustedFrame();
+      if (!frame || event.sender !== window.webContents || event.senderFrame !== frame) {
+        throw new Error("IPC sender is not the trusted application renderer.");
+      }
+      return listener(event, ...args);
+    });
+    registered.add(channel);
+  };
 
   handle("student:preview", (_event, path: string) => student.preview(path));
   handle("student:oauth-save", (_event, input) => student.saveOAuth(input));
@@ -355,8 +527,163 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
   handle("student:status", () => student.service.status());
   handle("student:stop", () => student.stop());
   handle("settings:get", async () => publicSettings(await readSettings()));
+  const readSuccessCount = createSuccessCountReader();
+  handle("auto-create:success-count", () => readSuccessCount());
+  handle("auto-create:start", async (_event, request: AutoCreateStartRequest | undefined,
+    target: AutoCreateControlTarget, intent: "start" | "resume") => serializeAutoCreate(async () => {
+    let phase = "GATE";
+    const admissionEpoch = autoCreateControlEpoch;
+    const assertAdmission = () => {
+      if (admissionEpoch !== autoCreateControlEpoch) throw new Error("Auto Create was stopped. [AC_START_STOPPED]");
+    };
+    autoCreateStartInFlight = true;
+    try {
+      if (runner.isRunning()) throw new Error("Stop the current Operator job before starting Auto Create. [AC_START_BUSY]");
+
+      // Hydrate retained owners before SETUP: restarted paused runs may have
+      // default settings while their saved slots still belong to Nối.
+      const admittedSupervisor = await autoCreate();
+      const admission = await admittedSupervisor.status();
+      assertAdmission();
+      if (autoCreateSupervisor !== admittedSupervisor) throw new Error("Auto Create state changed. [AC_START_STOPPED]");
+      assertStartIntent(admission, target, intent);
+      pendingAdmission = target;
+      if (intent === "start" && !request) throw new Error("Missing input. [AC_START_INPUT]");
+      assertAutoCreateAdmission(admission, request?.settings);
+
+      // Only the short preparation step owns the UI coordinator. The
+      // supervisor itself schedules profile mutations through the same
+      // coordinator, so keeping this lock across supervisor.start() would
+      // deadlock the first Nối/Create operation in CREATING.
+      phase = "SETUP";
+      const arrangeEnabled = getAutoWindowArrangeStatus().enabled;
+      const retainedArrange = autoCreatePreviousArrangeEnabled;
+      autoCreatePreviousArrangeEnabled ??= arrangeEnabled;
+      if (arrangeEnabled) {
+        await automationCoordinator.runExclusive("auto-create:start-setup", async () => {
+          assertAdmission();
+          await setAutoWindowArrangeEnabled(false);
+        });
+      }
+
+      if (intent === "resume") {
+        phase = "RESUME";
+        try {
+          assertAdmission();
+          const supervisor = autoCreateSupervisor!;
+          if (companion) await companion.ensure(true);
+          assertAdmission();
+          await supervisor.resume(target);
+          return stampCurrent(supervisor);
+        }
+        catch (error) {
+          if (retainedArrange === undefined) {
+            if (autoCreatePreviousArrangeEnabled) await setAutoWindowArrangeEnabled(true);
+            autoCreatePreviousArrangeEnabled = undefined;
+          }
+          throw error;
+        }
+      }
+
+      phase = "START";
+      try {
+        assertStartIntent(autoCreateSupervisor!.snapshot(), target, intent);
+        const supervisor = await startReplacementAutoCreate({
+          admitted: admittedSupervisor, target, request: request!,
+          replace: () => autoCreate(true, target),
+          isCurrent: candidate => autoCreateSupervisor === candidate,
+          assertAdmission
+        });
+        if (autoCreateSupervisor !== supervisor) throw new Error("Auto Create state changed. [AC_START_STOPPED]");
+        return stampCurrent(supervisor);
+      }
+      catch (error) {
+        if (autoCreatePreviousArrangeEnabled) await setAutoWindowArrangeEnabled(true);
+        autoCreatePreviousArrangeEnabled = undefined;
+        throw error;
+      }
+    } catch (error) {
+      // Electron only transports the message reliably. Never forward raw errors or pasted data.
+      const tag = error instanceof Error
+        ? /\[AC_START_(INPUT|BUSY|STATE_READ|STATE_WRITE|ASSIGNMENT_READ|ASSIGNMENT_FAILED|BINDING_MISSING|BINDING_CONFLICT|NO_SLOT|SLOT_STATE|SLOT_ID_MISSING|VERIFY_UNAVAILABLE|CREATE_UNCONFIRMED|NOT_RUNNING|IDENTITY|MULTIPLE|NOI_UNAVAILABLE|NOI_TRANSPORT_UNAVAILABLE|NOI_RECONCILE|OWNER_RECONCILE|OWNER_UNRESOLVED|STOP_UNCONFIRMED|STOPPED|SAFETY_MIGRATION|SETUP|START|RESUME)\]$/.exec(error.message)?.[1]
+        : undefined;
+      throw new Error("Auto Create start failed. [AC_START_" + (tag ?? phase) + "]");
+    } finally {
+      pendingAdmission = undefined;
+      autoCreateStartInFlight = false;
+    }
+  }));
+  handle("auto-create:pause", (_event, target: AutoCreateControlTarget) => safeControl("pause", async () => {
+    const supervisor = await autoCreate();
+    assertControlTarget(await supervisor.status(), target);
+    if (pendingPause || supervisor !== autoCreateSupervisor) throw new Error("Pause unavailable.");
+    pendingPause = { supervisor, target };
+    try {
+      await supervisor.pause(target);
+      return stampCurrent(supervisor);
+    } finally {
+      pendingPause = undefined;
+    }
+  }));
+  handle("auto-create:stop", (_event, target: AutoCreateControlTarget) => safeControl("stop", async () => {
+    // Stop must reach the existing supervisor even while a read or companion startup is pending.
+    const stopsAdmission = pendingAdmission && pendingAdmission.runId === target?.runId &&
+      pendingAdmission.generation === target.generation;
+    const supervisor = autoCreateSupervisor ?? await autoCreate();
+    if (!stopsAdmission) {
+      const current = supervisor.snapshot();
+      // Pause advances generation before persistence settles. Accept the prior
+      // target only across that single transition on the same supervisor.
+      if (pendingPause && pendingPause.supervisor === supervisor && current.mode === "paused" &&
+          current.runId === pendingPause.target.runId && current.generation === pendingPause.target.generation + 1 &&
+          target?.generation === pendingPause.target.generation) {
+        assertControlTarget(pendingPause.target, target);
+      } else {
+        assertControlTarget(current, target);
+      }
+    }
+    autoCreateControlEpoch++;
+    const stopped = await supervisor.stop();
+    if (stopped.stopIncomplete) return stampCurrent(supervisor);
+    if (autoCreateSupervisor !== supervisor) throw new Error("Session changed.");
+    autoCreateSupervisor = undefined;
+    pendingAdmission = undefined;
+    if (autoCreatePreviousArrangeEnabled) await setAutoWindowArrangeEnabled(true);
+    autoCreatePreviousArrangeEnabled = undefined;
+    const next = await autoCreate(false, undefined, true);
+    await next.status();
+    return stampCurrent(next);
+  }));
+  handle("auto-create:status", () => safeControl("status", () => currentAutoCreateStatus({
+    ensure: async () => {
+      const supervisor = await autoCreate();
+      await supervisor.status();
+      void supervisor.reconcileStoppedReviews(() => autoCreateSupervisor === supervisor);
+      return supervisor;
+    }, isCurrent: supervisor => autoCreateSupervisor === supervisor, stamp
+  })));
+  const saveSettingsWithAutoArrangeRuntime = createSettingsWriter({
+    persist: saveSettings, publish: publicSettings, status: getAutoWindowArrangeStatus,
+    apply: setAutoWindowArrangeEnabled,
+    defer(enabled) {
+      if (disposed) return true;
+      if (autoCreatePreviousArrangeEnabled === undefined) return false;
+      // The batch owns placement until Stop. Restore the latest saved preference then.
+      autoCreatePreviousArrangeEnabled = enabled;
+      return true;
+    }
+  });
   handle("settings:save", async (_event, input: RuntimeSettings) => {
-    const saved = await saveSettingsWithAutoArrangeRuntime(input);
+    let screenshotFolder = (await readSettings()).screenshotFolder;
+    if (input.screenshotFolder !== undefined && input.screenshotFolder !== screenshotFolder) {
+      const result = await dialog.showOpenDialog(window, {
+        title: "Choose an approved screenshot folder",
+        properties: ["openDirectory", "createDirectory"]
+      });
+      if (result.canceled || !result.filePaths[0]) throw new Error("Screenshot folder change canceled.");
+      screenshotFolder = await screenshotRoot(result.filePaths[0]);
+    }
+    const saved = await saveSettingsWithAutoArrangeRuntime({ ...input, screenshotFolder });
     return saved.settings;
   });
   handle("novproxy:test-api", async (_event, input: Partial<NovProxySettings> = {}) => {
@@ -419,25 +746,70 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
     await saveRecentCountry(request.provider, result.country);
     return result;
   });
-  let latencyBatchBusy = false;
+  // Public extension ID chosen by the app owner; admits pending pairing only.
+  const noiBridge = createNoiLatencyBridge(rankCliproxy, { presetPairId:"oelcilnmihgpeihnmngcabdaolmcfdpj", store:makeNoiLatencyStore({
+    file:join(app.getPath("userData"),"noi-latency","resume.bin"),
+    crypto:{
+      isEncryptionAvailable:()=>process.platform === "win32" && safeStorage.isEncryptionAvailable(),
+      encryptString:value=>safeStorage.encryptString(value),
+      decryptString:value=>safeStorage.decryptString(value)
+    }
+  }) });
+  cleanups.splice(1, 0, () => noiBridge.close());
+  if (!companionMode) void noiBridge.restore();
+  const noiNative = !companionMode ? startNoiNativeCandidate(process.resourcesPath, {
+    admitNative(claim) {
+      const result = noiBridge.admitNative(claim);
+      // Only aggregate counts and fixed reason codes. No claim, profile or key material.
+      try {
+        const capacity = noiBridge.status().nativeCapacity;
+        const event = { timestamp: new Date().toISOString(), code: result.ok ? "PENDING" : result.error, ...capacity };
+        void appendFile(join(app.getPath("userData"), "noi-native-admission.jsonl"),
+          JSON.stringify(event) + "\n", "utf8").catch(() => undefined);
+      } catch { /* Diagnostic failures never change the admission decision. */ }
+      return result;
+    },
+    isPending:noiBridge.isPendingNative,
+    releasePending:noiBridge.releasePendingNative,
+    isCurrentNativeSession:noiBridge.isCurrentNativeSession,
+    trackNativeSession:noiBridge.bindNativeBrowser,
+    releaseNativeSession(claim,admission) {
+      const released=noiBridge.releaseNativeSession(claim,admission);
+      if(released) {
+        try {
+          void appendFile(join(app.getPath("userData"),"noi-native-admission.jsonl"),
+            JSON.stringify({timestamp:new Date().toISOString(),code:"RELEASED_BROWSER_EXIT",
+              ...noiBridge.status().nativeCapacity})+"\n","utf8").catch(()=>undefined);
+        } catch { /* Diagnostic failures never change cleanup. */ }
+      }
+      return released;
+    }
+  }, app.isPackaged) : undefined;
+  cleanups.splice(1, 0, () => noiNative?.stop());
+  if (app.isPackaged && noiNative) cleanups.splice(1, 0, startCompanionDrain(PACKAGED_RELEASE_TRUST.releaseId, {
+    isIdle: noiNative.isIdle, isNativePidDrained: noiBridge.isNativePidDrained, sweepSessions: noiNative.sweepSessions
+  }));
+  const companionStatus = () => ({ ...noiBridge.status(), nativeCapacity: undefined, running: companion?.isReady() === true,
+    enabled: true, companion: true, companionPhase: companion?.status().phase });
+  const companionControls = () => { throw new Error("Nối is managed by the verified connection service."); };
+  handle("noi:latency-enable", async () => { if (companion) { await companion.ensure(); return companionStatus(); } return noiBridge.enable(); });
+  handle("noi:latency-status", () => companion ? companionStatus() : noiBridge.status());
+  handle("noi:latency-start", (_event, extensionId: string) => companion ? companionControls() : noiBridge.start(extensionId));
+  handle("noi:latency-approve", (_event, clientId: string, fingerprint: string) => companion ? companionControls() : noiBridge.approve(clientId,fingerprint));
+  handle("noi:latency-stop", () => companion ? companionControls() : noiBridge.stop());
   handle("proxy:rank-whitelist", async (event, input: unknown) => {
     const frame = event.senderFrame;
     if (!frame || frame !== window.webContents.mainFrame) {
       throw new Error("IPC sender is not the trusted application renderer.");
     }
     const startedAtUrl = frame.url;
-    if (latencyBatchBusy) throw new Error("Đang có lượt đo CliProxy. Hãy chờ lượt này hoàn tất.");
-    latencyBatchBusy = true;
-    try {
-      return await rankCliproxy(input, {
+    return noiBridge.runManual(() => rankCliproxy(input, {
         onProgress: (snapshot) => {
           if (window.isDestroyed() || frame !== window.webContents.mainFrame
               || !isTrustedRendererUrl(frame.url, startedAtUrl)) return;
           frame.send("proxy:rank-whitelist-progress", snapshot);
         }
-      });
-    }
-    finally { latencyBatchBusy = false; }
+      }));
   });
   handle("proxy:copy", (_event, value: string) => {
     if (typeof value !== "string" || value.length > 500_000) {
@@ -457,6 +829,9 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
   handle("config:validate", (_event, path: string) => validateConfigFile(path));
 
   const run = async (_event: Electron.IpcMainInvokeEvent, request: JobRequest) => {
+    if (autoCreateStartInFlight || (await autoCreate()).snapshot().mode === "running") {
+      throw new Error("Pause or Stop Auto Create before starting another Operator job.");
+    }
     assertRealJob(request);
     const stored = await readSettings();
     const settings = mergeRuntimeSettings(stored, sanitizeSettings(request.settings));
@@ -496,8 +871,7 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
   handle("window-arranger:auto-status", () => getAutoWindowArrangeStatus());
   handle("window-arranger:auto-set-enabled", async (_event, enabled: boolean) => {
     if (typeof enabled !== "boolean") throw new Error("Automatic window arrange state must be a boolean.");
-    const stored = await readSettings();
-    return saveSettingsWithAutoArrangeRuntime({ ...stored, autoArrangeEnabled: enabled });
+    return saveSettingsWithAutoArrangeRuntime(enabled);
   });
   handle("window-arranger:open", () => openWindowArranger());
   handle("dashboard:running-profiles", async () => {
@@ -517,6 +891,9 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
     }
   });
   handle("dashboard:rotate-proxy", async (_event, request: RotateProxyRequest) => {
+    if ((await autoCreate()).snapshot().mode === "running") {
+      throw new Error("Pause or Stop Auto Create before rotating a proxy manually.");
+    }
     const settings = await readSettings();
     return automationCoordinator.runExclusive(
       `dashboard:rotate-proxy:${request.profile}`,
@@ -560,19 +937,36 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
 
   handle("open-screenshot", async (_event, path: string, mode: "preview" | "external" = "preview") => {
     const settings = await readSettings();
-    const allowedRoots = [settings.screenshotFolder, resolve("artifacts", "screenshots")];
-    if (!allowedRoots.some((root) => isInside(root, path))) {
-      throw new Error("Screenshot path is outside the configured artifact folders.");
+    if (mode !== "preview" && mode !== "external") throw new Error("Invalid screenshot mode.");
+    const target = await screenshotFile(path, settings.screenshotFolder);
+    const extension = extname(target).toLowerCase();
+    if (![".png", ".jpg", ".jpeg", ".webp"].includes(extension) || !(await stat(target)).isFile()) {
+      throw new Error("Unsupported screenshot file.");
     }
-    const extension = extname(path).toLowerCase();
-    if (![".png", ".jpg", ".jpeg", ".webp"].includes(extension)) {
-      throw new Error("Unsupported screenshot format.");
+    const file = await open(target, "r");
+    let bytes: Buffer;
+    try {
+      const info = await file.stat();
+      if (!info.isFile() || info.size < 12 || info.size > 16 * 1024 * 1024) {
+        throw new Error("Invalid screenshot or larger than 16 MiB.");
+      }
+      bytes = Buffer.alloc(info.size);
+      for (let offset = 0; offset < bytes.length;) {
+        const { bytesRead } = await file.read(bytes, offset, bytes.length - offset, offset);
+        if (!bytesRead) throw new Error("Incomplete screenshot.");
+        offset += bytesRead;
+      }
+    } finally {
+      await file.close();
     }
+    const valid = extension === ".png" ? bytes.toString("hex", 0, 8) === "89504e470d0a1a0a"
+      : extension === ".webp" ? bytes.toString("latin1", 0, 4) === "RIFF" && bytes.toString("latin1", 8, 12) === "WEBP"
+      : bytes.toString("hex", 0, 3) === "ffd8ff";
+    if (!valid) throw new Error("Screenshot signature does not match its extension.");
     if (mode === "external") {
-      await shell.openPath(resolve(path));
+      if (await shell.openPath(target)) throw new Error("Could not open screenshot.");
       return null;
     }
-    const bytes = await readFile(resolve(path));
     const mime = extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" : `image/${extension.slice(1)}`;
     return `data:${mime};base64,${bytes.toString("base64")}`;
   });
@@ -588,52 +982,16 @@ export function registerIpc(window: BrowserWindow, runner: JobRunner): () => voi
     const sanitized = maskSecrets(request.data);
     const content = request.format === "json"
       ? JSON.stringify(sanitized, null, 2)
-      : Papa.unparse(reportRows(sanitized));
-    await writeFile(result.filePath, content, "utf8");
+      : reportCsv(sanitized);
+    await writeReportAtomically(result.filePath, content);
     return result.filePath;
   });
 
-  return () => {
-    void student.stop();
-    for (const channel of ['student:outlook-check',"student:preview", "student:oauth-save", "student:oauth-import", "student:setup", "student:configure", "student:status", "student:stop"]) ipcMain.removeHandler(channel);
-    unsubscribe();
-    ipcMain.removeHandler("proxy:rank-whitelist");
-    ipcMain.removeHandler("settings:get");
-    ipcMain.removeHandler("retry-gpm-login");
-    ipcMain.removeHandler("gpm:test-api");
-    ipcMain.removeHandler("settings:save");
-    ipcMain.removeHandler("novproxy:test-api");
-    ipcMain.removeHandler("config:select");
-    ipcMain.removeHandler("config:load");
-    ipcMain.removeHandler("config:validate");
-    for (const channel of [
-      "discover",
-      "dry-run",
-      "apply-defaults",
-      "quick-create",
-      "register-chatgpt",
-      "create-profiles",
-      "edit-profiles",
-      "bulk-edit",
-      "remove-extension",
-      "stop-job",
-      "window-arranger:scan",
-      "window-arranger:arrange",
-      "window-arranger:auto-arrange",
-      "window-arranger:auto-status",
-      "window-arranger:auto-set-enabled",
-      "window-arranger:open",
-      "dashboard:running-profiles",
-      "dashboard:rotate-proxy",
-      "fingerprint:get-registry",
-      "registration:profile",
-      "registration:profiles",
-      "registration:services",
-      "fingerprint:measure",
-      "open-screenshot",
-      "export-report"
-    ]) {
-      ipcMain.removeHandler(channel);
-    }
+  return async () => {
+    autoCreateControlEpoch++;
+    const previous = autoCreateSupervisor;
+    autoCreateSupervisor = undefined;
+    const result = await previous?.stop();
+    if (result?.stopIncomplete) console.warn("[OPERATOR_STOP_INCOMPLETE]");
   };
 }

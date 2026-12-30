@@ -1,0 +1,26 @@
+import {candidate,verifyTransaction} from './guard.mjs';
+import assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+const repo='C:/Users/HuyHaySuy/Downloads/gologin-ui-automation';
+const work=path.join(repo,'work/native-session-activation/repair-v4/release');
+const state=JSON.parse(fs.readFileSync(path.join(work,'ACTIVATION-TRANSACTION.json'),'utf8'));
+assert.equal(state.status,'VERIFIED_INSTALLED');
+const meta=await candidate(true);verifyTransaction(state,meta);const sealed=meta.report;
+const {verifyCompanionInstallation}=await import(pathToFileURL(path.join(repo,'src/desktop/noiCompanionRuntime.mjs')).href);
+assert.equal(await verifyCompanionInstallation(sealed.trust),true);
+const mode=process.argv[2];assert.equal(mode,'operator');
+assert(!fs.existsSync(path.join(work,'LAUNCHED-operator.json')),'Launch already recorded');
+const env=Object.fromEntries(['SystemRoot','windir','PATH','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA','COMPUTERNAME','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS'].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
+const executable=path.join(repo,'node_modules/electron/dist/electron.exe');
+const args=['.'];
+if(mode==='operator'){env.NOI_USE_VERIFIED_COMPANION='1';env.AUTO_CREATE_SAFETY_V2='1';}
+const lock=fs.openSync(path.join(work,'LAUNCH-REQUESTED.json'),'wx');
+fs.writeFileSync(lock,JSON.stringify({at:new Date().toISOString(),releaseId:sealed.releaseId}));fs.closeSync(lock);
+const child=spawn(executable,args,{cwd:repo,env,detached:true,windowsHide:false,stdio:'ignore'});
+await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject);});child.unref();
+const launch={mode,pid:child.pid,executable,args,releaseId:sealed.releaseId,at:new Date().toISOString(),debuggingPipe:false};
+fs.writeFileSync(path.join(work,'LAUNCHED-'+mode+'.json'),JSON.stringify(launch,null,2)+'\n');
+console.log(JSON.stringify(launch));

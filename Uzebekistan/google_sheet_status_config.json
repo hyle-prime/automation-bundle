@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "webAppUrl": "https://script.google.com/macros/s/AKfycbxEzckOsIy_OSrWaQ3XVd2PGddsDGLT26R1KNx8khDfWR_IDOaB7TDewC8jWoNLGfE/exec",
+  "sharedSecret": "e21ad14b561f4844b75dc3a8eaa12922789e136233a74f548c874b5d4467c0cd",
+  "timeoutSeconds": 10,
+  "maxRetries": 2,
+  "retryDelaysMs": [500, 1500]
+}

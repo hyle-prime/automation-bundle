@@ -1,0 +1,1662 @@
+[
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\.pytest_cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\docs\\git-migration-20261230\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\docs\\git-migration-20261230\\inventory",
+    "reason": "GENERATED_INVENTORY"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\python\\.venv",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\python\\chatgpt_registration\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\python\\tests\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\baseline\\src",
+    "reason": "LINK_REVIEW_TARGET_SEPARATELY"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\Default\\Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\Default\\Code Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\Default\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\Default\\DawnWebGPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\Default\\GPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\Default\\Shared Dictionary\\cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-entry-fixture\\profile\\GPUPersistentCache\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\Default\\Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\Default\\Code Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\Default\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\Default\\DawnWebGPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\Default\\GPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\Default\\Shared Dictionary\\cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-fixture\\profile\\GPUPersistentCache\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\Default\\Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\Default\\Code Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\Default\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\Default\\DawnWebGPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\Default\\GPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\Default\\Shared Dictionary\\cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\incident-11435\\url-after-totp\\deploy-20261223-223423\\cache-version-fixture\\profile\\GPUPersistentCache\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\cliproxy-only\\release\\candidate-IkyRWO\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\cliproxy-only\\release\\candidate-VeQKeM\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\orbita159\\release\\candidate-6M38rU\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\orbita159-refresh\\release\\candidate-K4WXYe\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\release\\candidate-b0F0uo\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v2\\release\\candidate-fkWzbp\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v2\\verification\\ready-only-XCjYQU\\sequential-1\\GPUPersistentCache\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v4\\release\\candidate-khLgDN\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\verification\\ready-only-Z7RbL1\\sequential-1\\GPUPersistentCache\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\verification\\ready-only-beKGoY\\sequential-1\\GPUPersistentCache\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\noi-scheduler-repair\\baseline\\examples",
+    "reason": "LINK_REVIEW_TARGET_SEPARATELY"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\noi-scheduler-repair\\baseline\\extensions",
+    "reason": "LINK_REVIEW_TARGET_SEPARATELY"
+  },
+  {
+    "component": "operator",
+    "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\noi-scheduler-repair\\baseline\\scripts",
+    "reason": "LINK_REVIEW_TARGET_SEPARATELY"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\.git",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\.pytest_cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\cgrgvncaylhtnegkaklgxoriauohpdex\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\cthlrulijdlvwbnrieiecblshwvijhnu\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\fhfbmvslonatxzqiuynchbkdfimhtgio\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\mltssnkwqtplpyhskuydusnublwvlxcp\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\plyimmhfnksdfshvinvlyltazpogysod\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\uskliofoxmhqogytlsxgendbqqhjxsxg\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\vtoywgzlnnoylcppjxatrwxrppyfxmnp\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\zuugaxslipxoadbntrsczivdifdxqoyd\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-global\\oeiofggfobphplhofdknonobekddbpgm\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\05MXyAMhsu-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\0R4oNDj47t-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\14Hv9ex1Jd-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1N4F07IMg8-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1VxNOmqT2E-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1WGJoRHvuN-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1z9yCFkYTW-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\25XpAqad8n-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\3EeChDfBTr-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\3YRRo0SCWX-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\6x1uBmeH6o-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\7Ca61bNE07-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\7mfmf3MRsW-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\7sRSazRYD2-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\80QvaUku8O-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\8TMU6GDpiB-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\9PnzpwGjFS-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\BlyIf4wqPn-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\CYBOUteziT-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\CbyORmHuOC-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\DDxI5Uusfz-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\E8jBNgSQ9T-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\EiG7iNvl77-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\F0OJjt91xp-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\FNRjAJBpmp-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\G9Mhk0rfiW-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\Gzu0YBgikh-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\I1oIaAopp4-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\KAPlasm4v8-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\KXDtJM94gI-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\L6kiSpB1sO-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\LydBzvkFvZ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MQeJX3tBur-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MnXoolqK9L-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MwYeAtttMG-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\My2OBFdu1e-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MzzfHn2XoC-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\OrVI3a0ni0-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\OyoOVhleCZ-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\PLe5a4oI2Q-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\POVlVkEpxK-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\Qfjb6G4maz-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\RF7HdO9WTE-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\SyAp5vSUtL-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\UMsf0vDArl-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\VJT1KCTxXr-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\Vh4TAZODIX-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\WAmoAEK1oi-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\ZezhvR16BI-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\a7R7YtsfjP-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\aG3OyWXz4h-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\aoaeeDMtOB-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\b1WPWT5ICh-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\bXDDM5GTKn-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\bajc6cwAWb-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\c0diasmdGZ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\dDjViHVSnb-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\eiodXSeujy-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\f1e9HHmMRL-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\fpbPSk3wu8-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\g0cUxQzknp-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\g6rAL6yMdO-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gQNotQCnN8-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gUuuD3CHye-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gqjsNCGc1j-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gzTXjXvCCq-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\hmBchz1O9Z-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\hzv8QYVarZ-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\iAALlEILWE-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\j6TtoGu6kC-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\jFwoVtZtTG-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\jvUIJyPoH8-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\k5JzXBsniI-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\nb2nnKQKVZ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\nxYMOgApWT-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\oQTx9gFOZ0-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\qpAAfM0R2w-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\rLaJdhwniG-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\rZnceT9fOu-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\rnKnAjIHa4-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\t23pP18myL-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\tNhgVHfI8B-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\uCn6K5ZzcB-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\vQZaHt92bM-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wMblWEGDIa-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wa8W5ZTvkb-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wec8CyrJd3-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wzUa5d452f-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\yCeGbpNrpa-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\yRx7TzXZxV-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\zD7sI3pENk-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\zXv3qqKkhJ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\zrlQKfXaO6-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\.git",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\.pytest_cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\cgrgvncaylhtnegkaklgxoriauohpdex\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\cthlrulijdlvwbnrieiecblshwvijhnu\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\fhfbmvslonatxzqiuynchbkdfimhtgio\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\mltssnkwqtplpyhskuydusnublwvlxcp\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\plyimmhfnksdfshvinvlyltazpogysod\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\uskliofoxmhqogytlsxgendbqqhjxsxg\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\vtoywgzlnnoylcppjxatrwxrppyfxmnp\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gologin\\zuugaxslipxoadbntrsczivdifdxqoyd\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-global\\oeiofggfobphplhofdknonobekddbpgm\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\05MXyAMhsu-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\0R4oNDj47t-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\14Hv9ex1Jd-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1N4F07IMg8-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1VxNOmqT2E-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1WGJoRHvuN-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\1z9yCFkYTW-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\25XpAqad8n-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\3EeChDfBTr-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\3YRRo0SCWX-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\6x1uBmeH6o-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\7Ca61bNE07-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\7mfmf3MRsW-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\7sRSazRYD2-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\80QvaUku8O-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\8TMU6GDpiB-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\9PnzpwGjFS-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\BlyIf4wqPn-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\CYBOUteziT-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\CbyORmHuOC-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\DDxI5Uusfz-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\E8jBNgSQ9T-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\EiG7iNvl77-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\F0OJjt91xp-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\FNRjAJBpmp-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\G9Mhk0rfiW-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\Gzu0YBgikh-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\I1oIaAopp4-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\KAPlasm4v8-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\KXDtJM94gI-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\L6kiSpB1sO-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\LydBzvkFvZ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MQeJX3tBur-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MnXoolqK9L-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MwYeAtttMG-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\My2OBFdu1e-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\MzzfHn2XoC-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\OrVI3a0ni0-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\OyoOVhleCZ-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\PLe5a4oI2Q-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\POVlVkEpxK-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\Qfjb6G4maz-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\RF7HdO9WTE-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\SyAp5vSUtL-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\UMsf0vDArl-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\VJT1KCTxXr-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\Vh4TAZODIX-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\WAmoAEK1oi-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\ZezhvR16BI-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\a7R7YtsfjP-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\aG3OyWXz4h-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\aoaeeDMtOB-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\b1WPWT5ICh-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\bXDDM5GTKn-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\bajc6cwAWb-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\c0diasmdGZ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\dDjViHVSnb-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\eiodXSeujy-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\f1e9HHmMRL-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\fpbPSk3wu8-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\g0cUxQzknp-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\g6rAL6yMdO-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gQNotQCnN8-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gUuuD3CHye-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gqjsNCGc1j-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\gzTXjXvCCq-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\hmBchz1O9Z-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\hzv8QYVarZ-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\iAALlEILWE-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\j6TtoGu6kC-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\jFwoVtZtTG-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\jvUIJyPoH8-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\k5JzXBsniI-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\nb2nnKQKVZ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\nxYMOgApWT-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\oQTx9gFOZ0-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\qpAAfM0R2w-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\rLaJdhwniG-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\rZnceT9fOu-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\rnKnAjIHa4-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\t23pP18myL-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\tNhgVHfI8B-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\uCn6K5ZzcB-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\vQZaHt92bM-03102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wMblWEGDIa-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wa8W5ZTvkb-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wec8CyrJd3-28092026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\wzUa5d452f-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\yCeGbpNrpa-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\yRx7TzXZxV-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\zD7sI3pENk-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\zXv3qqKkhJ-01102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\backup\\pre-sync-gpm-v1.0.64-20261005-142438\\profile-117\\backup\\pre-deploy-v1.0.58-20261003-202615\\reserved-entry-quarantine\\gpm-profiles\\zrlQKfXaO6-02102026\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\tests\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\work\\native_language_review_2026_09_30\\backup\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\work\\singapore_generator_2026_10_21\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "uzbekistan",
+    "path": "C:\\New_folder\\Code\\python\\Uzebekistan\\work\\thai-refill-20261227-133502\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\npm-scratch-cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\app-build\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\app-runtime\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\auth-prod-noi-vault-01-1797450668174\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\auth-prod-noi-vault-01-reseal-1797451198832\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\auth-prod-noi-vault-01-reseal-1797453782415\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\package-v1\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-7O4jv3\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-OyUqeg\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-QfSAeT\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-RKNRDp\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-XgPR0Y\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-d3a13K\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-ng2Gp7\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-xPc50w\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\production-vault-package\\pack\\NoiPack-PGPktI\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\production-vault-package\\pack\\NoiPack-QNYurx\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\production-vault-package\\pack\\NoiPack-bTPKgG\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\release-tools\\isolated-npm-cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\release-tools\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "noi-release",
+    "path": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\side-by-side-build\\pack\\NoiPack-TAbHdh\\app-only\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\Code Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\DawnWebGPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\GPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "operator-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation\\Shared Dictionary\\cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "companion-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service\\Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "companion-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service\\Code Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "companion-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "companion-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service\\DawnWebGPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "companion-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service\\GPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "companion-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\gologin-ui-automation-noi-service\\Shared Dictionary\\cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\gologin-cached-profiles",
+    "reason": "LIVE_PROFILE_DATA_REQUIRES_PROVIDER_EXPORT_OR_QUIESCENT_SNAPSHOT"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\bfqoswtktuvsvhtkiwmbrcyhmancshii\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\bfzwlbrcgnbitkzakwlinnhvasoqwzzj\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\bxdbvdjkuxuvbllltrmahzypcamdnrxi\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\cdqbictigaawsblcpngqxvsbslzfqqdm\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\czljlwiqnamqowrasvjpxfqedcygtfsu\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\dbinfgjpclwclzcratbphpdbpaxsjinh\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\eubnoqzemayzyzzvckghmrmzmjxkmiph\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\fhqpfuxhpjxzguptkqyevqnxrjirwbet\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\iuslcqvkfnnqffhlwstiunklitgnrvjj\\window-arranger\\.git",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\jtswdswnbgjikeammbcnybuqopznxviv\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\jzghvvhafesrxyiewlpcrqlrfotrcveu\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\kfektmgdjpqguuevyljkwxjjxfxvruwu\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\kpyvlsqlwdgotomuagfhufdmlnzprwhe\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\mozdnplycawtqqwlrmqohomivctsvmzj\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\piynrbbvuvtyvxkdvfozemvpcglahuae\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\ptqhsbkunesfwdzuebgwmsukocnwizvw\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\qdsvbguscxapngfpwpjuqxdefziykgvd\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\qwgekjjopytqncwmztxiwjgdywcxemvp\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\qyxhwfsmjbqcxtgbceuhdvlxparhmluv\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\tnjywengwrqeehtbqulyvyxuinlnzemj\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\tsffdeevedytqdidmnzhfdcmbgyaqrkv\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\usmvombsbvrhffbukwpmzmpiyudbgbhz\\window-arranger\\.git",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\vgfqippgnziqmnvfkbkqxwhhshkcojib\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\wwvitwshhyxfjsdpeomvlvruqtjalize\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\xklencicrhfzprojfzfiviwkeejzsclx\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\xqtgiyqksvwkpktchfbezhmxvoviijss\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-local",
+    "path": "C:\\Users\\HuyHaySuy\\.gologin\\extensions\\user-extensions\\ztreofsblcmxflybileetybmvrshzikx\\test-harness\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\Code Cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\DawnGraphiteCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\DawnWebGPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\GPUCache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\profiles",
+    "reason": "LIVE_PROFILE_DATA_REQUIRES_PROVIDER_EXPORT_OR_QUIESCENT_SNAPSHOT"
+  },
+  {
+    "component": "gologin-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GoLogin\\Shared Dictionary\\cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "gologin-install",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Local\\Programs\\GoLogin\\resources\\app.asar.unpacked\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "link-pay",
+    "path": "C:\\New_folder\\Code\\python\\Link_pay\\.pytest_cache",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "link-pay",
+    "path": "C:\\New_folder\\Code\\python\\Link_pay\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "link-pay",
+    "path": "C:\\New_folder\\Code\\python\\Link_pay\\checkout_link_optimized\\node_modules",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "link-pay",
+    "path": "C:\\New_folder\\Code\\python\\Link_pay\\reports\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "link-pay",
+    "path": "C:\\New_folder\\Code\\python\\Link_pay\\scratch\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "link-pay",
+    "path": "C:\\New_folder\\Code\\python\\Link_pay\\tests\\__pycache__",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  },
+  {
+    "component": "paypal",
+    "path": "C:\\New_folder\\Code\\python\\Paypal\\window-arranger\\.git",
+    "reason": "REINSTALLABLE_DEPENDENCY_OR_CACHE_OR_GIT_METADATA"
+  }
+]

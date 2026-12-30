@@ -21,5 +21,4 @@ def analyze_hot_digits(file_path):
     top_digits = [digit for digit, count in counts.most_common(3)]
     print(f"Nạp các digit sau vào OpenBullet (kèm BIN gốc): {top_digits}")
 
-from portable_paths import module_file
-analyze_hot_digits(module_file("success_card.txt"))
+analyze_hot_digits(r'C:\New_folder\Code\python\Uzebekistan\success_card.txt')

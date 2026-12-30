@@ -1,9 +1,18 @@
 {
+  "options_ui": {
+    "page": "noi-status/index.html",
+    "open_in_tab": false
+  },
   "manifest_version": 3,
-  "name": "Uzebekistan v1.0.81",
-  "version": "1.0.81",
-  "version_name": "v1.0.81",
+  "name": "Uzebekistan v1.0.83",
+  "version": "1.0.83",
+  "version_name": "1.0.83 + Thai SQLite theo profile",
   "description": "Auto-fill Stripe Checkout with a new card and billing profile after each submit result",
+  "externally_connectable": {
+    "ids": [
+      "mkgohmbhiedjbkcaakpmfkpoffonapeb"
+    ]
+  },
   "permissions": [
     "activeTab",
     "storage",
@@ -20,10 +29,10 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Uzebekistan v1.0.81"
+    "default_title": "Uzebekistan v1.0.83"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "noi-autoconnect-20261217-r2.js"
   },
   "commands": {
     "saf-import-cards": {
@@ -52,6 +61,13 @@
     }
   },
   "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["chatgpt-region-observer.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
     {
       "matches": [
         "http://*/*",

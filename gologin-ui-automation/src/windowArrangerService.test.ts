@@ -91,6 +91,39 @@ test("registration placement uses four columns and enough rows above nine profil
   });
 });
 
+test("Auto Create keeps fixed three-by-three cells while slots fill", () => {
+  const plan = calculateWindowProfilePlacementPlan(["TH-1", "TH-2"], 3, [{
+    deviceName: "DISPLAY1", primary: true,
+    bounds: { left: 0, top: 0, width: 1920, height: 1080 },
+    workingArea: { left: 0, top: 0, width: 1920, height: 1032 }
+  }], 0, 3);
+  assert.equal(plan.columns, 3);
+  assert.equal(plan.rows, 3);
+  assert.deepEqual(plan.slots.map(({ left, top, width, height }) => ({ left, top, width, height })), [
+    { left: 0, top: 0, width: 640, height: 344 },
+    { left: 640, top: 0, width: 640, height: 344 }
+  ]);
+});
+
+test("Auto Create uses the reserved grid cell even when the other names are unavailable", () => {
+  const monitors = [{
+    deviceName: "DISPLAY1", primary: true,
+    bounds: { left: 0, top: 0, width: 1920, height: 1080 },
+    workingArea: { left: 0, top: 0, width: 1920, height: 1032 }
+  }];
+  const placements = Array.from({ length: 9 }, (_, index) => {
+    const name = `profile-${index + 1}`;
+    return calculateWindowProfilePlacementPlan([name], 3, monitors, 0, 3, { [name]: index }).slots[0]!;
+  });
+  assert.equal(new Set(placements.map((slot) => `${slot.left},${slot.top}`)).size, 9);
+  const replacement = calculateWindowProfilePlacementPlan(["replacement"], 3, monitors, 0, 3,
+    { replacement: 4 }).slots[0]!;
+  assert.deepEqual([replacement.left, replacement.top, replacement.width, replacement.height],
+    [placements[4]!.left, placements[4]!.top, placements[4]!.width, placements[4]!.height]);
+  assert.throws(() => calculateWindowProfilePlacementPlan(["a", "b"], 3, monitors, 0, 3, { a: 1, b: 1 }), /unique/);
+  assert.throws(() => calculateWindowProfilePlacementPlan(["a"], 3, monitors, 0, 3, { a: 9 }), /exceeds/);
+});
+
 test("stable exact window streams readiness before a missing sibling reaches timeout", {timeout:20000}, async () => {
   const executablePath = [chromium.executablePath(), "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(existsSync);
   assert.ok(executablePath);

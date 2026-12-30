@@ -1,6 +1,7 @@
 if (typeof importScripts === 'function') {
   importScripts(
     'billing-trusted-input.js',
+    'thai-address-client.js',
     'plus-checkout-shared.js',
     'plus-checkout-background.js',
     'graded-checkout-background.js',
@@ -9,7 +10,7 @@ if (typeof importScripts === 'function') {
 }
 
 const PLUS_CHECKOUT_BACKGROUND = globalThis.__SAF_PLUS_CHECKOUT_BACKGROUND__ || null;
-console.info(`[SAF] Background loaded v1.0.81; plus checkout=${PLUS_CHECKOUT_BACKGROUND ? 'ready' : 'unavailable'}`);
+console.info(`[SAF] Background loaded v1.0.83; plus checkout=${PLUS_CHECKOUT_BACKGROUND ? 'ready' : 'unavailable'}`);
 
 const STORAGE_FIELDS = [
   'country',
@@ -24,9 +25,63 @@ const STORAGE_FIELDS = [
 ];
 
 const PROGRESS_KEY = '_autoFillProgress';
+const SUCCESSFUL_PAYMENT_CARD_KEY = '_safLastSuccessfulPaymentCard';
 const STATUS_HISTORY_KEY_PREFIX = '_sessionStatusEntry_';
 const ACTIVE_STATUS_SESSION_KEY = '_activeStatusSessionId';
 const NATIVE_HOST = 'com.stripe_autofill_new_site.data_import';
+const THAI_ADDRESS_API = globalThis.__SAF_THAI_ADDRESS_CLIENT__;
+function notifyThaiAddressProgress(event) {
+  const { tabId, runId, stage, geo, result } = event || {};
+  if (!Number.isInteger(tabId) || tabId <= 0 || !runId || !['geo', 'address'].includes(stage)) return;
+  let text;
+  let type = 'done';
+  if (stage === 'geo') {
+    if (geo?.selectionMode === 'geo') {
+      text = '✓ Đã đọc vùng ChatGPT · ' + geo.country + ' · ' + geo.region;
+    } else {
+      text = 'ChatGPT chưa cung cấp đủ country/region';
+      type = 'running';
+    }
+  } else {
+    text = (result?.resolvedMode === 'matched'
+      ? '✓ Đã lấy bộ dữ liệu phù hợp'
+      : '✓ Đã lấy bộ dữ liệu dự phòng')
+      + ' · ' + result.country + ' · ' + result.region;
+  }
+  // Send directly before async history writes, in stage order, to this tab's top frame.
+  try {
+    Promise.resolve(chrome.tabs.sendMessage(tabId, {
+      action: 'SAF_SHOW_TOAST',
+      eventId: 'thai:' + tabId + ':' + runId + ':' + stage,
+      text, type, variant: type === 'done' ? 'success' : null,
+      sessionId: runId
+    }, { frameId: 0 })).catch(() => {});
+  } catch (_) {}
+  try {
+    Promise.resolve(sendStatus(
+      stage === 'address' ? text + ' · bộ ' + result.recordId : text,
+      type, { source: 'ctrl-shift-f8', sessionId: runId }
+    )).catch(() => {});
+  } catch (_) {}
+}
+
+const THAI_ADDRESS_CLIENT = THAI_ADDRESS_API?.create({
+  storage: chrome.storage.local,
+  tabStorage: chrome.storage.session || chrome.storage.local,
+  send: message => sendNativeImportMessage(message),
+  // Read only the requesting tab's ChatGPT response, including /checkout/*.
+  // Never query another tab or an external geolocation service.
+  fetchGeo: tabId => THAI_ADDRESS_API.fetchChatgptLocation(tabId),
+  requireGeo: true,
+  onProgress: notifyThaiAddressProgress
+}) || null;
+globalThis.__SAF_THAI_ADDRESS_RUNTIME__ = {
+  prepareTab: async (tabId, runId) => {
+    if (!THAI_ADDRESS_CLIENT) throw new Error('SQLite client chưa nạp. Reload extension trước Ctrl+Shift+F8.');
+    return THAI_ADDRESS_CLIENT.prepareTab(tabId, runId);
+  }
+};
+
 const DUPLICATE_HOTKEY_WINDOW_MS = 1200;
 const IMPORTING_TITLE_MARKER = '[IMPORTING]';
 const IMPORT_OK_TITLE_MARKER = '[IMPORT OK]';
@@ -35,6 +90,10 @@ const RESULTS_CARD_BATCH_SIZE = 1;
 const MAX_CARDS_PER_START = 10;
 const CHATGPT_ACCOUNT_URL = 'https://chatgpt.com/settings/account';
 const CHATGPT_ACCOUNT_EMAIL_KEY = '_chatGptAccountEmail';
+const AUTO_CREATE_HELPER_ID = 'mkgohmbhiedjbkcaakpmfkpoffonapeb';
+const AUTO_CREATE_BINDING_KEY = '_safAutoCreateBindingV1';
+const AUTO_CREATE_SUCCESS_OUTBOX_KEY = '_safAutoCreateSuccessOutboxV1';
+const AUTO_CREATE_SUCCESS_ALARM = 'saf-auto-create-success-outbox';
 const F9_WORKFLOW_STORAGE_KEY = '_safF9Workflow';
 const F9_WORKFLOW_STALE_MS = 120000;
 const OAICS_TAB_KEY_PREFIX = '_safOaicsLinkTab_';
@@ -170,17 +229,26 @@ const GRADED_CHECKOUT_BACKGROUND = globalThis.__SAF_GRADED_CHECKOUT_FACTORY__?.c
     ? MULTI_TAB_F8_BACKGROUND.start(anchor)
     : Promise.resolve({ ok: false, code: 'multi_f8_unavailable', error: 'Module Ctrl+Shift+5 chưa được nạp.' }),
   otherWorkflowActive: async (tab) => {
-    if (PLUS_CHECKOUT_BACKGROUND?.getActiveRun()?.tabId === tab?.id) return true;
-    const key = PLUS_CHECKOUT_BACKGROUND?.STORAGE_KEY;
+    if (PLUS_CHECKOUT_BACKGROUND?.getActiveRun(tab?.id)?.tabId === tab?.id) return true;
+    const key = PLUS_CHECKOUT_BACKGROUND?.storageKeyFor?.(tab?.id) || PLUS_CHECKOUT_BACKGROUND?.STORAGE_KEY;
     if (!key || !chrome.storage.session) return false;
     const stored = await chrome.storage.session.get(key);
     return stored[key]?.tabId === tab?.id;
   },
+  closeProfile: (run, tab) => closeProfileWindowForTerminalPaymentFailure({
+    reason: 'cslive_checkout', sessionId: run?.id || null
+  }, { tab }),
   clickOffer: (run, message, sender) => PLUS_CHECKOUT_BACKGROUND.clickGradedOffer(run, message, sender)
 }) || null;
 const MULTI_TAB_F8_BACKGROUND = globalThis.__SAF_MULTI_TAB_F8_FACTORY__?.create({
   report: sendStatus,
-  startTab: (tab, options) => startWithOaicsCapture(tab, options, true)
+  startTab: (tab, options) => startWithOaicsCapture(tab, options, true),
+  persistSuccessfulCard: (run, winnerTab) => persistSuccessfulPaymentCard(run, winnerTab),
+  getSuccessfulCardEvidenceId: async (run, winnerTab) => {
+    const result = await persistSuccessfulPaymentCard(run, winnerTab, { probeOnly: true });
+    return result.ok ? result.evidenceAttempt : '';
+  },
+  persistSuccessfulAccount: () => recordAutoCreateSuccess()
 }) || null;
 
 async function reserveCheckoutStart(kind, tab, task) {
@@ -591,12 +659,15 @@ async function closeProfileWindowForTerminalPaymentFailure(message = {}, sender 
   const sessionId = message.sessionId || null;
   const tabId = sender?.tab?.id;
   const windowId = sender?.tab?.windowId;
+  const csLiveCheckout = message.reason === 'cslive_checkout';
   await chrome.storage.local.remove([
     '_pendingCommand',
     PROGRESS_KEY,
     ACTIVE_STATUS_SESSION_KEY
   ]).catch(() => {});
-  await sendStatus('Payment not approved — dừng hẳn và tắt profile.', 'error', {
+  await sendStatus(csLiveCheckout
+    ? 'Đã gặp checkout cs_live — dừng luồng và tắt profile.'
+    : 'Payment not approved — dừng hẳn và tắt profile.', csLiveCheckout ? 'done' : 'error', {
     sessionId,
     tabId
   });
@@ -626,6 +697,208 @@ function sendNativeImportMessage(message) {
     });
   });
 }
+
+let autoCreateAccountQueue = Promise.resolve();
+const AUTO_CREATE_NATIVE_TIMEOUT_MS = 20000;
+function serializeAutoCreateAccount(task) {
+  const next = autoCreateAccountQueue.catch(() => {}).then(task);
+  autoCreateAccountQueue = next.catch(() => {});
+  return next;
+}
+
+function validAutoCreateIdentity(value) {
+  return value && /^[a-f0-9]{24}$/.test(String(value.profileId || ''))
+    && /^[A-Za-z0-9_-]{8,100}$/.test(String(value.jobId || ''));
+}
+
+function isAutoCreateSuccessUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return url.protocol === 'https:' && url.hostname === 'chatgpt.com'
+      && !url.username && !url.password && !url.port && url.pathname === '/payments/success';
+  } catch (_) { return false; }
+}
+
+async function sendAutoCreateNativeMessage(message) {
+  let timer;
+  try {
+    return await Promise.race([
+      sendNativeImportMessage(message),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('native_ack_timeout')), AUTO_CREATE_NATIVE_TIMEOUT_MS);
+      })
+    ]);
+  } finally { clearTimeout(timer); }
+}
+
+async function bindAutoCreateAccount(message, sender) {
+  if (sender?.id !== AUTO_CREATE_HELPER_ID || !validAutoCreateIdentity(message)
+    || !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(String(message.email || '').trim())) {
+    return { ok: false, code: 'account_binding_rejected' };
+  }
+  return serializeAutoCreateAccount(async () => {
+    const identity = { profileId: message.profileId, jobId: message.jobId };
+    const stored = await chrome.storage.local.get(AUTO_CREATE_BINDING_KEY);
+    const previous = stored[AUTO_CREATE_BINDING_KEY];
+    if (previous && (!validAutoCreateIdentity(previous) || previous.profileId !== identity.profileId)) {
+      return { ok: false, code: 'account_profile_conflict' };
+    }
+    const requestId = `f9-bind-${identity.jobId}`;
+    const response = await sendAutoCreateNativeMessage({ schemaVersion: 1,
+      action: 'persistAutoCreateAccountBinding', requestId, ...identity, email: String(message.email).trim() });
+    validateNativeWorkflowResponse(response, requestId);
+    if (!response.ok || response.profileId !== identity.profileId || response.jobId !== identity.jobId) {
+      return { ok: false, code: String(response.code || 'account_binding_unconfirmed') };
+    }
+    await chrome.storage.local.set({ [AUTO_CREATE_BINDING_KEY]: identity });
+    const readback = (await chrome.storage.local.get(AUTO_CREATE_BINDING_KEY))[AUTO_CREATE_BINDING_KEY];
+    if (readback?.profileId !== identity.profileId || readback?.jobId !== identity.jobId) {
+      return { ok: false, code: 'account_binding_readback_failed' };
+    }
+    return { ok: true, code: 'account_binding_saved', ...identity };
+  }).catch(() => ({ ok: false, code: 'account_binding_unavailable' }));
+}
+
+async function scheduleAutoCreateSuccessRetry() {
+  if (chrome.alarms?.create) {
+    await chrome.alarms.create(AUTO_CREATE_SUCCESS_ALARM, { delayInMinutes: 1, periodInMinutes: 1 });
+  }
+}
+
+// This function is always called inside serializeAutoCreateAccount. The
+// outbox contains only opaque profile/job IDs; the email stays in the native
+// binding journal until it is written to the user's success file.
+async function flushAutoCreateSuccessOutbox() {
+  const stored = await chrome.storage.local.get(AUTO_CREATE_SUCCESS_OUTBOX_KEY);
+  const saved = stored[AUTO_CREATE_SUCCESS_OUTBOX_KEY];
+  if (saved !== undefined && (!saved || typeof saved !== 'object' || Array.isArray(saved))) {
+    throw new Error('success_outbox_invalid');
+  }
+  const outbox = { ...(saved || {}) };
+  let lastFailure = '';
+  for (const [key, entry] of Object.entries(outbox)) {
+    if (!validAutoCreateIdentity(entry) || key !== `${entry.profileId}:${entry.jobId}`) {
+      lastFailure = 'success_outbox_invalid';
+      continue;
+    }
+    try {
+      const requestId = `f9-success-account-${entry.jobId}`;
+      const response = await sendAutoCreateNativeMessage({ schemaVersion: 1,
+        action: 'appendAutoCreateSuccessAccount', requestId,
+        profileId: entry.profileId, jobId: entry.jobId });
+      validateNativeWorkflowResponse(response, requestId);
+      if (!response.ok || response.profileId !== entry.profileId || response.jobId !== entry.jobId) {
+        lastFailure = String(response.code || 'success_account_unconfirmed');
+        continue;
+      }
+      delete outbox[key];
+      await chrome.storage.local.set({ [AUTO_CREATE_SUCCESS_OUTBOX_KEY]: outbox });
+    } catch (_) {
+      lastFailure = 'success_account_write_failed';
+    }
+  }
+  if (Object.keys(outbox).length) await scheduleAutoCreateSuccessRetry();
+  else await chrome.alarms?.clear?.(AUTO_CREATE_SUCCESS_ALARM);
+  return { ok: Object.keys(outbox).length === 0, code: lastFailure || 'success_account_saved' };
+}
+
+function retryAutoCreateSuccessOutbox() {
+  return serializeAutoCreateAccount(async () => {
+    const localResult = await flushAutoCreateSuccessOutbox();
+    const stored = await chrome.storage.local.get(AUTO_CREATE_BINDING_KEY);
+    if (!validAutoCreateIdentity(stored[AUTO_CREATE_BINDING_KEY])) return localResult;
+    const requestId = 'f9-success-reconcile-pending';
+    try {
+      const response = await sendAutoCreateNativeMessage({ schemaVersion: 1,
+        action: 'reconcileAutoCreateSuccessAccounts', requestId });
+      validateNativeWorkflowResponse(response, requestId);
+      if (response.ok) return localResult;
+    } catch (_) { /* The native journal remains for the next retry. */ }
+    await scheduleAutoCreateSuccessRetry();
+    return { ok: false, code: 'success_reconciliation_pending' };
+  })
+    .catch(() => ({ ok: false, code: 'success_outbox_unavailable' }));
+}
+
+function recordAutoCreateSuccess() {
+  return serializeAutoCreateAccount(async () => {
+    const stored = await chrome.storage.local.get([AUTO_CREATE_BINDING_KEY, AUTO_CREATE_SUCCESS_OUTBOX_KEY]);
+    const binding = stored[AUTO_CREATE_BINDING_KEY];
+    if (!validAutoCreateIdentity(binding)) return { ok: false, code: 'account_binding_missing' };
+    const saved = stored[AUTO_CREATE_SUCCESS_OUTBOX_KEY];
+    if (saved !== undefined && (!saved || typeof saved !== 'object' || Array.isArray(saved))) {
+      return { ok: false, code: 'success_outbox_invalid' };
+    }
+    const outbox = { ...(saved || {}) };
+    const key = `${binding.profileId}:${binding.jobId}`;
+    outbox[key] ||= { profileId: binding.profileId, jobId: binding.jobId, observedAt: Date.now() };
+    await chrome.storage.local.set({ [AUTO_CREATE_SUCCESS_OUTBOX_KEY]: outbox });
+    await scheduleAutoCreateSuccessRetry();
+    return flushAutoCreateSuccessOutbox();
+  }).catch(() => ({ ok: false, code: 'success_outbox_unavailable' }));
+}
+
+async function recoverAutoCreateSuccess() {
+  await retryAutoCreateSuccessOutbox();
+  try {
+    const stored = await chrome.storage.local.get(AUTO_CREATE_BINDING_KEY);
+    if (!validAutoCreateIdentity(stored[AUTO_CREATE_BINDING_KEY])) return;
+    const tabs = await chrome.tabs.query({});
+    if (tabs.some(tab => isAutoCreateSuccessUrl(tab.url))) await recordAutoCreateSuccess();
+  } catch (_) { /* Existing outbox remains scheduled for the next wake. */ }
+}
+
+async function verifiedHandoff(message, sender) {
+  const owner = message.owner;
+  const reject = { ok: false, code: 'handoff_unconfirmed' };
+  if (sender?.id !== AUTO_CREATE_HELPER_ID || !owner || !validAutoCreateIdentity(owner)
+      || !Number.isInteger(owner.tabId) || !Number.isSafeInteger(owner.expiresAt)
+      || owner.expiresAt > Date.now() + 35000 || !owner.documentId
+      || ![owner.loginAttemptId, owner.requestId].every(v => typeof v === 'string' && /^[a-f0-9-]{36}$/i.test(v))) return reject;
+  const current = async () => {
+    const binding = (await chrome.storage.local.get(AUTO_CREATE_BINDING_KEY))[AUTO_CREATE_BINDING_KEY];
+    if (binding?.jobId !== owner.jobId || binding.profileId !== owner.profileId) return false;
+    const frame = await chrome.webNavigation.getFrame({ tabId: owner.tabId, frameId: 0 });
+    return frame?.documentId === owner.documentId && new URL(frame.url).origin === 'https://chatgpt.com'
+      && Date.now() < owner.expiresAt;
+  };
+  if (!await current()) return reject;
+  return reserveCheckoutStart('graded', { id: owner.tabId }, target =>
+    GRADED_CHECKOUT_BACKGROUND.start(target, { source: 'auto-create-offer-gate', handoff: owner,
+      ledger: chrome.storage.local, current, queryOnly: message.queryOnly === true }));
+}
+
+chrome.runtime.onMessageExternal?.addListener((message, sender, sendResponse) => {
+  if (message?.action === 'SAF_VERIFIED_HANDOFF') {
+    serializeAutoCreateAccount(() => verifiedHandoff(message, sender))
+      .then(sendResponse, () => sendResponse({ ok: false, code: 'handoff_unconfirmed' }));
+    return true;
+  }
+  if (message?.action !== 'SAF_AUTO_CREATE_BIND_ACCOUNT') return false;
+  bindAutoCreateAccount(message, sender).then((result) => {
+    sendResponse(result);
+    if (result.ok) recoverAutoCreateSuccess().catch(() => {});
+  })
+    .catch(() => sendResponse({ ok: false, code: 'account_binding_unavailable' }));
+  return true;
+});
+
+chrome.tabs?.onUpdated?.addListener((tabId, changeInfo, tab) => {
+  if (isAutoCreateSuccessUrl(changeInfo?.url)
+    || (changeInfo?.status === 'complete' && isAutoCreateSuccessUrl(tab?.url))) {
+    recordAutoCreateSuccess().catch(() => {});
+  }
+});
+chrome.webNavigation?.onCommitted?.addListener((details) => {
+  if (details?.frameId === 0 && isAutoCreateSuccessUrl(details.url)) {
+    recordAutoCreateSuccess().catch(() => {});
+  }
+});
+chrome.alarms?.onAlarm?.addListener((alarm) => {
+  if (alarm?.name === AUTO_CREATE_SUCCESS_ALARM) retryAutoCreateSuccessOutbox().catch(() => {});
+});
+chrome.runtime.onStartup?.addListener?.(() => { recoverAutoCreateSuccess().catch(() => {}); });
+recoverAutoCreateSuccess().catch(() => {});
 
 function getOaicsIdentifier(url) {
   try {
@@ -708,7 +981,11 @@ async function startWithOaicsCapture(tab, options, shouldCapture) {
   return startFromStoredData(tab, options);
 }
 
-async function consumeUzbekistanViaNativeHost() {
+async function consumeUzbekistanViaNativeHost(options = {}) {
+  if (THAI_ADDRESS_CLIENT) {
+    const saved = await chrome.storage.local.get('_safThaiProvinceV1');
+    return THAI_ADDRESS_CLIENT.importProvince(typeof options.province === 'string' ? options.province : saved._safThaiProvinceV1 || '');
+  }
   const response = await sendNativeImportMessage({ action: 'consumeUzbekistan' });
   if (!response || typeof response !== 'object') {
     throw new Error('Native import host returned an invalid response.');
@@ -1212,6 +1489,68 @@ async function saveLiveCardToSuccessFile(options = {}) {
   }
 }
 
+async function persistSuccessfulPaymentCard(run, winnerTab, options = {}) {
+  const tabId = winnerTab?.id;
+  const stored = await chrome.storage.local.get([SUCCESSFUL_PAYMENT_CARD_KEY, PROGRESS_KEY]).catch(() => ({}));
+  const expectedSessionId = run?.sessionIds?.[String(tabId)];
+  const explicit = stored[SUCCESSFUL_PAYMENT_CARD_KEY];
+  const fallback = stored[PROGRESS_KEY];
+  const owned = run?.submitLease?.tabId === tabId
+    && run.submitLease.sessionId === expectedSessionId ? run.submitLease.cardEvidence : null;
+  const progress = owned || (explicit?.sessionId === expectedSessionId ? explicit
+    : fallback?.sessionId === expectedSessionId ? fallback : null);
+  const evidenceAt = Number(progress?.recordedAt ?? progress?.updatedAt);
+  if (!progress || progress.schemaVersion !== 1 || !Number.isInteger(tabId)
+    || expectedSessionId !== progress.sessionId
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(progress.attemptId || ''))
+    || !Number.isFinite(evidenceAt) || evidenceAt > Date.now()
+    || (!owned && Date.now() - evidenceAt > 10 * 60 * 1000)) {
+    return { ok: false, code: 'successful_card_evidence_missing', error: 'Successful card evidence is unavailable.' };
+  }
+  let record;
+  try { record = buildSuccessCardRecord(progress); }
+  catch (_) { return { ok: false, code: 'successful_card_evidence_invalid' }; }
+  const attemptId = String(progress.attemptId).toLowerCase();
+  if (options.probeOnly === true) return { ok: true, evidenceAttempt: attemptId };
+  const resultRequestId = `f9-success-url-${attemptId}`;
+  const resultResponse = await sendNativeImportMessage({
+    schemaVersion: 1,
+    action: 'appendAttemptResult',
+    requestId: resultRequestId,
+    attemptId,
+    outcome: 'success',
+    failureReasonRaw: null,
+    failureClass: null,
+    countsAsFailure: false,
+    source: 'live_attempt',
+    cardNumber: record.cardNumber,
+    expiry: record.expiry,
+    routeLength: record.routeLength,
+    routePrefix: record.routePrefix
+  });
+  validateNativeWorkflowResponse(resultResponse, resultRequestId);
+  if (!resultResponse?.ok) return { ok: false, code: resultResponse?.code || 'attempt_result_write_failed',
+    error: 'Successful attempt result could not be saved.' };
+  const requestId = `f9-successful-card-${attemptId}`;
+  const response = await sendNativeImportMessage({
+    schemaVersion: 1,
+    action: 'appendSuccessfulPaymentCard',
+    requestId,
+    attemptId,
+    cardNumber: record.cardNumber,
+    expiry: record.expiry,
+    routeLength: record.routeLength,
+    routePrefix: record.routePrefix
+  });
+  validateNativeWorkflowResponse(response, requestId);
+  if (!response?.ok) return { ok: false, code: response?.code || 'successful_card_save_failed',
+    error: 'Successful card could not be saved.' };
+  // Shared previews belong to all tabs. Never remove another tab's evidence
+  // after native awaits; the exact owned lease is cleared with its workflow.
+  // Retaining these legacy previews also avoids a read/remove race.
+  return { ok: true, code: response.code || 'successful_card_saved' };
+}
+
 async function appendAttemptEventViaNativeHost(event = {}) {
   const requestId = String(event.requestId || '');
   const action = event.eventType === 'attempt_started' ? 'appendAttemptStarted'
@@ -1385,9 +1724,11 @@ function getImportErrorMessage(error) {
   return error?.message || 'Import failed.';
 }
 
+let activeBillingImportKey = null;
 async function importUzbekistanData(options = {}) {
+  const operationKey = (options.sessionId || 'manual') + ':' + (options.tabId ?? '') + ':' + (options.index ?? 'start') + ':' + (options.province || '');
   if (importInProgress) {
-    if (options.joinInProgress !== false) return importInProgress;
+    if (options.joinInProgress !== false && activeBillingImportKey === operationKey) return importInProgress;
     await importInProgress;
     return importUzbekistanData(options);
   }
@@ -1395,6 +1736,7 @@ async function importUzbekistanData(options = {}) {
     return { ok: false, error: 'Import was already triggered.' };
   }
 
+  activeBillingImportKey = operationKey;
   importInProgress = runImportUzbekistanData(options);
   try {
     const result = await importInProgress;
@@ -1511,6 +1853,8 @@ async function getNextAutofillBillingInfo(options = {}) {
       config: options.config || {},
       source: options.source || 'content-next-billing',
       sessionId: options.sessionId || null,
+      tabId: options.tabId,
+      index: options.index,
       allowRecentRepeat: true,
       joinInProgress: false,
       markFreshForStart: false
@@ -1579,7 +1923,12 @@ async function runImportUzbekistanData(options = {}) {
   try {
     await setActionBadge('IMP', '#2563eb');
     await sendStatus('Importing data...', 'running', statusOptions);
-    const result = await consumeUzbekistanViaNativeHost();
+    const tabResult = THAI_ADDRESS_CLIENT && Number.isInteger(options.tabId)
+      ? (options.index == null
+        ? await THAI_ADDRESS_CLIENT.initialForTab(options.tabId)
+        : await THAI_ADDRESS_CLIENT.nextForTab(options.tabId, options.sessionId, options.index))
+      : null;
+    const result = tabResult || await consumeUzbekistanViaNativeHost(options);
 
     const country = String(result.countryValue || result.country || '').trim();
     const billingText = String(result.billingText || '').trim();
@@ -1594,7 +1943,7 @@ async function runImportUzbekistanData(options = {}) {
     const config = getConfigFromData({ ...storedConfig, ...(options.config || {}) });
     const remainingLines = Number.isFinite(result.remainingLines) ? result.remainingLines : '?';
     const remainingEntries = Number.isFinite(result.remainingEntries) ? result.remainingEntries : '?';
-    const statusText = `Imported ${country} data. ${remainingEntries} profile(s), ${remainingLines} line(s) left.`;
+    const statusText = `Imported ${country}${result.region ? " · " + result.region : ""} data. ${remainingEntries} profile(s), ${remainingLines} line(s) left.`;
 
     await chrome.storage.local.set({
       country,
@@ -1606,6 +1955,7 @@ async function runImportUzbekistanData(options = {}) {
       typingDelayMaxMs: String(config.typingDelayMaxMs)
     });
 
+    if (result.manualRequestKey) await THAI_ADDRESS_CLIENT.finishManualImport(result);
     await sendStatus(statusText, 'done', statusOptions);
     await setActionBadge('OK', '#16a34a', 3500);
     await chrome.runtime.sendMessage({
@@ -1757,6 +2107,10 @@ async function waitForImportBeforeStartIfNeeded() {
 }
 
 async function importBillingDataBeforeStart(options = {}) {
+  if (THAI_ADDRESS_CLIENT && Number.isInteger(options.tabId)) {
+    const bound = await THAI_ADDRESS_CLIENT.initialForTab(options.tabId);
+    if (bound) return bound;
+  }
   const storedData = await chrome.storage.local.get(STORAGE_FIELDS).catch(() => ({}));
   const parsed = parseBillingText(storedData.billingText);
   const billingInfo = {
@@ -1774,7 +2128,7 @@ async function importBillingDataBeforeStart(options = {}) {
       sessionId: options.sessionId || null,
       source: options.source || 'background'
     });
-    return { ok: true, reused: true };
+    return { ok: true, reused: true, country: storedData.country, billingText: storedData.billingText };
   }
 
   const result = await importUzbekistanData({
@@ -1791,18 +2145,24 @@ async function importBillingDataBeforeStart(options = {}) {
   return result;
 }
 
+const pendingTabStarts = new Map();
+const recentTabStarts = new Map();
+let tabStartTail = Promise.resolve();
 async function startFromStoredData(tab, options = {}) {
-  if (startInProgress) return startInProgress;
-  if (Date.now() - lastStartFinishedAt < DUPLICATE_HOTKEY_WINDOW_MS) {
+  const target = await getCommandTab(tab);
+  const key = String(target?.id || 'active') + ':' + (options.sessionId || '');
+  if (pendingTabStarts.has(key)) return pendingTabStarts.get(key);
+  if (Date.now() - (recentTabStarts.get(key) || 0) < DUPLICATE_HOTKEY_WINDOW_MS)
     return { ok: false, error: 'Start was already triggered.' };
-  }
-
-  startInProgress = runStartFromStoredData(tab, options);
-  try {
-    return await startInProgress;
-  } finally {
-    lastStartFinishedAt = Date.now();
-    startInProgress = null;
+  const task = tabStartTail.catch(() => {}).then(() => runStartFromStoredData(target, options));
+  pendingTabStarts.set(key, task);
+  tabStartTail = task;
+  try { return await task; }
+  finally {
+    pendingTabStarts.delete(key);
+    recentTabStarts.set(key, Date.now());
+    for (const [oldKey, at] of recentTabStarts)
+      if (Date.now() - at >= DUPLICATE_HOTKEY_WINDOW_MS) recentTabStarts.delete(oldKey);
   }
 }
 
@@ -1810,8 +2170,9 @@ async function runStartFromStoredData(tab, options = {}) {
   const sessionId = options.sessionId || `run_${Date.now()}`;
   const multiTab = options.source === 'multi-tab-f8';
   const billingWholeField = multiTab || options.hotkey === 'Ctrl+Shift+F8';
+  const contentFiles = ['timing-config.js', 'timing-utils.js', 'billing-trusted-client.js', 'content.js'];
   const checkCancelled = async () => {
-    if (await options.isCancelled?.()) throw new Error('Đã dừng luồng Ctrl+Shift+5.');
+    if (await options.isCancelled?.()) throw new Error('Đã dừng luồng ' + (multiTab ? 'Ctrl+Shift+5' : 'Ctrl+Shift+F8') + '.');
   };
 
   try {
@@ -1828,16 +2189,29 @@ async function runStartFromStoredData(tab, options = {}) {
     }
 
     await waitForImportBeforeStartIfNeeded();
-    await importBillingDataBeforeStart({
+    await checkCancelled();
+    if (billingWholeField) {
+      // Ctrl+Shift+F8 owns the per-tab allocation. Install its toast receiver
+      // before either milestone, then reuse that receipt for the initial fill.
+      await chrome.scripting.executeScript({
+        target: { tabId: activeTab.id },
+        files: contentFiles
+      });
+      await checkCancelled();
+      await globalThis.__SAF_THAI_ADDRESS_RUNTIME__.prepareTab(activeTab.id, sessionId);
+      await checkCancelled();
+    }
+    const initialBilling = await importBillingDataBeforeStart({
       source: options.source || 'background',
       sessionId,
+      tabId: activeTab.id,
       config: options.config || {}
     });
     await checkCancelled();
 
     const data = await chrome.storage.local.get(STORAGE_FIELDS);
     const cardLimit = MAX_CARDS_PER_START;
-    const billingInfo = buildBillingInfoFromData(data);
+    const billingInfo = buildBillingInfoFromData({ ...data, country: initialBilling.country || data.country, billingText: initialBilling.billingText || data.billingText });
     const missingBillingFields = getMissingBillingFields(billingInfo);
     if (missingBillingFields.length) {
       throw new Error(`Import billing data before starting. Missing: ${missingBillingFields.join(', ')}`);
@@ -1877,10 +2251,12 @@ async function runStartFromStoredData(tab, options = {}) {
     }).catch(() => {});
     await chrome.runtime.sendMessage({ action: 'CARD_PROGRESS', progress }).catch(() => {});
 
-    await chrome.scripting.executeScript({
-      target: { tabId: activeTab.id },
-      files: ['timing-config.js', 'timing-utils.js', 'billing-trusted-client.js', 'content.js']
-    });
+    if (!billingWholeField) {
+      await chrome.scripting.executeScript({
+        target: { tabId: activeTab.id },
+        files: contentFiles
+      });
+    }
 
     await chrome.scripting.executeScript({
       target: { tabId: activeTab.id },
@@ -1933,13 +2309,19 @@ async function runStartFromStoredData(tab, options = {}) {
     return { ok: true, sessionId, cardCount: cardLimit, acceptedTabId: activeTab.id, dispatchCode: result };
   } catch (error) {
     const message = error.message || 'Error';
-    await sendStatus(message, 'error', { sessionId, ...(multiTab ? { tabId: tab?.id } : {}) });
+    await sendStatus(message, 'error', { sessionId, ...(billingWholeField ? { tabId: tab?.id } : {}) });
     await chrome.storage.local.remove(ACTIVE_STATUS_SESSION_KEY).catch(() => {});
     return { ok: false, error: message };
   }
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.action === 'SAF_LIST_THAI_PROVINCES') {
+    sendNativeImportMessage({ action: 'listThaiProvinces' }).then(sendResponse)
+      .catch(error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
   if (message?.action === 'SAF_MULTI_F8_START') {
     if (!MULTI_TAB_F8_BACKGROUND) {
       sendResponse({ ok: false, code: 'multi_f8_unavailable', error: 'Module Ctrl+Shift+5 chưa được nạp; hãy tải lại extension.' });
@@ -1957,7 +2339,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if ([
-    'SAF_MULTI_F8_ADDRESS_READY', 'SAF_MULTI_F8_SUBMIT_READY', 'SAF_MULTI_F8_SUBMIT_DISPATCHED',
+    'SAF_MULTI_F8_ADDRESS_READY', 'SAF_MULTI_F8_SUBMIT_PREPARED', 'SAF_MULTI_F8_SUBMIT_READY', 'SAF_MULTI_F8_SUBMIT_DISPATCHED',
     'SAF_MULTI_F8_SUBMIT_ABORT', 'SAF_MULTI_F8_SUBMIT_RESULT'
   ].includes(message?.action)) {
     if (!MULTI_TAB_F8_BACKGROUND) {
@@ -2079,6 +2461,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message?.action === 'SAF_IMPORT_DATA') {
     importUzbekistanData({
+      province: message.province,
       config: message.config || {},
       source: message.source || 'runtime-message'
     }).then(sendResponse).catch((error) => {
@@ -2104,6 +2487,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       index: message.index,
       total: message.total,
       sessionId: message.sessionId,
+      tabId: sender?.tab?.id,
       config: message.config || {},
       source: message.source || 'runtime-message'
     }).then(sendResponse).catch((error) => {
@@ -2276,6 +2660,7 @@ if (PLUS_CHECKOUT_BACKGROUND && chrome.tabs?.onRemoved?.addListener) {
 }
 
 chrome.tabs?.onRemoved?.addListener?.((tabId) => {
+  THAI_ADDRESS_CLIENT?.forgetTab(tabId).catch(() => {});
   const key = `${OAICS_TAB_KEY_PREFIX}${tabId}`;
   const pending = pendingOaicsSaves.get(tabId) || Promise.resolve();
   pending.catch(() => {}).then(() => chrome.storage.session?.remove(key)).catch(() => {});
@@ -2290,6 +2675,11 @@ if (globalThis.__SAF_ENABLE_TEST_HOOKS__) {
     normalizeChatGptAccountEmail,
     readChatGptAccountEmailFromDocument,
     handleF9WorkflowRequest,
+    persistSuccessfulPaymentCard,
+    bindAutoCreateAccount,
+    recordAutoCreateSuccess,
+    retryAutoCreateSuccessOutbox,
+    isAutoCreateSuccessUrl,
     appendAttemptEventViaNativeHost,
     getOaicsIdentifier,
     queueOaicsSave,

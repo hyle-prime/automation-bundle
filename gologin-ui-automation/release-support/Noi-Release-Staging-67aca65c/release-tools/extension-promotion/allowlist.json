@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "staged": {
+    "clip-ui.js": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3",
+    "cliproxy.js": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658",
+    "icon128.png": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792",
+    "icon16.png": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3",
+    "icon32.png": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257",
+    "icon48.png": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821",
+    "manifest.json": "402a4fc8dec7cd680f5b22d2e3e22c3138103a6645dba538d2192067879863b9",
+    "model.js": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288",
+    "popup.css": "39b17cca071e47d8c245c74b148bd071c7906cf3a821a941007a102cb4af0f8d",
+    "popup.html": "150567dbc1f0515a6363a7272932f959a412de6488610f3eac315e0698c5222b",
+    "popup.js": "15bc13ff5b37973165097d80bba9d8f4745f9570eb925bad36c02c240c056df0",
+    "rank-local.js": "118b9846b113ac59d0c0f6925e733bafc5c58c4adbe797911019857f98bead68",
+    "rank-popup.js": "50d3f511ce43c8123657360d3061d8e4ee6da199005ba5eefbd7dd1a5e595e26",
+    "toast.js": "08fc2c4eb0de4f4cd577ada1da4dad68d16d554164cd6aeaa8f8540741c12f1e",
+    "worker.js": "7007e7b3706e13eb39090d424e3bf22bd4ac36fb42cb2591dd916c643709e45a"
+  },
+  "baseline": {
+    "clip-ui.js": "089db8bc81919bbfc36f7d5b34351b26f255abd06e8c3e306156dc96cad39fc3",
+    "cliproxy.js": "5f085d07b79679c2f523fe5a1f17090ccea89561afcb46e7bf40fefebbef5658",
+    "icon128.png": "ff6e7cbf564c33c5cb2ef222a336a5ab991c592274dffe6cc8b2ac18c3f54792",
+    "icon16.png": "62044cc48f965de10ac225e20716b24c08b513b4aee0a4995aa5ef1cf1fd64c3",
+    "icon32.png": "6de3ea917fce0545e43851577270a45889c97b0d127b42408191ffe72958d257",
+    "icon48.png": "769e34d640d0f93191b43230f18859afe852e2f84ecef8ed018a6561a9b76821",
+    "manifest.json": "9ec931930ec4589c2d13173b1eab155e4011f76aa5881dd0b2dfb41b26930e2a",
+    "model.js": "da6d42de13581de552e803b66c0988ccfe785d7bbc82c2f68d4ab0010927d288",
+    "popup.css": "39b17cca071e47d8c245c74b148bd071c7906cf3a821a941007a102cb4af0f8d",
+    "popup.html": "150567dbc1f0515a6363a7272932f959a412de6488610f3eac315e0698c5222b",
+    "popup.js": "15bc13ff5b37973165097d80bba9d8f4745f9570eb925bad36c02c240c056df0",
+    "rank-local.js": "20553a8ad178c6f2411145fb4358bb4714515a1657208acd2d4834313834ebd9",
+    "rank-popup.js": "0027bd85ed39aabf65a15685c086293137147fa82b5d6761db373133979d8926",
+    "toast.js": "08fc2c4eb0de4f4cd577ada1da4dad68d16d554164cd6aeaa8f8540741c12f1e",
+    "worker.js": "66ded49954d135b446d30c6ac6ed3c1360a2454493e4f3b08399ac44865ca420"
+  },
+  "changed": [
+    "rank-local.js",
+    "rank-popup.js",
+    "worker.js",
+    "manifest.json"
+  ]
+}

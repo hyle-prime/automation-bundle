@@ -1,0 +1,12 @@
+[
+  {
+    "component": "gpm-userdata",
+    "path": "C:\\Users\\HuyHaySuy\\AppData\\Roaming\\GPMLogin",
+    "error": "ROOT_MISSING_OR_OPTIONAL_NOT_INSTALLED"
+  },
+  {
+    "component": "document-bridge",
+    "path": "C:\\Users\\HuyHaySuy\\Documents\\ChatGPT\\VER STUDENT\\transcript_tool",
+    "error": "ROOT_MISSING_OR_OPTIONAL_NOT_INSTALLED"
+  }
+]

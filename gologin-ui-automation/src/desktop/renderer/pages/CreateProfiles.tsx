@@ -7,10 +7,10 @@ import {
   parseChatGptAccountLines,
   safeChatGptAccountPreview
 } from "../../../core/chatgptAccountParser.js";
-import { chatGptLoginManualAction } from "../../../core/chatgptLoginManualAction.js";
+import { buildChatGptRows, countVerifiedGpmProfiles } from "../chatGptStatus.js";
 import { maskPastedProxy, parseCreatePastedProxyLines } from "../../../core/pastedProxyParser.js";
 import type { LogRecord } from "../../../core/types.js";
-import type { BrowserProvider, ObservedProfileEntry, ProfileRef, ProxyMode } from "../../../core/types.js";
+import type { ObservedProfileEntry, ProfileRef, ProxyMode } from "../../../core/types.js";
 import { JobProgress } from "../components/JobProgress.js";
 import { ProfileTable } from "../components/ProfileTable.js";
 import { ScreenshotViewer } from "../components/ScreenshotViewer.js";
@@ -145,14 +145,8 @@ export function CreateProfiles() {
   const accountPreview = parsedAccounts.accounts.map(safeChatGptAccountPreview);
   const showChatGptStatus = logs.some((log) => log.action.startsWith("chatgpt:"));
   const gpmTrialLimitReached = browserProvider === "gpm" && gpmCreateProgress.trialLimitReached;
-  const helperVerifiedProfileIds = new Set(logs.flatMap((log) => {
-    const details = log.details && typeof log.details === "object" ? log.details as Record<string, unknown> : {};
-    return details.provider === "gpm"
-      && typeof details.profileId === "string"
-      && typeof details.helperVersion === "string"
-      ? [details.profileId]
-      : [];
-  }));
+  const helperVerifiedProfiles = countVerifiedGpmProfiles(logs,
+    settings.gpm.apiVersion === "v3" ? `legacy-v3:${settings.gpm.instanceId}` : settings.gpm.instanceId);
   const pastedProxyRequiredLabel = validQuantity ? String(quantity) : "the selected quantity";
   const effectiveAutoArrangeProfileWindows = browserProvider === "gpm" ? autoArrangeProfileWindows : true;
 
@@ -273,9 +267,9 @@ export function CreateProfiles() {
                     ? gpmConnection.helper.active ? gpmConnection.helper.source === "launch" ? "Helper ready to load" : "Helper configured active" : "Helper configured inactive"
                     : "Helper not installed"}
                 </Chip>
-                <Chip tone={helperVerifiedProfileIds.size ? "success" : "neutral"}>
-                  {helperVerifiedProfileIds.size
-                    ? `Runtime verified · ${helperVerifiedProfileIds.size} profile${helperVerifiedProfileIds.size === 1 ? "" : "s"}`
+                <Chip tone={helperVerifiedProfiles ? "success" : "neutral"}>
+                  {helperVerifiedProfiles
+                    ? `Runtime verified · ${helperVerifiedProfiles} profile${helperVerifiedProfiles === 1 ? "" : "s"}`
                     : "Runtime unverified"}
                 </Chip>
               </div>
@@ -906,126 +900,6 @@ function FingerprintVerificationTable({
   );
 }
 
-type ChatGptLogDetails = {
-  provider?: BrowserProvider;
-  instanceId?: string;
-  profileId?: string;
-  itemId?: string;
-  helperVersion?: string;
-  chatgptStatus?: string;
-  account?: string;
-  nonceMasked?: string;
-  extensionEvent?: string;
-  notes?: string;
-  attempts?: number;
-  proxyRotateUsed?: boolean;
-  retry?: number;
-};
-
-type ChatGptStatusRow = {
-  key: string;
-  provider: BrowserProvider | "unknown";
-  instanceId: string;
-  profileId: string;
-  profile: string;
-  account: string;
-  nonce: string;
-  create: string;
-  browser: string;
-  extension: string;
-  login: string;
-  notes: string;
-  manualAction?: ReturnType<typeof chatGptLoginManualAction>;
-};
-
-function chatGptDetails(details: unknown): ChatGptLogDetails {
-  if (!details || typeof details !== "object") return {};
-  const record = details as Record<string, unknown>;
-  return {
-    provider: record.provider === "gologin" || record.provider === "gpm" ? record.provider : undefined,
-    instanceId: typeof record.instanceId === "string" ? record.instanceId : undefined,
-    profileId: typeof record.profileId === "string" ? record.profileId : undefined,
-    itemId: typeof record.itemId === "string" ? record.itemId : undefined,
-    helperVersion: typeof record.helperVersion === "string" ? record.helperVersion : undefined,
-    chatgptStatus: typeof record.chatgptStatus === "string" ? record.chatgptStatus : undefined,
-    account: typeof record.account === "string" ? record.account : undefined,
-    nonceMasked: typeof record.nonceMasked === "string" ? record.nonceMasked : undefined,
-    extensionEvent: typeof record.extensionEvent === "string" ? record.extensionEvent : undefined,
-    notes: typeof record.notes === "string" ? record.notes : undefined,
-    attempts: typeof record.attempts === "number" ? record.attempts : undefined,
-    proxyRotateUsed: typeof record.proxyRotateUsed === "boolean" ? record.proxyRotateUsed : undefined,
-    retry: typeof record.retry === "number" ? record.retry : undefined
-  };
-}
-
-function buildChatGptRows(logs: LogRecord[], fallbackInstanceId: string): ChatGptStatusRow[] {
-  const rows = new Map<string, ChatGptStatusRow>();
-  const ensure = (profile: string, provider: BrowserProvider | "unknown", instanceId: string, profileId: string, itemId = "") => {
-    const key = `${provider}:${instanceId || "default"}:${profileId || itemId || profile}`;
-    const existing = rows.get(key);
-    if (existing) return existing;
-    const pendingEntry = [...rows.entries()].find(([, row]) => row.provider === provider
-      && row.instanceId === instanceId
-      && row.profile === profile
-      && !row.profileId);
-    if (pendingEntry && profileId) {
-      const [pendingKey, pendingRow] = pendingEntry;
-      rows.delete(pendingKey);
-      const upgraded = { ...pendingRow, key, profileId };
-      rows.set(key, upgraded);
-      return upgraded;
-    }
-    const row: ChatGptStatusRow = {
-      key,
-      provider,
-      instanceId,
-      profileId,
-      profile,
-      account: "",
-      nonce: "",
-      create: "pending",
-      browser: "",
-      extension: "",
-      login: "",
-      notes: ""
-    };
-    rows.set(key, row);
-    return row;
-  };
-
-  for (const log of logs) {
-    if (!log.profile) continue;
-    if (!log.action.startsWith("chatgpt:") && !log.action.startsWith("create:")) continue;
-    const details = chatGptDetails(log.details);
-    const provider = details.provider
-      ?? ((log as LogRecord & { provider?: BrowserProvider }).provider)
-      ?? "unknown";
-    const profileId = details.profileId ?? log.profileId ?? "";
-    const instanceId = details.instanceId ?? (provider === "gpm" ? fallbackInstanceId : "");
-    const row = ensure(log.profile, provider, instanceId, profileId, details.itemId);
-    if (log.action === "create:complete") row.create = log.status;
-    if (!log.action.startsWith("chatgpt:")) continue;
-    if (details.account) row.account = details.account;
-    if (details.nonceMasked) row.nonce = details.nonceMasked;
-    if (details.extensionEvent) row.extension = details.extensionEvent;
-    if (details.helperVersion) row.extension = `helper ${details.helperVersion} verified`;
-    const status = details.chatgptStatus ?? log.action.replace("chatgpt:", "");
-    if (status === "starting_profile" || status === "browser_started") row.browser = status;
-    else if (status === "chatgpt_tab_ready" || status === "bridge_started") row.extension = status;
-    else if ([
-      "filling_email", "filling_password", "filling_totp", "login_success", "already_logged_in",
-      "claim_offer_waiting_for_user", "claim_offer_completed", "invalid_credentials", "invalid_totp",
-      "failed", "manual_action_required", "proxy_or_page_slow"
-    ].includes(status)) {
-      row.login = status;
-      row.manualAction = chatGptLoginManualAction(status, details.notes ?? log.message);
-    }
-    row.notes = log.message ?? row.notes;
-  }
-
-  return [...rows.values()];
-}
-
 function ChatGptLoginStatusTable({
   logs,
   instanceId,
@@ -1063,8 +937,8 @@ function ChatGptLoginStatusTable({
                 <td className="px-4 py-3 text-[#a99976]">{row.nonce}</td>
                 <td className="px-4 py-3 text-[#a99976]">{row.browser}</td>
                 <td className="px-4 py-3 text-[#a99976]">{row.extension}</td>
-                <td className="px-4 py-3 text-[#a99976]">{row.manualAction?.label ?? row.login}</td>
-                <td className={`max-w-[260px] px-4 py-3 text-[#8b7d63] ${row.manualAction ? "" : "truncate"}`}>{row.manualAction?.message ?? row.notes}</td>
+                <td className={row.manualAction ? "px-4 py-3 font-medium text-amber-200" : "px-4 py-3 text-[#a99976]"}>{row.manualAction?.label ?? row.login}</td>
+                <td className={`max-w-[260px] px-4 py-3 text-[#8b7d63] ${row.manualAction ? "whitespace-normal break-words" : "truncate"}`}>{row.manualAction?.message ?? row.notes}</td>
                 <td className="px-4 py-3">
                   {!row.manualAction && row.provider === "gpm" && row.instanceId && row.profileId
                     && ["failed", "manual_action_required", "invalid_credentials", "invalid_totp", "proxy_or_page_slow"].includes(row.login) ? (

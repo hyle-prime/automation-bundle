@@ -81,6 +81,17 @@ export async function readProfileCreationAttempt(
   return ledger?.entries[entryKey(profileName)] ?? null;
 }
 
+/** A slot can lose both its name and its ID between submission and the first callback. */
+export async function readSingleCreateAttemptForOperation(
+  operationId: string, path = defaultProfileCreationLedgerPath()
+): Promise<ProfileCreationLedgerEntry | null> {
+  if (!operationId) return null;
+  const ledger = await readJsonStrict(path, isLedger);
+  const entries = Object.values(ledger?.entries ?? {}).filter((entry) => entry.jobId === operationId);
+  const [only] = entries;
+  return entries.length === 1 && only ? only : null;
+}
+
 export async function readProfileCreationNames(
   path = defaultProfileCreationLedgerPath()
 ): Promise<string[]> {

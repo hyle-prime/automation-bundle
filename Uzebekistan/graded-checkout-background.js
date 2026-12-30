@@ -8,6 +8,7 @@
   const TARGET_COUNT = 5;
   const STEP_TIMEOUT_MS = 60000;
   const RETRY_DELAY_MS = 5000;
+  const PAGE_RETRY_DELAY_MS = 20000;
   const POLL_MS = 2000;
   const PAGE_FILES = ['plus-checkout-shared.js', 'plus-checkout-content.js'];
   const PRE_DISPATCH_ERRORS = new Set([
@@ -35,6 +36,9 @@
       return hosted ? { identifier: hosted.sessionId, url: url.href } : null;
     } catch (_) { return null; }
   }
+  function isCsLiveCheckout(checkout) {
+    return Boolean(checkout && /^cs_live_[A-Za-z0-9_-]+$/.test(String(checkout.identifier || '')));
+  }
   // Runs in the extension's isolated world. Only the supplied summary error
   // permits a click; never target a payment form's submit button.
   function inspectCheckoutSummary(expectedUrl, runId, allowClick, deadline) {
@@ -58,7 +62,7 @@
       // A vanished alert can be an intermediate loading state, not completion.
       if (previous?.runId === runId && Date.now() - previous.at < 5000) return { state: 'retry_pending' };
       globalThis.__safCheckoutSummaryRetry = null;
-      return { state: 'ready' };
+      return { state: cards.length ? 'ready' : 'summary_not_ready' };
     }
     if (matches.length !== 1 || alerts.length !== 1) return { state: 'summary_error_unrecognized' };
     const alert = matches[0], container = alert.parentElement;
@@ -145,17 +149,36 @@
       ownedTabs.clear();
       await tell(run.tabId, { action: 'SAF_GRADED_CLEANUP', runId: run.id });
       await report(run, text, type);
+      // A persisted handoff already has a reserved or created ledger entry.
+      // Keep that replay fence and release cancellation only after teardown.
+      if (run.handoff && cancelRequested) cancelRequested = false;
     }
     async function retry(run, reason) {
+      if (run.state === 'HANDOFF_PENDING') return { ok: false, code: 'handoff_unconfirmed' };
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       run.state = 'RETRY';
-      run.retryAt = Date.now() + RETRY_DELAY_MS;
+      run.retryAt = Date.now() + PAGE_RETRY_DELAY_MS;
       await save(run);
       await tell(run.tabId, { action: 'SAF_GRADED_CLEANUP', runId: run.id });
       await report(run, 'Tab ' + (run.completed.length + 1) + '/' + TARGET_COUNT + ': ' + String(reason).slice(0, 160)
         + '; sẽ thử lại trên tab này.');
-      wake(RETRY_DELAY_MS);
+      wake(PAGE_RETRY_DELAY_MS);
       return { ok: true, code: 'retry_scheduled' };
+    }
+    async function closeProfileForCsLive(run, tab, checkout) {
+      if (!(await active(run)) || !isCsLiveCheckout(checkout)) return { ok: false, code: 'cancelled' };
+      Object.assign(run, { state: 'CLOSE_PROFILE_CSLIVE', retryAt: Date.now() + RETRY_DELAY_MS });
+      await save(run);
+      let result;
+      try { result = await deps.closeProfile?.(run, tab, checkout); }
+      catch (error) { result = { ok: false, error: error?.message || String(error) }; }
+      if (!result?.ok) {
+        await report(run, 'Đã gặp checkout cs_live nhưng chưa đóng được profile; đang thử lại.', 'error');
+        wake(RETRY_DELAY_MS);
+        return { ok: true, code: 'cslive_close_retry' };
+      }
+      await stop(run, 'Checkout cs_live đã được phát hiện; đã dừng luồng và lên lịch đóng profile.', 'done');
+      return { ok: true, code: 'cslive_profile_close_scheduled' };
     }
     async function startMultiF8AfterBatch(run) {
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
@@ -199,24 +222,32 @@
       wake(RETRY_DELAY_MS);
       return { ok: true, code: 'multi_f8_retry_scheduled' };
     }
-    async function beginAttempt(run) {
+    async function beginAttempt(run, guard) {
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       const current = await chrome.tabs.get(run.tabId);
-      if (await deps.otherWorkflowActive(current)) return retry(run, 'Một quy trình khác đang dùng tab');
+      if (guard && (!await guard() || await deps.otherWorkflowActive(current))) return { ok: false };
+      if (!guard && await deps.otherWorkflowActive(current)) return retry(run, 'Một quy trình khác đang dùng tab');
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       await tell(run.tabId, { action: 'SAF_GRADED_CLEANUP', runId: run.id });
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
-      Object.assign(run, { state: 'WAIT_OFFER', attempt: (run.attempt || 0) + 1,
+      if (guard && !await guard()) return { ok: false };
+      Object.assign(run, { state: guard ? 'HANDOFF_PENDING' : 'WAIT_OFFER', attempt: (run.attempt || 0) + 1,
         attemptId: crypto.randomUUID(), stepStartedAt: Date.now(), retryAt: 0 });
       await save(run);
       await storage.remove(DONE_KEY_PREFIX + run.tabId);
       await report(run, 'Đang mở checkout ' + (run.completed.length + 1) + '/' + TARGET_COUNT + ', lần thử ' + run.attempt + '.');
       try {
         if (!(await active(run))) return { ok: false, code: 'cancelled' };
+        if (guard && !await guard()) return { ok: false };
         await chrome.tabs.update(run.tabId, { url: PRICING_URL });
+        if (guard) {
+          if (!await active(run)) return { ok: false };
+          run.state = 'WAIT_OFFER';
+          await save(run);
+        }
         wake();
         return { ok: true, code: 'waiting_offer' };
-      } catch (error) { return retry(run, error?.message || 'Không mở được pricing'); }
+      } catch (error) { return guard ? { ok: false } : retry(run, error?.message || 'Không mở được pricing'); }
     }
     function pruneCompleted(run, tabs) {
       // Loading, pending navigation and URL changes do not free a physical slot.
@@ -317,11 +348,12 @@
       if (!(await active(run))) return { ok: false, code: 'cancelled' };
       // Re-read after DOM inspection/click: the tab may already have navigated.
       const current = await chrome.tabs.get(tab.id);
-      if (state === 'ready' && current.url === tab.url && current.status === 'complete' && !current.pendingUrl) {
-        if (checkout) return complete(run, current, checkout);
+      if (current.url === tab.url && current.status === 'complete' && !current.pendingUrl) {
+        if (checkout && state === 'ready') return complete(run, current, checkout);
         // Pricing can render the checkout error without changing its URL.
         // Clearing that error still does not establish a checkout identity.
-        if (run.state !== 'WAIT_SUMMARY_RETRY') return null;
+        if (!checkout && run.state !== 'WAIT_SUMMARY_RETRY'
+          && (state === 'ready' || state === 'summary_not_ready')) return null;
       }
       // The existing guarded offer finder can still recover a missing pricing
       // probe. A checkout must always pass inspection before being counted.
@@ -366,6 +398,7 @@
       return { ok: true, code: 'waiting_offer' };
     }
     async function pump(run) {
+      if (run.state === 'HANDOFF_PENDING') return { ok: false, code: 'handoff_unconfirmed' };
       if (!(await active(run))) {
         if (cancelRequested) await stop(run, 'Đã dừng mở các tab checkout.');
         return { ok: false, code: 'cancelled' };
@@ -388,6 +421,7 @@
         await save(run);
       }
       const checkout = checkoutIdentity(tab.url);
+      if (isCsLiveCheckout(checkout)) return closeProfileForCsLive(run, tab, checkout);
       if ((checkout || isPricingUrl(tab.url)) && tab.status === 'complete' && !tab.pendingUrl) {
         const result = await checkLoadedPage(run, tab, checkout);
         if (result) return result;
@@ -414,11 +448,29 @@
     }
     async function start(tab, options = {}) {
       if (!storage) return { ok: false, code: 'session_storage_unavailable' };
+      if (options.handoff && cancelRequested) return { ok: false, code: 'handoff_unconfirmed' };
       if (startInFlight) return { ok: true, code: 'already_starting' };
       startInFlight = true;
       try {
         return await queue(async () => {
           const existing = await read();
+          const owner = options.handoff;
+          const unknown = { ok: false, code: 'handoff_unconfirmed' };
+          const valid = async () => !cancelRequested && await options.current()
+            && !cancelRequested && Date.now() < owner.expiresAt;
+          const key = owner && 'graded_receipt_v1_' + owner.jobId;
+          if (owner) {
+            const previous = (await options.ledger.get(key))[key];
+            if (!await valid()) return unknown;
+            if (previous !== undefined) {
+              if (existing?.state === 'HANDOFF_PENDING' || previous?.state !== 'created' || !previous.runId || !existing ||
+                  existing.id !== previous.runId || existing.rootTabId !== owner.tabId ||
+                  JSON.stringify(existing.handoff) !== JSON.stringify(owner) ||
+                  JSON.stringify(previous.owner) !== JSON.stringify(owner)) return unknown;
+              return { ok: true, code: 'same_run', runId: existing.id, owner };
+            }
+            if (existing || options.queryOnly) return unknown;
+          }
           if (existing) {
             await pump(existing);
             return { ok: true, code: 'already_running', runId: existing.id };
@@ -428,11 +480,28 @@
           const current = await chrome.tabs.get(target.id);
           if (await deps.otherWorkflowActive(current)) return { ok: false, code: 'other_workflow_running',
             error: 'Quy trình Ctrl+Shift+8 đang chạy trong tab này.' };
+          if (owner && cancelRequested) return unknown;
           cancelRequested = false;
           const run = { id: 'checkout-batch-' + crypto.randomUUID(), version: 2, rootTabId: current.id,
             tabId: current.id, windowId: current.windowId, state: 'WAIT_CHECKOUT', completed: [], attempt: 0,
             retryAt: 0, pendingMarker: '', source: String(options.source || 'shortcut'),
             startedAt: Date.now(), stepStartedAt: Date.now() };
+          if (owner) {
+            if (current.id !== owner.tabId || !await valid()) return unknown;
+            run.handoff = owner;
+            run.state = 'HANDOFF_PENDING';
+            await options.ledger.set({ [key]: { state: 'reserved', owner, runId: run.id } });
+            if (!await valid()) return unknown;
+            await save(run);
+            if (!await valid()) return unknown;
+            // A pending run is inert on restart. No replay after ambiguous persistence.
+            await options.ledger.set({ [key]: { state: 'created', owner, runId: run.id } });
+            if (!await valid()) return unknown;
+            const result = await beginAttempt(run, valid);
+            if (result?.code !== 'waiting_offer') return unknown;
+            await ensureAlarm();
+            return { ok: true, code: 'created', runId: run.id, owner };
+          }
           await save(run);
           await ensureAlarm();
           if (checkoutIdentity(current.url)) await pump(run);
@@ -520,6 +589,7 @@
       handleAlarm: alarm => alarm.name === ALARM_NAME ? resume() : Promise.resolve() });
   }
   globalThis.__SAF_GRADED_CHECKOUT_FACTORY__ = Object.freeze({
-    create, isPricingUrl, checkoutIdentity, STORAGE_KEY, ALARM_NAME, STEP_TIMEOUT_MS, RETRY_DELAY_MS, TARGET_COUNT
+    create, isPricingUrl, checkoutIdentity, isCsLiveCheckout,
+    STORAGE_KEY, ALARM_NAME, STEP_TIMEOUT_MS, RETRY_DELAY_MS, PAGE_RETRY_DELAY_MS, TARGET_COUNT
   });
 })();

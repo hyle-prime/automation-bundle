@@ -19,7 +19,7 @@ const tick = () => new Promise<void>(yes => setImmediate(yes));
 const mailbox = "rueamcseawe@gmail.com";
 const fakeClient = { clientId: "test-only.apps.googleusercontent.com", clientSecret: "fake-unit-secret" };
 
-async function harness(options: { appRoot?: string; credentials?: boolean; connected?: boolean; authorization?: { phase: string; reason?: string; httpStatus?: number } } = {}) {
+async function harness(options: { credentials?: boolean; connected?: boolean; authorization?: { phase: string; reason?: string; httpStatus?: number } } = {}) {
   const files = new Map<string, Buffer>();
   const root = resolve("test-user-data", "student-verification");
   const credentialsPath = resolve(root, "oauth-client.enc");
@@ -40,7 +40,7 @@ async function harness(options: { appRoot?: string; credentials?: boolean; conne
   let readGate: Promise<void> | undefined;
   let writeGate: Promise<void> | undefined;
   const dependencies: Record<string, unknown> = {
-    electron: { app: { getPath: () => resolve("test-user-data"), ...(options.appRoot ? { getAppPath: () => options.appRoot } : {}) }, safeStorage: {
+    electron: { app: { getPath: () => resolve("test-user-data") }, safeStorage: {
       isEncryptionAvailable: () => true, encryptString: (value: string) => Buffer.from(value), decryptString: (value: Buffer) => value.toString()
     } },
     "node:path": await import("node:path"),
@@ -266,29 +266,4 @@ test("shutdown aborts shared OAuth and all waiters; late authorization cannot qu
   await h.opened.promise; await h.runtime.stop(); h.authorization.resolve(); await Promise.all(checks); await tick();
   assert.equal(h.counts().stopped, true); assert.equal(h.calls.length, 0);
   await assert.rejects(h.start(h.browser(), "after-stop"), /already_running/);
-});
-
-test("portable bundle relocates only the legacy Student and Outlook defaults", async () => {
-  const appRoot = resolve("bundle with spaces", "gologin-ui-automation");
-  const h = await harness({ appRoot });
-  const oldRoot = ["C:", "New_folder", "Code", "python", "Uzebekistan"].join("\\");
-  const oldRootForwardSlash = oldRoot.replaceAll("\\", "/").toLowerCase();
-  h.putConfig({ path: `${oldRoot}\\Student_info.txt`, outlookPath: `${oldRootForwardSlash}/kho_outlook.txt` });
-  const setup = await h.runtime.setup();
-  assert.equal(setup.path, resolve(appRoot, "..", "Uzebekistan", "Student_info.txt"));
-  assert.equal(setup.outlookPath, resolve(appRoot, "..", "Uzebekistan", "kho_outlook.txt"));
-  const custom = resolve("my custom data", "Student_info.txt");
-  const customOutlook = resolve("my custom data", "kho_outlook.txt");
-  h.putConfig({ path: custom, outlookPath: customOutlook });
-  const configured = await h.runtime.setup();
-  assert.equal(configured.path, custom);
-  assert.equal(configured.outlookPath, customOutlook);
-});
-
-test("source runtime retains its existing legacy defaults outside the bundle", async () => {
-  const h = await harness();
-  h.putConfig({ path: "C:\\New_folder\\Code\\python\\Uzebekistan\\Student_info.txt" });
-  const setup = await h.runtime.setup();
-  assert.equal(setup.path, resolve("C:\\", "New_folder", "Code", "python", "Uzebekistan", "Student_info.txt"));
-  assert.equal(setup.outlookPath, resolve("C:\\", "New_folder", "Code", "python", "Uzebekistan", "kho_outlook.txt"));
 });

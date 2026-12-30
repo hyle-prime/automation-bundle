@@ -1,0 +1,323 @@
+{
+  "python_executable": "C:\\Users\\HuyHaySuy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "python_version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "distributions": [
+    {
+      "name": "alembic",
+      "version": "1.17.2"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.7.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.12.1"
+    },
+    {
+      "name": "bcrypt",
+      "version": "5.0.0"
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.2.25"
+    },
+    {
+      "name": "cffi",
+      "version": "2.0.0"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.4"
+    },
+    {
+      "name": "click",
+      "version": "8.3.0"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6"
+    },
+    {
+      "name": "curl_cffi",
+      "version": "0.14.0"
+    },
+    {
+      "name": "distro",
+      "version": "1.9.0"
+    },
+    {
+      "name": "dnspython",
+      "version": "2.8.0"
+    },
+    {
+      "name": "email-validator",
+      "version": "2.3.0"
+    },
+    {
+      "name": "Flask",
+      "version": "3.1.2"
+    },
+    {
+      "name": "Flask-Bcrypt",
+      "version": "1.0.1"
+    },
+    {
+      "name": "Flask-Login",
+      "version": "0.6.3"
+    },
+    {
+      "name": "Flask-Migrate",
+      "version": "4.1.0"
+    },
+    {
+      "name": "Flask-SQLAlchemy",
+      "version": "3.1.1"
+    },
+    {
+      "name": "Flask-WTF",
+      "version": "1.2.2"
+    },
+    {
+      "name": "greenlet",
+      "version": "3.2.4"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "name": "idna",
+      "version": "3.11"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "jiter",
+      "version": "0.13.0"
+    },
+    {
+      "name": "keyboard",
+      "version": "0.13.5"
+    },
+    {
+      "name": "Mako",
+      "version": "1.3.10"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.0.0"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2"
+    },
+    {
+      "name": "MouseInfo",
+      "version": "0.1.3"
+    },
+    {
+      "name": "mss",
+      "version": "10.1.0"
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.0"
+    },
+    {
+      "name": "openai",
+      "version": "2.24.0"
+    },
+    {
+      "name": "OpenAIAuth",
+      "version": "3.0.0"
+    },
+    {
+      "name": "opencv-python",
+      "version": "4.12.0.88"
+    },
+    {
+      "name": "pandas",
+      "version": "2.3.3"
+    },
+    {
+      "name": "pip",
+      "version": "25.2"
+    },
+    {
+      "name": "playwright",
+      "version": "1.58.0"
+    },
+    {
+      "name": "polars",
+      "version": "1.38.1"
+    },
+    {
+      "name": "polars-runtime-32",
+      "version": "1.38.1"
+    },
+    {
+      "name": "prompt_toolkit",
+      "version": "3.0.52"
+    },
+    {
+      "name": "pyarrow",
+      "version": "23.0.1"
+    },
+    {
+      "name": "PyAutoGUI",
+      "version": "0.9.54"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.12.5"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.41.5"
+    },
+    {
+      "name": "pyee",
+      "version": "13.0.1"
+    },
+    {
+      "name": "PyGetWindow",
+      "version": "0.0.9"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.19.2"
+    },
+    {
+      "name": "PyMsgBox",
+      "version": "2.0.1"
+    },
+    {
+      "name": "pyperclip",
+      "version": "1.11.0"
+    },
+    {
+      "name": "PyRect",
+      "version": "0.2.0"
+    },
+    {
+      "name": "PyScreeze",
+      "version": "1.0.1"
+    },
+    {
+      "name": "PySocks",
+      "version": "1.7.1"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "pytweening",
+      "version": "1.2.0"
+    },
+    {
+      "name": "pytz",
+      "version": "2025.2"
+    },
+    {
+      "name": "regex",
+      "version": "2026.2.28"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.5"
+    },
+    {
+      "name": "revChatGPT",
+      "version": "6.8.6"
+    },
+    {
+      "name": "rich",
+      "version": "14.3.3"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1"
+    },
+    {
+      "name": "socksio",
+      "version": "1.0.0"
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.0.44"
+    },
+    {
+      "name": "tiktoken",
+      "version": "0.12.0"
+    },
+    {
+      "name": "tls-client",
+      "version": "1.0.1"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.3"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.2"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "tzdata",
+      "version": "2025.2"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.6.3"
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.6.0"
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.3"
+    },
+    {
+      "name": "WTForms",
+      "version": "3.2.1"
+    }
+  ],
+  "note": "Observed environment only. This is not a tested minimal lockfile and contains no direct_url or secret values."
+}

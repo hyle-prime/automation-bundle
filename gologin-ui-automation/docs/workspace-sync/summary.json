@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "unchanged": 534,
+    "pending": 723,
+    "added": 4976,
+    "updated": 155,
+    "excluded": 78404
+  },
+  "repository": "https://github.com/hyle-prime/automation-bundle",
+  "branch": "main",
+  "private_verified": true,
+  "base_commit": "a0c148fc7d038c333410e276c66b1ed585b81da0",
+  "mapping": {
+    "operator": "gologin-ui-automation",
+    "uzbekistan": "Uzebekistan",
+    "card-results": "chkrr/chrome-extension-project",
+    "link-pay": "gologin-ui-automation/external/Link_pay",
+    "paypal": "gologin-ui-automation/external/Paypal",
+    "stripe-reuse": "gologin-ui-automation/private-data/stripe-reuse",
+    "noi-verified": "gologin-ui-automation/release-support/Noi-Desktop-Verified-02",
+    "noi-release": "gologin-ui-automation/release-support/Noi-Release-Staging-67aca65c",
+    "identity-vault": "gologin-ui-automation/private-data/identity-vault",
+    "operator-runtime": "gologin-ui-automation/private-data/operator-runtime",
+    "operator-userdata": "gologin-ui-automation/private-data/operator-userdata",
+    "companion-userdata": "gologin-ui-automation/private-data/companion-userdata",
+    "gologin-local": "gologin-ui-automation/release-support/gologin-local",
+    "gologin-userdata": "gologin-ui-automation/private-data/gologin-userdata",
+    "gologin-install": "gologin-ui-automation/release-support/GoLogin-install",
+    "gpm-settings": "gologin-ui-automation/private-data/gpm-settings"
+  },
+  "lfs_paths": [
+    "gologin-ui-automation/release-support/GoLogin-install/Gologin.exe",
+    "gologin-ui-automation/release-support/GoLogin-install/resources/app.asar",
+    "gologin-ui-automation/release-support/gologin-local/browser/orbita-browser-156/156.0.8078.47/chrome.dll",
+    "gologin-ui-automation/release-support/Noi-Release-Staging-67aca65c/release-tools/provision-final/ProvisionPack-USckYH/packages/gologin-ui-automation-win32-x64/NoiIdentityProvision.exe",
+    "gologin-ui-automation/release-support/Noi-Release-Staging-67aca65c/release-tools/vendor/electron-v42.4.0-win32-x64.zip",
+    "gologin-ui-automation/release-support/Noi-Desktop-Verified-02/gologin-ui-automation.exe",
+    "gologin-ui-automation/release-support/Noi-Desktop-Verified-02/resources/app.asar",
+    "Uzebekistan/window-arranger/arranger-debug.log"
+  ],
+  "lfs_bytes": 1768579645,
+  "remote_only_preserved": 28,
+  "batch_intervention": false,
+  "application_build_or_tests_run": false,
+  "runtime_portability_verified": false,
+  "snapshot_policy": "No consistent live-state snapshot attested; live state and queue/database groups remain pending.",
+  "source_git_metadata": "Operator .git absent; Uzbekistan .git directory preserved untouched.",
+  "selected_native_release_candidates": [
+    "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\release\\candidate-b0F0uo",
+    "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v4\\release\\candidate-khLgDN",
+    "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v2\\release\\candidate-fkWzbp",
+    "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\orbita159-refresh\\release\\candidate-K4WXYe",
+    "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\orbita159\\release\\candidate-6M38rU",
+    "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\cliproxy-only\\release\\candidate-IkyRWO"
+  ]
+}

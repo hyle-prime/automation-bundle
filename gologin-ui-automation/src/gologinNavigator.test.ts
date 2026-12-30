@@ -59,3 +59,19 @@ test("profile-list navigation classifies a modal that appears during click", asy
 
   await assert.rejects(goToProfileList(page), GoLoginNavigationBlockedError);
 });
+
+test("profile-list navigation falls back to the verified hash when the visible control never becomes actionable", { skip: !executablePath }, async () => {
+  const browser = await chromium.launch({ executablePath, headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`
+      <button disabled>All profiles</button>
+      <div class="gologin-table-row">Profile</div>
+    `);
+
+    await goToProfileList(page);
+    assert.equal(await page.evaluate(() => location.hash), "#/profileList");
+  } finally {
+    await browser.close();
+  }
+});

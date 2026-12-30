@@ -357,17 +357,45 @@ async function saveState(statusText = 'Saved') {
   setStatus(statusText, 'done');
 }
 
+async function refreshThaiProvinces() {
+  const select = $('thaiProvince');
+  if (!select) return;
+  try {
+    const [response, saved] = await Promise.all([
+      chrome.runtime.sendMessage({ action: 'SAF_LIST_THAI_PROVINCES' }),
+      chrome.storage.local.get('_safThaiProvinceV1')
+    ]);
+    if (!response?.ok || !Array.isArray(response.provinces))
+      throw new Error(response?.error || 'Không đọc được kho SQLite.');
+    const wanted = select.value || saved._safThaiProvinceV1 || '';
+    select.replaceChildren(new Option('Ngẫu nhiên trong toàn kho Thái Lan', ''));
+    let total = 0;
+    for (const province of response.provinces) {
+      const count = Number(province.available) || 0;
+      total += count;
+      select.add(new Option(province.nameEn + ' · ' + province.nameTh + ' · còn ' + count, province.nameEn));
+    }
+    select.value = response.provinces.some(province => province.nameEn === wanted) ? wanted : '';
+    $('thaiProvinceStatus').textContent = response.provinces.length + ' tỉnh · còn ' + total + ' bộ';
+  } catch (error) {
+    $('thaiProvinceStatus').textContent = error.message || 'Không đọc được kho SQLite.';
+  }
+}
+
 async function importUzbekistanData() {
+  const selectedProvince = $('thaiProvince')?.value || '';
   const button = $('btnImport');
   button.disabled = true;
 
   try {
+    await chrome.storage.local.set({ _safThaiProvinceV1: selectedProvince });
     await saveState('Importing data...');
     setStatus('Importing data...', 'running');
     addLog('Import requested');
 
     const response = await chrome.runtime.sendMessage({
       action: 'SAF_IMPORT_DATA',
+      province: selectedProvince,
       source: 'popup',
       config: getConfigFromForm()
     });
@@ -388,6 +416,7 @@ async function importUzbekistanData() {
     addLog(`Import failed: ${error.message || error}`);
     await appendStatusHistory(error.message || 'Import failed', 'error', { source: 'popup' }).catch(() => {});
   } finally {
+    await refreshThaiProvinces();
     button.disabled = false;
   }
 }
@@ -637,6 +666,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderCardProgress(data[PROGRESS_KEY]);
   renderChatGptAccountEmail(data[CHATGPT_ACCOUNT_EMAIL_KEY]);
   await refreshStatusHistory(true);
+  await refreshThaiProvinces();
   if (!$('status').textContent || $('status').textContent === 'Ready') {
     setStatus('Ready');
   }
@@ -802,4 +832,10 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   if (changes[CHATGPT_ACCOUNT_EMAIL_KEY]) {
     renderChatGptAccountEmail(changes[CHATGPT_ACCOUNT_EMAIL_KEY].newValue);
   }
+});
+
+$('thaiProvince')?.addEventListener('change', () => {
+  chrome.storage.local.set({ _safThaiProvinceV1: $('thaiProvince').value }).catch(error => {
+    setStatus(error.message || 'Không lưu được tỉnh.', 'error');
+  });
 });

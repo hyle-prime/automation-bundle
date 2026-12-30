@@ -241,15 +241,21 @@
     check();
     promise.then(value => { clearTimeout(timer); resolve(value); },error => { clearTimeout(timer); reject(error); });
   });
-  const native = payload => new Promise((resolve,reject) => {
-    chrome.runtime.sendNativeMessage('com.gla_chatgpt_login_bridge', { path: '/student-workflow', payload }, response => {
-      if (chrome.runtime.lastError) reject(nativeError('native_runtime_error'));
-      else if (!response) reject(nativeError('native_response_invalid'));
-      else if (response.ok === false) reject(nativeError(response.reason,response));
-      else if (response.ok !== true) reject(nativeError('native_response_invalid'));
-      else resolve(response);
+  const native = async payload => {
+    const key = 'gla_chatgpt_helper_port';
+    const session = await chrome.storage.session.get(key);
+    const port = session[key] ?? (await chrome.storage.local.get(key))[key];
+    const host = Number(port) === 38477 ? 'com.gla_chatgpt_login_bridge_autocreate' : 'com.gla_chatgpt_login_bridge';
+    return new Promise((resolve,reject) => {
+      chrome.runtime.sendNativeMessage(host, { path: '/student-workflow', payload }, response => {
+        if (chrome.runtime.lastError) reject(nativeError('native_runtime_error'));
+        else if (!response) reject(nativeError('native_response_invalid'));
+        else if (response.ok === false) reject(nativeError(response.reason,response));
+        else if (response.ok !== true) reject(nativeError('native_response_invalid'));
+        else resolve(response);
+      });
     });
-  });
+  };
   const indicator = async () => {
     const status = state.state;
     const failed = ['error','failed','blocked','rejected','manual_required'].includes(status);

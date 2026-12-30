@@ -15,14 +15,17 @@ const html = `<!doctype html><html><body>
 <input id="otp" name="code" maxlength="6"><input id="name" name="name">
 <input id="age" name="age" type="number" value="99">
 <input id="date" name="birthday" type="date"><button id="submit" type="submit">Continue</button></form>
+<form id="controlled-form"><input id="controlled" name="controlled"><button id="controlled-submit" type="submit">Save</button></form>
 <input id="other"><button id="menu" type="button" aria-haspopup="menu" aria-expanded="false">Profile</button>
 <button id="toggle" type="button" role="switch" aria-checked="false">Authenticator app</button>
 <script>
-window.fixtureEvents=[]; window.submissions=0;
+window.fixtureEvents=[]; window.submissions=0; window.controlledState=''; window.controlledPayloads=[];
 for (const type of ['keydown','keypress','keyup','beforeinput','input','change','click','submit'])
  document.addEventListener(type, event => window.fixtureEvents.push({type, trusted:event.isTrusted, target:event.target.id,
  time:performance.timeOrigin+performance.now(), inputType:event.inputType || null}), true);
 document.getElementById('form').addEventListener('submit', e=>{e.preventDefault();window.submissions++;document.getElementById('other').focus();});
+document.getElementById('controlled').addEventListener('input',e=>{window.controlledState=e.currentTarget.value;queueMicrotask(()=>{e.currentTarget.value=window.controlledState;});});
+document.getElementById('controlled-form').addEventListener('submit',e=>{e.preventDefault();window.controlledPayloads.push({state:window.controlledState,payload:new FormData(e.currentTarget).get('controlled')});});
 document.getElementById('menu').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.setAttribute('aria-expanded','true');}});
 document.getElementById('toggle').addEventListener('click',e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')==='true'?'false':'true'));
 </script></body></html>`;
@@ -33,16 +36,23 @@ interface Fixture {
   cdp: CDPSession;
   contextId: number;
   traces: Array<Record<string, unknown>>;
+  workerTraces: Array<Record<string, unknown>>;
   call: (method: string, args?: unknown[]) => Promise<unknown>;
 }
 
 async function createFixture(extension: string): Promise<Fixture> {
   const context = await chromium.launchPersistentContext("", {
-    executablePath, headless: true, ignoreDefaultArgs: ["--disable-extensions"],
+    executablePath, headless: process.env.TRUSTED_INPUT_TEST_HEADLESS !== "false", ignoreDefaultArgs: ["--disable-extensions"],
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`]
   });
   try {
     const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker", { timeout: 10000 });
+    const workerTraces: Array<Record<string, unknown>> = [];
+    worker.on("console", (message) => {
+      if (message.text().startsWith("GLA_REGISTRATION_INPUT_TRANSPORT_V1:")) {
+        workerTraces.push(JSON.parse(message.text().slice("GLA_REGISTRATION_INPUT_TRANSPORT_V1:".length)));
+      }
+    });
     await worker.evaluate("Boolean(chrome.debugger.attach)");
     const page = await context.newPage();
     const traces: Fixture["traces"] = [];
@@ -75,7 +85,7 @@ async function createFixture(extension: string): Promise<Fixture> {
       return result.result.value;
     };
     await call("prepare");
-    return { context, page, cdp, contextId, traces, call };
+    return { context, page, cdp, contextId, traces, workerTraces, call };
   } catch (error) { await context.close(); throw error; }
 }
 
@@ -85,12 +95,12 @@ test("real extension trusted input preserves values, one submit, guards and inde
   const fixtures: Fixture[] = [];
   try {
     await cp(extensionSource, extension, { recursive: true, filter: (path) => !path.includes("native-host") });
-    const content = await readFile(join(extension, "content.js"), "utf8");
+    const content = (await readFile(join(extension, "content.js"), "utf8")).replace(/\r\n/g, "\n");
     const entrypoint = "  main();\n})();";
     assert.equal(content.split(entrypoint).length, 2, "Test must replace only the production entrypoint, not helper implementations.");
     await writeFile(join(extension, "content.js"), content.replace(entrypoint, `
   globalThis.__glaTrustedFixture = {
-    prepare: () => sessionSet(SESSION_KEY, "fixture-owned-nonce"),
+    prepare: () => { activeConfig = { mode: "registration", nonce: "fixture-owned-nonce" }; return sessionSet(SESSION_KEY, "fixture-owned-nonce"); },
     fill: (id, value, keyboard = true, delay = 0) => (keyboard ? fillRegistrationInput : fillInput)(
       document.getElementById(id), value, { characterDelayMs: [delay, delay], fieldSettleDelayMs: [0, 0] }),
     activate: (id) => activateRegistrationElement(document.getElementById(id), 0),
@@ -107,6 +117,29 @@ test("real extension trusted input preserves values, one submit, guards and inde
 })();`));
     fixtures.push(await createFixture(extension), await createFixture(extension));
     const [first, second] = fixtures as [Fixture, Fixture];
+
+    await t.test("background login email input remains trusted with a different active tab", async () => {
+      const covers = await Promise.all(fixtures.map(async ({ context }) => {
+        const cover = await context.newPage();
+        await cover.goto("about:blank");
+        await cover.bringToFront();
+        return cover;
+      }));
+      try {
+        assert.deepEqual(await Promise.all([
+          first.call("fill", ["email", "background-one@example.invalid", false, 0]),
+          second.call("fill", ["email", "background-two@example.invalid", false, 0])
+        ]), [true, true]);
+        assert.equal(await first.page.locator("#email").inputValue(), "background-one@example.invalid");
+        assert.equal(await second.page.locator("#email").inputValue(), "background-two@example.invalid");
+        for (const { traces } of fixtures) {
+          assert.equal(traces.at(-1)?.ok, true);
+          assert.equal(traces.at(-1)?.untrusted, 0);
+        }
+      } finally {
+        await Promise.all(covers.map(page => page.close()));
+      }
+    });
 
     await t.test("trusted email input overlaps in separate browser profiles without cross-typing", async () => {
       const results = await Promise.all([
@@ -135,7 +168,18 @@ test("real extension trusted input preserves values, one submit, guards and inde
         assert.equal(await first.page.locator(`#${id}`).inputValue(), value);
         assert.equal(first.traces.at(-1)?.untrusted, 0);
         assert.equal(first.traces.at(-1)?.transport, "browser");
+        assert.equal(first.workerTraces.at(-1)?.inputTransport, "cdp_debugger");
+        assert.equal(first.workerTraces.at(-1)?.nativeHostUsedForInput, false);
       }
+    });
+
+    await t.test("controlled state and submitted payload retain the committed value", async () => {
+      assert.equal(await first.call("fill", ["controlled", "Controlled_Value_7", true, 0]), true);
+      assert.equal(await first.call("activate", ["controlled-submit"]), true);
+      assert.deepEqual(await first.page.evaluate("window.controlledPayloads.at(-1)"), {
+        state: "Controlled_Value_7",
+        payload: "Controlled_Value_7"
+      });
     });
 
     await t.test("Enter submits once even when the handler changes focus", async () => {
@@ -188,6 +232,8 @@ test("real extension trusted input preserves values, one submit, guards and inde
       assert.equal(await first.page.locator("#date").inputValue(), "2002-01-01");
       assert.equal(first.traces.at(-1)?.reason, "unsupported_input_type");
       assert.equal(first.traces.at(-1)?.transport, "dom_fallback");
+      assert.equal(first.workerTraces.at(-1)?.inputTransport, "dom_compatibility_fallback");
+      assert.equal(first.workerTraces.at(-1)?.reason, "unsupported_input_type");
     });
 
     await t.test("before/after timings retain purposeful typing waits and equivalent output", async () => {

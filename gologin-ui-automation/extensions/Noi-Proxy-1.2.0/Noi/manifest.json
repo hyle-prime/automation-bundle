@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Nối • Proxy cho profile",
+  "short_name": "Nối",
+  "description": "Lưu và chuyển proxy cho các tab trong cùng profile. Lấy danh sách từ Cliproxy theo yêu cầu. Không thu thập mật khẩu.",
+  "version": "1.3.3",
+  "minimum_chrome_version": "102",
+  "permissions": ["proxy", "storage", "alarms", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "optional_host_permissions": ["https://api.cliproxy.io/*"],
+  "icons": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
+  "action": {
+    "default_title": "Nối • Proxy cho profile",
+    "default_popup": "popup.html",
+    "default_icon": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"}
+  },
+  "background": {"service_worker":"worker.js"},
+  "content_security_policy": {"extension_pages":"script-src 'self'; object-src 'none'; connect-src https://api.cliproxy.io/white/api http://127.0.0.1:18479; base-uri 'none'; form-action 'none'"}
+}

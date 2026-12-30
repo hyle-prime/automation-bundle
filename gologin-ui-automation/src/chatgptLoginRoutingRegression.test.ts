@@ -64,6 +64,10 @@ function detectLoginState(source: string, snapshot: LoginSnapshot): string {
         return pattern.test(text);
       }) ? {} : null;
     },
+    singleRenderedControlByText(pattern: RegExp) {
+      const matches = actions.filter((text) => { pattern.lastIndex = 0; return pattern.test(text); });
+      return matches.length === 1 ? {} : null;
+    },
     hasLoginFormRendered() {
       return selectors.emailInput.concat(selectors.passwordInput, selectors.totpInput)
         .some((selector) => rendered.has(selector));
@@ -215,4 +219,34 @@ test("running login stops for a real security challenge without requesting crede
     sendResult: async (_config: unknown, state: string, note: string) => { results.push(state, note); }
   });
   assert.deepEqual(results, ["manual_action_required", "manual_action:human_verification"]);
+});
+
+test("auth login suppresses an untyped manual state and resumes the email step", async () => {
+  const source = await helperSource();
+  const start = source.indexOf("  async function runLogin(config) {");
+  const end = source.indexOf("\n  let runInProgress", start);
+  let clock = 0;
+  let waits = 0;
+  let emailFills = 0;
+  const states: string[] = [];
+  const results: string[] = [];
+  await runInNewContext(`${source.slice(start, end)}\nrunLogin({ loginExpiresAt: 100 });`, {
+    Date: { now: () => clock++ },
+    TIMEOUTS: { extensionBootMs: 1, pollMs: 1 },
+    location: { hostname: "chatgpt.com", pathname: "/auth/login" },
+    visibleText: () => "Log in or sign up",
+    HARD_MANUAL_CHALLENGES: [],
+    diagnoseLoginWorkerVersion: async () => undefined,
+    loginStateWaitOptions: (_config: unknown, _recovery: unknown, options: unknown) => options,
+    waitForState: async () => waits++ === 0 ? "manual_action_required" : "email_step",
+    sendState: async (_config: unknown, state: string, note: string) => { states.push(`${state}:${note}`); },
+    fillEmailStep: async () => { emailFills++; return "logged_in"; },
+    finishLoggedIn: async () => { results.push("verified_login"); return "done"; },
+    sendResult: async (_config: unknown, state: string) => { results.push(state); },
+    sleep: async () => undefined,
+    lastManualActionReason: ""
+  });
+  assert.equal(emailFills, 1);
+  assert.deepEqual(results, ["verified_login"]);
+  assert.ok(states.some((entry) => entry === "unknown:auth_login_manual_suppressed:unknown"));
 });

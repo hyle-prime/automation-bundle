@@ -22,39 +22,23 @@ public static class StripeAutofillNativeHost
     private const string MutexName = @"Local\StripeAutofillUzbekistanImportLock";
     private const string ResultsMutexName = @"Local\StripeAutofillResultsCardImportLock";
     private const string SuccessCardsMutexName = @"Local\StripeAutofillSuccessCardWriteLock";
+    private const string SuccessfulPaymentCardsMutexName = @"Local\StripeAutofillSuccessfulPaymentCardWriteLock";
     private const string AttemptEventsMutexName = @"Local\StripeAutofillAttemptEventsWriteLock";
     private const string OaicsLinksMutexName = @"Local\StripeAutofillOaicsLinksLock";
-    private static string OaicsLinksFile { get { return ResolveBundleDataFile("SAF_OAICS_LINKS_FILE", Path.Combine("Link_pay", "link_result.txt")); } }
-    private static string ResultsCardFile { get { return ResolveBundleDataFile("SAF_RESULTS_CARD_FILE", Path.Combine("chkrr", "chrome-extension-project", "results.txt")); } }
-
-    private static string ResolveBundleDataFile(string variable, string relativePath)
-    {
-        string configured = Environment.GetEnvironmentVariable(variable);
-        return ResolveBundleDataFile(AppContext.BaseDirectory, configured, relativePath);
-    }
-
-    internal static string ResolveResultsCardFile(string moduleDirectory, string overridePath)
-    {
-        return ResolveBundleDataFile(moduleDirectory, overridePath, Path.Combine("chkrr", "chrome-extension-project", "results.txt"));
-    }
-
-    internal static string ResolveOaicsLinksFile(string moduleDirectory, string overridePath)
-    {
-        return ResolveBundleDataFile(moduleDirectory, overridePath, Path.Combine("Link_pay", "link_result.txt"));
-    }
-
-    private static string ResolveBundleDataFile(string moduleDirectory, string configured, string relativePath)
-    {
-        string root = Directory.GetParent(Path.GetFullPath(moduleDirectory).TrimEnd(Path.DirectorySeparatorChar)).FullName;
-        string path = string.IsNullOrWhiteSpace(configured) ? relativePath : configured;
-        return Path.GetFullPath(Path.IsPathRooted(path) ? path : Path.Combine(root, path));
-    }
+    private const string AutoCreateBindingsMutexName = @"Local\StripeAutofillAutoCreateBindingsLock";
+    private const string AutoCreateSuccessAccountsMutexName = @"Local\StripeAutofillAutoCreateSuccessAccountsLock";
+    private const string OaicsLinksFile = @"C:\New_folder\Code\python\Link_pay\link_result.txt";
+    private const string ResultsCardFile = @"C:\New_folder\Code\python\chkrr\chrome-extension-project\results.txt";
     private const string AddressProvenanceFileName = "address_pattern_log.txt";
     private const string AddressQueueTransactionFileName = ".address_queue_transaction.json";
     private const string AddressQueueBillingBackupFileName = ".address_queue_transaction.billing.bak";
     private const string AddressQueueProvenanceBackupFileName = ".address_queue_transaction.provenance.bak";
     private const string SuccessCardsFileName = "success_card.txt";
+    private const string SuccessfulPaymentCardsFileName = "the_thanh_cong.txt";
     private const string AttemptEventsFileName = "attempt_events.jsonl";
+    private const string AutoCreateBindingsFileName = "auto_create_account_bindings.jsonl";
+    private const string AutoCreateSuccessAccountsFileName = "success_accounts.txt";
+    private const string AutoCreateSuccessPendingFileName = "auto_create_success_pending.jsonl";
     private const string AttemptEventsHmacVariable = "ATTEMPT_EVENTS_HMAC_KEY";
     private const string SheetStatusConfigFileName = "google_sheet_status_config.json";
     private const string SheetStatusAction = "update_google_sheet_status";
@@ -98,6 +82,29 @@ public static class StripeAutofillNativeHost
         {
             return AppendSuccessCard(messageJson);
         }
+        if (string.Equals(action, "appendSuccessfulPaymentCard", StringComparison.Ordinal))
+        {
+            return AppendSuccessfulPaymentCard(messageJson);
+        }
+        if (string.Equals(action, "persistAutoCreateAccountBinding", StringComparison.Ordinal))
+        {
+            return PersistAutoCreateAccountBindingAtPath(messageJson,
+                Path.Combine(AppContext.BaseDirectory, AutoCreateBindingsFileName));
+        }
+        if (string.Equals(action, "appendAutoCreateSuccessAccount", StringComparison.Ordinal))
+        {
+            return AppendAutoCreateSuccessAccountAtPaths(messageJson,
+                Path.Combine(AppContext.BaseDirectory, AutoCreateBindingsFileName),
+                Path.Combine(AppContext.BaseDirectory, AutoCreateSuccessAccountsFileName),
+                Path.Combine(AppContext.BaseDirectory, AutoCreateSuccessPendingFileName));
+        }
+        if (string.Equals(action, "reconcileAutoCreateSuccessAccounts", StringComparison.Ordinal))
+        {
+            return ReconcileAutoCreateSuccessAccountsAtPaths(messageJson,
+                Path.Combine(AppContext.BaseDirectory, AutoCreateBindingsFileName),
+                Path.Combine(AppContext.BaseDirectory, AutoCreateSuccessAccountsFileName),
+                Path.Combine(AppContext.BaseDirectory, AutoCreateSuccessPendingFileName));
+        }
         if (string.Equals(action, "appendAttemptEvent", StringComparison.Ordinal))
         {
             return AppendAttemptEvent(messageJson);
@@ -129,11 +136,387 @@ public static class StripeAutofillNativeHost
         {
             return ConsumeResultsCards();
         }
+        if (action == "consumeThaiAddress" || action == "listThaiProvinces")
+        {
+            string database = Environment.GetEnvironmentVariable("SAF_THAI_ADDRESS_DB");
+            if (string.IsNullOrWhiteSpace(database))
+                database = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "thai_addresses.sqlite3");
+            return HandleThaiAddressAction(messageJson, database);
+        }
         if (string.Equals(action, "consumeUzbekistan", StringComparison.Ordinal))
         {
             return ConsumeUzbekistan();
         }
         return BuildWorkflowResponse(false, "invalid_action", "", 0, null);
+    }
+
+    private static bool IsValidAutoCreateJobId(string value)
+    {
+        return Regex.IsMatch(value ?? "", @"\A[A-Za-z0-9_-]{8,100}\z", RegexOptions.CultureInvariant);
+    }
+
+    private static bool IsValidAutoCreateProfileId(string value)
+    {
+        return Regex.IsMatch(value ?? "", @"\A[0-9a-f]{24}\z", RegexOptions.CultureInvariant);
+    }
+
+    private static bool TryValidateAutoCreateEmail(string value, out string email)
+    {
+        email = (value ?? "").Trim();
+        string normalized;
+        return TryNormalizeEmail(email, out normalized);
+    }
+
+    private static bool TryReadAutoCreateBindings(
+        string path,
+        out Dictionary<string, string> bindings)
+    {
+        bindings = new Dictionary<string, string>(StringComparer.Ordinal);
+        var profileEmails = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (!File.Exists(path)) return true;
+        foreach (string rawLine in ReadAllLinesWithRetry(path))
+        {
+            if (string.IsNullOrWhiteSpace(rawLine)) continue;
+            Dictionary<string, object> parsed;
+            int schemaVersion;
+            string email;
+            string jobId;
+            string profileId;
+            if (!TryDeserializeDictionary(rawLine, out parsed)
+                || !TryGetIntValue(parsed, "schemaVersion", out schemaVersion)
+                || schemaVersion != 1
+                || !IsValidAutoCreateJobId(jobId = GetStringValue(parsed, "jobId"))
+                || !IsValidAutoCreateProfileId(profileId = GetStringValue(parsed, "profileId"))
+                || !TryValidateAutoCreateEmail(GetStringValue(parsed, "email"), out email))
+            {
+                bindings = null;
+                return false;
+            }
+            string existing;
+            string boundValue = profileId + ":" + email;
+            string profileEmail;
+            if (profileEmails.TryGetValue(profileId, out profileEmail)
+                && !string.Equals(profileEmail, email, StringComparison.OrdinalIgnoreCase))
+            {
+                bindings = null;
+                return false;
+            }
+            profileEmails[profileId] = email;
+            if (bindings.TryGetValue(jobId, out existing)
+                && !string.Equals(existing, boundValue, StringComparison.OrdinalIgnoreCase))
+            {
+                bindings = null;
+                return false;
+            }
+            bindings[jobId] = boundValue;
+        }
+        return true;
+    }
+
+    private static bool TryReadAutoCreatePending(string path, out Dictionary<string, string> pending)
+    {
+        pending = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (!File.Exists(path)) return true;
+        foreach (string rawLine in ReadAllLinesWithRetry(path))
+        {
+            if (string.IsNullOrWhiteSpace(rawLine)) continue;
+            Dictionary<string, object> record;
+            int schemaVersion;
+            string jobId;
+            string profileId;
+            if (!TryDeserializeDictionary(rawLine, out record)
+                || !TryGetIntValue(record, "schemaVersion", out schemaVersion) || schemaVersion != 1
+                || !IsValidAutoCreateJobId(jobId = GetStringValue(record, "jobId"))
+                || !IsValidAutoCreateProfileId(profileId = GetStringValue(record, "profileId")))
+            {
+                pending = null;
+                return false;
+            }
+            string existing;
+            if (pending.TryGetValue(jobId, out existing)
+                && !string.Equals(existing, profileId, StringComparison.Ordinal))
+            {
+                pending = null;
+                return false;
+            }
+            pending[jobId] = profileId;
+        }
+        return true;
+    }
+
+    private static void WriteAutoCreatePending(string path, IDictionary<string, string> pending)
+    {
+        var lines = new List<string>();
+        foreach (KeyValuePair<string, string> item in pending)
+        {
+            var record = new Dictionary<string, object>();
+            record["schemaVersion"] = 1;
+            record["jobId"] = item.Key;
+            record["profileId"] = item.Value;
+            lines.Add(JsonSerializer.Serialize(record));
+        }
+        WriteAllLinesAtomicallyWithRetry(path, lines.ToArray());
+    }
+
+    internal static string PersistAutoCreateAccountBindingAtPath(string messageJson, string bindingPath)
+    {
+        string requestId = ReadJsonStringValue(messageJson, "requestId");
+        try
+        {
+            Dictionary<string, object> request;
+            string email;
+            string jobId;
+            string profileId;
+            if (!TryDeserializeDictionary(messageJson, out request)
+                || !IsValidWorkflowRequestId(requestId)
+                || !IsValidAutoCreateJobId(jobId = GetStringValue(request, "jobId"))
+                || !IsValidAutoCreateProfileId(profileId = GetStringValue(request, "profileId"))
+                || !TryValidateAutoCreateEmail(GetStringValue(request, "email"), out email))
+            {
+                return BuildWorkflowResponse(false, "invalid_account_binding", requestId, 1, null);
+            }
+
+            using (var mutex = new Mutex(false, AutoCreateBindingsMutexName))
+            {
+                bool locked = false;
+                try
+                {
+                    try { locked = mutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { locked = true; }
+                    if (!locked) return BuildWorkflowResponse(false, "account_binding_lock_timeout", requestId, 1, null);
+
+                    Dictionary<string, string> bindings;
+                    if (!TryReadAutoCreateBindings(bindingPath, out bindings))
+                    {
+                        return BuildWorkflowResponse(false, "account_binding_log_invalid", requestId, 1, null);
+                    }
+                    string existing;
+                    if (bindings.TryGetValue(jobId, out existing))
+                    {
+                        if (!string.Equals(existing, profileId + ":" + email, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return BuildWorkflowResponse(false, "account_binding_conflict", requestId, 1, null);
+                        }
+                        var existingFields = new Dictionary<string, object>();
+                        existingFields["jobId"] = jobId;
+                        existingFields["profileId"] = profileId;
+                        existingFields["deduplicated"] = true;
+                        return BuildWorkflowResponse(true, "account_binding_already_saved", requestId, 1, existingFields);
+                    }
+
+                    // A persistent browser profile must not silently switch to a
+                    // different account after a proxy/login retry.
+                    foreach (string known in bindings.Values)
+                    {
+                        if (known.StartsWith(profileId + ":", StringComparison.OrdinalIgnoreCase)
+                            && !string.Equals(known, profileId + ":" + email, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return BuildWorkflowResponse(false, "account_profile_conflict", requestId, 1, null);
+                        }
+                    }
+
+                    var record = new Dictionary<string, object>();
+                    record["schemaVersion"] = 1;
+                    record["jobId"] = jobId;
+                    record["profileId"] = profileId;
+                    record["email"] = email;
+                    record["boundAtUtc"] = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);
+                    var lines = new List<string>();
+                    if (File.Exists(bindingPath)) lines.AddRange(ReadAllLinesWithRetry(bindingPath));
+                    lines.Add(JsonSerializer.Serialize(record));
+                    WriteAllLinesAtomicallyWithRetry(bindingPath, lines.ToArray());
+
+                    var fields = new Dictionary<string, object>();
+                    fields["jobId"] = jobId;
+                    fields["profileId"] = profileId;
+                    fields["bindingsFile"] = bindingPath;
+                    fields["deduplicated"] = false;
+                    return BuildWorkflowResponse(true, "account_binding_saved", requestId, 1, fields);
+                }
+                finally { if (locked) mutex.ReleaseMutex(); }
+            }
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return BuildWorkflowResponse(false, "local_write_access_denied", requestId, 1, null);
+        }
+        catch (IOException)
+        {
+            return BuildWorkflowResponse(false, "local_write_io_failed", requestId, 1, null);
+        }
+        catch (Exception)
+        {
+            return BuildWorkflowResponse(false, "account_binding_write_failed", requestId, 1, null);
+        }
+    }
+
+    internal static string AppendAutoCreateSuccessAccountAtPaths(
+        string messageJson,
+        string bindingPath,
+        string successPath,
+        string pendingPath)
+    {
+        string requestId = ReadJsonStringValue(messageJson, "requestId");
+        try
+        {
+            Dictionary<string, object> request;
+            string email = "";
+            string jobId;
+            string profileId;
+            if (!TryDeserializeDictionary(messageJson, out request)
+                || !IsValidWorkflowRequestId(requestId)
+                || !IsValidAutoCreateJobId(jobId = GetStringValue(request, "jobId"))
+                || !IsValidAutoCreateProfileId(profileId = GetStringValue(request, "profileId")))
+            {
+                return BuildWorkflowResponse(false, "invalid_success_account", requestId, 1, null);
+            }
+
+            using (var bindingMutex = new Mutex(false, AutoCreateBindingsMutexName))
+            {
+                bool bindingLocked = false;
+                try
+                {
+                    try { bindingLocked = bindingMutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { bindingLocked = true; }
+                    if (!bindingLocked) return BuildWorkflowResponse(false, "account_binding_lock_timeout", requestId, 1, null);
+                    Dictionary<string, string> bindings;
+                    if (!TryReadAutoCreateBindings(bindingPath, out bindings))
+                    {
+                        return BuildWorkflowResponse(false, "account_binding_log_invalid", requestId, 1, null);
+                    }
+                    string boundEmail;
+                    if (!bindings.TryGetValue(jobId, out boundEmail))
+                    {
+                        return BuildWorkflowResponse(false, "account_binding_not_found", requestId, 1, null);
+                    }
+                    string expectedPrefix = profileId + ":";
+                    if (!boundEmail.StartsWith(expectedPrefix, StringComparison.OrdinalIgnoreCase)
+                        || !TryValidateAutoCreateEmail(boundEmail.Substring(expectedPrefix.Length), out email))
+                    {
+                        return BuildWorkflowResponse(false, "account_binding_mismatch", requestId, 1, null);
+                    }
+                }
+                finally { if (bindingLocked) bindingMutex.ReleaseMutex(); }
+            }
+
+            bool alreadySaved = false;
+            using (var successMutex = new Mutex(false, AutoCreateSuccessAccountsMutexName))
+            {
+                bool successLocked = false;
+                try
+                {
+                    try { successLocked = successMutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { successLocked = true; }
+                    if (!successLocked) return BuildWorkflowResponse(false, "success_account_lock_timeout", requestId, 1, null);
+                    Dictionary<string, string> pending;
+                    if (!TryReadAutoCreatePending(pendingPath, out pending))
+                    {
+                        return BuildWorkflowResponse(false, "success_pending_log_invalid", requestId, 1, null);
+                    }
+                    string pendingProfile;
+                    if (pending.TryGetValue(jobId, out pendingProfile)
+                        && !string.Equals(pendingProfile, profileId, StringComparison.Ordinal))
+                    {
+                        return BuildWorkflowResponse(false, "success_pending_conflict", requestId, 1, null);
+                    }
+                    if (!pending.ContainsKey(jobId))
+                    {
+                        pending[jobId] = profileId;
+                        // Record the success before writing the target file. A
+                        // later process can reconcile even if the profile is gone.
+                        WriteAutoCreatePending(pendingPath, pending);
+                    }
+                    if (File.Exists(successPath))
+                    {
+                        foreach (string line in ReadAllLinesWithRetry(successPath))
+                        {
+                            string savedEmail;
+                            if (TryNormalizeEmail(line, out savedEmail)
+                                && string.Equals(savedEmail, email, StringComparison.OrdinalIgnoreCase))
+                            {
+                                alreadySaved = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!alreadySaved) AppendLineWithRetry(successPath, email);
+                    pending.Remove(jobId);
+                    WriteAutoCreatePending(pendingPath, pending);
+                }
+                finally { if (successLocked) successMutex.ReleaseMutex(); }
+            }
+
+            var fields = new Dictionary<string, object>();
+            fields["jobId"] = jobId;
+            fields["profileId"] = profileId;
+            fields["successAccountsFile"] = successPath;
+            fields["deduplicated"] = alreadySaved;
+            return BuildWorkflowResponse(true,
+                alreadySaved ? "success_account_already_saved" : "success_account_saved",
+                requestId, 1, fields);
+        }
+        catch (InvalidDataException)
+        {
+            return BuildWorkflowResponse(false, "account_binding_log_invalid", requestId, 1, null);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return BuildWorkflowResponse(false, "local_write_access_denied", requestId, 1, null);
+        }
+        catch (IOException)
+        {
+            return BuildWorkflowResponse(false, "local_write_io_failed", requestId, 1, null);
+        }
+        catch (Exception)
+        {
+            return BuildWorkflowResponse(false, "success_account_write_failed", requestId, 1, null);
+        }
+    }
+
+    internal static string ReconcileAutoCreateSuccessAccountsAtPaths(
+        string messageJson, string bindingPath, string successPath, string pendingPath)
+    {
+        string requestId = ReadJsonStringValue(messageJson, "requestId");
+        if (!IsValidWorkflowRequestId(requestId))
+            return BuildWorkflowResponse(false, "invalid_request", requestId, 1, null);
+        try
+        {
+            Dictionary<string, string> snapshot;
+            using (var mutex = new Mutex(false, AutoCreateSuccessAccountsMutexName))
+            {
+                bool locked = false;
+                try
+                {
+                    try { locked = mutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { locked = true; }
+                    if (!locked) return BuildWorkflowResponse(false, "success_account_lock_timeout", requestId, 1, null);
+                    if (!TryReadAutoCreatePending(pendingPath, out snapshot))
+                        return BuildWorkflowResponse(false, "success_pending_log_invalid", requestId, 1, null);
+                }
+                finally { if (locked) mutex.ReleaseMutex(); }
+            }
+            int failed = 0;
+            foreach (KeyValuePair<string, string> item in snapshot)
+            {
+                var input = new Dictionary<string, object>();
+                input["requestId"] = "f9-success-account-" + item.Key;
+                input["jobId"] = item.Key;
+                input["profileId"] = item.Value;
+                Dictionary<string, object> result;
+                if (!TryDeserializeDictionary(AppendAutoCreateSuccessAccountAtPaths(
+                    JsonSerializer.Serialize(input), bindingPath, successPath, pendingPath), out result)
+                    || !GetBooleanValue(result, "ok", false)) failed++;
+            }
+            var fields = new Dictionary<string, object>();
+            fields["pendingCount"] = failed;
+            fields["reconciledCount"] = snapshot.Count - failed;
+            return BuildWorkflowResponse(failed == 0,
+                failed == 0 ? "success_accounts_reconciled" : "success_accounts_pending", requestId, 1, fields);
+        }
+        catch (Exception)
+        {
+            return BuildWorkflowResponse(false, "success_reconcile_failed", requestId, 1, null);
+        }
     }
 
     private static bool TryGetOaicsIdentifier(string value, bool allowIdentifier, out string identifier)
@@ -390,6 +773,140 @@ public static class StripeAutofillNativeHost
         {
             return BuildWorkflowResponse(false, "card_save_failed", requestId, 1, null);
         }
+    }
+
+    private static string AppendSuccessfulPaymentCard(string messageJson)
+    {
+        string requestId = ReadJsonStringValue(messageJson, "requestId");
+        try
+        {
+            Dictionary<string, object> request;
+            string line;
+            if (!TryDeserializeDictionary(messageJson, out request)
+                || !IsValidWorkflowRequestId(requestId)
+                || !IsValidAttemptId(GetStringValue(request, "attemptId").Trim())
+                || !TryBuildSuccessCardLine(
+                    ReadJsonStringValue(messageJson, "cardNumber"),
+                    ReadJsonStringValue(messageJson, "expiry"),
+                    out line))
+            {
+                return BuildWorkflowResponse(false, "successful_card_save_failed", requestId, 1, null);
+            }
+
+            request["source"] = "live_attempt";
+            string pan;
+            Dictionary<string, object> identityFields;
+            string identityError;
+            if (!TryBuildAttemptIdentityFields(request, out pan, out identityFields, out identityError))
+            {
+                return BuildWorkflowResponse(false, identityError, requestId, 1, null);
+            }
+
+            string attemptPath = GetAttemptEventsPath();
+            using (var attemptMutex = new Mutex(false, AttemptEventsMutexName))
+            {
+                bool attemptLocked = false;
+                try
+                {
+                    try { attemptLocked = attemptMutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { attemptLocked = true; }
+                    if (!attemptLocked) return BuildWorkflowResponse(false, "attempt_event_lock_timeout", requestId, 1, null);
+                    if (!HasSuccessfulAttempt(attemptPath, GetStringValue(request, "attemptId").Trim(), identityFields))
+                    {
+                        return BuildWorkflowResponse(false, "successful_attempt_not_found", requestId, 1, null);
+                    }
+                }
+                finally { if (attemptLocked) attemptMutex.ReleaseMutex(); }
+            }
+
+            string path = Path.Combine(AppContext.BaseDirectory, SuccessfulPaymentCardsFileName);
+            bool alreadySaved = false;
+            using (var mutex = new Mutex(false, SuccessfulPaymentCardsMutexName))
+            {
+                bool locked = false;
+                try
+                {
+                    try { locked = mutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { locked = true; }
+                    if (!locked) return BuildWorkflowResponse(false, "successful_card_save_failed", requestId, 1, null);
+                    if (File.Exists(path))
+                    {
+                        foreach (string saved in ReadAllLinesWithRetry(path))
+                        {
+                            if (string.Equals(saved.Trim(), line, StringComparison.Ordinal))
+                            {
+                                alreadySaved = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!alreadySaved) AppendLineWithRetry(path, line);
+                }
+                finally { if (locked) mutex.ReleaseMutex(); }
+            }
+
+            var fields = new Dictionary<string, object>();
+            fields["successfulCardsFile"] = path;
+            fields["attemptId"] = GetStringValue(request, "attemptId").Trim().ToLowerInvariant();
+            fields["deduplicated"] = alreadySaved;
+            return BuildWorkflowResponse(true,
+                alreadySaved ? "successful_card_already_saved" : "successful_card_saved",
+                requestId, 1, fields);
+        }
+        catch (InvalidDataException)
+        {
+            return BuildWorkflowResponse(false, "attempt_event_log_invalid", requestId, 1, null);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return BuildWorkflowResponse(false, "local_write_access_denied", requestId, 1, null);
+        }
+        catch (IOException)
+        {
+            return BuildWorkflowResponse(false, "local_write_io_failed", requestId, 1, null);
+        }
+        catch (Exception)
+        {
+            return BuildWorkflowResponse(false, "successful_card_save_failed", requestId, 1, null);
+        }
+    }
+
+    private static bool HasSuccessfulAttempt(
+        string path,
+        string attemptId,
+        IDictionary<string, object> expectedFields)
+    {
+        long lastSequence;
+        long existingSequence;
+        string existingAttemptId;
+        bool requestConflict;
+        bool startedFound;
+        ReadAttemptEventLogState(
+            path,
+            "",
+            attemptId,
+            expectedFields,
+            out lastSequence,
+            out existingSequence,
+            out existingAttemptId,
+            out requestConflict,
+            out startedFound);
+        if (requestConflict || !startedFound || existingSequence <= 0) return false;
+        foreach (string rawLine in ReadAllLinesWithRetry(path))
+        {
+            if (string.IsNullOrWhiteSpace(rawLine)) continue;
+            Dictionary<string, object> parsed;
+            if (!TryDeserializeDictionary(rawLine, out parsed))
+                throw new InvalidDataException("attempt_events.jsonl contains invalid JSON.");
+            if (string.Equals(GetStringValue(parsed, "attempt_id").Trim(), attemptId, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(GetStringValue(parsed, "event_type"), "attempt_result", StringComparison.Ordinal)
+                && string.Equals(GetStringValue(parsed, "outcome"), "success", StringComparison.Ordinal)
+                && AttemptIdentityFieldsMatch(parsed, expectedFields))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static string AppendAttemptStarted(string messageJson)
@@ -856,22 +1373,6 @@ public static class StripeAutofillNativeHost
     }
 
     private static string ReadAttemptHmacSecret()
-    {
-        return ResolveAttemptHmacSecret(AppContext.BaseDirectory, ReadLegacyAttemptHmacSecret);
-    }
-
-    internal static string ResolveAttemptHmacSecret(string moduleDirectory, Func<string> legacySecret)
-    {
-        string path = Path.Combine(moduleDirectory, ".attempt_hmac_key");
-        try { File.GetAttributes(path); }
-        catch (FileNotFoundException) { return legacySecret(); }
-        catch (DirectoryNotFoundException) { return legacySecret(); }
-        catch { return ""; }
-        try { return File.ReadAllText(path, Encoding.UTF8); }
-        catch { return ""; }
-    }
-
-    private static string ReadLegacyAttemptHmacSecret()
     {
         string secret = Environment.GetEnvironmentVariable(AttemptEventsHmacVariable);
         if (!string.IsNullOrWhiteSpace(secret)) return secret;
@@ -1505,6 +2006,236 @@ public static class StripeAutofillNativeHost
         return statusCode == 429 || (statusCode >= 500 && statusCode <= 599);
     }
 
+
+    // The producer uses Python's sqlite3. Consumption uses Windows' system SQLite,
+    // with no Python process or generator on the browser request path.
+    internal static string HandleThaiAddressAction(string messageJson, string databasePath)
+    {
+        Dictionary<string, object> request;
+        if (!TryDeserializeDictionary(messageJson, out request))
+            return ThaiAddressError("invalid_request", "Invalid SQLite request.");
+        string action = GetStringValue(request, "action");
+        bool listing = action == "listThaiProvinces";
+        string requestId = GetStringValue(request, "requestId");
+        string profileKey = GetStringValue(request, "profileKey");
+        string country = NormalizeThaiRegion(GetStringValue(request, "country"));
+        string region = NormalizeThaiRegion(GetStringValue(request, "region"));
+        string countryCode = GetStringValue(request, "countryCode") ?? "";
+        string mode = GetStringValue(request, "selectionMode") ?? "geo";
+        Guid parsed;
+        if (!listing && (action != "consumeThaiAddress"
+            || !Guid.TryParseExact(requestId, "D", out parsed)
+            || !Guid.TryParseExact(profileKey, "D", out parsed)
+            || (mode != "geo" && mode != "any")
+            || country.Length > 100 || region.Length > 160 || countryCode.Length > 3))
+            return ThaiAddressError("invalid_request", "Invalid allocation identity or location request.");
+        try
+        {
+            if (!File.Exists(databasePath))
+                return ThaiAddressError("store_missing", "Chưa có kho SQLite. Chạy gen_thai.py để sinh dữ liệu.");
+            using (var db = new ThaiSqlite(databasePath))
+            {
+                if (db.Scalar("PRAGMA user_version") != "2")
+                    return ThaiAddressError("schema_unsupported", "Unsupported Thai address database schema.");
+                if (listing)
+                {
+                    var provinces = new List<object>();
+                    using (var statement = db.Prepare(@"SELECT p.province_code,p.province_th,p.province_en,count(a.id)
+                        FROM provinces p LEFT JOIN addresses a ON a.province_code=p.province_code AND a.country='Thailand'
+                        GROUP BY p.province_code,p.province_th,p.province_en ORDER BY p.province_en"))
+                        while (statement.Step())
+                            provinces.Add(new { code = statement.Text(0), nameTh = statement.Text(1),
+                                nameEn = statement.Text(2), available = statement.Number(3) });
+                    return JsonSerializer.Serialize(new { ok = true, provinces = provinces, schemaVersion = 2 });
+                }
+                db.Exec("PRAGMA synchronous=FULL");
+                db.Exec("BEGIN IMMEDIATE");
+                try
+                {
+                    using (var previous = db.Prepare(
+                        "SELECT profile_key,response_json,country,region,selection_mode,country_code FROM receipts WHERE request_id=?", requestId))
+                    {
+                        if (previous.Step())
+                        {
+                            if (previous.Text(0) != profileKey || previous.Text(2) != country
+                                || previous.Text(3) != region || previous.Text(4) != mode || previous.Text(5) != countryCode)
+                            {
+                                db.Exec("ROLLBACK");
+                                return ThaiAddressError("request_conflict", "Request UUID belongs to another tab allocation.");
+                            }
+                            string replay = previous.Text(1);
+                            previous.Dispose();
+                            db.Exec("COMMIT");
+                            return replay;
+                        }
+                    }
+                    string province = mode == "geo" && country == "thailand" && countryCode == "TH"
+                        ? db.Scalar("SELECT province_code FROM province_aliases WHERE alias=?", region) : "";
+                    bool fallback = string.IsNullOrEmpty(province);
+                    long addressId;
+                    string recordId, billingText, provinceTh, provinceEn, provenanceJson, blockHash;
+                    string select = @"SELECT id,record_id,billing_text,province_th,provenance_json,block_sha256,
+                        province_code,province_en FROM addresses WHERE country='Thailand'";
+                    using (var row = fallback
+                        ? db.Prepare(select + " ORDER BY random() LIMIT 1")
+                        : db.Prepare(select + " AND province_code=? ORDER BY id LIMIT 1", province))
+                    {
+                        if (!row.Step())
+                        {
+                            db.Exec("ROLLBACK");
+                            return ThaiAddressError(fallback ? "store_empty" : "province_empty",
+                                fallback ? "Kho SQLite đã hết dữ liệu." : "Tỉnh xác định được đã hết dữ liệu.");
+                        }
+                        addressId = row.Number(0); recordId = row.Text(1); billingText = row.Text(2);
+                        provinceTh = row.Text(3); provenanceJson = row.Text(4); blockHash = row.Text(5);
+                        province = row.Text(6); provinceEn = row.Text(7);
+                    }
+                    string[] addressLines = billingText.Split(new char[] { '\n' });
+                    if (addressLines.Length != 6 || addressLines[1] != provinceTh)
+                        throw new InvalidDataException("Stored address fields do not match the selected province.");
+                    var block = new string[7]; block[0] = "Thailand";
+                    Array.Copy(addressLines, 0, block, 1, 6);
+                    ValidateAddressProvenanceQueue(block, new string[] { provenanceJson });
+                    Dictionary<string, object> provenance;
+                    if (!TryDeserializeDictionary(provenanceJson, out provenance))
+                        throw new InvalidDataException("Invalid address provenance.");
+                    var location = provenance["location"] as Dictionary<string, object>;
+                    if (location == null || GetStringValue(location, "province_code") != province
+                        || GetStringValue(location, "province_th") != provinceTh
+                        || GetStringValue(provenance, "block_sha256") != blockHash)
+                        throw new InvalidDataException("Stored province index does not match provenance.");
+                    string countQuery = "SELECT count(*) FROM addresses WHERE country='Thailand'";
+                    long remaining = long.Parse(fallback ? db.Scalar(countQuery)
+                        : db.Scalar(countQuery + " AND province_code=?", province), CultureInfo.InvariantCulture) - 1;
+                    string response = JsonSerializer.Serialize(new {
+                        ok = true, requestId = requestId, profileKey = profileKey, provinceCode = province,
+                        provinceTh = provinceTh, addressId = addressId, recordId = recordId,
+                        region = provinceEn, country = "Thailand", countryCode = "TH", countryValue = "Thailand",
+                        requestedCountry = GetStringValue(request, "country") ?? "",
+                        requestedCountryCode = countryCode, requestedRegion = GetStringValue(request, "region") ?? "",
+                        selectionMode = mode, resolvedMode = fallback ? "any" : "matched",
+                        fallbackReason = fallback ? (mode == "any" ? "geo_unavailable" : "location_unmatched") : "",
+                        billingText = billingText, billingLines = addressLines,
+                        remainingEntries = remaining, remainingLines = remaining * 7, source = "thai_addresses.sqlite3"
+                    });
+                    using (var insert = db.Prepare(@"INSERT INTO receipts
+                        (request_id,profile_key,province_code,country,region,country_code,selection_mode,
+                         record_id,block_sha256,provenance_json,response_json) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                        requestId, profileKey, province, country, region, countryCode, mode,
+                        recordId, blockHash, provenanceJson, response)) insert.Step();
+                    using (var remove = db.Prepare("DELETE FROM addresses WHERE id=?",
+                        addressId.ToString(CultureInfo.InvariantCulture))) remove.Step();
+                    db.Exec("COMMIT");
+                    return response;
+                }
+                catch { try { db.Exec("ROLLBACK"); } catch {} throw; }
+            }
+        }
+        catch (Exception error)
+        {
+            return ThaiAddressError("store_error", "SQLite import failed. Retry the same request. " + error.Message);
+        }
+    }
+
+    private static string NormalizeThaiRegion(string value)
+    {
+        return Regex.Replace((value ?? "").Normalize(NormalizationForm.FormKC).Trim().ToLowerInvariant(), @"\s+", " ");
+    }
+
+    private static string ThaiAddressError(string code, string error)
+    {
+        return JsonSerializer.Serialize(new { ok = false, code = code, error = error });
+    }
+
+    private sealed class ThaiSqlite : IDisposable
+    {
+        private IntPtr handle;
+        private const string Library = "winsqlite3.dll";
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_open_v2(byte[] path, out IntPtr db, int flags, IntPtr vfs);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_close_v2(IntPtr db);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_busy_timeout(IntPtr db, int milliseconds);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern IntPtr sqlite3_errmsg(IntPtr db);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_prepare_v2(IntPtr db, byte[] sql, int length, out IntPtr statement, IntPtr tail);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_bind_text(IntPtr statement, int index, byte[] text, int length, IntPtr destructor);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_step(IntPtr statement);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern int sqlite3_finalize(IntPtr statement);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern IntPtr sqlite3_column_text(IntPtr statement, int index);
+        [System.Runtime.InteropServices.DllImport(Library, CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        private static extern long sqlite3_column_int64(IntPtr statement, int index);
+
+        private static byte[] Bytes(string value) { return Encoding.UTF8.GetBytes(value + "\0"); }
+        private static string ReadUtf8(IntPtr pointer)
+        {
+            if (pointer == IntPtr.Zero) return "";
+            int length = 0;
+            while (System.Runtime.InteropServices.Marshal.ReadByte(pointer, length) != 0) length++;
+            byte[] bytes = new byte[length];
+            System.Runtime.InteropServices.Marshal.Copy(pointer, bytes, 0, length);
+            return Encoding.UTF8.GetString(bytes);
+        }
+        internal ThaiSqlite(string path)
+        {
+            // Read/write existing databases only. A typo must never create an empty store.
+            int result = sqlite3_open_v2(Bytes(path), out handle, 2 | 0x10000, IntPtr.Zero);
+            try { Check(result); Check(sqlite3_busy_timeout(handle, 30000)); Exec("PRAGMA foreign_keys=ON"); }
+            catch { Dispose(); throw; }
+        }
+        private void Check(int result)
+        {
+            if (result != 0) throw new IOException("SQLite " + result + ": " + ReadUtf8(sqlite3_errmsg(handle)));
+        }
+        internal Statement Prepare(string sql, params string[] parameters)
+        {
+            IntPtr statement;
+            Check(sqlite3_prepare_v2(handle, Bytes(sql), -1, out statement, IntPtr.Zero));
+            try
+            {
+                for (int i = 0; i < parameters.Length; i++)
+                    Check(sqlite3_bind_text(statement, i + 1, Bytes(parameters[i]), -1, new IntPtr(-1)));
+                return new Statement(this, statement);
+            }
+            catch { sqlite3_finalize(statement); throw; }
+        }
+        internal void Exec(string sql) { using (var statement = Prepare(sql)) { while (statement.Step()) {} } }
+        internal string Scalar(string sql, params string[] parameters)
+        {
+            using (var statement = Prepare(sql, parameters)) return statement.Step() ? statement.Text(0) : "";
+        }
+        public void Dispose()
+        {
+            if (handle != IntPtr.Zero) { sqlite3_close_v2(handle); handle = IntPtr.Zero; }
+        }
+        internal sealed class Statement : IDisposable
+        {
+            private readonly ThaiSqlite owner;
+            private IntPtr statement;
+            internal Statement(ThaiSqlite owner, IntPtr statement) { this.owner = owner; this.statement = statement; }
+            internal bool Step()
+            {
+                int result = sqlite3_step(statement);
+                if (result == 100) return true;
+                if (result == 101) return false;
+                owner.Check(result);
+                return false;
+            }
+            internal string Text(int index) { return ReadUtf8(sqlite3_column_text(statement, index)); }
+            internal long Number(int index) { return sqlite3_column_int64(statement, index); }
+            public void Dispose()
+            {
+                if (statement != IntPtr.Zero) { sqlite3_finalize(statement); statement = IntPtr.Zero; }
+            }
+        }
+    }
+
     private static string ConsumeUzbekistan()
     {
         string root = AppDomain.CurrentDomain.BaseDirectory;
@@ -1950,7 +2681,8 @@ public static class StripeAutofillNativeHost
 
     private static string GetResultsCardFile()
     {
-        return ResultsCardFile;
+        string overridePath = Environment.GetEnvironmentVariable("SAF_RESULTS_CARD_FILE");
+        return string.IsNullOrWhiteSpace(overridePath) ? ResultsCardFile : overridePath;
     }
 
     internal static bool TryConsumeFirstValidResultsCard(

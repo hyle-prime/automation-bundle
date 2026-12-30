@@ -53,12 +53,18 @@ export function resolveGoLoginCreationProfile(
       resolution: profile.resolution, startUrl: profile.startUrl }),
     ...languageLayer(profile.advanced ?? {})
   };
+  const os = profile.os ?? settings.os ?? "Windows 11";
+  if (os === "Mac ARM") Object.assign(advanced, {
+    timezone: "Asia/Bangkok", webrtc: "off", geolocation: "prompt",
+    geolocationBasedOnIp: false, geolocationLatitude: 13.7563,
+    geolocationLongitude: 100.5018, geolocationAccuracy: 10
+  });
   if (advanced.webrtc === "real") throw new Error("GoLogin Create does not expose WebRTC real; select based-on-ip or off.");
   if (advanced.languageBasedOnIp) { delete advanced.language; delete advanced.acceptLanguage; }
   if (advanced.mediaDeviceMasking === false) {
     delete advanced.videoInputs; delete advanced.audioInputs; delete advanced.audioOutputs;
   }
-  return ProfileSchema.parse({ ...profile, os: profile.os ?? settings.os ?? "Windows 11", advanced });
+  return ProfileSchema.parse({ ...profile, os, advanced });
 }
 
 export function goLoginCreationSummary(settings?: GoLoginCreationSettings): Array<[string, string]> {
@@ -66,7 +72,10 @@ export function goLoginCreationSummary(settings?: GoLoginCreationSettings): Arra
   const a = profile.advanced;
   return [
     ["OS", profile.os ?? "Generated"], ["Languages", a.languageBasedOnIp ? "Based on IP" : a.language ?? "Generated"],
-    ["Timezone", a.timezone ?? "Generated"], ["Geolocation", `${a.geolocation} / ${a.geolocationBasedOnIp ? "IP" : "Manual"}`],
+    ["Timezone", a.timezone ?? "Generated"], ["Geolocation", a.geolocationBasedOnIp
+      ? `${a.geolocation} / IP`
+      : `${a.geolocation} / Manual${a.geolocationLatitude !== undefined && a.geolocationLongitude !== undefined
+        ? ` (${a.geolocationLatitude}, ${a.geolocationLongitude}; ${a.geolocationAccuracy} m)` : ""}`],
     ["WebRTC", a.webrtc ?? "Generated"], ["Screen", a.resolution ?? "GoLogin generated"],
     ["CPU / RAM", `${a.cpuThreads ?? "generated"} / ${a.ramGb ?? "generated"}`],
     ["UA / Orbita", `${a.userAgent ? "Explicit UA" : "Generated UA"} / ${a.orbitaVersion ?? "selected by GoLogin"}`],

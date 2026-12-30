@@ -215,12 +215,43 @@ internal static class GlaChatGptNativeRelay
     try
     {
       var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+#if AUTO_CREATE_NOI_COMPANION
+      // The companion relay has a distinct identity and must never inherit a
+      // legacy bridge's override from the browser process environment.
+      var path = Path.Combine(localAppData, "GLA ChatGPT Login Helper", "bridge-auth-noi-companion.json");
+#else
       var configuredPath = Environment.GetEnvironmentVariable("GLA_CHATGPT_BRIDGE_AUTH_PATH");
       var path = string.IsNullOrWhiteSpace(configuredPath)
         ? Path.Combine(localAppData, "GLA ChatGPT Login Helper", "bridge-auth.json")
         : configuredPath;
-      if (!File.Exists(path)) return null;
-      return Json.DeserializeObject(File.ReadAllText(path, Encoding.UTF8)) as Dictionary<string, object>;
+#endif
+      // Read a single immutable generation. Share delete with the atomic
+      // publisher and release the handle before parsing or doing any IPC.
+      for (int attempt = 0; ; attempt++)
+      {
+        string snapshot;
+        try
+        {
+          // Older publishers have no gate. For those, retain the atomic
+          // snapshot path. A gate's mere existence never means it is held.
+          using (var gate = File.Exists(path + ".gate")
+            // Concurrent readers may share this handle. A publisher opens
+            // for write, which is incompatible in either acquisition order.
+            ? new FileStream(path + ".gate", FileMode.Open, FileAccess.Read, FileShare.Read)
+            : null)
+          using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+          using (var reader = new StreamReader(file, Encoding.UTF8))
+            snapshot = reader.ReadToEnd();
+        }
+        catch (IOException error)
+        {
+          int code = error.HResult & 0xffff;
+          if ((code != 32 && code != 33) || attempt >= 3) return null;
+          System.Threading.Thread.Sleep(10 << attempt);
+          continue;
+        }
+        return Json.DeserializeObject(snapshot) as Dictionary<string, object>;
+      }
     }
     catch
     {

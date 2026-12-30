@@ -8,7 +8,7 @@ const { spawn } = require('node:child_process');
 
 const executable = process.env.SAF_NATIVE_HOST_EXE
   ? path.resolve(process.env.SAF_NATIVE_HOST_EXE)
-  : path.resolve(__dirname, '..', 'stripe_autofill_native_host.exe');
+  : path.resolve(__dirname, '..', 'work', 'stripe_host_check.exe');
 
 function invoke(request, env) {
   return new Promise((resolve, reject) => {

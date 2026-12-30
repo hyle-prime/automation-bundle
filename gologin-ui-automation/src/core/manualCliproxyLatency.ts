@@ -94,7 +94,7 @@ async function readBody(response: Response): Promise<string> {
   return Buffer.concat(parts).toString("utf8");
 }
 
-type Probe = (proxy: string, protocol: "http" | "socks5") => Promise<number | null>;
+export type CliproxyProbe = (proxy: string, protocol: "http" | "socks5", signal?: AbortSignal) => Promise<number | null>;
 
 export function latencyCurlArgs(proxy: string, protocol: "http" | "socks5"): string[] {
   return ["--disable", "--silent", "--head", "--noproxy", "", "--proto", "=https", "--max-redirs", "0",
@@ -102,15 +102,18 @@ export function latencyCurlArgs(proxy: string, protocol: "http" | "socks5"): str
     "--connect-timeout", "5", "--max-time", "8", "--output", "NUL",
     "--write-out", "%{http_code} %{time_starttransfer}", "--url", target];
 }
-const measure: Probe = (proxy, protocol) => new Promise((resolve, reject) => {
+export const probeCliproxyEndpoint: CliproxyProbe = (proxy, protocol, signal) => new Promise((resolve, reject) => {
   const curl = win32.join(process.env.SystemRoot || "C:\\Windows", "System32", "curl.exe");
   const env = { ...process.env };
   for (const k of Object.keys(env)) {
     if (/^(?:(?:all|http|https|no)_proxy|sslkeylogfile|qlogdir)$/i.test(k)) delete env[k];
   }
-  execFile(curl, latencyCurlArgs(proxy, protocol), {
+  if (signal?.aborted) { reject(signal.reason ?? new Error("Proxy probe stopped.")); return; }
+  const child = execFile(curl, latencyCurlArgs(proxy, protocol), {
     windowsHide: true, timeout: 10000, maxBuffer: 8192, encoding: "utf8", env
   }, (error, stdout) => {
+    signal?.removeEventListener("abort", onAbort);
+    if (signal?.aborted) { reject(signal.reason ?? new Error("Proxy probe stopped.")); return; }
     if (error && (error as NodeJS.ErrnoException).code === "ENOENT") {
       reject(new Error("Không tìm thấy curl.exe của Windows.")); return;
     }
@@ -118,11 +121,17 @@ const measure: Probe = (proxy, protocol) => new Promise((resolve, reject) => {
     const ms = m ? Number(m[1]) * 1000 : NaN;
     resolve(!error && Number.isFinite(ms) ? Math.round(ms * 100) / 100 : null);
   });
+  // Keep the batch gate while Windows is still terminating curl.
+  const onAbort = () => { child.kill(); };
+  signal?.addEventListener("abort", onAbort, { once: true });
+  if (signal?.aborted) onAbort();
 });
 
 export async function rankCliproxy(
-  input: unknown, deps: { fetch?: typeof fetch; probe?: Probe; onProgress?: (snapshot: CliproxyProgress) => void } = {}
+  input: unknown, deps: { fetch?: typeof fetch; probe?: CliproxyProbe; onProgress?: (snapshot: CliproxyProgress) => void;
+    signal?: AbortSignal } = {}
 ): Promise<RankCliproxyResult> {
+  deps.signal?.throwIfAborted();
   const req = validatedRequest(input);
   let rows: CliproxyProgress["rows"] = [];
   let completed = 0;
@@ -143,8 +152,11 @@ export async function rankCliproxy(
       format: "n", type: "txt" }).toString();
     let text: string;
     try {
+      const fetchSignal = deps.signal
+        ? AbortSignal.any([deps.signal, AbortSignal.timeout(12000)])
+        : AbortSignal.timeout(12000);
       const response = await (deps.fetch || fetch)(url, {
-        method: "GET", redirect: "error", signal: AbortSignal.timeout(12000), credentials: "omit",
+        method: "GET", redirect: "error", signal: fetchSignal, credentials: "omit",
         cache: "no-store", headers: { Accept: "text/plain" }
       });
       text = await readBody(response);
@@ -156,14 +168,14 @@ export async function rankCliproxy(
 
     let cursor = 0;
     let fatal: Error | undefined;
-    const probe = deps.probe || measure;
+    const probe = deps.probe || probeCliproxyEndpoint;
     async function worker() {
-      while (!fatal && cursor < rows.length) {
+      while (!fatal && !deps.signal?.aborted && cursor < rows.length) {
         const row = rows[cursor++];
         row.status = "running";
         publish("measuring");
         try {
-          const ms = await probe(row.proxy, req.protocol);
+          const ms = await probe(row.proxy, req.protocol, deps.signal);
           if (ms !== null && Number.isFinite(ms) && ms >= 0) {
             row.status = "ok";
             row.ms = ms;
@@ -177,6 +189,7 @@ export async function rankCliproxy(
       }
     }
     await Promise.all(Array.from({ length: Math.min(6, rows.length) }, worker));
+    if (deps.signal?.aborted) throw deps.signal.reason ?? new Error("Proxy probe stopped.");
     if (fatal) throw fatal;
     const ranked = rows.flatMap(({ proxy, ms }) => ms === null ? [] : [{ proxy, ms }])
       .sort((a, b) => a.ms - b.ms);

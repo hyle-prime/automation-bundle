@@ -173,7 +173,7 @@ export function registrationLaunchArgs(original: string, port: number): string {
   ].join("\n");
 }
 
-async function chooseLoopbackPort(): Promise<number> {
+export async function chooseLoopbackPort(): Promise<number> {
   return new Promise<number>((resolvePort, reject) => {
     const server = createServer();
     server.unref();

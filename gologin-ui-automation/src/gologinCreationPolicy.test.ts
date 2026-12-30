@@ -7,6 +7,7 @@ test("creation leaves Advanced unopened when only location tabs have work", () =
   assert.equal(needsAdvancedCreationTab({}), false);
   assert.equal(needsAdvancedCreationTab({ timezone: "auto", geolocation: "prompt", geolocationBasedOnIp: false }), false);
   assert.equal(needsAdvancedCreationTab({ timezone: "auto", startUrl: undefined }), false);
+  assert.equal(needsAdvancedCreationTab({ geolocationLatitude: 13.7563, geolocationLongitude: 100.5018, geolocationAccuracy: 10 }), false);
 });
 
 test("creation still visits Advanced for every explicit clear value and the resolved operator baseline", () => {
@@ -23,6 +24,20 @@ test("GoLogin reviewed baseline preserves generated hardware and renderer modes"
   assert.equal(p.advanced.potentiallyVulnerablePlugins, false);
   for (const key of ["userAgent", "cpuThreads", "ramGb", "resolution", "canvas", "clientRects", "audioContext", "webglImage", "orbitaVersion", "indexedDb"] as const) assert.equal(p.advanced[key], undefined);
   assert.equal(p.advanced.dns, ""); assert.deepEqual(p.advanced.launchArgs, []);
+});
+test("Mac ARM uses the requested Bangkok location and disables WebRTC", () => {
+  const mac = resolveGoLoginCreationProfile({ name: "mac" }, { os: "Mac ARM" });
+  assert.equal(mac.advanced.webrtc, "off");
+  assert.equal(mac.advanced.timezone, "Asia/Bangkok");
+  assert.equal(mac.advanced.geolocation, "prompt");
+  assert.equal(mac.advanced.geolocationBasedOnIp, false);
+  assert.equal(mac.advanced.geolocationLatitude, 13.7563);
+  assert.equal(mac.advanced.geolocationLongitude, 100.5018);
+  assert.equal(mac.advanced.geolocationAccuracy, 10);
+  const windows = resolveGoLoginCreationProfile({ name: "windows" }, { os: "Windows 11" });
+  assert.equal(windows.advanced.webrtc, "based-on-ip");
+  assert.equal(windows.advanced.timezone, "based-on-ip");
+  assert.equal(windows.advanced.geolocationBasedOnIp, true);
 });
 test("explicit false, zero and clear values survive profile precedence", () => {
   const p = resolveGoLoginCreationProfile({ name: "test", language: "de-DE,de", startUrl: "https://example.com",

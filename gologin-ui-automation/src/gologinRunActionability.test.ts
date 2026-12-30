@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium, type Locator, type Page } from "playwright";
 import { existsSync } from "node:fs";
-import { ProfileStartClickError, requestProfileStart, uncoverRunFromObservedFooter } from "./gologin/profileRuntime.js";
+import { ProfileStartClickError, requestProfileStart, stopOwnedVerifiedProfile, uncoverRunFromObservedFooter } from "./gologin/profileRuntime.js";
+import { dispatchProfileStartRequests, shouldRetryProfileStartDispatch } from "./core/chatgptLoginBatchService.js";
 
 const id = "1234567890abcdef12345678";
 const name = "run-actionability-fixture";
@@ -185,13 +186,26 @@ test("a changed profile ID after footer recovery forbids Run", async () => {
   assert.equal(f.scrollMutations(), 1);
   assert.equal(f.clicks(), 0);
 });
-test("footer recovery which remains occluded is nonretryable and never clicks", async () => {
+test("footer recovery which remains occluded is a bounded pre-dispatch retry and never clicks", async () => {
   const f = footerFixture({ remainsOccluded: true });
   const result = await requestProfileStart(f.page, name, 0, { expectedProfileId: id });
   assert.equal(result.runControlReason, "occluded");
-  assert.equal(result.retryable, false);
+  assert.equal(result.retryable, true);
   assert.equal(f.scrollMutations(), 1);
   assert.equal(f.clicks(), 0);
+});
+
+test("a late-rendered Run after footer recovery dispatches exactly once", async () => {
+  const blocked = footerFixture({ remainsOccluded: true });
+  const ready = fixture("ready");
+  let attempts = 0;
+  const results = await dispatchProfileStartRequests({ items: [name], retryWindowMs: 1000, maxRetryRounds: 2, retryDelayMs: 5,
+    shouldRetry: shouldRetryProfileStartDispatch,
+    request: async () => requestProfileStart(++attempts === 1 ? blocked.page : ready.page, name, 0, { expectedProfileId: id }) });
+  assert.equal(results[0]?.value?.status, "requested");
+  assert.equal(attempts, 2);
+  assert.equal(blocked.clicks(), 0);
+  assert.equal(ready.clicks(), 1);
 });
 test("a row which becomes running after recovery is not clicked again", async () => {
   const f = footerFixture({ becomeRunning: true });
@@ -327,4 +341,56 @@ test("four visible Run controls dispatch without Search waits across row replace
     console.log(JSON.stringify({ kind: "run-batch-no-search", elapsedMs: Date.now()-started,
       clickIntervalsMs: runs.slice(1).map((run,i)=>Math.round(run.time-runs[i]!.time)), searchCalls }));
   } finally { await browser.close(); }
+});
+
+test("Auto Create Stop is fenced by the exact profile ID and confirms the replacement row", { skip: !existsSync(chromiumExecutable) }, async () => {
+  const browser = await chromium.launch({ executablePath: chromiumExecutable, headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`<div class="gologin-table-row"><div>${name}</div>
+      <div data-status-cell-id="${id}"><button id="stop">Stop</button><span id="status">running</span></div></div>
+      <script>document.querySelector('#stop').addEventListener('click',()=>{
+        document.querySelector('#stop').textContent='Run'; document.querySelector('#status').textContent='ready';
+      });</script>`);
+    const operationToken = "owned-stop-operation";
+    assert.equal(await stopOwnedVerifiedProfile(page, {
+      identity: { profileName: name, profileId: id, status: "running" },
+      operationToken, startedByOperation: true
+    }, operationToken, 1_000), "stopped");
+    assert.equal(await page.locator("#stop").textContent(), "Run");
+  } finally { await browser.close(); }
+});
+
+test("Auto Create Stop rejects a mismatched operation token before touching the UI", async () => {
+  const page = {} as Page;
+  await assert.rejects(stopOwnedVerifiedProfile(page, {
+    identity: { profileName: name, profileId: id, status: "running" },
+    operationToken: "owner-a", startedByOperation: true
+  }, "owner-b", 1_000), /ownership was not verified/);
+});
+
+test('Stop reports only proven pre-dispatch failures as retryable; lost post-click ACK stays uncertain', { skip: !existsSync(chromiumExecutable) }, async()=>{
+  const browser=await chromium.launch({executablePath:chromiumExecutable,headless:true});
+  try {
+    const page=await browser.newPage();
+    await page.setContent(`<div class="gologin-table-row"><div>${name}</div><div data-status-cell-id="${id}"><button id="stop">Stop</button><span>running</span></div></div>
+      <script>window.stopCount=0;document.querySelector('#stop').onclick=()=>{window.stopCount++;};</script>`);
+    const owner={identity:{profileName:name,profileId:id,status:'running' as const},operationToken:'owned-stop',startedByOperation:true as const};
+    await assert.rejects(stopOwnedVerifiedProfile(page,owner,'owned-stop',1000,()=>true,async()=>false),{code:'AUTO_CREATE_STOP_NOT_DISPATCHED'});
+    assert.equal(await page.evaluate(()=>(window as any).stopCount),0);
+    await assert.rejects(stopOwnedVerifiedProfile(page,owner,'owned-stop',1000,()=>true,async()=>{throw Error('inventory unavailable');}),{code:'AUTO_CREATE_STOP_NOT_DISPATCHED'});
+    assert.equal(await page.evaluate(()=>(window as any).stopCount),0);
+    await assert.rejects(stopOwnedVerifiedProfile(page,owner,'owned-stop',1000,()=>true,async()=>{
+      await page.locator('[data-status-cell-id]').evaluate(el=>el.setAttribute('data-status-cell-id','f'.repeat(24)));
+      return true;
+    }),{code:'AUTO_CREATE_STOP_NOT_DISPATCHED'});
+    assert.equal(await page.evaluate(()=>(window as any).stopCount),0,'explicit renderer rejection did not click');
+    await page.locator('[data-status-cell-id]').evaluate((el,id)=>el.setAttribute('data-status-cell-id',id),id);
+    const ack=Error('synthetic lost Stop acknowledgement');
+    const wait=page.waitForFunction.bind(page);
+    page.waitForFunction=((fn:any,arg:any,options:any)=>arg?.name===name && arg?.id===id
+      ? Promise.reject(ack) : wait(fn,arg,options)) as typeof page.waitForFunction;
+    await assert.rejects(stopOwnedVerifiedProfile(page,owner,'owned-stop',1000,()=>true,async()=>true),e=>e===ack);
+    assert.equal(await page.evaluate(()=>(window as any).stopCount),1);
+  } finally {await browser.close();}
 });

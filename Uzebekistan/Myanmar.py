@@ -39,8 +39,7 @@ def generate_batch(prefix: str, count: int = 50) -> list:
 if __name__ == "__main__":
     # Prefix 11 số
     BIN_PREFIX = "626230"
-    from portable_paths import module_file
-    output_path = module_file("Myanmar_card.txt")
+    output_path = r"C:\New_folder\Code\python\stripe-autofill-reuse-billing\Myanmar_card.txt"
     
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     

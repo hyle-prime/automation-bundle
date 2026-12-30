@@ -173,6 +173,7 @@ export type AppPage =
   | "config"
   | "dry-run"
   | "create"
+  | "auto-create"
   | "register"
   | "verify-student"
   | "proxy-extractor"
@@ -183,6 +184,13 @@ export type AppPage =
   | "windows"
   | "results"
   | "settings";
+
+// Older settings files and open renderers may still include private gateway data.
+export function withoutLegacyNoiProxy(settings: RuntimeSettings): RuntimeSettings {
+  const clean: RuntimeSettings & { noiProxy?: unknown } = { ...settings };
+  delete clean.noiProxy;
+  return clean;
+}
 
 export interface RuntimeSettings {
   browserProvider: BrowserProvider;

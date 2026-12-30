@@ -93,10 +93,10 @@ test("auto watcher coalesces a burst and arranges the latest six-window set once
   });
 
   watcher.start();
-  // Emit one burst in the same event-loop turn: a busy machine can delay a
-  // short sleep past the debounce deadline and legitimately split the burst.
   emit!(signalFor(2));
+  await delay(2);
   emit!(signalFor(4));
+  await delay(2);
   emit!(signalFor(6));
   await waitFor(() => calls.length === 1);
   await delay(20);

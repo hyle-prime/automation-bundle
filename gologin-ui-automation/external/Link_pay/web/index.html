@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>V6 · Link Pay tự học và thử quy tắc</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <div class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">Σ</span> V6 · LINK PAY TỰ HỌC</div>
+    <span class="local-label">Chạy trên máy của bạn</span>
+  </div>
+
+  <header>
+    <p class="eyebrow">THÊM KẾT QUẢ VÀO FILE · XEM DỰ ĐOÁN KHI CẦN</p>
+    <h1>Dữ liệu mới. Ước tính cập nhật.</h1>
+    <p>Bạn chỉ cần append kết quả đã thử xong vào <code>link_result.txt</code>. Hệ thống tự nhận dữ liệu và học lại; nhập link ở đây chỉ để xem dự đoán.</p>
+  </header>
+
+  <section class="sync-panel state-waiting" id="sync-panel" aria-labelledby="sync-title">
+    <div class="sync-top">
+      <div><h2 id="sync-title">Đang kết nối bộ xử lý…</h2><p id="sync-message" role="status" aria-live="polite">Đang đọc trạng thái và mô hình hiện có.</p></div>
+      <button type="button" class="button compact" id="refresh-status">Làm mới trạng thái</button>
+    </div>
+    <p class="file-path" id="source-path"></p>
+    <div class="sync-meta"><span id="last-sync">Đồng bộ: —</span><span id="duplicate-count"></span></div>
+  </section>
+  <p class="notice danger" id="connection-warning" role="alert" hidden></p>
+  <p class="notice warning" id="prediction-warning" role="status" hidden></p>
+  <p class="notice warning" id="forecast-warning" role="status" hidden></p>
+
+  <section class="metrics" aria-label="Dữ liệu mô hình đã tiếp nhận">
+    <div class="metric good"><span class="metric-label">Đã học</span><strong id="trained-count">—</strong><span class="metric-note">link khác nhau</span></div>
+    <div class="metric"><span class="metric-label">Thành công</span><strong id="success-count">—</strong><span class="metric-note">kết quả có X</span></div>
+    <div class="metric"><span class="metric-label">Thất bại</span><strong id="fail-count">—</strong><span class="metric-note">kết quả không có X</span></div>
+    <div class="metric"><span class="metric-label">Phiên bản đang dùng</span><strong class="version" id="model-version">—</strong><span class="metric-note" id="model-policy-note">Đang đọc chính sách dự đoán</span></div>
+  </section>
+
+  <div class="work">
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <form id="predict-form">
+        <div class="label-row"><label id="input-title" for="links">Link cần dự đoán</label><span>Mỗi dòng một link hoặc ID</span></div>
+        <textarea id="links" name="links" rows="7" maxlength="262144" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="input-help" placeholder="Dán link checkout hoặc mã oaics_… vào đây"></textarea>
+        <p class="help" id="input-help">Tối đa 1.000 dòng. Dấu X khi dán vào đây không được dùng làm kết quả để học. Dự đoán đầu tiên đủ điều kiện được lưu cục bộ để đối chiếu sau này. Ctrl + Enter để tính.</p>
+        <div class="actions"><button class="button primary" type="submit" id="predict-button">Xem dự đoán</button><button class="button quiet" type="button" id="clear-input">Xóa nội dung</button><span class="help" id="request-state" aria-live="polite"></span></div>
+      </form>
+    </section>
+    <aside class="panel explanation" aria-labelledby="model-title">
+      <span class="pill" id="prediction-model-badge">MÔ HÌNH CHÍNH</span>
+      <h2 id="model-title">Trọng số · mô hình chính</h2>
+      <p id="prediction-model-description">Ước tính từ 20 biến đầu vào với giới hạn trọng số L2; hệ số được học lại từ các kết quả đang có trong file.</p>
+      <p class="formula" id="prediction-model-formula">p = 1 / (1 + exp(−tổng trọng số))</p>
+      <p id="prediction-model-note">Chính sách mới cần được kiểm chứng trên các link tiếp theo. Khi chưa có đủ hai loại kết quả, mô hình dùng tỷ lệ chung và ghi rõ dự phòng.</p>
+    </aside>
+  </div>
+
+  <p class="notice warning"><strong>Đây là xác suất ước tính theo mô hình, chưa phải mức bảo đảm thanh toán.</strong> Khoảng 95% chỉ có điều kiện theo giả định mô hình; chưa bao gồm thiên lệch chọn quy tắc và chọn mẫu. Dữ liệu cũ khớp tốt chưa chứng minh link mới sẽ thành công.</p>
+
+  <section class="results-section" aria-labelledby="results-title">
+    <div class="section-heading">
+      <div><h2 id="results-title">Kết quả dự đoán</h2><p class="help" id="result-summary" aria-live="polite">Chưa có dự đoán. Dán link và bấm “Xem dự đoán”.</p></div>
+      <div class="result-tools">
+        <label class="control-label" for="prediction-model">Xem theo <select id="prediction-model"><option value="primary" selected>Mô hình chính · trọng số</option><option value="adaptive_v4">V4 · tham chiếu</option><option value="logistic">Trọng số · đối chiếu</option></select></label>
+        <label class="control-label" for="selection-threshold">Ngưỡng lọc <span class="threshold-input"><input id="selection-threshold" type="number" min="0" max="100" step="1" value="60" inputmode="decimal" aria-describedby="selection-help"><span>%</span></span></label>
+        <label class="check"><input type="checkbox" id="only-selected"><span id="only-selected-label">Chỉ xem trên 60%</span></label>
+        <label class="sort-label" for="sort-order"><span class="sr-only">Sắp xếp kết quả</span><select id="sort-order"><option value="input">Theo thứ tự nhập</option><option value="probability">Xác suất cao trước</option></select></label>
+        <button class="button compact" type="button" id="copy-selected" disabled>Sao chép mục trên 60%</button>
+        <button class="button compact" type="button" id="export-csv" disabled>Xuất CSV</button>
+      </div>
+    </div>
+    <p class="help controls-note" id="selection-help">Ngưỡng chỉ lọc kết quả hiển thị; tăng ngưỡng không bảo đảm thanh toán thành công. Chọn mô hình ở đây không thay đổi mô hình mặc định hay dữ liệu học.</p>
+    <p class="section-note" id="threshold-evidence" aria-live="polite" hidden></p>
+    <div class="empty" id="results-empty"><span class="empty-symbol" aria-hidden="true">⌕</span><p id="empty-message">Mỗi dự đoán sẽ ghi rõ phiên bản mô hình và số mẫu tham chiếu.</p></div>
+    <div class="table-wrap" id="prediction-table-wrap" tabindex="0" role="region" aria-label="Bảng dự đoán, có thể cuộn ngang" hidden>
+      <table class="prediction-table"><caption class="sr-only" id="prediction-caption">Xác suất mô hình và dữ liệu tham chiếu cho từng link</caption><thead><tr><th scope="col">XÁC SUẤT ƯỚC TÍNH</th><th scope="col">ID / Link</th><th scope="col">Dữ liệu tham chiếu</th><th scope="col">So sánh mô hình</th><th scope="col">Ghi chú</th></tr></thead><tbody id="prediction-body"></tbody></table>
+    </div>
+    <p class="help result-stamp" id="result-stamp"></p>
+    <p class="help" id="copy-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="evaluation-section" aria-labelledby="forecast-title">
+    <div class="section-heading"><div><p class="eyebrow">DỰ ĐOÁN KHI GỬI YÊU CẦU</p><h2 id="forecast-title">Đối chiếu với kết quả được ghi nhận sau đó</h2></div></div>
+    <p class="section-note">Lưu dự đoán đầu tiên khi link chưa có kết quả hoàn tất trong file. Nhật ký ghi mô hình và ngưỡng lúc gửi yêu cầu; không xác nhận bạn đã thanh toán hay chọn link đó. Đổi cách xem sau khi tính không đổi bản ghi đầu tiên.</p>
+    <p class="help" id="forecast-summary">Chưa có dự đoán đủ điều kiện được ghi nhận.</p>
+    <p class="notice warning" id="forecast-selected-summary" hidden></p>
+    <div class="table-wrap" id="forecast-table-wrap" tabindex="0" role="region" aria-label="Dự đoán giao diện được đối chiếu theo từng mô hình" hidden>
+      <table class="evaluation-table"><caption class="sr-only">Các dự đoán được tạo trước khi kết quả hoàn tất xuất hiện trong file; không thay thế bằng dự đoán lúc nhận kết quả.</caption><thead><tr><th scope="col">Chính sách / cách xem</th><th scope="col">Số mẫu</th><th scope="col">Ước tính TB</th><th scope="col">Thực tế</th><th scope="col">Brier ↓</th><th scope="col">Log loss ↓</th></tr></thead><tbody id="forecast-body"></tbody></table>
+    </div>
+    <p class="help">Chỉ đối chiếu sau khi kết quả được tiếp nhận. Nhãn bổ sung và link đã loại vẫn được giữ lịch sử; các bản ghi cũ lúc nhập kết quả không được chuyển vào nhật ký mới này.</p>
+  </section>
+
+  <section class="evaluation-section" aria-labelledby="evaluation-title">
+    <div class="section-heading"><div><p class="eyebrow">CHẤM TRƯỚC · HỌC SAU</p><h2 id="evaluation-title">Kiểm tra trên dữ liệu mới</h2></div><span class="pill neutral" id="evaluated-count">Chưa có lô mới</span></div>
+    <p class="section-note">Mỗi lô mới được chấm bằng mô hình trước cập nhật, rồi mới đưa vào học. Đây là đánh giá trên dữ liệu chưa dùng huấn luyện, không phải bằng chứng dự đoán đã được phát hành trước lúc thanh toán.</p>
+    <p class="notice warning" id="label-revision-notice" hidden></p>
+    <p class="notice warning" id="dataset-membership-notice" hidden></p>
+    <p class="notice warning" id="primary-policy-note">Chính sách chính mới được theo dõi từ khi nâng cấp. Điểm của mô hình trọng số tham chiếu trước đây không được chuyển thành kết quả kiểm chứng của chính sách mới.</p>
+    <div class="evaluation-controls"><p class="help" id="evaluation-label-mode">Đánh giá theo nhãn hiện tại trong file.</p><label class="check"><input type="checkbox" id="original-labels"> Xem nhãn lúc tiếp nhận</label></div>
+    <p class="notice warning" id="evaluation-calibration" hidden></p>
+    <div class="empty compact-empty" id="evaluation-empty">Chưa có lô mới để đánh giá. Dữ liệu ban đầu chỉ dùng để huấn luyện.</div>
+    <div class="table-wrap" id="evaluation-table-wrap" tabindex="0" role="region" aria-label="So sánh mô hình trên các lô mới" hidden>
+      <table class="evaluation-table"><caption class="sr-only">So sánh dự đoán đã lưu với kết quả thực tế; Brier và log loss càng thấp càng tốt. Nhóm trên 60% dùng điều kiện lớn hơn 60%.</caption><thead><tr><th scope="col">Mô hình</th><th scope="col">Số mẫu</th><th scope="col">Ước tính TB</th><th scope="col">Thực tế</th><th scope="col">Brier ↓</th><th scope="col">Log loss ↓</th><th scope="col">Thành công trong mục trên 60%</th></tr></thead><tbody id="evaluation-body"></tbody></table>
+    </div>
+    <p class="help" id="evaluation-note">Brier và log loss càng thấp càng tốt. Tỷ lệ thành công chỉ phản ánh các link đã thử và ghi nhận.</p>
+  </section>
+
+  <details class="advanced" id="dataset-events-details" hidden><summary>Lịch sử loại và khôi phục link trong dữ liệu học</summary><div class="inside"><p class="section-note">Xóa dòng khỏi file sẽ loại link khỏi lần học tiếp theo. Thêm lại cùng ID sẽ khôi phục dữ liệu học, không tính thành một mẫu kiểm tra mới. Dự đoán và điểm đánh giá lịch sử vẫn giữ cả những link đã loại.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Lịch sử loại và khôi phục link"><table class="revisions-table"><thead><tr><th scope="col">Phát hiện</th><th scope="col">ID rút gọn</th><th scope="col">Thay đổi</th><th scope="col">Phiên bản</th></tr></thead><tbody id="dataset-events-body"></tbody></table></div></div></details>
+
+  <details class="advanced" id="revisions-details" hidden><summary>Lịch sử cập nhật nhãn kết quả</summary><div class="inside"><p class="section-note">Nhãn hiện tại trong file là kết quả cuối cùng cho mỗi ID. Mỗi thay đổi được ghi lại; xác suất, phiên bản và nhãn lúc tiếp nhận của các dự đoán cũ được giữ nguyên.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Lịch sử thay đổi nhãn kết quả"><table class="revisions-table"><thead><tr><th scope="col">Phát hiện</th><th scope="col">ID rút gọn</th><th scope="col">Nhãn trước</th><th scope="col">Nhãn sau thay đổi</th><th scope="col">Phiên bản</th></tr></thead><tbody id="revisions-body"></tbody></table></div></div></details>
+
+  <details class="advanced"><summary>Bộ luật mới đang chạy song song · V6</summary><div class="inside"><p class="section-note" id="rule-lab-summary">Đang đọc bộ luật thử nghiệm.</p><p class="help">Đã so sánh 1.927 quy tắc và 108 cấu hình trên dữ liệu cung cấp. Ứng viên chọn trên 17 kết quả đầu không vượt mô hình chính ở 8 kết quả giữ riêng. Vì vậy bộ lọc chính chưa thay đổi; bộ luật mới chỉ chấm song song và được kiểm chứng từ các kết quả tiếp theo.</p><p class="help" id="rule-lab-evaluation"></p><div class="table-wrap" id="rule-lab-weights-wrap" tabindex="0" role="region" aria-label="Trọng số các luật thử nghiệm" hidden><table class="weights-table"><thead><tr><th scope="col">Quy tắc được chọn trong tập học</th><th scope="col">Hệ số log-odds</th></tr></thead><tbody id="rule-lab-weights"></tbody></table></div><p class="help">Chỉ xét luật có ít nhất 3 mẫu khớp và 3 mẫu không khớp, bỏ luật trùng/không thay đổi trong phần học. Sau đó chọn tối đa 16 luật và học trọng số L2 với C = 0,01. Các bước này không dùng nhãn của mẫu đang được dự đoán. Chi tiết có trong RULE_SEARCH_AUDIT.md của gói cập nhật.</p></div></details>
+  <details class="advanced"><summary>Trọng số đang học</summary><div class="inside"><p id="weights-message" class="section-note">Đang đọc trạng thái mô hình học trọng số.</p><p class="help">Hệ số đóng góp vào log-odds, không phải số điểm phần trăm. Hệ số dương làm tăng dự đoán khi đặc điểm xuất hiện; hệ số âm làm giảm. Mô hình giữ 16 biến ký tự thứ 6 và 4 tiêu chí phụ với giới hạn L2; bộ luật mở rộng được theo dõi riêng và chưa được chọn làm mặc định.</p><p class="formula" id="weight-intercept">Hệ số nền: — · C = 0,1</p><div class="table-wrap" id="weights-table-wrap" tabindex="0" role="region" aria-label="Trọng số mô hình đang học" hidden><table class="weights-table"><thead><tr><th scope="col">Đặc điểm</th><th scope="col">Hệ số</th></tr></thead><tbody id="weights-body"></tbody></table></div></div></details>
+  <details class="advanced"><summary>Thống kê theo ký tự thứ 6</summary><div class="inside"><p class="section-note">Các thống kê này thuộc phiên bản mô hình hiện tại, có thể mới hơn phiên bản của bảng dự đoán bạn đang xem.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Thống kê nhóm ký tự thứ 6"><table class="groups-table"><thead><tr><th scope="col">Ký tự</th><th scope="col">Số mẫu</th><th scope="col">Thành công</th><th scope="col">Thất bại</th><th scope="col">Ước tính nhóm</th><th scope="col">Khoảng 95%</th></tr></thead><tbody id="groups-body"></tbody></table></div></div></details>
+  <details class="advanced"><summary>Lịch sử các lô mới đã tiếp nhận</summary><div class="inside"><p class="section-note">Thời điểm dưới đây là lúc chương trình tiếp nhận kết quả, không mặc nhiên là thời điểm thanh toán. Các dòng trùng không được tính thành mẫu mới.</p><div id="batch-empty" class="help">Chưa có lô mới.</div><div class="table-wrap" id="batches-table-wrap" tabindex="0" role="region" aria-label="Lịch sử cập nhật mô hình" hidden><table class="batches-table"><thead><tr><th scope="col">Tiếp nhận</th><th scope="col">Mẫu mới</th><th scope="col">Phiên bản trước</th><th scope="col">Phiên bản sau</th></tr></thead><tbody id="batches-body"></tbody></table></div></div></details>
+
+  <footer><p><strong>File kết quả:</strong> X = thành công · không có X = thất bại. Nếu ghi link khi chưa có kết quả, thêm PENDING hoặc ? trước lần lưu đầu; hoàn tất nhãn rồi xuống dòng và lưu. Nhãn bổ sung vẫn thuộc cùng một lần thử.</p><p>Bộ xử lý Python phải đang chạy để tự học. Bạn có thể đóng tab trình duyệt; đóng cửa sổ BAT sẽ dừng ứng dụng. Khi mở lại, dữ liệu chưa tiếp nhận sẽ được xử lý bù.</p></footer>
+  <noscript><p class="notice danger">Cần bật JavaScript để xem trạng thái và gửi yêu cầu dự đoán tới bộ xử lý cục bộ.</p></noscript>
+</main>
+</body>
+</html>

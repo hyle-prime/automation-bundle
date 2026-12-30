@@ -1,0 +1,214 @@
+import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile, access, unlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { AutomationCoordinator, lockOwnerMatchesObservedProcess } from "./core/automationCoordinator.js";
+
+test("automation coordinator serializes in-process operations", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-"));
+  const coordinator = new AutomationCoordinator(join(directory, "automation.lock"));
+  let active = 0;
+  let maxActive = 0;
+  try {
+    await Promise.all(["one", "two"].map((id) => coordinator.runExclusive(id, async () => {
+      active += 1;
+      maxActive = Math.max(maxActive, active);
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      active -= 1;
+    })));
+    assert.equal(maxActive, 1);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("automation coordinator refuses a live cross-process owner", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-live-"));
+  const lockPath = join(directory, "automation.lock");
+  await writeFile(lockPath, JSON.stringify({
+    version: 1,
+    ownerToken: "live-owner",
+    pid: process.pid,
+    operationId: "desktop-job",
+    createdAt: new Date().toISOString()
+  }));
+  try {
+    await assert.rejects(
+      () => new AutomationCoordinator(lockPath).runExclusive("cli-job", async () => undefined, { timeoutMs: 20 }),
+      (error: unknown) => (error as { code?: string }).code === "workspace_busy"
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+for (const fault of ["close", "unlink"]) {
+  test(`release ${fault} failure refuses the next mutation promptly instead of stranding the local gate`, async () => {
+    const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-release-"));
+    const path = join(directory, "automation.lock");
+    const coordinator = new AutomationCoordinator(path, async (_path, held) => {
+      await held.handle.close();
+      throw new Error(`fixture ${fault} failure`);
+    });
+    try {
+      await assert.rejects(coordinator.runExclusive("first", async () => "ok"), /fixture/);
+      let dispatched = false;
+      await assert.rejects(coordinator.runExclusive("next", async () => { dispatched = true; }), /reconciliation/);
+      assert.equal(dispatched, false);
+      await access(path);
+    } finally { await rm(directory, { recursive: true, force: true }); }
+  });
+}
+
+test("queued deadline and cancellation preserve tail continuity", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-queue-"));
+  const coordinator = new AutomationCoordinator(join(directory, "automation.lock"));
+  let release!: () => void, started!: () => void;
+  const ready = new Promise<void>(resolve => { started = resolve; });
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const first = coordinator.runExclusive("first", async () => { started(); await gate; });
+  try {
+    await ready;
+    await assert.rejects(coordinator.runExclusive("deadline", async () => assert.fail("must not execute"), { timeoutMs: 10 }), /deadline exceeded/);
+    const abort = new AbortController();
+    const cancelled = coordinator.runExclusive("cancel", async () => assert.fail("must not execute"), { signal: abort.signal });
+    abort.abort(new Error("fixture cancel"));
+    await assert.rejects(cancelled, /fixture cancel/);
+    const tail = coordinator.runExclusive("tail", async () => "ok");
+    release(); await first;
+    assert.equal(await tail, "ok");
+  } finally { release(); await first; await rm(directory, { recursive: true, force: true }); }
+});
+
+test("running deadline retains file ownership until the task settles and blocks later mutations", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-hung-"));
+  const path = join(directory, "automation.lock");
+  const coordinator = new AutomationCoordinator(path);
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  try {
+    await assert.rejects(coordinator.runExclusive("hung", async () => gate,
+      { timeoutMs: 100, taskTimeoutMs: 30 }), /deadline exceeded/);
+    await access(path);
+    await assert.rejects(coordinator.runExclusive("next", async () => assert.fail("unsafe")), /reconciliation/);
+    release();
+    for (let index = 0; index < 50; index++) {
+      try { await access(path); } catch { break; }
+      await new Promise(resolve => setTimeout(resolve, 2));
+    }
+    await assert.rejects(access(path));
+    assert.equal(await coordinator.runExclusive("reconciled-instance", async () => "ok"), "ok",
+      "the same coordinator may continue only after the ambiguous task settles and releases its lock");
+    assert.equal(await new AutomationCoordinator(path).runExclusive("new-instance", async () => "ok"), "ok");
+  } finally { release(); await rm(directory, { recursive: true, force: true }); }
+});
+
+test("release never removes a replacement owner's lock", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-owner-"));
+  const path = join(directory, "automation.lock");
+  try {
+    await new AutomationCoordinator(path).runExclusive("first", async () => {
+      await unlink(path);
+      await writeFile(path, JSON.stringify({ version: 1, ownerToken: "replacement", pid: process.pid,
+        operationId: "replacement", createdAt: new Date().toISOString() }));
+    });
+    await access(path);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("automation coordinator recovers a dead process lock without deleting live locks", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-stale-"));
+  const lockPath = join(directory, "automation.lock");
+  await writeFile(lockPath, JSON.stringify({
+    version: 1,
+    ownerToken: "dead-owner",
+    pid: 2147483647,
+    operationId: "dead-job",
+    createdAt: new Date(0).toISOString()
+  }));
+  try {
+    const result = await new AutomationCoordinator(lockPath).runExclusive("replacement", async () => "ok");
+    assert.equal(result, "ok");
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("automation coordinator recovers a legacy lock whose PID was reused", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-reused-pid-"));
+  const lockPath = join(directory, "automation.lock");
+  await writeFile(lockPath, JSON.stringify({
+    version: 1,
+    ownerToken: "stale-reused-owner",
+    pid: process.pid,
+    operationId: "old-desktop-job",
+    createdAt: new Date(0).toISOString()
+  }));
+  try {
+    const result = await new AutomationCoordinator(lockPath).runExclusive("replacement", async () => "ok");
+    assert.equal(result, "ok");
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("lock process identity distinguishes PID reuse for legacy and current locks", () => {
+  const observedStartedAtMs = Date.parse("2026-12-14T15:17:03.000Z");
+  assert.equal(lockOwnerMatchesObservedProcess({
+    version: 1,
+    ownerToken: "legacy-stale",
+    pid: 18_564,
+    operationId: "old-job",
+    createdAt: "2026-12-14T15:00:38.589Z"
+  }, observedStartedAtMs), false);
+  assert.equal(lockOwnerMatchesObservedProcess({
+    version: 1,
+    ownerToken: "legacy-live",
+    pid: 18_564,
+    operationId: "current-job",
+    createdAt: "2026-12-14T15:20:00.000Z"
+  }, observedStartedAtMs), true);
+  assert.equal(lockOwnerMatchesObservedProcess({
+    version: 2,
+    ownerToken: "v2-live",
+    pid: 18_564,
+    operationId: "current-job",
+    createdAt: "2026-12-14T15:20:00.000Z",
+    processStartedAt: "2026-12-14T15:17:03.000Z"
+  }, observedStartedAtMs), true);
+  assert.equal(lockOwnerMatchesObservedProcess({
+    version: 2,
+    ownerToken: "v2-stale",
+    pid: 18_564,
+    operationId: "old-job",
+    createdAt: "2026-12-14T15:00:38.589Z",
+    processStartedAt: "2026-12-14T14:59:00.000Z"
+  }, observedStartedAtMs), false);
+});
+
+test("proxy extraction can use an independent coordinator while an automation job holds its lock", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "gla-coordinator-independent-"));
+  const automation = new AutomationCoordinator(join(directory, "automation.lock"));
+  const extraction = new AutomationCoordinator(join(directory, "proxy-extraction.lock"));
+  let releaseAutomation!: () => void;
+  let markAutomationStarted!: () => void;
+  const automationStarted = new Promise<void>((resolve) => { markAutomationStarted = resolve; });
+  const holdAutomation = new Promise<void>((resolve) => { releaseAutomation = resolve; });
+  try {
+    const automationRun = automation.runExclusive("quick-create", async () => {
+      markAutomationStarted();
+      await holdAutomation;
+    });
+    await automationStarted;
+
+    const extractionResult = await extraction.runExclusive("proxy:extract:cliproxy", async () => "fetched");
+    assert.equal(extractionResult, "fetched");
+
+    releaseAutomation();
+    await automationRun;
+  } finally {
+    releaseAutomation?.();
+    await rm(directory, { recursive: true, force: true });
+  }
+});

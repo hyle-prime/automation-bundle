@@ -1,5 +1,10 @@
 (() => {
   const SAF_CONTENT_VERSION = '1.0.81';
+  const SAF_DOCUMENT_BOOT_ID = (() => {
+    try { return typeof globalThis.crypto?.randomUUID === 'function'
+      ? globalThis.crypto.randomUUID() : `boot-${Date.now()}-${Math.random()}`; }
+    catch (_) { return `boot-${Date.now()}-${Math.random()}`; }
+  })();
   const STRIPE_FRAME_ORIGIN = 'https://js.stripe.com';
   const STRIPE_FRAME_RESPONSE_TIMEOUT_MS = Object.freeze({
     PAYMENT: 60000,
@@ -12,6 +17,7 @@
   }
   window.__stripeAutoFillLoaded = true;
   window.__stripeAutoFillVersion = SAF_CONTENT_VERSION;
+  window.__safMultiF8BootId = SAF_DOCUMENT_BOOT_ID;
 
   let stopRequested = false;
   let stopRequestVersion = 0;
@@ -27,6 +33,8 @@
   const billingTaxWaiters = new Set();
   let billingTaxWaitDepth = 0;
   let lastBillingTaxWaitCode = '';
+  let lastAutoFillStopReason = '';
+  let finalActionDispatched = false;
   let lastSubmitContext = null;
   let lastSubmitStartedUrl = '';
   let lastSubmitResultBaseline = null;
@@ -58,6 +66,7 @@
   const submitResultTimeoutMs = 1000000;
   const STATUS_HISTORY_KEY_PREFIX = '_sessionStatusEntry_';
   const ACTIVE_STATUS_SESSION_KEY = '_activeStatusSessionId';
+  const SUCCESSFUL_PAYMENT_CARD_KEY = '_safLastSuccessfulPaymentCard';
   const CANCELLED_SESSION_KEY_PREFIX = '_autofillCancelledSession_';
   const MAX_CARDS_PER_RUN = 10;
   const CHECKOUT_RELOAD_RESUME_TTL_MS = 5 * 60 * 1000;
@@ -336,6 +345,13 @@
         animation: saf-toast-in 160ms ease-out both;
       }
       .saf-toast[data-type="done"] { border-left-color: #22c55e; }
+      .saf-toast[data-type="done"][data-variant="success"] {
+        background: #dcfce7;
+        color: #14532d;
+        border-color: #86efac;
+        border-left-color: #16a34a;
+        box-shadow: 0 8px 24px rgba(20, 83, 45, 0.22);
+      }
       .saf-toast[data-type="error"] { border-left-color: #ef4444; }
       .saf-toast[data-type="running"] { border-left-color: #f59e0b; }
       .saf-card-indicator {
@@ -449,13 +465,19 @@
     const toast = document.createElement('div');
     toast.className = 'saf-toast';
     toast.dataset.type = normalizedType;
+    if (normalizedType === 'done' && options.variant === 'success') toast.dataset.variant = 'success';
     toast.setAttribute('role', normalizedType === 'error' ? 'alert' : 'status');
     toast.textContent = message;
     ui.stack.appendChild(toast);
     activeProfileToasts.push(toast);
 
     while (activeProfileToasts.length > PROFILE_TOAST_LIMIT) {
-      removeProfileToast(activeProfileToasts[0]);
+      // Keep the two milestone notices readable during subsequent workflow status messages.
+      const hasMilestones = activeProfileToasts.some(item => item.dataset.variant === 'success');
+      const ordinary = hasMilestones
+        ? activeProfileToasts.find(item => item.dataset.variant !== 'success' && item.dataset.type !== 'error')
+        : null;
+      removeProfileToast(ordinary || activeProfileToasts[0]);
     }
 
     const requestedDuration = Number(options.durationMs);
@@ -793,6 +815,7 @@
 
   function buildCardPreview(card, index, total, state, phase, detail, billingInfo = {}) {
     return {
+      schemaVersion: 1,
       active: true,
       state,
       phase,
@@ -973,6 +996,9 @@
       waitingForTax: billingTaxWaitDepth > 0,
       fillPending: fillResultPending,
       taxWaitCode: lastBillingTaxWaitCode,
+      stopReason: lastAutoFillStopReason,
+      finalActionDispatched,
+      bootId: SAF_DOCUMENT_BOOT_ID,
       waitingForResult: submitResultPending, sessionId: window.__safAutoFillSessionId || null,
       acceptedSessionId: acceptedDirectMultiTabSessionId || null };
   };
@@ -2461,6 +2487,11 @@
     ].join('|');
   }
 
+  function centerSubmitButton(button) {
+    // Do not inherit CSS smooth scrolling when the next check needs the final position.
+    try { button.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' }); } catch (_) {}
+  }
+
   function getSubmitBlockReason(el) {
     const readinessBlockReason = getSubmitReadinessBlockReason(el);
     if (readinessBlockReason) return readinessBlockReason;
@@ -2470,12 +2501,16 @@
 
     const rect = el.getBoundingClientRect?.();
     if (!rect || rect.width < 1 || rect.height < 1) return 'zero-size';
+    // During scrolling the center can still be offscreen. Clamping to the
+    // viewport edge tests unrelated page content and reports a false overlay.
+    const viewportWidth = document.documentElement?.clientWidth || window.innerWidth;
+    const viewportHeight = document.documentElement?.clientHeight || window.innerHeight;
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    if (!(centerX >= 0 && centerX < viewportWidth && centerY >= 0 && centerY < viewportHeight)) {
+      return 'center-outside-viewport';
+    }
     if (typeof document.elementFromPoint !== 'function') return '';
-
-    const viewportWidth = Math.max(1, window.innerWidth || document.documentElement?.clientWidth || 1);
-    const viewportHeight = Math.max(1, window.innerHeight || document.documentElement?.clientHeight || 1);
-    const centerX = Math.min(viewportWidth - 1, Math.max(0, rect.left + (rect.width / 2)));
-    const centerY = Math.min(viewportHeight - 1, Math.max(0, rect.top + (rect.height / 2)));
     const hit = document.elementFromPoint(centerX, centerY);
     if (hit && hit !== el && !el.contains?.(hit)) return 'covered';
     return '';
@@ -2712,6 +2747,7 @@
     if (reason === 'disabled') return 'Submit button stayed disabled';
     if (reason === 'loading') return 'Submit button stayed in loading state';
     if (reason === 'detached') return 'Submit button was replaced before click';
+    if (reason === 'center-outside-viewport') return 'Submit button center is outside the visible viewport';
     if (reason === 'covered') return 'Submit button is covered by another UI element';
     if (reason === 'pointer-events-none') return 'Submit button is not accepting pointer input';
     if (reason === 'click-not-dispatched') return 'Submit button did not dispatch a click event';
@@ -3939,7 +3975,7 @@
       }
 
       let submitBtn = initialSubmitBtn;
-      try { submitBtn.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {}
+      centerSubmitButton(submitBtn);
       await sleep(32);
       const stoppedAfterScroll = blockSubmitWhenStopped();
       if (stoppedAfterScroll) return { ...stoppedAfterScroll, attempts: attempt };
@@ -3967,7 +4003,7 @@
           continue;
         }
         submitBtn = stabilizedReplacement.button;
-        try { submitBtn.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {}
+        centerSubmitButton(submitBtn);
         await sleep(32);
         const stoppedAfterRerender = blockSubmitWhenStopped();
         if (stoppedAfterRerender) return { ...stoppedAfterRerender, attempts: attempt };
@@ -4300,6 +4336,8 @@
       source: 'content'
     });
     log(`Starting: ${totalCards} card(s)`);
+    lastAutoFillStopReason = '';
+    finalActionDispatched = false;
     if (totalCards > 0) {
       updateCardPreview(buildCardPreview(
         staticCards[startIndex] || {},
@@ -4325,6 +4363,7 @@
     let fillMode = await waitForCheckoutFillMode(checkoutFieldWaitMs);
     if (!fillMode) {
       const message = 'Checkout fields not found';
+      lastAutoFillStopReason = 'checkout_fields_not_found';
       try { log(`Checkout fields not found snapshot: ${JSON.stringify(getCheckoutDetectionSnapshot()).slice(0, 1500)}`); } catch (error) {}
       sendStatus(message, 'error', { sessionId });
       clearCardPreview({ state: 'error', phase: 'Stopped', detail: message });
@@ -4408,6 +4447,7 @@
       pageBridgeOfferUnavailable = null;
       lastSubmitResultBaseline = null;
       submitResultPending = false;
+      finalActionDispatched = false;
       activeSubmitToken = 0;
       activeSubmitFillCycleId = 0;
       fillResultPending = false;
@@ -4622,6 +4662,13 @@
         updateCardPreview(buildCardPreview(card, i + 1, totalCards, 'error', 'Validation Error', iframeError, billingInfo));
         abortedByError = true;
         abortReason = iframeError;
+        if (/^Payment frame did not respond/i.test(iframeError)) {
+          lastAutoFillStopReason = 'payment_frame_no_response';
+        } else if (/^Address frame did not respond/i.test(iframeError)) {
+          lastAutoFillStopReason = 'address_frame_no_response';
+        } else {
+          lastAutoFillStopReason = 'field_initialization_error';
+        }
         break;
       }
 
@@ -4643,13 +4690,29 @@
         try {
           const started = await recordAttemptStarted(card, sessionId, i + 1);
           attemptId = started.attemptId;
-          const preview = { ...lastCardPreview, attemptId };
+          const preview = { ...lastCardPreview, attemptId, sessionId };
+          if (turn) {
+            // Persist exact native-started evidence in the owner lease BEFORE
+            // dispatch. A redirect must not destroy the only card receipt.
+            const prepared = await sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_PREPARED', turn, {
+              cardEvidence: { schemaVersion: 1, sessionId, attemptId,
+                cardNumber: String(card?.number || '').replace(/\D/g, ''),
+                expiry: String(card?.expiry || '').trim(),
+                routeLength: Number.isInteger(card?.routeLength) ? card.routeLength : null,
+                routePrefix: card?.routePrefix ? String(card.routePrefix) : null,
+                recordedAt: Date.now() }
+            });
+            if (!prepared?.ok) throw new Error(prepared?.code || 'submit_evidence_not_saved');
+          }
           await chrome.storage.local.set({ _autoFillProgress: preview });
           updateCardPreview(preview);
           return {
             turn,
             onAborted: reason => releaseMultiTabSubmitTurn(turn, reason),
-            onDispatched: () => sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_DISPATCHED', turn)
+            onDispatched: () => {
+              finalActionDispatched = true;
+              return sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_DISPATCHED', turn);
+            }
           };
         } catch (error) {
           await releaseMultiTabSubmitTurn(turn, 'attempt_log_failed');
@@ -4682,7 +4745,8 @@
 
       // ── Step 3: Wait for result ──
       sendStatus(`⏳ [${i + 1}/${totalCards}] ${label} — chờ kết quả...`, 'running');
-      updateCardPreview({ ...buildCardPreview(card, i + 1, totalCards, 'running', 'Waiting', 'Awaiting checkout result', billingInfo), attemptId });
+      updateCardPreview({ ...buildCardPreview(card, i + 1, totalCards, 'running', 'Waiting', 'Awaiting checkout result', billingInfo),
+        attemptId, sessionId });
       const result = await waitForSubmitResult(submitResultTimeoutMs);
       if (multiTabTurn) {
         await sendMultiTabSubmitMessage('SAF_MULTI_F8_SUBMIT_RESULT', multiTabTurn, {
@@ -4696,6 +4760,20 @@
       if (result?.status === 'success') {
         try {
           await recordAttemptResult(card, result, sessionId, i + 1, attemptId);
+          if (options.multiTab === true) {
+            await chrome.storage.local.set({
+              [SUCCESSFUL_PAYMENT_CARD_KEY]: {
+                schemaVersion: 1,
+                sessionId,
+                attemptId,
+                cardNumber: String(card?.number || '').replace(/\D/g, ''),
+                expiry: String(card?.expiry || '').trim(),
+                routeLength: Number.isInteger(card?.routeLength) ? card.routeLength : null,
+                routePrefix: card?.routePrefix ? String(card.routePrefix) : null,
+                recordedAt: Date.now()
+              }
+            });
+          }
         } catch (error) {
           abortedByError = true;
           abortReason = `Thanh toán thành công nhưng không thể ghi attempt_result: ${error?.message || error}`;
@@ -4703,7 +4781,8 @@
           break;
         }
         sendStatus(`✅ [${i + 1}/${totalCards}] ${label} — THÀNH CÔNG! 🎉`, 'done', { logs: cardLogs.slice() });
-        updateCardPreview({ ...buildCardPreview(card, i + 1, totalCards, 'success', 'Approved', 'Payment accepted', billingInfo), attemptId });
+        updateCardPreview({ ...buildCardPreview(card, i + 1, totalCards, 'success', 'Approved', 'Payment accepted', billingInfo),
+          attemptId, sessionId });
         break;
       } else if (result?.status === 'error') {
         reloadAfterFailure = !oaicsCheckout && shouldReloadAfterSubmitFailure(result);
@@ -5139,7 +5218,7 @@
       return;
     }
     if (msg.action === 'SAF_SHOW_TOAST') {
-      const result = showProfileToast(msg.text, msg.type, { eventId: msg.eventId });
+      const result = showProfileToast(msg.text, msg.type, { eventId: msg.eventId, variant: msg.variant });
       sendResponse({ ok: result.shown, reason: result.reason || null });
       return;
     }
@@ -5371,6 +5450,7 @@
       requestStripeFrameDiagnostics,
       getCheckoutDetectionSnapshot,
       waitForCheckoutFillMode,
+      centerSubmitButton,
       getSubmitBlockReason,
       getSubmitCandidates,
       fillTopPageCheckout,

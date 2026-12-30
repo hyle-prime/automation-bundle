@@ -11,15 +11,26 @@ function fixture(response = { ok: true, code: 'started' }) {
   const end = source.indexOf('  chrome.runtime.onMessage.addListener((msg', start);
   assert.ok(start >= 0 && end > start);
   const listeners = {};
+  const rootListeners = {};
   const messages = [];
   const toasts = [];
   const window = {
     location: { href: 'https://chatgpt.com/' },
     addEventListener(type, handler) { listeners[type] = handler; }
   };
-  const document = { title: 'ChatGPT', addEventListener() {} };
+  const attributes = new Map();
+  const root = {
+    isConnected: true,
+    getAttribute(name) { return attributes.get(name) || null; },
+    setAttribute(name, value) { attributes.set(name, value); },
+    addEventListener(type, handler) { rootListeners[type] = handler; },
+    dispatchEvent(event) { rootListeners[event.type]?.(event); return true; }
+  };
+  const document = { title: 'ChatGPT', documentElement: root, addEventListener() {} };
   const context = vm.createContext({
     window, document, WeakSet, Date,
+    Event: class Event { constructor(type) { this.type = type; } },
+    setTimeout(callback) { callback(); return 1; },
     IMPORTING_TITLE_MARKER: '[IMPORTING]',
     IMPORT_OK_TITLE_MARKER: '[IMPORT OK]',
     IMPORT_ERROR_TITLE_MARKER: '[IMPORT ERROR]',
@@ -29,6 +40,13 @@ function fixture(response = { ok: true, code: 'started' }) {
     sendRuntimeMessageSafe: async message => { messages.push(message); return response; }
   });
   vm.runInContext(source.slice(start, end) + '\ninstallHotkeyListener();', context);
+  const startAutoCreateRequest = (requestId) => {
+    root.setAttribute('data-gla-auto-create-graded-request', requestId);
+    root.dispatchEvent({ type: 'gla:auto-create-graded-request' });
+    assert.ok(!root.getAttribute('data-gla-auto-create-graded-status'));
+    root.setAttribute('data-gla-auto-create-graded-commit', requestId);
+    root.dispatchEvent({ type: 'gla:auto-create-graded-commit' });
+  };
   return {
     messages, toasts,
     key(type, code = 'Digit9', extra = {}) {
@@ -38,6 +56,22 @@ function fixture(response = { ok: true, code: 'started' }) {
         ...extra
       };
       listeners[type](event);
+    },
+    async autoCreateRequest(requestId = '12345678-1234-1234-1234-123456789012') {
+      startAutoCreateRequest(requestId);
+      await new Promise(resolve => setImmediate(resolve));
+      return {
+        requestId: root.getAttribute('data-gla-auto-create-graded-result'),
+        status: root.getAttribute('data-gla-auto-create-graded-status')
+      };
+    },
+    startAutoCreateRequest,
+    cancelAutoCreateRequest(requestId) {
+      root.setAttribute('data-gla-auto-create-graded-cancel', requestId);
+      root.dispatchEvent({ type: 'gla:auto-create-graded-cancel' });
+    },
+    autoCreateStatus() {
+      return root.getAttribute('data-gla-auto-create-graded-status');
     }
   };
 }
@@ -56,6 +90,14 @@ test('Ctrl+Shift+9 also works when only keyup reaches the page', async () => {
   f.key('keyup');
   await Promise.resolve();
   assert.equal(f.messages.filter(message => message.action === 'SAF_GRADED_START').length, 1);
+});
+
+test('page request, commit and cancellation cannot initiate a privileged handoff', async () => {
+  const f = fixture();
+  await f.autoCreateRequest();
+  f.cancelAutoCreateRequest('12345678-1234-1234-1234-123456789012');
+  assert.ok(!f.autoCreateStatus());
+  assert.equal(f.messages.length, 0);
 });
 
 test('Ctrl+Shift+5 sends one profile-wide multi-tab F8 start', async () => {

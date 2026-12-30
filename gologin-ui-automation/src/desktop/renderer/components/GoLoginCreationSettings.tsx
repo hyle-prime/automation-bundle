@@ -13,7 +13,7 @@ export function GoLoginCreationSettingsEditor({ value, onChange, disabled }: {
   const fieldClass = "mt-1 w-full rounded border border-white/10 bg-[#181714] px-3 py-2 text-sm";
   return <section className="panel p-5" aria-label="GoLogin creation settings">
     <h3 className="text-sm font-semibold text-[#fff1cf]">GoLogin · cấu hình profile mới</h3>
-    <p className="mt-2 text-xs text-[#a99976]">Timezone và geolocation theo IP; WebRTC Based on IP. Giữ fingerprint do GoLogin sinh, đọc lại cấu hình sau khi lưu.</p>
+    <p className="mt-2 text-xs text-[#a99976]">Mac ARM: WebRTC Off, múi giờ Asia/Bangkok và vị trí Bangkok thủ công. Mặc định các OS khác dùng timezone, geolocation và WebRTC theo IP. Đọc lại cấu hình sau khi lưu.</p>
     <fieldset disabled={disabled} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <label>Operating system<select aria-label="Operating system" className={fieldClass} value={value.os ?? "Windows 11"} onChange={e => onChange({ ...value, os: e.target.value as GoLoginCreationSettings["os"] })}>
         {["Windows 11", "Windows 10", "Mac Intel", "Mac ARM", "Linux", "Android"].map(os => <option key={os}>{os}</option>)}

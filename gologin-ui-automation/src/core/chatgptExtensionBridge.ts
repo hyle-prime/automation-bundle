@@ -1,7 +1,8 @@
+import { ProxyWaitError, receiptIssueCodes, isStatusIssue } from "../utils/proxyWaitReason.js";
 import { EventEmitter } from "node:events";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import type { ChatGptAccountInput, ChatGptLoginJobStatus, ChatGptLoginState } from "./chatgptLoginTypes.js";
@@ -16,10 +17,10 @@ import {
   type RegistrationBirthdateInputResult
 } from "./goLoginBrowserChromeUi.js";
 
-export const DEFAULT_CHATGPT_EXTENSION_BRIDGE_PORT = 38476;
+export const DEFAULT_CHATGPT_EXTENSION_BRIDGE_PORT = process.env.NOI_USE_VERIFIED_COMPANION === "1" ? 38477 : 38476;
 export const CHATGPT_EXTENSION_BRIDGE_PORTS = [DEFAULT_CHATGPT_EXTENSION_BRIDGE_PORT] as const;
 export const DEFAULT_CHATGPT_STARTUP_URL = "https://chatgpt.com/?promo_campaign=plus-1-month-free#pricing";
-export const EXPECTED_CHATGPT_HELPER_VERSION = "v0.1.155 build 20261130-native-pipeline";
+export const EXPECTED_CHATGPT_HELPER_VERSION = "v0.1.211 build 20261221-windows-readiness";
 export const CHATGPT_LOGIN_JOB_TIMEOUT_MS = 60 * 60_000;
 // A finite JSON-compatible deadline for Operator-controlled login jobs.
 // These jobs have no expiry timer and are revoked explicitly by Stop/shutdown.
@@ -83,8 +84,17 @@ export interface ChatGptExtensionEvent {
   timestamp: string;
 }
 
+export interface AutoCreateLoginReceiptObservation {
+  profileId: string;
+  loginAttemptId?: string;
+  state: ChatGptLoginState;
+  status: ChatGptLoginJobStatus;
+  notes?: string;
+}
+
 export interface ChatGptExtensionJob {
   profileName: string;
+  profileId?: string;
   browserProvider?: BrowserProvider;
   account?: ChatGptAccountInput;
   mode?: ChatGptExtensionJobMode;
@@ -93,11 +103,18 @@ export interface ChatGptExtensionJob {
   ttlMs?: number;
   loginUntilStopped?: boolean;
   launchHeld?: boolean;
+  /** Trial: keep credentials held until a registered verifier proves Nối. */
+  trialNoiNetworkHeld?: boolean;
+  bootstrapAttemptId?: string;
+  noiProxyRequestId?: string;
+  noiAuthority?: (kind: "proxy" | "login", requestId: string, profileId: string) => boolean;
+  autoCreateOfferGate?: boolean;
   holdState?: string;
 }
 
 interface RegisteredJob {
   profileName: string;
+  profileId?: string;
   browserProvider: BrowserProvider;
   account?: ChatGptAccountInput;
   mode: ChatGptExtensionJobMode;
@@ -115,6 +132,26 @@ interface RegisteredJob {
   expiresAt: number;
   loginUntilStopped: boolean;
   launchHeld: boolean;
+  trialNoiNetworkHeld: boolean;
+  noiProxyRequestId?: string;
+  noiAuthority?: (kind: "proxy" | "login", requestId: string, profileId: string) => boolean;
+  noiProxyPrepared?: boolean;
+  noiProxyDocument?: { tabId: number; documentId: string };
+  noiProxyCommandIssued?: boolean;
+  noiProxyDispatchId?: string;
+  noiProxyReadiness?: Record<string, string | number>;
+  noiNextStatusAt?: number;
+  noiStatusIssued?: boolean;
+  noiRetryAt?: number;
+  noiProxyDocumentRevoked?: boolean;
+  noiProxyResult?: TrialNoiProxyResult;
+  noiReadIssue?: { code: string; at: number };
+  noiLastReceiptAt?: number;
+  noiLastPresenceAt?: number;
+  noiReadCount?: number;
+  noiRetryCode?: string;
+  bootstrapAttemptId?: string;
+  autoCreateOfferGate: boolean;
   loginAttemptId?: string;
   retiredLoginAttemptIds?: Set<string>;
   loginAttemptFinished?: boolean;
@@ -135,6 +172,51 @@ interface RegisteredJob {
   completed: boolean;
   holdState?: string;
   holdReleased: boolean;
+}
+
+export type TrialNoiProxyResult = {
+  historical?: boolean;
+  requestId: string;
+  code: string;
+  acceptance: string;
+  ok: boolean;
+  readiness?: Record<string, string | number>;
+};
+
+function safeNoiReadiness(message: Record<string, unknown>): Record<string, string | number> | undefined {
+  const safe: Record<string, string | number> = {};
+  const allowed: Record<string, readonly string[]> = {
+    readinessState: ["READY", "CHECKING", "WAIT_WINDOWS", "WAIT_PAIRING", "WAIT_PERMISSION", "REVOKED", "MISSING_NOI", "UNCONFIRMED", "EXPIRED", "UNAVAILABLE"],
+    probeIssue: ["receiver_missing", "probe_timeout", "bad_reply", "transport_error"],
+    probeNative: ["RECENT", "UNCONFIRMED"], probeRank: ["ALLOWED", "NOT_ALLOWED"],
+    probeTrigger: ["startup", "installed", "alarm", "worker-wake"],
+    requestPhase: ["queued", "lock", "records", "wait_ready", "session", "dispatch", "complete", "error"],
+    failurePhase: ["queued", "lock", "records", "wait_ready", "session", "dispatch", "complete", "error"],
+    receiptIssue: receiptIssueCodes,
+    requestFailure: ["worker_ineligible", "lock_unavailable", "lock_busy", "readiness_timeout", "session_unconfirmed", "dispatch_unconfirmed", "remote_unavailable", "exception"]
+  };
+  for (const [key, values] of Object.entries(allowed)) {
+    if (typeof message[key] === "string" && values.includes(message[key] as string)) safe[key] = message[key] as string;
+  }
+  for (const key of ["probeAgeMs", "nextProbeInMs", "probeFailures", "queueWaitMs", "readyWaitMs", "sessionWaitMs", "dispatchWaitMs", "totalWaitMs"]) {
+    const value = message[key];
+    if (typeof value === "number" && Number.isSafeInteger(value) && value >= 0 && value <= (key === "probeFailures" ? 4 : 3600000)) safe[key] = value;
+  }
+  return Object.keys(safe).length ? safe : undefined;
+}
+
+function authorizedNoi(job: RegisteredJob, kind: "proxy" | "login"): boolean {
+  if (!job.noiAuthority) return !job.noiProxyRequestId;
+  if (!job.profileId || !job.noiProxyRequestId || job.completed) return false;
+  if (kind === "login" && !(job.noiProxyResult?.ok && job.noiProxyResult.code === "APPLIED"
+    && job.noiProxyResult.acceptance === "ACCEPTED" && job.noiProxyResult.requestId === job.noiProxyRequestId)) return false;
+  return job.noiAuthority(kind, job.noiProxyRequestId, job.profileId);
+}
+
+function loginCredentialsHeld(job: RegisteredJob): boolean {
+  // loginUntilStopped controls job lifetime only. Credential access is gated
+    // by independent window-launch, trial network and validation holds.
+  return job.launchHeld || job.trialNoiNetworkHeld || !authorizedNoi(job, "login") || Boolean(job.holdState && !job.holdReleased);
 }
 
 interface RegistrationTerminalTombstone {
@@ -187,6 +269,27 @@ export interface BridgeStartResult {
   port: number;
 }
 
+class AuthFileError extends Error {}
+
+/** Never pass paths, native messages or OS error text through the run log. */
+export function nativeAuthFailureFields(error: unknown) {
+  const value = error instanceof AuthFileError ? error : error instanceof Error ? error.cause : undefined;
+  if (!(value instanceof AuthFileError)) return undefined;
+  const { code, operation, syscall, attempts } = value as AuthFileError &
+    { code: string; operation: string; syscall: string; attempts: number };
+  return { authOperation: operation, authSyscall: syscall, authAttempts: attempts, authCode: code };
+}
+
+function authFileError(error: unknown, operation: string, attempts: number): Error {
+  if (error instanceof AuthFileError) return error;
+  const { code, syscall } = (error ?? {}) as NodeJS.ErrnoException;
+  const safeCode = /^E[A-Z0-9_]{1,24}$/.test(code ?? "") ? code : "EIO";
+  const safeCall = ["open", "read", "write", "close", "rename", "unlink", "mkdir", "stat"].includes(syscall ?? "")
+    ? syscall : "unknown";
+  return Object.assign(new AuthFileError("Native auth " + operation + " " + safeCall + " " + safeCode + " attempts=" + attempts),
+    { code: safeCode, syscall: safeCall, operation, attempts });
+}
+
 interface NativeAuthState {
   version: 1;
   secret: string;
@@ -203,6 +306,7 @@ interface ReadBodyResult {
 const FINAL_STATES = new Set<ChatGptLoginState>([
   "logged_in",
   "manual_action_required",
+  "offer_missing",
   "invalid_credentials",
   "invalid_totp",
   "proxy_or_page_slow",
@@ -235,7 +339,8 @@ export function maskNonce(nonce: string): string {
 
 export function defaultNativeAuthStatePath(): string {
   const base = process.env.LOCALAPPDATA || process.env.XDG_RUNTIME_DIR || process.env.TMP || ".";
-  return join(base, "GLA ChatGPT Login Helper", "bridge-auth.json");
+  return join(base, "GLA ChatGPT Login Helper", process.env.NOI_USE_VERIFIED_COMPANION === "1"
+    ? "bridge-auth-noi-companion.json" : "bridge-auth.json");
 }
 
 function bodyDigest(body: string): string {
@@ -331,6 +436,7 @@ function safeState(value: unknown): ChatGptLoginState {
     "offer_prompt",
     "logged_in",
     "manual_action_required",
+    "offer_missing",
     "proxy_or_page_slow",
     "invalid_credentials",
     "invalid_totp",
@@ -435,6 +541,7 @@ function statusFromState(state: ChatGptLoginState): ChatGptLoginJobStatus {
   if (state === "logged_in") return "login_success";
   if (state === "offer_prompt") return "claim_offer_waiting_for_user";
   if (state === "manual_action_required") return "manual_action_required";
+  if (state === "offer_missing") return "offer_missing";
   if (state === "invalid_credentials") return "invalid_credentials";
   if (state === "invalid_totp") return "invalid_totp";
   if (state === "proxy_or_page_slow") return "proxy_or_page_slow";
@@ -511,9 +618,22 @@ export class ChatGptExtensionBridge extends EventEmitter {
     canActivate?: () => boolean
   ) => Promise<BrowserWindowActivationResult>;
   private readonly registrationMfaCompletionHandlers = new Map<string, ChatGptRegistrationMfaCompletionHandler>();
+  private readonly autoCreateWorkflowPrepareHandlers = new Map<string, () => Promise<boolean> | boolean>();
+  private readonly autoCreateLoginReceiptHandlers = new Map<string, (event: AutoCreateLoginReceiptObservation) => Promise<boolean>>();
+  private readonly trialNoiTerminalHandlers = new Map<string, (event: import("./autoCreateSupervisor.js").NoiOfferTerminalEvent) => Promise<boolean>>();
+  private readonly trialNoiNetworkVerifiers = new Map<string, (profileId: string, attemptId: string) => Promise<boolean>>();
+  private readonly trialNoiBootstrapObservers = new Map<string, (claim: { tabId: number; documentId: string; bootstrapAttemptId: string }) => Promise<void>>();
+  // Trial only. READY is a short-lived authorization to ask the worker to
+  // recheck its own route and document under its final navigation fence. It is
+  // never a credential release, nor proof supplied by the bootstrap page.
+  private readonly trialNoiBootstrapVerifiers = new Map<string, (profileId: string, claim: { tabId: number; documentId: string; bootstrapAttemptId: string }) => Promise<boolean>>();
+  private readonly trialNoiBootstrapClaims = new Map<string, { tabId: number; documentId: string; revision: number; pending: boolean; readyUntil: number; verified: boolean }>();
+  private readonly trialNoiLoginClaims = new Map<string, {loginAttemptId:string;scopeAttemptId:string;tabId:number;documentId:string;revision:number}>();
+  private trialNoiLoginClaimRevision = 0;
   private readonly usedAuthNonces = new Map<string, number>();
   private readonly jobs = new Map<string, RegisteredJob>();
   private readonly registrationTerminalTombstones = new Map<string, RegistrationTerminalTombstone>();
+  private readonly discardedProfileIds = new Set<string>();
   private readonly expiryTimers = new Map<string, NodeJS.Timeout>();
   private loginInputLease?: { nonce: string; requestId: string; leaseId: string; expiresAt: number; expiryNotified?: boolean };
   private loginInputQueue: { nonce: string; requestId: string; expiresAt: number }[] = [];
@@ -550,6 +670,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
   }
 
   registerJob(job: ChatGptExtensionJob): string {
+    if (job.profileId && this.discardedProfileIds.has(job.profileId)) throw new Error("Profile lifecycle has been discarded.");
     const nonce = job.nonce ?? generateChatGptLoginNonce();
     this.clearNonce(nonce);
     const ttlMs = job.ttlMs ?? this.credentialTtlMs;
@@ -560,6 +681,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
     }
     this.jobs.set(nonce, {
       profileName: job.profileName,
+      profileId: job.profileId,
       browserProvider: job.browserProvider ?? "gologin",
       account: job.account ? { ...job.account } : undefined,
       mode,
@@ -569,6 +691,13 @@ export class ChatGptExtensionBridge extends EventEmitter {
       expiresAt: loginUntilStopped ? OPERATOR_LOGIN_DEADLINE : this.now() + ttlMs,
       loginUntilStopped,
       launchHeld: mode === "login" && job.launchHeld === true,
+      trialNoiNetworkHeld: mode === "login" && job.trialNoiNetworkHeld === true,
+      noiProxyRequestId: mode === "login" && /^[a-f0-9-]{36}$/.test(job.noiProxyRequestId ?? "")
+        ? job.noiProxyRequestId : undefined,
+      noiAuthority: job.noiAuthority ?? (job.noiProxyRequestId ? () => false : undefined),
+      noiProxyCommandIssued: false,
+      bootstrapAttemptId: mode === "login" && /^[a-f0-9]{48}$/.test(job.bootstrapAttemptId ?? "") && job.bootstrapAttemptId !== nonce ? job.bootstrapAttemptId : undefined,
+      autoCreateOfferGate: mode === "login" && job.autoCreateOfferGate === true,
       accountRequests: 0,
       totpRequests: 0,
       screenshotUploads: 0,
@@ -681,6 +810,209 @@ export class ChatGptExtensionBridge extends EventEmitter {
     return true;
   }
 
+  /** Trial-only: verifier must independently bind the browser/process and
+   * prove the current route. No page-provided flag releases credentials. */
+  setTrialNoiNetworkVerifier(nonce: string, verifier: (profileId: string, attemptId: string) => Promise<boolean>): () => void {
+    const job = this.jobs.get(nonce);
+    if (!job?.trialNoiNetworkHeld || !job.profileId || this.trialNoiNetworkVerifiers.has(nonce)) throw new Error("Invalid Nối verifier registration");
+    this.trialNoiNetworkVerifiers.set(nonce, verifier);
+    return () => { if (this.trialNoiNetworkVerifiers.get(nonce) === verifier) this.trialNoiNetworkVerifiers.delete(nonce); };
+  }
+
+  /** A claim is only a wake signal; no field proves profile identity. */
+  setTrialNoiBootstrapObserver(nonce: string, observer: (claim: { tabId: number; documentId: string; bootstrapAttemptId: string }) => Promise<void>): () => void {
+    if (!this.jobs.get(nonce)?.trialNoiNetworkHeld || this.trialNoiBootstrapObservers.has(nonce)) throw new Error("Invalid Nối bootstrap observer registration");
+    this.trialNoiBootstrapObservers.set(nonce, observer);
+    return () => { if (this.trialNoiBootstrapObservers.get(nonce) === observer) this.trialNoiBootstrapObservers.delete(nonce); };
+  }
+
+  /** Operator-internal lookup for the native peer join. Values are correlation
+   * hints, not authorization: the join must independently verify the current
+   * worker document and OS peer and recheck the job after asynchronous work.
+   * Never expose this snapshot to a page or extension. */
+  trialNoiBootstrapSnapshot(): Array<{ nonce: string; bootstrapAttemptId: string; profileId: string; tabId: number; documentId: string; revision: number }> {
+    const rows: Array<{ nonce: string; bootstrapAttemptId: string; profileId: string; tabId: number; documentId: string; revision: number }> = [];
+    for (const [nonce, job] of this.jobs) {
+      const claim = this.trialNoiBootstrapClaims.get(nonce);
+      if (!job.trialNoiNetworkHeld || job.completed || this.isExpired(job) || !job.profileId || !job.bootstrapAttemptId || !claim) continue;
+      rows.push({ nonce, bootstrapAttemptId: job.bootstrapAttemptId, profileId: job.profileId,
+        tabId: claim.tabId, documentId: claim.documentId, revision: claim.revision });
+    }
+    return rows;
+  }
+
+  /**
+   * Wait for the profile-local helper to report the result of the one proxy
+   * command issued for this login job.  The helper/native bridge is the only
+   * component that sees the proxy receipt; this API deliberately exposes only
+   * the bounded status tuple, never an endpoint, session or credential.
+   */
+  async waitForTrialNoiProxyResult(nonce: string, requestId: string,
+    signal: AbortSignal, timeoutMs = 120_000): Promise<TrialNoiProxyResult> {
+    if (!/^[a-f0-9]{48}$/.test(nonce) || !/^[a-f0-9-]{36}$/.test(requestId)) {
+      throw new ProxyWaitError("invalid_identity", "Invalid Nối proxy result identity.");
+    }
+    const deadline = this.now() + Math.max(1, Math.min(timeoutMs, 180_000));
+    const expected = this.jobs.get(nonce);
+    for (;;) {
+      signal.throwIfAborted();
+      const job = this.jobs.get(nonce);
+      const ownershipError = "Nối proxy result is no longer owned by the login job.";
+      if (!job) throw new ProxyWaitError("job_missing", ownershipError);
+      if (job !== expected) throw new ProxyWaitError("job_replaced", ownershipError);
+      if (this.isExpired(job)) throw new ProxyWaitError("job_expired", ownershipError);
+      if (job.completed) throw new ProxyWaitError("job_completed", ownershipError);
+      if (job.noiProxyRequestId !== requestId) throw new ProxyWaitError("request_mismatch", ownershipError);
+      const result = job.noiProxyResult;
+      if (result) {
+        if (!authorizedNoi(job, "proxy") && !authorizedNoi(job, "login")) {
+          throw new ProxyWaitError("authority_expired", "Proxy result authority expired.");
+        }
+        return { ...result };
+      }
+      if (!job.trialNoiNetworkHeld) {
+        throw new ProxyWaitError("network_released", "Nối proxy result is no longer held by the login job.");
+      }
+      const remaining = deadline - this.now();
+      if (remaining <= 0) {
+        if (!authorizedNoi(job, "proxy")) throw new ProxyWaitError("authority_expired", "Proxy result authority expired.");
+        return { requestId, code: "PENDING", acceptance: "UNKNOWN", ok: false };
+      }
+      await new Promise<void>((resolve, reject) => {
+        let settled = false;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          if (timer) clearTimeout(timer);
+          signal.removeEventListener("abort", abort);
+          resolve();
+        };
+        const abort = () => {
+          if (settled) return;
+          settled = true;
+          if (timer) clearTimeout(timer);
+          signal.removeEventListener("abort", abort);
+          reject(signal.reason ?? new Error("Nối proxy wait aborted."));
+        };
+        timer = setTimeout(finish, Math.min(250, remaining));
+        timer.unref?.();
+        signal.addEventListener("abort", abort, { once: true });
+        if (signal.aborted) abort();
+      });
+    }
+  }
+
+  /** Same wait, fenced to the current login document attempt. This keeps the
+   * network hold verifier from confusing loginAttemptId with the proxy UUID. */
+  async waitForTrialNoiProxyResultForAttempt(nonce: string, loginAttemptId: string,
+    signal: AbortSignal, timeoutMs = 120_000): Promise<TrialNoiProxyResult> {
+    const job = this.jobs.get(nonce);
+    if (!job || !job.loginUntilStopped || !loginAttemptId || job.loginAttemptId !== loginAttemptId
+      || !job.noiProxyRequestId) throw new Error("Nối proxy result attempt is not current.");
+    const deadline = this.now() + Math.max(1, Math.min(timeoutMs, 180_000));
+    for (;;) {
+      const result = await this.waitForTrialNoiProxyResult(nonce, job.noiProxyRequestId, signal,
+        Math.max(1, Math.min(2_000, deadline - this.now())));
+      if (this.jobs.get(nonce) !== job || job.loginAttemptId !== loginAttemptId || job.loginAttemptFinished
+        || signal.aborted) throw new Error("Nối proxy result attempt changed.");
+      if (result.code !== "PENDING") return result;
+      if (deadline - this.now() <= 0) throw new Error("Nối proxy terminal result timed out.");
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, 250);
+        const abort = () => { clearTimeout(timer); reject(signal.reason ?? new Error("Nối proxy wait aborted.")); };
+        signal.addEventListener("abort", abort, { once: true });
+        timer.unref?.();
+        if (signal.aborted) abort();
+      });
+    }
+  }
+
+  /** Untrusted document correlation hints for a NEW native peer join. This
+   * snapshot never releases the network hold or discloses account data. */
+  trialNoiLoginDocumentSnapshot() {
+    return [...this.trialNoiLoginClaims].flatMap(([nonce,claim])=>{
+      const job=this.jobs.get(nonce);
+      return job && job.mode==='login' && job.loginUntilStopped && job.autoCreateOfferGate && job.bootstrapAttemptId &&
+        job.profileId && !job.completed && !this.isExpired(job) && job.loginAttemptId===claim.loginAttemptId
+        ? [{nonce,profileId:job.profileId,...claim}] : [];
+    });
+  }
+
+  /** Trial authority must independently bind the native peer to this exact
+   * profile/document and verify the current route; caller-supplied claims are
+   * only wake signals. Worker MUST revalidate at the actual navigation fence. */
+  setTrialNoiBootstrapVerifier(nonce: string, verifier: (profileId: string, claim: { tabId: number; documentId: string; bootstrapAttemptId: string }) => Promise<boolean>): () => void {
+    const job = this.jobs.get(nonce);
+    if (!job?.trialNoiNetworkHeld || !job.profileId || this.trialNoiBootstrapVerifiers.has(nonce)) throw new Error("Invalid Nối bootstrap verifier registration");
+    this.trialNoiBootstrapVerifiers.set(nonce, verifier);
+    return () => {
+      if (this.trialNoiBootstrapVerifiers.get(nonce) === verifier) {
+        this.trialNoiBootstrapVerifiers.delete(nonce);
+        this.trialNoiBootstrapClaims.delete(nonce);
+      }
+    };
+  }
+
+  /** Reserve the one proxy command for this login job before a bootstrap
+   * presence is answered.  Presence can arrive before the Auto Create reducer
+   * reaches its proxy stage, so the worker must not invent a different UUID. */
+  prepareTrialNoiProxyRequest(nonce: string, requestId: string): boolean {
+    const job = this.jobs.get(nonce);
+    if (!job || this.isExpired(job) || job.completed || !job.mode || job.mode !== "login" ||
+        !job.trialNoiNetworkHeld || !job.loginUntilStopped || !job.profileId ||
+        !/^[a-f0-9-]{36}$/.test(requestId)) return false;
+    if (job.noiProxyRequestId && job.noiProxyRequestId !== requestId) return false;
+    job.noiProxyRequestId = requestId;
+    if (job.noiAuthority && !authorizedNoi(job, "proxy")) return false;
+    job.noiProxyPrepared = true;
+    return true;
+  }
+
+  /** Bounded diagnostics only; no nonce, credentials, endpoint or session data. */
+  trialNoiProxyDiagnostic(nonce: string, requestId: string) {
+    const job = this.jobs.get(nonce);
+    return {
+      ...(job?.noiProxyRequestId === requestId ? {
+        documentRevoked: Boolean(job.noiProxyDocumentRevoked),
+        statusGrants: job.noiReadCount ?? 0,
+        ...(job.noiLastPresenceAt !== undefined ? { presenceAgeMs: Math.max(0, this.now() - job.noiLastPresenceAt) } : {}),
+        ...(job.noiLastReceiptAt !== undefined ? { receiptAgeMs: Math.max(0, this.now() - job.noiLastReceiptAt) } : {}),
+        ...(job.noiReadIssue ? { statusIssue: job.noiReadIssue.code, issueAgeMs: Math.max(0, this.now() - job.noiReadIssue.at) } : {}),
+        ...(!job.noiProxyCommandIssued ? job.noiProxyReadiness : {}),
+        ...(job.noiRetryCode ? { retryCode: job.noiRetryCode } : {})
+      } : {}),
+      jobPresent: Boolean(job),
+      bootstrapSeen: this.trialNoiBootstrapClaims.has(nonce),
+      commandPrepared: Boolean(job?.noiProxyPrepared && job.noiProxyRequestId === requestId),
+      commandIssued: Boolean(job?.noiProxyCommandIssued),
+      resultSeen: Boolean(job?.noiProxyResult),
+      networkHeld: Boolean(job?.trialNoiNetworkHeld),
+      jobCompleted: Boolean(job?.completed)
+    };
+  }
+
+  /** Startup evidence only. This never grants a proxy or login action. */
+  hasVerifiedNoiBootstrap(nonce: string): boolean {
+    const job = this.jobs.get(nonce);
+    return Boolean(job && !job.completed && !this.isExpired(job) && job.trialNoiNetworkHeld &&
+      this.trialNoiBootstrapClaims.get(nonce)?.verified);
+  }
+
+  async releaseTrialNoiNetworkHold(nonce: string, attemptId: string): Promise<boolean> {
+    const job = this.jobs.get(nonce);
+    const verifier = this.trialNoiNetworkVerifiers.get(nonce);
+    if (!job?.trialNoiNetworkHeld || !job.profileId || !job.loginUntilStopped || !attemptId ||
+      job.loginAttemptId !== attemptId || job.completed || this.isExpired(job) || !verifier) return false;
+    if (!authorizedNoi(job, "login")) return false;
+    const passed = await verifier(job.profileId, attemptId).catch(() => false);
+    if (!passed || this.jobs.get(nonce) !== job || this.trialNoiNetworkVerifiers.get(nonce) !== verifier ||
+      job.loginAttemptId !== attemptId || !job.trialNoiNetworkHeld || job.completed || this.isExpired(job)) return false;
+    if (!authorizedNoi(job, "login")) return false;
+    job.trialNoiNetworkHeld = false;
+    return true;
+  }
+
   rearmLoginHold(nonce: string, attemptId?: string): boolean {
     const job = this.jobs.get(nonce);
     if (!job?.loginUntilStopped || (attemptId && job.loginAttemptId !== attemptId)) return false;
@@ -698,9 +1030,71 @@ export class ChatGptExtensionBridge extends EventEmitter {
     return true;
   }
 
+  setAutoCreateWorkflowPrepareHandler(nonce: string, handler: () => Promise<boolean> | boolean): () => void {
+    if (!nonce || this.autoCreateWorkflowPrepareHandlers.has(nonce)) {
+      throw new Error("Auto Create workflow prepare handler is already registered or invalid.");
+    }
+    this.autoCreateWorkflowPrepareHandlers.set(nonce, handler);
+    return () => {
+      if (this.autoCreateWorkflowPrepareHandlers.get(nonce) === handler) {
+        this.autoCreateWorkflowPrepareHandlers.delete(nonce);
+      }
+    };
+  }
+
+  setAutoCreateLoginReceiptHandler(nonce: string, handler: (event: AutoCreateLoginReceiptObservation) => Promise<boolean>): () => void {
+    if (!this.jobs.get(nonce)?.autoCreateOfferGate || this.autoCreateLoginReceiptHandlers.has(nonce)) {
+      throw new Error("Invalid login receipt registration.");
+    }
+    this.autoCreateLoginReceiptHandlers.set(nonce, handler);
+    return () => { if (this.autoCreateLoginReceiptHandlers.get(nonce) === handler) this.autoCreateLoginReceiptHandlers.delete(nonce); };
+  }
+
+  private async persistLoginReceipt(nonce: string, job: RegisteredJob, state: ChatGptLoginState,
+    classification: { status: ChatGptLoginJobStatus; notes?: string }): Promise<boolean> {
+    const handler = this.autoCreateLoginReceiptHandlers.get(nonce);
+    if (!handler) return true;
+    const attemptId = job.loginAttemptId;
+    try {
+      return Boolean(job.profileId && await handler({ profileId: job.profileId, loginAttemptId: attemptId,
+        state, status: classification.status, notes: classification.notes })
+        && this.jobs.get(nonce) === job && job.loginAttemptId === attemptId
+        && this.autoCreateLoginReceiptHandlers.get(nonce) === handler);
+    } catch { return false; }
+  }
+
+  /** Trial only. Handler MUST authenticate sender/profile and independently
+   * verify the durable route/offer evidence before accepting a terminal. */
+  setTrialNoiTerminalHandler(nonce: string, handler: (event: import("./autoCreateSupervisor.js").NoiOfferTerminalEvent) => Promise<boolean>): () => void {
+    if (!this.jobs.has(nonce) || this.trialNoiTerminalHandlers.has(nonce)) throw new Error("Invalid Nối terminal registration");
+    this.trialNoiTerminalHandlers.set(nonce, handler);
+    return () => { if (this.trialNoiTerminalHandlers.get(nonce) === handler) this.trialNoiTerminalHandlers.delete(nonce); };
+  }
+
+  /** Trusted lifecycle call after this exact profile has physically closed.
+   * Clear its input lease too: a closed worker cannot send a release callback. */
+  discardClosedProfile(profileId: string): number {
+    if (!/^[a-f0-9]{24}$/.test(profileId)) throw new Error("Invalid closed profile identity.");
+    this.discardedProfileIds.add(profileId);
+    const nonces = [...this.jobs].filter(([, job]) => job.profileId === profileId).map(([nonce]) => nonce);
+    for (const nonce of nonces) {
+      if (this.loginInputLease?.nonce === nonce) this.releaseLoginInputLease("lease_released");
+      this.clearNonce(nonce);
+    }
+    return nonces.length;
+  }
+
   clearNonce(nonce: string): void {
     this.clearActiveJob(nonce);
     this.registrationTerminalTombstones.delete(nonce);
+    this.autoCreateWorkflowPrepareHandlers.delete(nonce);
+    this.autoCreateLoginReceiptHandlers.delete(nonce);
+    this.trialNoiTerminalHandlers.delete(nonce);
+    this.trialNoiNetworkVerifiers.delete(nonce);
+    this.trialNoiBootstrapObservers.delete(nonce);
+    this.trialNoiBootstrapVerifiers.delete(nonce);
+    this.trialNoiBootstrapClaims.delete(nonce);
+    this.trialNoiLoginClaims.delete(nonce);
   }
 
   retainForManualRecovery(nonce: string, ttlMs = CHATGPT_MANUAL_RECOVERY_TTL_MS): boolean {
@@ -810,6 +1204,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
       const retired = job.retiredLoginAttemptIds ??= new Set();
       if (job.loginAttemptId) retired.add(job.loginAttemptId);
       job.loginAttemptId = attemptId;
+      this.trialNoiLoginClaims.delete(job.nonce);
       job.accountRequests = 0;
       job.totpRequests = 0;
       // Redirects create a new document. Keep the submit receipts across that
@@ -916,27 +1311,113 @@ export class ChatGptExtensionBridge extends EventEmitter {
     });
   }
 
+  private lastAuthPublication?: NativeAuthState;
+
   private async writeNativeAuthState(port: number): Promise<void> {
     if (!this.persistNativeAuthState) return;
-    const state: NativeAuthState = {
-      version: 1,
-      secret: this.nativeAuthSecret,
-      port,
-      createdAt: this.now(),
-      expiresAt: Math.max(
-        this.now() + this.credentialTtlMs,
-        ...[...this.jobs.values()].map((job) => job.expiresAt)
-      )
-    };
-    const parent = dirname(this.nativeAuthStatePath);
-    await mkdir(parent, { recursive: true });
-    const temporaryPath = `${this.nativeAuthStatePath}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`;
     try {
-      await writeFile(temporaryPath, JSON.stringify(state), { encoding: "utf8", mode: 0o600, flag: "wx" });
-      await rename(temporaryPath, this.nativeAuthStatePath);
+      await mkdir(dirname(this.nativeAuthStatePath), { recursive: true });
     } catch (error) {
-      await unlink(temporaryPath).catch(() => undefined);
-      throw error;
+      throw authFileError(error, "auth_directory", 1);
+    }
+    await this.withNativeAuthGate(() => this.publishNativeAuthState(port));
+  }
+
+  // One Operator publisher per auth path. Node opens with shared access, so
+  // serialize publisher instances in this process as well. The Windows relay
+  // allows only readers on this sibling for the duration of its snapshot.
+  // A leftover empty file is inert: only an open handle holds the gate.
+  private static readonly authGates = new Map<string, Promise<void>>();
+
+  private async withNativeAuthGate(action: () => Promise<void>): Promise<void> {
+    const path = resolve(this.nativeAuthStatePath) + ".gate";
+    const key = process.platform === "win32" ? path.toLowerCase() : path;
+    const gates = ChatGptExtensionBridge.authGates;
+    const previous = gates.get(key) ?? Promise.resolve();
+    const run = previous.then(async () => {
+      if (process.platform !== "win32") return action();
+      let handle;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          handle = await open(path, "a", 0o600);
+          break;
+        } catch (error) {
+          if (!["EPERM", "EACCES", "EBUSY"].includes((error as NodeJS.ErrnoException).code ?? "") || attempt >= 6)
+            throw authFileError(error, "auth_gate_open", attempt + 1);
+          await new Promise(resolve => setTimeout(resolve, Math.min(400, 25 * 2 ** attempt)));
+        }
+      }
+      try { await action(); }
+      finally {
+        try { await handle.close(); }
+        catch (error) { throw authFileError(error, "auth_gate_close", 1); }
+      }
+    });
+    const tail = run.catch(() => undefined);
+    gates.set(key, tail);
+    try { await run; }
+    finally { if (gates.get(key) === tail) gates.delete(key); }
+  }
+
+  private async publishNativeAuthState(port: number): Promise<void> {
+    const now = this.now();
+    const jobDeadline = Math.max(0, ...[...this.jobs.values()].map(job => job.expiresAt));
+    const prior = this.lastAuthPublication;
+    const expiresAt = Math.max(now + this.credentialTtlMs, jobDeadline);
+    // Reuse only our intact publication. A completed, long-running job
+    // must not leave a longer relay lease behind on the next refresh.
+    if (prior && prior.port === port && prior.createdAt <= now && prior.expiresAt <= expiresAt &&
+        prior.expiresAt > now + (this.credentialTtlMs * 2 / 3) && prior.expiresAt >= jobDeadline) {
+      try {
+        if (await readFile(this.nativeAuthStatePath, "utf8") === JSON.stringify(prior)) return;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw authFileError(error, "auth_read", 1);
+      }
+    }
+    const state: NativeAuthState = {
+      version: 1, secret: this.nativeAuthSecret, port, createdAt: now,
+      expiresAt
+    };
+    const temporaryPath = `${this.nativeAuthStatePath}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`;
+    let published = false;
+    let created = false;
+    try {
+      try {
+        const file = await open(temporaryPath, "wx", 0o600);
+        created = true;
+        try { await file.writeFile(JSON.stringify(state), "utf8"); }
+        finally { await file.close(); }
+      } catch (error) {
+        throw authFileError(error, "auth_stage", 1);
+      }
+      await this.replaceNativeAuthState(temporaryPath);
+      published = true;
+      this.lastAuthPublication = state;
+    } finally {
+      if (created && !published) {
+        try { await unlink(temporaryPath); }
+        catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.warn(authFileError(error, "auth_discard", 1).message);
+        }
+      }
+    }
+  }
+
+  private async replaceNativeAuthState(
+    temporaryPath: string,
+    replace: typeof rename = rename,
+    wait: (milliseconds: number) => Promise<void> = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)),
+  ): Promise<void> {
+    // Windows may briefly deny replacement while another process reads the
+    // file. Keep the old file intact and retry the same atomic rename.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await replace(temporaryPath, this.nativeAuthStatePath);
+        return;
+      } catch (error) {
+        if (!['EPERM', 'EACCES', 'EBUSY'].includes((error as NodeJS.ErrnoException).code ?? '') || attempt >= 6) throw authFileError(error, "auth_replace", attempt + 1);
+        await wait(Math.min(400, 25 * 2 ** attempt));
+      }
     }
   }
 
@@ -960,8 +1441,8 @@ export class ChatGptExtensionBridge extends EventEmitter {
       // Keep the timer marker while writing so repeated start() cannot add a renewal.
       const endpoint = this.endpoint;
       if (this.stopping || generation !== this.nativeAuthGeneration || !endpoint) return;
-      void this.queueNativeAuthStateWrite(endpoint.port).catch(() => {
-        console.warn("Native bridge authentication renewal failed; retrying on the next cycle.");
+      void this.queueNativeAuthStateWrite(endpoint.port).catch(error => {
+        console.warn("Native bridge authentication renewal failed; retrying on the next cycle.", authFileError(error, "auth_renew", 1).message);
       }).finally(() => {
         if (generation !== this.nativeAuthGeneration) return;
         this.nativeAuthRenewalTimer = undefined;
@@ -972,12 +1453,26 @@ export class ChatGptExtensionBridge extends EventEmitter {
   }
 
   private async removeNativeAuthState(): Promise<void> {
+    this.lastAuthPublication = undefined;
     if (!this.persistNativeAuthState) return;
+    let removed = false;
     try {
-      const state = JSON.parse(await readFile(this.nativeAuthStatePath, "utf8")) as Partial<NativeAuthState>;
-      if (state.secret === this.nativeAuthSecret) await unlink(this.nativeAuthStatePath);
+      await this.withNativeAuthGate(async () => {
+        const state = JSON.parse(await readFile(this.nativeAuthStatePath, "utf8")) as Partial<NativeAuthState>;
+        if (state.secret !== this.nativeAuthSecret) return;
+        await unlink(this.nativeAuthStatePath);
+        removed = true;
+      });
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT" && !(error instanceof SyntaxError)) throw authFileError(error, "auth_remove", 1);
+    }
+    // After shutdown the reader opens only existing gates. Cleanup is optional
+    // and must not fail shutdown if an in-flight reader still holds the gate.
+    if (removed && process.platform === "win32") {
+      try { await unlink(this.nativeAuthStatePath + ".gate"); }
+      catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.warn(authFileError(error, "auth_gate_discard", 1).message);
+      }
     }
   }
 
@@ -1001,7 +1496,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
           this.writeJson(response, 401, { ok: false, reason: "native_auth_required" });
           return;
         }
-        this.handleExtensionEvent(this.messageFromSearchParams(url.searchParams), response, false);
+        void this.handleExtensionEvent(this.messageFromSearchParams(url.searchParams), response, false);
         return;
       }
       if (request.method === "POST" && [
@@ -1073,7 +1568,9 @@ export class ChatGptExtensionBridge extends EventEmitter {
         socket.send(JSON.stringify({ type: "error", reason: "invalid_message" }));
         return;
       }
-      this.handleMessage(socket, message);
+      void this.handleMessage(socket, message).catch(() => {
+        if (socket.readyState === 1) socket.send(JSON.stringify({ type: "error", reason: "bridge_error" }));
+      });
     });
   }
 
@@ -1212,6 +1709,188 @@ export class ChatGptExtensionBridge extends EventEmitter {
       }
       return;
     }
+    if (pathname === "/extension-event" && message.type === "noi_bootstrap_presence") {
+      // Bootstrap claims can wake later independent process verification; they
+      // do not identify a browser and never grant credentials or route access.
+      const job = this.jobs.get(String(message.nonce ?? ""));
+      if (!job || this.isExpired(job) || !job.trialNoiNetworkHeld || !job.loginUntilStopped || !job.bootstrapAttemptId || message.bootstrapAttemptId !== job.bootstrapAttemptId ||
+          !helperVersionIsCurrent(message) || !Number.isSafeInteger(message.tabId) || Number(message.tabId) < 0 ||
+          typeof message.documentId !== "string" || !message.documentId || message.documentId.length > 128 ||
+          !Number.isInteger(message.gla_port) || Number(message.gla_port) !== this.port) {
+        this.writeJson(response, 409, { ok: false, reason: "noi_bootstrap_unconfirmed" });
+        return;
+      }
+      const observer = this.trialNoiBootstrapObservers.get(job.nonce);
+      // The helper worker is already authenticated by the native bridge and
+      // owns the profile-local Nối API. Issue one stable UUID per login job;
+      // the worker must report only a sanitized outcome for that UUID.
+      let proxyStatusRequest: { requestId: string; profileId: string } | undefined;
+      let proxyCommand: { requestId: string; profileId: string; region: "TH"; protocol: "socks5"; dispatchId: string } | undefined;
+      let claim = this.trialNoiBootstrapClaims.get(job.nonce);
+      const tabId = Number(message.tabId), documentId = message.documentId as string;
+      if (!claim || claim.tabId !== tabId || claim.documentId !== documentId) {
+        // A superseded bootstrap claim cannot get another status grant or
+        // submit late evidence. Keep the issued bit to forbid redispatch.
+        if (job.noiProxyCommandIssued && (!job.noiProxyResult || ["PENDING", "UNKNOWN"].includes(job.noiProxyResult.code))) {
+          job.noiProxyDocumentRevoked = true;
+        }
+        claim = { tabId, documentId, revision: (claim?.revision ?? 0) + 1, pending: false, readyUntil: 0, verified: false };
+        this.trialNoiBootstrapClaims.set(job.nonce, claim);
+      }
+      job.noiLastPresenceAt = this.now();
+      // Diagnostic only. This cannot create or update an effect receipt.
+      if (isStatusIssue(message.statusIssue) && job.noiProxyRequestId && message.statusRequestId === job.noiProxyRequestId
+          && job.noiProxyCommandIssued && !job.noiProxyDocumentRevoked && job.noiProxyDocument?.tabId === tabId
+          && job.noiProxyDocument.documentId === documentId && (job.noiStatusIssued || message.statusIssue === "request_ack")
+          && (!job.noiProxyResult || ["PENDING", "UNKNOWN"].includes(job.noiProxyResult.code))) {
+        job.noiReadIssue = { code: message.statusIssue, at: this.now() };
+      }
+      const verifier = this.trialNoiBootstrapVerifiers.get(job.nonce);
+      const currentClaim = claim;
+      const ready = Boolean(verifier && currentClaim.readyUntil > this.now());
+      // Older workers omit the observation. New workers may defer a grant,
+      // never create authority. Status reads must remain available while offline.
+      const observed = message.readinessState === undefined ? undefined : safeNoiReadiness(message);
+      if (!job.noiProxyCommandIssued && !job.noiProxyResult && message.readinessState !== undefined) {
+        job.noiProxyReadiness = observed;
+      }
+      const mayStart = message.readinessState === undefined || observed?.readinessState === "READY";
+      if (ready && mayStart && job.noiProxyPrepared && !job.noiProxyCommandIssued && !job.noiProxyResult
+        && this.now() >= (job.noiRetryAt ?? 0)
+        && job.noiProxyRequestId && job.profileId && authorizedNoi(job, "proxy")) {
+        job.noiProxyCommandIssued = true;
+        job.noiProxyReadiness = undefined;
+        job.noiRetryCode = undefined;
+        job.noiReadIssue = undefined;
+        job.noiProxyDispatchId = randomBytes(16).toString("hex");
+        job.noiProxyDocument = { tabId, documentId };
+        job.noiNextStatusAt = this.now() + 2500;
+        proxyCommand = { requestId: job.noiProxyRequestId, profileId: job.profileId, region: "TH", protocol: "socks5", dispatchId: job.noiProxyDispatchId };
+      } else if (ready && job.noiProxyCommandIssued && job.noiProxyRequestId && job.profileId
+        && !job.noiProxyDocumentRevoked && job.noiProxyDocument?.tabId === tabId && job.noiProxyDocument.documentId === documentId
+        && (!job.noiProxyResult || ["PENDING", "UNKNOWN"].includes(job.noiProxyResult.code))
+        && this.now() >= (job.noiNextStatusAt ?? Infinity) && authorizedNoi(job, "proxy")) {
+        // Lost ACK and PENDING both allow status reads only, never another change.
+        job.noiNextStatusAt = this.now() + 2500;
+        job.noiStatusIssued = true;
+        job.noiReadCount = (job.noiReadCount ?? 0) + 1;
+        proxyStatusRequest = { requestId: job.noiProxyRequestId, profileId: job.profileId };
+      }
+      if (verifier && job.profileId && !ready && !currentClaim.pending) {
+        currentClaim.pending = true;
+        void Promise.resolve().then(() => verifier(job.profileId!, { tabId, documentId, bootstrapAttemptId: job.bootstrapAttemptId! })).then(ok => {
+          if (ok === true && this.jobs.get(job.nonce) === job && !this.isExpired(job) && job.trialNoiNetworkHeld &&
+              this.trialNoiBootstrapVerifiers.get(job.nonce) === verifier && this.trialNoiBootstrapClaims.get(job.nonce) === currentClaim) {
+            currentClaim.readyUntil = this.now() + 1000;
+            currentClaim.verified = true;
+          }
+        }).catch(() => undefined).finally(() => { currentClaim.pending = false; });
+      }
+      if (observer) {
+        // Schedule independently: observation cannot hold the native response
+        // or be interpreted as an authorization; the consumer must fence it.
+        void Promise.resolve().then(() => {
+          if (this.jobs.get(job.nonce) !== job || !job.trialNoiNetworkHeld || this.trialNoiBootstrapClaims.get(job.nonce) !== currentClaim ||
+              this.trialNoiBootstrapObservers.get(job.nonce) !== observer || this.isExpired(job)) return;
+          return observer({ tabId: Number(message.tabId), documentId: message.documentId as string, bootstrapAttemptId: job.bootstrapAttemptId! });
+        }).catch(() => undefined);
+      }
+      this.writeJson(response, 200, {
+        ok: true,
+        state: ready ? "BOOTSTRAP_READY_RECHECK_REQUIRED" : "BOOTSTRAP_UNCONFIRMED",
+        proxyReady: !!job.noiProxyResult && !["PENDING", "UNKNOWN"].includes(job.noiProxyResult.code),
+        // Expose only the terminal outcome, never the proxy endpoint or any
+        // native session material. The Helper uses this bit to gate its first
+        // login document until the profile-local route is actually applied.
+        proxyApplied: job.noiProxyResult?.code === "APPLIED"
+          && job.noiProxyResult.acceptance === "ACCEPTED"
+          && job.noiProxyResult.ok === true && !job.noiProxyDocumentRevoked && job.noiProxyDocument?.tabId === tabId
+          && job.noiProxyDocument.documentId === documentId && (authorizedNoi(job, "proxy") || authorizedNoi(job, "login")),
+        ...(proxyCommand ? { proxyCommand } : {}),
+        ...(proxyStatusRequest ? { proxyStatusRequest } : {})
+      });
+      return;
+    }
+    if (pathname === "/extension-event" && message.type === "noi_bootstrap_proxy_result") {
+      const job = this.jobs.get(String(message.nonce ?? ""));
+      const requestId = String(message.requestId ?? "");
+      const code = String(message.code ?? "");
+      const acceptance = String(message.acceptance ?? "");
+      const profileId = String(message.profileId ?? "");
+      const ok = message.ok === true;
+      if (!job || job.mode !== "login" || !job.trialNoiNetworkHeld || job.completed || this.isExpired(job) ||
+          !job.bootstrapAttemptId || message.bootstrapAttemptId !== job.bootstrapAttemptId ||
+          !job.noiProxyCommandIssued || !job.noiProxyDocument || message.documentId !== job.noiProxyDocument.documentId ||
+          message.tabId !== job.noiProxyDocument.tabId || !authorizedNoi(job, "proxy") ||
+          // A revoked document may still supply a bounded pre-dispatch
+          // diagnostic. It can neither authorize a route nor resume polling.
+          (job.noiProxyDocumentRevoked && !(code === "APP_NOT_READY" && acceptance === "NOT_SENT" && !job.noiProxyResult)) ||
+          (message.historical !== undefined && message.historical !== false) ||
+          typeof message.nonce !== "string" || typeof message.requestId !== "string" || typeof message.profileId !== "string" ||
+          typeof message.code !== "string" || typeof message.acceptance !== "string" || typeof message.ok !== "boolean" ||
+          (code === "APPLIED" ? !ok || acceptance !== "ACCEPTED" : ok) ||
+          !job.profileId || profileId !== job.profileId || requestId !== job.noiProxyRequestId || !/^[a-f0-9-]{36}$/.test(requestId) ||
+          !["APPLIED", "PENDING", "FAILED", "CANCELED", "UNKNOWN", "APP_NOT_READY", "BUSY", "NOT_PAIRED", "UNAVAILABLE"].includes(code) ||
+          !["ACCEPTED", "UNKNOWN", "NOT_SENT", "REFUSED"].includes(acceptance)) {
+        this.writeJson(response, 409, { ok: false, reason: "noi_bootstrap_proxy_result_unconfirmed" });
+        return;
+      }
+      // Each initial dispatch carries its own opaque receipt identifier. Status
+      // observations never carry it, and a consumed identifier cannot reset a retry.
+      const dispatchMatches = typeof message.dispatchId === "string"
+        && message.dispatchId === job.noiProxyDispatchId;
+      if (message.dispatchId !== undefined && !dispatchMatches) {
+        this.writeJson(response, 409, { ok: false, reason: "noi_bootstrap_proxy_dispatch_stale" });
+        return;
+      }
+      if ((job.noiStatusIssued || job.noiRetryAt !== undefined) && acceptance === "NOT_SENT" && !dispatchMatches) {
+        this.writeJson(response, 409, { ok: false, reason: "noi_status_unconfirmed" });
+        return;
+      }
+      // These outcomes are produced before the worker reserves or sends a
+      // proxy change. Reusing the same logical request preserves deduplication.
+      if (!job.noiProxyResult && !job.noiProxyDocumentRevoked && acceptance === "NOT_SENT"
+        && ["APP_NOT_READY", "BUSY", "NOT_PAIRED"].includes(code)) {
+        job.noiProxyCommandIssued = false;
+        job.noiProxyDispatchId = undefined;
+        job.noiStatusIssued = false;
+        job.noiRetryCode = code;
+        job.noiProxyReadiness = safeNoiReadiness(message);
+        job.noiRetryAt = this.now() + 2500;
+        this.writeJson(response, 200, { ok: true, retrying: true });
+        return;
+      }
+      const noteReceipt = () => {
+        job.noiLastReceiptAt = this.now();
+        job.noiReadIssue = undefined;
+      };
+      if (job.noiProxyResult) {
+        if (job.noiProxyResult.requestId !== requestId) {
+          this.writeJson(response, 409, { ok: false, reason: "noi_bootstrap_proxy_result_conflict" });
+          return;
+        }
+        const terminal = !["PENDING"].includes(code);
+        const priorPending = job.noiProxyResult.code === "PENDING"
+          || (job.noiProxyResult.code === "UNKNOWN" && code === "APPLIED");
+        if (priorPending && terminal) {
+          noteReceipt();
+          job.noiProxyResult = { requestId, code, acceptance, ok, readiness: safeNoiReadiness(message) };
+          this.writeJson(response, 200, { ok: true, updated: true });
+          return;
+        }
+        const sameResult = job.noiProxyResult.code === code && job.noiProxyResult.acceptance === acceptance
+          && job.noiProxyResult.ok === ok;
+        if (sameResult) noteReceipt();
+        this.writeJson(response, sameResult ? 200 : 409,
+          sameResult
+            ? { ok: true, duplicate: true } : { ok: false, reason: "noi_bootstrap_proxy_result_conflict" });
+        return;
+      }
+      noteReceipt();
+      job.noiProxyResult = { requestId, code, acceptance, ok, readiness: safeNoiReadiness(message) };
+      this.writeJson(response, 200, { ok: true });
+      return;
+    }
     const attemptJob = this.jobs.get(String(message.nonce ?? ""));
     if (attemptJob && helperVersionIsCurrent(message) && !this.matchesLoginInputLeaseRelease(message)
       && !this.authorizeLoginAttempt(attemptJob, message,
@@ -1219,19 +1898,41 @@ export class ChatGptExtensionBridge extends EventEmitter {
       this.writeJson(response, 409, { ok: false, reason: "stale_login_attempt" });
       return;
     }
-    if (attemptJob && ((attemptJob.launchHeld
-        && ["/credential-request", "/totp-request", "/registration-window-activation"].includes(pathname))
-      || (attemptJob.loginUntilStopped && !attemptJob.holdReleased
-        && ["/credential-request", "/totp-request"].includes(pathname)))) {
+    if(pathname==='/extension-event' && message.type==='noi_login_document_presence') {
+      const loginAttemptId=String(message.loginAttemptId??''),scopeAttemptId=String(message.scopeAttemptId??'');
+      if(!attemptJob || attemptJob.mode!=='login' || !attemptJob.loginUntilStopped || !attemptJob.autoCreateOfferGate ||
+        !attemptJob.bootstrapAttemptId || !attemptJob.profileId || attemptJob.completed || this.isExpired(attemptJob) ||
+        !helperVersionIsCurrent(message) || attemptJob.loginAttemptId!==loginAttemptId ||
+        !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(loginAttemptId) ||
+        !/^[a-f0-9]{48}$/.test(scopeAttemptId) || !Number.isSafeInteger(message.tabId) || Number(message.tabId)<0 ||
+        typeof message.documentId!=='string' || !/^[A-Za-z0-9_-]{1,128}$/.test(message.documentId) ||
+        !['chatgpt.com','auth.openai.com'].includes(String(message.domain)) ||
+        message.profileId!==undefined && message.profileId!==attemptJob.profileId) {
+        this.writeJson(response,409,{ok:false,reason:'noi_login_document_unconfirmed'});return;
+      }
+      const prior=this.trialNoiLoginClaims.get(attemptJob.nonce);
+      if(prior && prior.loginAttemptId===loginAttemptId &&
+        (prior.scopeAttemptId!==scopeAttemptId || prior.tabId!==message.tabId || prior.documentId!==message.documentId)) {
+        this.writeJson(response,409,{ok:false,reason:'noi_login_document_conflict'});return;
+      }
+      this.trialNoiLoginClaims.set(attemptJob.nonce,{loginAttemptId,scopeAttemptId,tabId:Number(message.tabId),
+        documentId:message.documentId,revision:prior?.revision??++this.trialNoiLoginClaimRevision});
+      this.writeJson(response,200,{ok:true,state:'LOGIN_DOCUMENT_UNCONFIRMED'});return;
+    }
+    const credentialPath = ["/credential-request", "/totp-request"].includes(pathname);
+    const activationHeld = pathname === "/registration-window-activation" && attemptJob?.launchHeld === true;
+    if (attemptJob && (activationHeld || (credentialPath && loginCredentialsHeld(attemptJob)))) {
+      const holdState = attemptJob.launchHeld ? "launch_ready" : attemptJob.holdState ?? "launch_ready";
       this.emitEvent({ type: "state", nonce: attemptJob.nonce,
         profileName: attemptJob.profileName, mode: "login", state: "unknown",
-        notes: "validation_hold_launch_ready" });
-      this.writeJson(response, 409, { ok: false, reason: "validation_hold", holdState: "launch_ready",
-        launchHeld: attemptJob.launchHeld, loginExpiresAt: attemptJob.expiresAt });
+        notes: `validation_hold_${holdState}` });
+      this.writeJson(response, 409, { ok: false, reason: "validation_hold", holdState,
+        launchHeld: attemptJob.launchHeld, noiNetworkHeld: attemptJob.trialNoiNetworkHeld, autoCreateOfferGate: attemptJob.autoCreateOfferGate,
+        loginExpiresAt: attemptJob.expiresAt });
       return;
     }
     if (pathname === "/extension-event" || pathname === "/beacon") {
-      this.handleExtensionEvent(message, response, pathname === "/beacon");
+      await this.handleExtensionEvent(message, response, pathname === "/beacon");
       return;
     }
     if (pathname === "/credential-request") {
@@ -1259,7 +1960,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
       return;
     }
     if (pathname === "/login-result") {
-      this.handleLoginResult(message, response);
+      await this.handleLoginResult(message, response);
       return;
     }
     if (pathname === "/claim-screenshot") {
@@ -1285,6 +1986,10 @@ export class ChatGptExtensionBridge extends EventEmitter {
         expectedHelperVersion: EXPECTED_CHATGPT_HELPER_VERSION,
         helperVersion
       });
+      return;
+    }
+    if (job.autoCreateOfferGate) {
+      this.writeJson(response, 403, { ok: false, reason: "auto_create_screenshot_disabled" });
       return;
     }
     if (job.screenshotUploads >= MAX_SCREENSHOT_UPLOADS_PER_NONCE) {
@@ -1333,7 +2038,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
     response: ServerResponse
   ): void {
     const lost = (): void => this.writeJson(response, 409, { ok: false, reason: "login_input_lease_lost" });
-    if (job.mode !== "login" || job.launchHeld || job.completed || job.loginAttemptFinished
+    if (job.mode !== "login" || loginCredentialsHeld(job) || job.completed || job.loginAttemptFinished
       || !this.authorizeLoginAttempt(job, message, false)) {
       lost();
       return;
@@ -1350,7 +2055,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
     this.loginInputQueue = this.loginInputQueue.filter((entry) => {
       const queuedJob = this.jobs.get(entry.nonce);
       return entry.expiresAt > now && queuedJob && !this.isExpired(queuedJob)
-        && queuedJob.mode === "login" && !queuedJob.launchHeld && !queuedJob.completed && !queuedJob.loginAttemptFinished;
+        && queuedJob.mode === "login" && !queuedJob.launchHeld && !queuedJob.trialNoiNetworkHeld && !queuedJob.completed && !queuedJob.loginAttemptFinished;
     });
     const action = String(message.action ?? "");
     const requestId = typeof message.requestId === "string" ? message.requestId : "";
@@ -1394,11 +2099,11 @@ export class ChatGptExtensionBridge extends EventEmitter {
     this.writeJson(response, 200, { ok: true, leaseId: lease.leaseId, expiresAt: lease.expiresAt });
   }
 
-  private handleExtensionEvent(
+  private async handleExtensionEvent(
     message: Record<string, unknown>,
     response: ServerResponse,
     legacyBeacon: boolean
-  ): void {
+  ): Promise<void> {
     const messageType = String(message.type ?? "");
     const nonce = message ? String(message.nonce ?? "") : "";
     // Cleanup ownership outlives the job/attempt and the input TTL. Native auth,
@@ -1492,6 +2197,30 @@ export class ChatGptExtensionBridge extends EventEmitter {
       this.writeJson(response, 200, { ok: true });
       return;
     }
+    if (messageType === "noi_offer_terminal") {
+      const handler = this.trialNoiTerminalHandlers.get(nonce);
+      const raw = message.terminal;
+      if (!handler || job.mode !== "login" || !job.autoCreateOfferGate || !job.loginUntilStopped || !job.loginAttemptId || !job.profileId ||
+          !raw || typeof raw !== "object" || Array.isArray(raw)) {
+        this.writeJson(response, 409, { ok: false, reason: "noi_terminal_unavailable" });
+        return;
+      }
+      const terminal = raw as import("./autoCreateSupervisor.js").NoiOfferTerminalEvent;
+      if (!terminal.owner || terminal.owner.profileId !== job.profileId ||
+          terminal.attemptId !== job.loginAttemptId || terminal.reason !== "offer_exhausted") {
+        this.writeJson(response, 409, { ok: false, reason: "noi_terminal_identity_mismatch" });
+        return;
+      }
+      try {
+        // The handler persists the receipt before returning true; an error or
+        // ambiguous write is never acknowledged as an accepted terminal.
+        const accepted = await handler(terminal);
+        this.writeJson(response, accepted ? 200 : 409, accepted ? { ok: true } : { ok: false, reason: "noi_terminal_rejected" });
+      } catch {
+        this.writeJson(response, 503, { ok: false, reason: "noi_terminal_unconfirmed" });
+      }
+      return;
+    }
     const rawState = String(message.state ?? "");
     const observedState = safeState(message.state);
     this.recordObservedLoginState(job, observedState);
@@ -1544,6 +2273,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
         mode: job.mode,
         holdState,
         launchHeld: job.launchHeld,
+        autoCreateOfferGate: job.autoCreateOfferGate,
         loginExpiresAt: job.expiresAt,
         loginUntilStopped: job.loginUntilStopped,
         reason: "validation_hold"
@@ -1557,6 +2287,24 @@ export class ChatGptExtensionBridge extends EventEmitter {
         : typeof message.urlKind === "string"
           ? message.urlKind.slice(0, 80)
           : undefined;
+    if (job.autoCreateOfferGate && notes === "auto_create_workflow_prepared") {
+      const prepareAttemptId = job.loginAttemptId;
+      const handler = this.autoCreateWorkflowPrepareHandlers.get(nonce);
+      if (!handler) {
+        this.writeJson(response, 409, { ok: false, reason: "workflow_prepare_handler_unavailable" });
+        return;
+      }
+      try {
+        if (!await handler() || this.jobs.get(nonce) !== job || this.isExpired(job)
+          || job.loginAttemptId !== prepareAttemptId) {
+          this.writeJson(response, 409, { ok: false, reason: "workflow_prepare_rejected" });
+          return;
+        }
+      } catch {
+        this.writeJson(response, 500, { ok: false, reason: "workflow_prepare_persist_failed" });
+        return;
+      }
+    }
     const domEvidence = safeRegistrationDomEvidence(message.domEvidence);
     let duplicateRegistrationOtpResend = false;
     if (
@@ -1598,8 +2346,14 @@ export class ChatGptExtensionBridge extends EventEmitter {
     this.writeJson(response, 200, {
       ok: true,
       mode: job.mode,
+      ...(messageType === "presence" && job.mode === "login" && job.autoCreateOfferGate
+        && job.profileId && /^[a-f0-9]{24}$/.test(job.profileId) && job.account?.username
+        ? { autoCreateAccountBinding: { jobId: job.nonce, profileId: job.profileId,
+            email: job.account.username } }
+        : {}),
       ...(job.mode === "login"
-        ? { loginExpiresAt: job.expiresAt, loginUntilStopped: job.loginUntilStopped, launchHeld: job.launchHeld }
+        ? { loginExpiresAt: job.expiresAt, loginUntilStopped: job.loginUntilStopped,
+            launchHeld: job.launchHeld, autoCreateOfferGate: job.autoCreateOfferGate }
         : {
             registrationExpiresAt: job.expiresAt,
             registrationMaxRetries: job.registration?.maxRetries ?? 0,
@@ -2121,7 +2875,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
     });
   }
 
-  private handleLoginResult(message: Record<string, unknown>, response: ServerResponse): void {
+  private async handleLoginResult(message: Record<string, unknown>, response: ServerResponse): Promise<void> {
     const nonce = String(message.nonce ?? "");
     const job = nonce ? this.jobs.get(nonce) : undefined;
     if (!job || this.isExpired(job)) {
@@ -2188,6 +2942,10 @@ export class ChatGptExtensionBridge extends EventEmitter {
       return;
     }
     const classification = this.classifyTerminalStatus(job, state, submittedNotes);
+    if (this.autoCreateLoginReceiptHandlers.has(nonce) && !await this.persistLoginReceipt(nonce, job, state, classification)) {
+      this.writeJson(response, 503, { ok: false, reason: "login_receipt_unconfirmed" });
+      return;
+    }
     if (job.loginUntilStopped) job.loginAttemptFinished = true;
     const status = classification.status;
     const notes = classification.notes;
@@ -2203,7 +2961,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
       helperVersion,
       mode: job.mode
     });
-    const preserveConfig = job.loginUntilStopped || preserveForManualReopen(status);
+    const preserveConfig = notes !== "manual_action:email_verification_after_totp" && (job.loginUntilStopped || preserveForManualReopen(status));
     this.writeJson(response, 200, {
       ok: true,
       nonce,
@@ -2232,7 +2990,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
     }
   }
 
-  private handleMessage(socket: WebSocket, message: Record<string, unknown>): void {
+  private async handleMessage(socket: WebSocket, message: Record<string, unknown>): Promise<void> {
     const type = String(message.type ?? "");
     const nonce = String(message.nonce ?? "");
     const job = nonce ? this.jobs.get(nonce) : undefined;
@@ -2268,12 +3026,13 @@ export class ChatGptExtensionBridge extends EventEmitter {
       socket.send(JSON.stringify({ type: "denied", nonce, reason: "stale_login_attempt" }));
       return;
     }
-    if ((job.launchHeld || (job.loginUntilStopped && !job.holdReleased))
-      && ["account_request", "totp_request"].includes(type)) {
+    if (loginCredentialsHeld(job) && ["account_request", "totp_request"].includes(type)) {
+      const holdState = job.launchHeld ? "launch_ready" : job.holdState ?? "launch_ready";
       this.emitEvent({ type: "state", nonce, profileName: job.profileName,
-        mode: "login", state: "unknown", notes: "validation_hold_launch_ready" });
-      socket.send(JSON.stringify({ type: "denied", nonce, reason: "validation_hold", holdState: "launch_ready",
-        launchHeld: job.launchHeld, loginExpiresAt: job.expiresAt }));
+        mode: "login", state: "unknown", notes: `validation_hold_${holdState}` });
+      socket.send(JSON.stringify({ type: "denied", nonce, reason: "validation_hold", holdState,
+        launchHeld: job.launchHeld, autoCreateOfferGate: job.autoCreateOfferGate,
+        loginExpiresAt: job.expiresAt }));
       return;
     }
 
@@ -2295,6 +3054,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
       });
       socket.send(JSON.stringify({ type: "ack", nonce,
         mode: job.mode, launchHeld: job.launchHeld,
+        autoCreateOfferGate: job.autoCreateOfferGate,
         ...(holdState ? { holdState, reason: "validation_hold" } : {}),
         loginUntilStopped: job.loginUntilStopped, loginExpiresAt: job.expiresAt }));
       return;
@@ -2413,6 +3173,10 @@ export class ChatGptExtensionBridge extends EventEmitter {
         return;
       }
       const classification = this.classifyTerminalStatus(job, state, notes);
+      if (this.autoCreateLoginReceiptHandlers.has(nonce) && !await this.persistLoginReceipt(nonce, job, state, classification)) {
+        socket.send(JSON.stringify({ type: "denied", nonce, reason: "login_receipt_unconfirmed" }));
+        return;
+      }
       if (job.loginUntilStopped) job.loginAttemptFinished = true;
       const status = classification.status;
       this.emitEvent({
@@ -2426,7 +3190,7 @@ export class ChatGptExtensionBridge extends EventEmitter {
         notes: classification.notes,
         helperVersion
       });
-      const preserveConfig = job.loginUntilStopped || preserveForManualReopen(status);
+      const preserveConfig = classification.notes !== "manual_action:email_verification_after_totp" && (job.loginUntilStopped || preserveForManualReopen(status));
       socket.send(JSON.stringify({
         type: "ack",
         nonce,

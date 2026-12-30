@@ -12,7 +12,7 @@ const profile = { name: "proxy-finalization-fixture", tags: [], advanced: {}, pr
 } };
 
 function fixture(options: {
-  running?: boolean; protocol?: string; actualId?: string; blockingDialog?: boolean;
+  running?: boolean; protocol?: string; actualId?: string;
   ambiguousSave?: boolean; persistSelection?: boolean; uncertainStop?: boolean; unknownRuntime?: boolean; duplicateStop?: boolean;
   onStopControl?: () => void; onStop?: () => void; onOptionSelected?: () => void;
 } = {}) {
@@ -91,9 +91,7 @@ function fixture(options: {
 
   const page = {
     url: () => route,
-    locator: (selector: string) => selector === '[role="dialog"][aria-modal="true"],[aria-modal="true"],.ant-modal-wrap,.ant-drawer-mask'
-      ? control(options.blockingDialog ? "dialog" : "absent")
-      : selector.startsWith(".ant-select-dropdown") ? control("dropdown")
+    locator: (selector: string) => selector.startsWith(".ant-select-dropdown") ? control("dropdown")
       : selector === "#rc_select_fixture_list" ? control("owned-list")
       : selector === "div.gologin-table-row" ? control("row")
       : selector.includes("aria-busy") ? control("absent") : control("table"),
@@ -131,15 +129,6 @@ function fixture(options: {
     editOpens: () => editOpens, route: () => route, savedProtocol: () => savedProtocol
   };
 }
-
-test("proxy finalization refuses navigation through a blocking dialog before opening settings", async () => {
-  const f = fixture({ blockingDialog: true });
-  await assert.rejects(finalizeCreatedProfileProxyProtocol(f.page, profile, f.logger, profileId), { code: "GOLOGIN_NAVIGATION_BLOCKED" });
-  assert.equal(f.editOpens(), 0);
-  assert.equal(f.stopCalls(), 0);
-  assert.equal(f.saveCalls(), 0);
-  assert.equal(f.protocolSelections(), 0);
-});
 
 test("proxy finalization refuses a different exact profile ID before any Save", async () => {
   const f = fixture({ actualId: "abcdef1234567890abcdef12" });

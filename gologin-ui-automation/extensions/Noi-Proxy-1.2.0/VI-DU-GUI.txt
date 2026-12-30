@@ -1,0 +1,146 @@
+﻿NỐI 1.3.3 | KẾT NỐI HAI CHIỀU VỚI TIỆN ÍCH KHÁC
+==================================================
+
+Nối nhận yêu cầu qua chrome.runtime.onMessageExternal và trả kết quả
+trên chính kênh đó qua sendResponse. Không mở cổng mạng, không cần
+máy chủ trung gian. Phản hồi chỉ gửi cho bên gọi, không phát sự kiện
+chung khi đổi thủ công.
+
+THIẾT LẬP MỘT LẦN TRONG CÙNG PROFILE
+
+1. Xem ID của tiện ích GỬI trong chrome://extensions. Nếu cần, bật
+   Developer mode để xem ID (32 chữ thường từ a đến p).
+2. Mở Nối → Kết nối tiện ích. Dán ID đó vào ô ID tiện ích được
+   phép gửi → Cho phép. Quyền cơ bản này chỉ cho phép lệnh A.
+3. Nếu cần lệnh B, bấm thêm Cho phép lấy và đổi proxy, rồi cấp
+   quyền truy cập https://api.cliproxy.io nếu trình duyệt hỏi.
+   Nếu hộp thoại làm đóng cửa sổ Nối, mở lại và kiểm tra: khi đã
+   cấp đủ quyền, nút sẽ ghi Ngừng cho phép lấy và đổi proxy.
+4. Nhấp ô ID của Nối → Ctrl+C. Thay giá trị NOI_ID trong ví dụ
+   bằng ID vừa sao chép. Cả hai ID có thể đổi nếu cài lại tiện ích.
+   Bạn cần chỉnh mã của tiện ích gửi, trừ khi nó đã hỗ trợ giao
+   thức này. Chỉ cấp quyền cho tiện ích bạn tin cậy.
+
+Mục Đo 30 và bật nhanh nhất mới chỉ dùng qua nút riêng trong
+Nối. Không thể khởi chạy hoặc lấy kết quả phép đo qua kênh này.
+Lệnh B bên dưới vẫn yêu cầu đúng một proxy như trước.
+
+A. DÙNG PROXY ĐÃ LƯU
+
+Lệnh noi.switch chọn proxy theo đúng tên, kể cả chữ hoa, chữ thường
+và dấu. Hãy đặt cho mỗi proxy một tên gợi nhớ duy nhất, ví dụ:
+{"type":"noi.switch","requestId":"a-01","name":"Văn phòng"}
+
+B. LẤY MỘT PROXY CLIPROXY THEO QUỐC GIA VÀ ÁP DỤNG NGAY
+
+{"type":"noi.fetchAndApply","requestId":"b-01","region":"VN","scheme":"http"}
+
+• region bắt buộc, gồm mã quốc gia hai chữ hoặc Rand (ngẫu nhiên).
+  Nối gửi yêu cầu đến Cliproxy với num=1, time=10, format=n, type=txt.
+  Quốc gia thực tế và thời lượng do Cliproxy quyết định. Không có
+  bộ hẹn giờ tự lấy hoặc gia hạn.
+• scheme bắt buộc: "http" hoặc "socks5" viết thường, khớp gói dịch vụ.
+• Mỗi lệnh được chấp nhận có thể trừ hạn mức. Không gửi trường khác.
+  Nối không nhận URL, mật khẩu, số lượng hay tiêu đề HTTP tùy ý.
+• Một yêu cầu từ tiện ích khác mỗi lần, cách ít nhất 10 giây giữa hai
+  lần gọi API trong phiên trình duyệt, kể cả khi yêu cầu trước lỗi.
+• Kết quả hợp lệ được áp dụng cho cả profile mà không cần nhấn thêm.
+  Nối không thêm proxy này vào danh sách đã lưu; cấu hình hiện hành
+  của trình duyệt vẫn có thể tồn tại sau khi đóng mở lại profile.
+• Sau khi cấp quyền bổ sung, tiện ích được tin cậy có thể tự gửi lệnh
+  khi Nối không mở. Cliproxy nhận IP kết nối và tham số yêu cầu;
+  tiện ích gửi nhận địa chỉ máy chủ và cổng khi áp dụng thành công.
+  Không tự động chuyển tiếp lệnh từ website hoặc nguồn không tin cậy.
+
+Nếu Orbita trả trạng thái quyền trống, Nối chỉ thử lệnh bên gửi
+khi đã bật Cho phép lệnh gửi thử trên Orbita trong mục Kết nối
+tiện ích. Quyền này độc lập với quyền Cliproxy. Quyền 1.2.1 chỉ
+giữ cho ID tiện ích gửi đã được cấp quyền từ trước, nếu có. Nếu
+chưa cấp hoặc đã thu hồi thì lệnh trả LOCKED. Khi thu hồi quyền
+thử lúc yêu cầu đang chờ, yêu cầu cũ không được tự bật lại cấu
+hình. Nút Dùng và Lưu và bật trong Nối không cần quyền bên gửi.
+
+MÃ MẪU CHO TIỆN ÍCH GỬI (MV3)
+
+Chép phần JavaScript sau vào tệp của trang tiện ích hoặc service
+worker của bên gửi. Không dán vào trang web hay content script.
+
+----- Bắt đầu JavaScript -----
+const NOI_ID = 'THAY_BANG_ID_CUA_NOI';
+
+async function guiLenhNoi(lenh) {
+  const requestId = crypto.randomUUID();
+  const result = await chrome.runtime.sendMessage(NOI_ID, {
+    ...lenh, requestId
+  });
+  if (!result || result.type !== 'noi.result' || result.requestId !== requestId) {
+    throw new Error('Phản hồi từ Nối không hợp lệ.');
+  }
+  if (result.ok !== true || result.code !== 'APPLIED') {
+    throw new Error('Nối: ' + result.code);
+  }
+  return result;
+}
+
+function doiProxyDaLuu(name) {
+  return guiLenhNoi({type: 'noi.switch', name});
+}
+
+function layVaDungProxy(region, scheme) {
+  return guiLenhNoi({type: 'noi.fetchAndApply', region, scheme});
+}
+
+// Gọi MỘT trong hai hàm khi cần; phần sau chỉ là ví dụ:
+// doiProxyDaLuu('Văn phòng')
+//   .then(r => console.log('Đã áp dụng', r.requestId))
+//   .catch(e => console.warn(e.message));
+//
+// layVaDungProxy('VN', 'http')
+//   .then(r => console.log('Đã áp dụng', r.requestId))
+//   .catch(e => console.warn(e.message));
+----- Hết JavaScript -----
+
+PHẢN HỒI
+
+requestId phải có 1–64 ký tự gồm A-Z, a-z, 0-9, dấu chấm, gạch nối,
+gạch dưới hoặc dấu hai chấm. Nó chỉ dùng để đối chiếu, không chống
+lặp. Trường hợp requestId sai định dạng, phản hồi dùng null.
+
+Ví dụ A:
+{"type":"noi.result","requestId":"a-01","ok":true,"code":"APPLIED"}
+Ví dụ B (địa chỉ minh họa):
+{"type":"noi.result","requestId":"b-01","ok":true,"code":"APPLIED","proxy":"203.0.113.7:8080"}
+
+APPLIED nghĩa là Nối đã kiểm tra lại quyền quản lý và ba thông số:
+giao thức, máy chủ và cổng. Đây không phải xác nhận IP đầu ra,
+vị trí quốc gia, kết nối đang hoạt động hay kết nối cũ đã đóng.
+Nếu cùng proxy đang được dùng, kết quả vẫn có thể là APPLIED.
+
+Khi ok:false, code là một trong các mã:
+  FORBIDDEN       Chưa cấp quyền, sai ID hoặc sai ngữ cảnh gửi.
+  FETCH_DISABLED  Chưa bật hoặc đã thu hồi quyền lấy và đổi proxy.
+  INVALID_REQUEST Yêu cầu sai định dạng, thiếu hoặc dư trường.
+  NOT_FOUND       Chưa lưu proxy có tên đó.
+  AMBIGUOUS_NAME  Có nhiều proxy trùng tên. Hãy đặt tên riêng.
+  BUSY            Đang có yêu cầu Cliproxy từ tiện ích gửi.
+  RATE_LIMIT      Chưa qua 10 giây từ lần gọi API trước đó.
+  PROVIDER_ERROR  Không lấy được một địa chỉ hợp lệ từ Cliproxy.
+  SUPERSEDED      Người dùng đã tắt hoặc có lệnh đổi proxy mới hơn.
+  LOCKED          Chính sách hoặc tiện ích khác đang kiểm soát proxy.
+  REJECTED        Trình duyệt từ chối đặt cấu hình.
+  NOT_CONFIRMED   Cấu hình đọc lại không khớp. Kiểm tra trong Nối.
+  UNAVAILABLE     Không thể đọc dữ liệu hoặc xác nhận tình trạng.
+
+Nếu không nhận được phản hồi, kiểm tra hai ID và trạng thái trong
+Nối trước khi tiếp tục. Không tự gửi lại khi chưa rõ kết quả.
+
+ĐỂ THU HỒI
+
+• Ngừng cho phép lấy và đổi proxy tắt quyền B, không tắt A.
+• Ngắt kết nối tắt mọi quyền của bên gửi, không gỡ proxy đang dùng.
+• Tắt chỉ gỡ cấu hình hiện tại; lệnh mới vẫn có thể bật lại.
+  Để ngừng hẳn, Ngắt kết nối trước rồi bấm Tắt nếu đang dùng.
+• Nếu đã gửi yêu cầu đến Cliproxy, thu hồi quyền khi đang chờ không
+  thể hoàn tác việc nhà cung cấp đã nhận yêu cầu hoặc tính hạn mức.
+
+Tài liệu: https://developer.chrome.com/docs/extensions/develop/concepts/messaging

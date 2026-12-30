@@ -21,7 +21,10 @@ test("observed native profile menu requires the exact label and menu semantics",
     const detectorEnd = source.indexOf("\n  function renderedMatches", detectorStart);
     const challengesEnd = source.indexOf("\n  const ALTERNATE_AUTH_METHOD");
     const challengesStart = source.indexOf("  const HARD_MANUAL_CHALLENGES");
-    const run = `${source.slice(selectorsStart, selectorsEnd)}\n${source.slice(challengesStart, challengesEnd)}\n${source.slice(detectorStart, detectorEnd)}\n`;
+    const controlStart = source.indexOf("  function renderedControlsByText(");
+    const controlEnd = source.indexOf("  function visibleErrorText(", controlStart);
+    assert.ok(controlStart >= 0 && controlEnd > controlStart);
+    const run = `${source.slice(controlStart, controlEnd)}\n${source.slice(selectorsStart, selectorsEnd)}\n${source.slice(challengesStart, challengesEnd)}\n${source.slice(detectorStart, detectorEnd)}\n`;
     const cases = [
       { menu: '<button aria-label="Open profile menu" aria-haspopup="menu">Account</button>', composer: true, expected: "logged_in" },
       { menu: '<button aria-label="Open profile menu" aria-haspopup="dialog">Account</button>', composer: true, expected: "unknown" },

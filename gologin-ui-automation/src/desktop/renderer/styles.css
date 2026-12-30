@@ -329,3 +329,67 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Auto Create */
+.ac-page { display: grid; gap: 18px; padding-bottom: 28px; grid-template-columns: minmax(0,1fr); }
+.ac-header,.ac-row,.ac-note,.ac-stat,.ac-figure,.ac-clear,.ac-row label,.ac-mode {display:flex;align-items:center}
+.ac-header { justify-content:space-between;gap:16px }
+.ac-header h1 {font-size:30px;line-height:1.2;font-weight:680;letter-spacing:-.04em}
+.ac-header p,.ac-stat p,.ac-note {font-size:12px;line-height:18px;color:#baae96}
+.ac-header p {margin-top:7px;font-size:13px}
+.ac-header button {font-size:14px;font-weight:600}
+.ac-mode,.ac-lines {color:#d6cbb7;background:#ffffff09;border:1px solid #ffedc721;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:550;gap:7px}
+.ac-mode:before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ac-mode[data-state=running] {color:#65dfb5}
+.ac-mode[data-state=paused] {color:#ffda83}
+.ac-metrics,.ac-workspace {display:grid;gap:16px;grid-template-columns: minmax(0,1fr) minmax(0,1.2fr)}
+.ac-stat,.ac-box {border-radius:14px;border:1px solid #ffde9d22;background:#14110de8;box-shadow:inset 0 1px #fff1cc06,0 6px 18px #0002}
+.ac-stat {position:relative;isolation:isolate;overflow:hidden;gap:18px;padding:20px 24px;color:var(--tint);background:linear-gradient(110deg,var(--wash),transparent 95%),#14120f;border-color:color-mix(in srgb,var(--tint) 22%,transparent)}
+.ac-success {--tint:#67e3b7;--wash:#19433977}
+.ac-position {--tint:#ffda87;--wash:#55391066}
+.ac-emblem {background:color-mix(in srgb,currentColor 10%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent);width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ac-stat h3 {font-size:14px;font-weight:580;color:#fff8eb}
+.ac-figure {font-weight:680;font-size:44px;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.12;gap:10px;align-items:baseline;margin:4px 0}
+.ac-figure small {font-size:21px;color:#e0d5bb;letter-spacing:-.025em;font-weight:500}
+.ac-seal {position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:172px;opacity:.24;z-index:-1}
+.ac-scale {flex:0 1 30%;text-align:right;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.ac-track {height:6px;background:#ffdb861c;margin-top:9px;border-radius:8px;overflow:hidden}
+.ac-track div {height:100%;background:#ffda87;transition:width .22s}
+.ac-workspace {grid-template-columns:minmax(0,1fr) clamp(340px,32%,420px)}
+.ac-box {padding:20px;min-width:0}
+.ac-row,.ac-row label {gap:10px;font-size:16px;font-weight:610;color:#fbf3e3;min-height:26px}
+.ac-row svg {color:#e4bc69}
+.ac-queue,.ac-settings {display:flex;flex-direction:column;gap:14px}
+.ac-clear {margin-left:auto;color:#ead6b0;gap:6px;font-size:12px;font-weight:500}
+.ac-clear:disabled {opacity:.55}
+.ac-clear:enabled:hover {color:#fff1bc}
+.ac-queue textarea {flex:1 0 auto;min-height:174px;font:14px/1.7 Consolas,monospace;padding:14px;background:#0b0907;border-radius:10px}
+.ac-note {gap:7px;margin-top:auto}
+.ac-note svg {color:#d5ba83;flex:none}
+.ac-settings label {font-size:12px}
+.ac-settings label span {display:block}
+.ac-settings input[type=number] {font-size:15px;font-weight:550}
+.ac-details {border-block:1px solid #ffe0a51a;padding:12px 0;display:grid;gap:7px;font-size:13px;line-height:18px}
+.ac-details div {display:flex;justify-content:space-between;gap:8px}
+.ac-details dt {color:#bfb098}
+.ac-details dd {color:#f3e8d0;font-weight:520;text-align:right}
+@media (max-width:1300px) {
+  .ac-stat {padding:16px;gap:12px}
+  .ac-seal {width:110px;right:-26px;opacity:.13}
+  .ac-header p {max-width:420px}
+  .ac-scale {flex-basis:21%}
+}
+
+.ac-queue textarea::placeholder {color:#a3957e;font-family:var(--font-sans);font-size:14px}
+.ac-summary,.ac-totals,.ac-totals div {display:flex;align-items:center}
+.ac-summary {gap:20px;flex-wrap:wrap}
+.ac-totals {flex:1;flex-wrap:wrap;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.ac-totals div {gap:8px;font-size:12px;color:#cbbfa8}
+.ac-totals dd {color:#fff4df;font-size:16px;font-weight:600}
+.ac-totals div:nth-child(4) dd {color:#67e3b7}
+.ac-totals div:nth-child(n+5) dd:not(:empty) {color:#ffda87}
+.ac-figure {flex-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:1350px) {
+  .ac-summary {display:grid;gap:10px}
+  .ac-totals {justify-content:flex-start;column-gap:20px}
+}

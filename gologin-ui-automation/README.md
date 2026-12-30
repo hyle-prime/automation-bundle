@@ -1,5 +1,7 @@
 # GoLogin UI Automation
 
+[Sổ lỗi hồi quy và yêu cầu nghiệm thu](BUG_REGRESSION_LEDGER.md) lưu các lỗi lịch sử, yêu cầu Stop/đóng profile, test liên quan và những điểm chưa được kiểm chứng. Đọc trước khi sửa các luồng liên quan.
+
 GPM MCP DevTools (Console, DOM/CSS, Sources, storage, profiling and debugger): [setup and supported operations](docs/gpm-devtools.md).
 
 Ung dung Electron + React + TypeScript dieu khien GoLogin Desktop qua giao dien local va CDP. Core automation dung Playwright; renderer khong truy cap truc tiep filesystem hoac Playwright.

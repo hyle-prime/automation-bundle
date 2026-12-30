@@ -5,14 +5,14 @@ import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("./desktop/main.ts", import.meta.url), "utf8");
 const start = source.indexOf('app.on("second-instance",');
-const end = source.indexOf("app.whenReady()", start);
+const end = source.indexOf('app.on("window-all-closed"', start);
 assert.ok(start >= 0 && end > start, "the production second-instance handler must exist");
 const handlerSource = source.slice(start, end);
 
 function openAgain(mainWindow: unknown): void {
   let handler: (() => void) | undefined;
   runInNewContext(handlerSource, {
-    mainWindow,
+    mainWindow, quitting: false,
     app: {
       on(event: string, callback: () => void) {
         assert.equal(event, "second-instance");

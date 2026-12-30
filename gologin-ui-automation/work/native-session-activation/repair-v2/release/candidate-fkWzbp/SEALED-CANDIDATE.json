@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "releaseId": "prod-noi-vault-01-portable-20261222T054539Z",
+  "candidate": "C:\\Users\\HuyHaySuy\\Noi-Release-Staging-67aca65c\\portable-e4b28bdc876f\\policy\\production-vault-package\\pack\\NoiPack-d3a13K\\packages\\gologin-ui-automation-win32-x64",
+  "receiptPath": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v2\\release\\candidate-fkWzbp\\noi-native-pins.json",
+  "receiptSha256": "7aade09aba57aba575b5186d79d93de2b0942ea97bd8cf30fc03f88f40079d94",
+  "trust": {
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeUiwqD5R51v-rKrXJDIqsBop89bkYur_92IBomBwRCTNlwMHLALzTop-4eIiYUxKuP8mZl2om8PiG43FLL4J7Q",
+    "releaseId": "prod-noi-vault-01-portable-20261222T054539Z",
+    "extensionId": "oelcilnmihgpeihnmngcabdaolmcfdpj",
+    "fixedPaths": {
+      "browserPath": "C:\\Users\\HuyHaySuy\\.gologin\\browser\\orbita-browser-156\\chrome.exe",
+      "appPath": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\gologin-ui-automation.exe",
+      "helperPath": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\noi-native\\NoiNativeHost.exe",
+      "asarPath": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\app.asar"
+    },
+    "installedHelperSha256": "e99d24b2f0fd6c2606d6bd34c472b503417b9f4b2d027298af40c94f8aed5a0c",
+    "installationSpki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPVBiwwq0fnNJiw4NvCzX8ZXE8mv8fRlCQb-U0LbEUNqoMGUhBXBkPWlrUM3junWb0W-bovRmWXir-SifZFNHcg",
+    "systemPowerShellSha256": "95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961",
+    "vaultRoot": "C:\\Users\\HuyHaySuy\\AppData\\Local\\NoiIdentityVault-01"
+  },
+  "artifacts": {
+    "browser": {
+      "path": "C:\\Users\\HuyHaySuy\\.gologin\\browser\\orbita-browser-156\\chrome.exe",
+      "sha256": "4601b4e88f46a95cb1ac0b79ff2f54e4af68e2b9e4c83738e7888455850889cf"
+    },
+    "app": {
+      "path": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\gologin-ui-automation.exe",
+      "sha256": "6f3e29b35f4925e2174db45bc2dd77672705ffe83fdb39edb3143a3bfc200ce5"
+    },
+    "helper": {
+      "path": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\noi-native\\NoiNativeHost.exe",
+      "sha256": "e99d24b2f0fd6c2606d6bd34c472b503417b9f4b2d027298af40c94f8aed5a0c"
+    },
+    "asar": {
+      "path": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\app.asar",
+      "sha256": "839ca6ae29f799fd15679512f701590cb4411a957353be8e0e293e10635e5637"
+    }
+  },
+  "sourceInventory": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v2\\release\\candidate-fkWzbp\\source-inventory.json",
+  "sourceUnchanged": true,
+  "nativeSourceHash": "331b3ac579b82ff002383223755889c84fcfbe4b7edf515548cdcec8eebd5fe4",
+  "liveAudit": {
+    "appEntries": 122,
+    "browserEntries": 311,
+    "localFixed": true,
+    "checkedBrowserMutationProtected": true,
+    "checkedProgramMutationProtected": true
+  },
+  "stageAudit": {
+    "appEntries": 79,
+    "browserEntries": 311,
+    "localFixed": true,
+    "checkedBrowserMutationProtected": true,
+    "checkedProgramMutationProtected": true
+  },
+  "vaultAudit": {
+    "privateVaultMetadataVerified": true,
+    "originalProvisionArtifactsVerified": true
+  },
+  "packagerReport": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\work\\native-session-activation\\repair-v2\\release\\candidate-fkWzbp\\packager-report.json",
+  "installed": false,
+  "registryChanged": false,
+  "processesRestarted": false,
+  "requiresPhysicalDestinationVerification": true,
+  "privateKeyRead": false,
+  "installationIdentityReused": true
+}

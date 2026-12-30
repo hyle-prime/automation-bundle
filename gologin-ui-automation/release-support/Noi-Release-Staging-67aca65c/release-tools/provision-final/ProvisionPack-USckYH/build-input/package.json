@@ -1,0 +1,5 @@
+{
+  "name": "gologin-ui-automation",
+  "version": "0.2.0",
+  "main": "provision-main.cjs"
+}

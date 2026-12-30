@@ -1,0 +1,623 @@
+{
+  "generated_at_utc": "2026-11-25T09:31:47.891499+00:00",
+  "source_sha256": "d9e3bee53418bbaaafbe70682b87eb1c58d9afa3fd3def0034ed0944096bee18",
+  "source_complete": 47,
+  "source_pending": 0,
+  "database_version": 33,
+  "historical_training_snapshots_verified": 33,
+  "source_unchanged": true,
+  "cohorts": {
+    "ui_request_forecasts": {
+      "baseline": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.5833333333333334,
+        "success_rate": 0.0,
+        "brier": 0.34027777777777785,
+        "log_loss": 0.8754687373539001,
+        "over_60": {
+          "n": 0,
+          "success": 0,
+          "precision": null
+        }
+      },
+      "all20": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.6146440771592799,
+        "success_rate": 0.0,
+        "brier": 0.37778734158698285,
+        "log_loss": 0.9535878968471359,
+        "over_60": {
+          "n": 1,
+          "success": 0,
+          "precision": 0.0
+        }
+      },
+      "sixth_only": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.6066289260310116,
+        "success_rate": 0.0,
+        "brier": 0.36799865389753855,
+        "log_loss": 0.9330019040249022,
+        "over_60": {
+          "n": 1,
+          "success": 0,
+          "precision": 0.0
+        }
+      },
+      "aux_only": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.5921157680683162,
+        "success_rate": 0.0,
+        "brier": 0.3506010827951321,
+        "log_loss": 0.8967718901067607,
+        "over_60": {
+          "n": 0,
+          "success": 0,
+          "precision": null
+        }
+      },
+      "without_aux_1": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.643654586254179,
+        "success_rate": 0.0,
+        "brier": 0.4142912264060384,
+        "log_loss": 1.0318547552003638,
+        "over_60": {
+          "n": 1,
+          "success": 0,
+          "precision": 0.0
+        }
+      },
+      "without_aux_2": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.5799790092418577,
+        "success_rate": 0.0,
+        "brier": 0.3363756511611669,
+        "log_loss": 0.8674505909580047,
+        "over_60": {
+          "n": 0,
+          "success": 0,
+          "precision": null
+        }
+      },
+      "without_aux_3": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.5816983716867361,
+        "success_rate": 0.0,
+        "brier": 0.33837299562300016,
+        "log_loss": 0.871552507849082,
+        "over_60": {
+          "n": 0,
+          "success": 0,
+          "precision": null
+        }
+      },
+      "without_aux_4": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.6423039468866805,
+        "success_rate": 0.0,
+        "brier": 0.4125543601862076,
+        "log_loss": 1.0280716668475975,
+        "over_60": {
+          "n": 1,
+          "success": 0,
+          "precision": 0.0
+        }
+      },
+      "stored_lr_probability": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.6146440771592799,
+        "success_rate": 0.0,
+        "brier": 0.37778734158698285,
+        "log_loss": 0.9535878968471359,
+        "over_60": {
+          "n": 1,
+          "success": 0,
+          "precision": 0.0
+        }
+      },
+      "frozen_reproduction_max_abs_error": 0.0,
+      "frozen_target_selection": {
+        "n": 1,
+        "success": 0,
+        "mean_probability": 0.6146440771592799,
+        "success_rate": 0.0,
+        "brier": 0.37778734158698285,
+        "log_loss": 0.9535878968471359,
+        "over_60": {
+          "n": 1,
+          "success": 0,
+          "precision": 0.0
+        }
+      },
+      "unmatched_count": 1,
+      "models_used": [
+        32
+      ],
+      "paired_differences": {}
+    },
+    "primary_ingestion_forecasts": {
+      "baseline": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5577115879581775,
+        "success_rate": 0.4,
+        "brier": 0.2522144507070879,
+        "log_loss": 0.6975664859590051,
+        "over_60": {
+          "n": 3,
+          "success": 2,
+          "precision": 0.6666666666666666
+        }
+      },
+      "all20": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5437944217048533,
+        "success_rate": 0.4,
+        "brier": 0.2445481113006327,
+        "log_loss": 0.6825489505470178,
+        "over_60": {
+          "n": 6,
+          "success": 3,
+          "precision": 0.5
+        }
+      },
+      "sixth_only": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.556312061558743,
+        "success_rate": 0.4,
+        "brier": 0.24264402345653477,
+        "log_loss": 0.6782906780074904,
+        "over_60": {
+          "n": 4,
+          "success": 2,
+          "precision": 0.5
+        }
+      },
+      "aux_only": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5469624591323153,
+        "success_rate": 0.4,
+        "brier": 0.25446823481712233,
+        "log_loss": 0.7027479499927901,
+        "over_60": {
+          "n": 5,
+          "success": 3,
+          "precision": 0.6
+        }
+      },
+      "without_aux_1": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5389417286643551,
+        "success_rate": 0.4,
+        "brier": 0.2447154810024647,
+        "log_loss": 0.6831719250771768,
+        "over_60": {
+          "n": 5,
+          "success": 2,
+          "precision": 0.4
+        }
+      },
+      "without_aux_2": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.552918668058481,
+        "success_rate": 0.4,
+        "brier": 0.23718962675692914,
+        "log_loss": 0.6675519883722189,
+        "over_60": {
+          "n": 3,
+          "success": 2,
+          "precision": 0.6666666666666666
+        }
+      },
+      "without_aux_3": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5477515451272945,
+        "success_rate": 0.4,
+        "brier": 0.2444646974365353,
+        "log_loss": 0.6822183070239073,
+        "over_60": {
+          "n": 4,
+          "success": 2,
+          "precision": 0.5
+        }
+      },
+      "without_aux_4": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5454320318864767,
+        "success_rate": 0.4,
+        "brier": 0.2493246007162975,
+        "log_loss": 0.6921764429023255,
+        "over_60": {
+          "n": 6,
+          "success": 3,
+          "precision": 0.5
+        }
+      },
+      "stored_lr_probability": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5437944217048533,
+        "success_rate": 0.4,
+        "brier": 0.24454811130063273,
+        "log_loss": 0.6825489505470178,
+        "over_60": {
+          "n": 6,
+          "success": 3,
+          "precision": 0.5
+        }
+      },
+      "frozen_reproduction_max_abs_error": 5.551115123125783e-17,
+      "frozen_target_selection": {
+        "n": 15,
+        "success": 6,
+        "mean_probability": 0.5437944217048533,
+        "success_rate": 0.4,
+        "brier": 0.24454811130063273,
+        "log_loss": 0.6825489505470178,
+        "over_60": {
+          "n": 6,
+          "success": 3,
+          "precision": 0.5
+        }
+      },
+      "unmatched_count": 0,
+      "models_used": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        27,
+        29,
+        32
+      ],
+      "paired_differences": {
+        "baseline": {
+          "mean_brier_difference_from_all20": 0.007666339406455189,
+          "descriptive_paired_95_interval": [
+            -0.013613741705012207,
+            0.028577916616147944
+          ]
+        },
+        "without_aux_1": {
+          "mean_brier_difference_from_all20": 0.0001673697018319394,
+          "descriptive_paired_95_interval": [
+            -0.008332151474855486,
+            0.008921283682225835
+          ]
+        },
+        "without_aux_2": {
+          "mean_brier_difference_from_all20": -0.007358484543703649,
+          "descriptive_paired_95_interval": [
+            -0.024140669215993452,
+            0.00969569913788197
+          ]
+        },
+        "without_aux_3": {
+          "mean_brier_difference_from_all20": -8.34138640974591e-05,
+          "descriptive_paired_95_interval": [
+            -0.009327701345385929,
+            0.00819308014606324
+          ]
+        },
+        "without_aux_4": {
+          "mean_brier_difference_from_all20": 0.004776489415664746,
+          "descriptive_paired_95_interval": [
+            -0.004790484905198726,
+            0.014336960778371753
+          ]
+        }
+      }
+    },
+    "all_ingestion_lr_forecasts": {
+      "baseline": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5739311036636285,
+        "success_rate": 0.44,
+        "brier": 0.2515507093539341,
+        "log_loss": 0.6962165783941586,
+        "over_60": {
+          "n": 8,
+          "success": 5,
+          "precision": 0.625
+        }
+      },
+      "all20": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5555767837625367,
+        "success_rate": 0.44,
+        "brier": 0.24149912123663128,
+        "log_loss": 0.6758801096873134,
+        "over_60": {
+          "n": 8,
+          "success": 5,
+          "precision": 0.625
+        }
+      },
+      "sixth_only": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.579597205936292,
+        "success_rate": 0.44,
+        "brier": 0.25070424460847657,
+        "log_loss": 0.6948211449631281,
+        "over_60": {
+          "n": 9,
+          "success": 4,
+          "precision": 0.4444444444444444
+        }
+      },
+      "aux_only": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.553712071519165,
+        "success_rate": 0.44,
+        "brier": 0.2435315782143721,
+        "log_loss": 0.6801379812446371,
+        "over_60": {
+          "n": 7,
+          "success": 5,
+          "precision": 0.7142857142857143
+        }
+      },
+      "without_aux_1": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5546273667354036,
+        "success_rate": 0.44,
+        "brier": 0.2438790193763028,
+        "log_loss": 0.6808096887616598,
+        "over_60": {
+          "n": 9,
+          "success": 5,
+          "precision": 0.5555555555555556
+        }
+      },
+      "without_aux_2": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5655257280348804,
+        "success_rate": 0.44,
+        "brier": 0.24094415157759708,
+        "log_loss": 0.6750243044674381,
+        "over_60": {
+          "n": 7,
+          "success": 5,
+          "precision": 0.7142857142857143
+        }
+      },
+      "without_aux_3": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5623276959488209,
+        "success_rate": 0.44,
+        "brier": 0.24353998642928673,
+        "log_loss": 0.6798663639524288,
+        "over_60": {
+          "n": 7,
+          "success": 4,
+          "precision": 0.5714285714285714
+        }
+      },
+      "without_aux_4": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5590151228026642,
+        "success_rate": 0.44,
+        "brier": 0.24430366009050553,
+        "log_loss": 0.6813901231532588,
+        "over_60": {
+          "n": 9,
+          "success": 6,
+          "precision": 0.6666666666666666
+        }
+      },
+      "stored_lr_probability": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5555767837625367,
+        "success_rate": 0.44,
+        "brier": 0.24149912123663128,
+        "log_loss": 0.6758801096873134,
+        "over_60": {
+          "n": 8,
+          "success": 5,
+          "precision": 0.625
+        }
+      },
+      "frozen_reproduction_max_abs_error": 1.1102230246251565e-16,
+      "frozen_target_selection": {
+        "n": 25,
+        "success": 11,
+        "mean_probability": 0.5555767837625367,
+        "success_rate": 0.44,
+        "brier": 0.24149912123663128,
+        "log_loss": 0.6758801096873134,
+        "over_60": {
+          "n": 8,
+          "success": 5,
+          "precision": 0.625
+        }
+      },
+      "unmatched_count": 0,
+      "models_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        27,
+        29,
+        32
+      ],
+      "paired_differences": {
+        "baseline": {
+          "mean_brier_difference_from_all20": 0.01005158811730285,
+          "descriptive_paired_95_interval": [
+            -0.006902728904740796,
+            0.027225781805434737
+          ]
+        },
+        "without_aux_1": {
+          "mean_brier_difference_from_all20": 0.0023798981396715487,
+          "descriptive_paired_95_interval": [
+            -0.005656438803093628,
+            0.010338713342890596
+          ]
+        },
+        "without_aux_2": {
+          "mean_brier_difference_from_all20": -0.0005549696590341929,
+          "descriptive_paired_95_interval": [
+            -0.013134996144179652,
+            0.01196957252003576
+          ]
+        },
+        "without_aux_3": {
+          "mean_brier_difference_from_all20": 0.002040865192655496,
+          "descriptive_paired_95_interval": [
+            -0.004434502358719143,
+            0.008176636530670032
+          ]
+        },
+        "without_aux_4": {
+          "mean_brier_difference_from_all20": 0.0028045388538742704,
+          "descriptive_paired_95_interval": [
+            -0.00563442007817653,
+            0.011060314990081553
+          ]
+        }
+      }
+    }
+  },
+  "latest_feature_coefficients": [
+    {
+      "name": "sixth_0",
+      "coefficient": 0.22276323591595973
+    },
+    {
+      "name": "sixth_1",
+      "coefficient": -0.16642138197361012
+    },
+    {
+      "name": "sixth_2",
+      "coefficient": 0.04650918055906695
+    },
+    {
+      "name": "sixth_3",
+      "coefficient": 0.07550666891727426
+    },
+    {
+      "name": "sixth_4",
+      "coefficient": 0.07519765157234506
+    },
+    {
+      "name": "sixth_5",
+      "coefficient": -0.06417440670178119
+    },
+    {
+      "name": "sixth_6",
+      "coefficient": -0.10138854252838052
+    },
+    {
+      "name": "sixth_7",
+      "coefficient": -0.004119392573609844
+    },
+    {
+      "name": "sixth_8",
+      "coefficient": -0.0580050162066324
+    },
+    {
+      "name": "sixth_9",
+      "coefficient": -0.04463907993418383
+    },
+    {
+      "name": "sixth_a",
+      "coefficient": -0.014862159316977945
+    },
+    {
+      "name": "sixth_b",
+      "coefficient": -0.006165804671036748
+    },
+    {
+      "name": "sixth_c",
+      "coefficient": -0.0021748107718141496
+    },
+    {
+      "name": "sixth_d",
+      "coefficient": -0.0548655518060805
+    },
+    {
+      "name": "sixth_e",
+      "coefficient": -0.09746666144681963
+    },
+    {
+      "name": "sixth_f",
+      "coefficient": 0.19430609506580057
+    },
+    {
+      "name": "first_is_digit",
+      "coefficient": 0.20382408018293727
+    },
+    {
+      "name": "first8_digits_6to7",
+      "coefficient": 0.21690678057371754
+    },
+    {
+      "name": "last_in_9cef",
+      "coefficient": 0.16720237000318852
+    },
+    {
+      "name": "max_run_5to7",
+      "coefficient": 0.22980872243814668
+    }
+  ],
+  "feature_definitions": {
+    "sixth": "16 indicator variables for sixth hex character",
+    "aux_1": "first character is a digit",
+    "aux_2": "first eight characters contain six or seven digits",
+    "aux_3": "last character is one of 9,c,e,f",
+    "aux_4": "longest digit run contains five to seven characters"
+  },
+  "method": "Reconstruct each actual saved model's active training rows and labels available at that version using ingestion times, label revisions and membership events. Assert original model training count and data hash. Fit each fixed ablation only on that preceding training snapshot. Keep test IDs disjoint and score against latest historical labels, including excluded IDs.",
+  "limitations": [
+    "Ablations were selected and examined after outcomes. Lower loss here does not establish future superiority.",
+    "UI forecasts establish absence of finalized labels in the source file at query time, not actual payment timing or selection action.",
+    "Current-label rescoring retains immutable probabilities but cannot remove effects of temporary labels used by historical models.",
+    "High-score-selected trials and very small cohorts limit inference and threshold claims.",
+    "Paired bootstrap intervals are descriptive and assume independent exchangeable observations, despite correlated training snapshots and user-selected trials.",
+    "Only reports are written. Source, database and production model are read-only."
+  ]
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "hive": "HKCU",
+    "key": "Software/Google/Chrome/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Google/Chrome/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Google/Chrome/NativeMessagingHosts/com.local.document_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Documents\\ChatGPT\\VER STUDENT\\transcript_tool\\native_host\\com.local.document_bridge.json",
+    "exists": false
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Google/Chrome/NativeMessagingHosts/com.local.student_queue_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\gologin-student-workspace-v1.0.0\\native-queue-host\\com.local.student_queue_bridge.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Google/Chrome/NativeMessagingHosts/com.noi.orbita_session",
+    "manifest": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\noi-native\\com.noi.orbita_session.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Google/Chrome/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Chromium/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Chromium/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Chromium/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/BraveSoftware/Brave-Browser/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/BraveSoftware/Brave-Browser/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/BraveSoftware/Brave-Browser/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Microsoft/Edge/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Microsoft/Edge/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Microsoft/Edge/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Orbita-Browser/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Orbita-Browser/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Orbita-Browser/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Orbita/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Orbita/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/Orbita/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/GoLogin/Orbita-Browser/NativeMessagingHosts/com.gla_chatgpt_login_bridge",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/GoLogin/Orbita-Browser/NativeMessagingHosts/com.gla_chatgpt_login_bridge_autocreate",
+    "manifest": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\chatgpt-login-helper\\native-host\\gla_chatgpt_native_relay_autocreate.json",
+    "exists": true
+  },
+  {
+    "hive": "HKCU",
+    "key": "Software/GoLogin/Orbita-Browser/NativeMessagingHosts/com.stripe_autofill_new_site.data_import",
+    "manifest": "C:\\New_folder\\Code\\python\\Uzebekistan\\stripe_autofill_native_host.json",
+    "exists": true
+  }
+]

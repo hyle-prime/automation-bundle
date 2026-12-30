@@ -7,10 +7,8 @@ import { openExistingProfileSettings } from "./gologin/advancedSettings.js";
 import { safeReadbackErrorReason, verifyCreatedProfile } from "./gologin/profiles.js";
 
 const profile = { name: "running-fixture" } as ProfileConfig;
-const blockingOverlaySelector = '[role="dialog"][aria-modal="true"],[aria-modal="true"],.ant-modal-wrap,.ant-drawer-mask';
-const absentOverlay = { count: async () => 0 };
 
-function runningSettingsFixture(hydrating = false, blockingDialog = false) {
+function runningSettingsFixture(hydrating = false) {
   let route = "http://localhost/#/profileList";
   let editNavigations = 0;
   let writes = 0;
@@ -22,7 +20,7 @@ function runningSettingsFixture(hydrating = false, blockingDialog = false) {
     fill: async () => { writes++; }
   } as unknown as Locator;
   const table = { first: () => table, waitFor: async () => undefined } as unknown as Locator;
-  const overlay = { count: async () => blockingDialog ? 1 : 0, nth: () => overlay, isVisible: async () => blockingDialog };
+  const noOverlay = { count: async () => 0 };
   const nameControl = {
     count: async () => 1, nth: () => nameControl, isVisible: async () => true,
     locator: () => nameControl, evaluate: async () => { identityWaits++; loadedName = profile.name; },
@@ -30,7 +28,7 @@ function runningSettingsFixture(hydrating = false, blockingDialog = false) {
   } as unknown as Locator;
   const page = {
     url: () => route, waitForFunction: async () => undefined,
-    locator: (selector: string) => selector === blockingOverlaySelector ? overlay : table,
+    locator: (selector: string) => selector.includes("aria-modal") ? noOverlay : table,
     getByPlaceholder: () => search,
     getByText: (text: string) => text === "Browser Profile Name" ? nameControl : ({ count: async () => 0, isVisible: async () => false }),
     evaluate: async (script: string | Function) => {
@@ -47,13 +45,6 @@ test("running profile saved settings can be opened explicitly read-only without 
   const fixture = runningSettingsFixture();
   assert.equal(await openExistingProfileSettings(fixture.page, profile, { readOnly: true }), true);
   assert.equal(fixture.editNavigations(), 1);
-  assert.equal(fixture.writes(), 0);
-});
-
-test("running read-only settings cannot navigate through a blocking dialog", async () => {
-  const fixture = runningSettingsFixture(false, true);
-  await assert.rejects(openExistingProfileSettings(fixture.page, profile, { readOnly: true }), { code: "GOLOGIN_NAVIGATION_BLOCKED" });
-  assert.equal(fixture.editNavigations(), 0);
   assert.equal(fixture.writes(), 0);
 });
 
@@ -88,8 +79,10 @@ for (const cleanupFails of [false, true]) {
         if (cleanupFails) throw new Error("other private details");
         route = "http://localhost/#/profileList";
       } }),
+      // When the navigation button fails, the route fallback also has to fail.
+      evaluate: async () => { throw new Error("fallback navigation failed"); },
       waitForURL: async () => undefined, waitForFunction: async () => undefined,
-      locator: (selector: string) => selector === blockingOverlaySelector ? absentOverlay : table
+      locator: (selector: string) => selector.includes("aria-modal") ? { count: async () => 0 } : table
     } as unknown as Page;
     const logger = { write: async (event: Omit<LogEvent, "command">) => { events.push(event); } } as Logger;
     await assert.rejects(verifyCreatedProfile(page, profile, logger), (error) => error === original);

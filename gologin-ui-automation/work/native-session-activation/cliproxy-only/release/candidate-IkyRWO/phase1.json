@@ -1,0 +1,11 @@
+{
+  "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEX8YvTNGQ7Mgh4WGkYtgk2jSzn9kwKdU3lm3Ovt5BGs_ALZQ3MualWnTAgQCMbvE_SG-EZnyeJABN5KFqMDHQ8g",
+  "releaseId": "prod-noi-vault-01-portable-20261229T100856Z",
+  "extensionId": "oelcilnmihgpeihnmngcabdaolmcfdpj",
+  "fixedPaths": {
+    "browserPath": "C:\\Users\\HuyHaySuy\\.gologin\\browser\\orbita-browser-156\\chrome.exe",
+    "appPath": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\gologin-ui-automation.exe",
+    "helperPath": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\noi-native\\NoiNativeHost.exe",
+    "asarPath": "C:\\Users\\HuyHaySuy\\Noi-Desktop-Verified-02\\resources\\app.asar"
+  }
+}

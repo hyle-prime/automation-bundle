@@ -389,3 +389,85 @@ test("registration uses its explicit browser provider as the active provider", a
   assert.equal(dispatchedProvider, "gpm");
   assert.equal(useAppStore.getState().activeBrowserProvider, "gpm");
 });
+
+test("committed settings survive failure of the follow-up status read", async t => {
+  const { useAppStore } = await import("./appStore.js");
+  const initial = useAppStore.getState();
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+  t.after(() => {
+    useAppStore.setState(initial, true);
+    if (descriptor) Object.defineProperty(globalThis, "window", descriptor);
+    else Reflect.deleteProperty(globalThis, "window");
+  });
+  const saved = { ...initial.settings, logFolder: "saved-folder" };
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { gologin: {
+    saveSettings: async () => saved,
+    getAutoArrangeStatus: async () => { throw Error("offline"); }
+  } } });
+  await initial.saveSettings(saved);
+  assert.equal(useAppStore.getState().settings, saved);
+  assert.match(useAppStore.getState().error ?? "", /Settings saved/);
+});
+
+for (const concurrent of [false, true]) {
+  test("failed toggle reads back committed preference without replacing a newer save, concurrent=" + concurrent, async t => {
+    const { useAppStore } = await import("./appStore.js");
+    const initial = useAppStore.getState();
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+    t.after(() => {
+      useAppStore.setState(initial, true);
+      if (descriptor) Object.defineProperty(globalThis, "window", descriptor);
+      else Reflect.deleteProperty(globalThis, "window");
+    });
+    const before = { ...initial.settings, autoArrangeEnabled: false };
+    const committed = { ...before, autoArrangeEnabled: true };
+    const newer = { ...before, logFolder: "newer" };
+    useAppStore.setState({ settings: before, autoArrangeUpdating: false });
+    let release!: () => void, entered!: () => void;
+    const waiting = new Promise<void>(r => { entered = r; });
+    const barrier = new Promise<void>(r => { release = r; });
+    let reads = 0;
+    Object.defineProperty(globalThis, "window", { configurable: true, value: { gologin: {
+      setAutoArrangeEnabled: async () => { throw Error("publish"); },
+      getSettings: async () => committed,
+      saveSettings: async () => newer,
+      getAutoArrangeStatus: async () => {
+        const first = ++reads === 1;
+        if (first) { entered(); await barrier; }
+        return { ...initial.autoArrangeStatus, enabled: first };
+      }
+    } } });
+    const pending = initial.setAutoArrangeEnabled(true);
+    await waiting;
+    if (concurrent) await initial.saveSettings(newer);
+    release();
+    await pending;
+    const state = useAppStore.getState();
+    assert.equal(state.autoArrangeUpdating, false);
+    assert.equal(state.autoArrangeStatus.enabled, !concurrent);
+    assert.deepEqual(state.settings, concurrent ? newer : committed);
+    if (concurrent) assert.equal(state.error, undefined);
+  });
+}
+
+test("failed settings publication refreshes persisted values without claiming success", async t => {
+  const { useAppStore } = await import("./appStore.js");
+  const initial = useAppStore.getState();
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+  t.after(() => {
+    useAppStore.setState(initial, true);
+    if (descriptor) Object.defineProperty(globalThis, "window", descriptor);
+    else Reflect.deleteProperty(globalThis, "window");
+  });
+  const saved = { ...initial.settings, logFolder: "persisted-after-failure", autoArrangeEnabled: true };
+  const status = { ...initial.autoArrangeStatus, enabled: false };
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { gologin: {
+    saveSettings: async () => { throw Error("publish failed"); },
+    getSettings: async () => saved,
+    getAutoArrangeStatus: async () => status
+  } } });
+  await assert.rejects(initial.saveSettings(saved), /publish failed/);
+  assert.deepEqual(useAppStore.getState().settings, saved);
+  assert.deepEqual(useAppStore.getState().autoArrangeStatus, status);
+  assert.match(useAppStore.getState().error ?? "", /publish failed/);
+});

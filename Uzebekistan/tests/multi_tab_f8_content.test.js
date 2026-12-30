@@ -42,6 +42,11 @@ test('exact ready Thai subscription button is observable without clicking', () =
   const state = inspect(page);
   assert.equal(state.subscribeReady, true);
   assert.equal(state.offerUnavailable, false);
+  assert.equal(state.finalActionDispatched, false);
+  assert.equal(state.stopReason, '');
+  assert.equal(typeof state.bootId, 'string');
+  assert.ok(state.bootId.length > 0);
+  assert.equal(inspect(page).bootId, state.bootId, 'document identity remains stable until reload');
   assert.equal(clicks, 0);
 });
 test('busy, disabled, wrong-label and ambiguous subscription controls are not ready', () => {

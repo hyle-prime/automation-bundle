@@ -1,3 +1,4 @@
+import { countVerifiedGpmProfiles } from "../chatGptStatus.js";
 import { Circle } from "@phosphor-icons/react/Circle";
 import { Stop } from "@phosphor-icons/react/Stop";
 import { Warning } from "@phosphor-icons/react/Warning";
@@ -25,14 +26,8 @@ export function TopBar() {
     : page === "results"
       ? activeBrowserProvider ?? browserProvider
       : "gologin";
-  const helperVerifiedProfiles = new Set(logs.flatMap((log) => {
-    const details = log.details && typeof log.details === "object" ? log.details as Record<string, unknown> : {};
-    return details.provider === "gpm"
-      && typeof details.profileId === "string"
-      && typeof details.helperVersion === "string"
-      ? [details.profileId]
-      : [];
-  })).size;
+  const helperVerifiedProfiles = countVerifiedGpmProfiles(logs,
+    settings.gpm.apiVersion === "v3" ? `legacy-v3:${settings.gpm.instanceId}` : settings.gpm.instanceId);
   const scopedHelperVerifiedProfiles = page === "create" || page === "results" ? helperVerifiedProfiles : 0;
 
   return (
@@ -44,7 +39,7 @@ export function TopBar() {
               <Circle size={8} weight="fill" />
               {gpmConnection ? `${gpmConnection.sender || "GPM"} API ready` : "GPM API unchecked"}
             </Chip>
-            <Chip tone={gpmConnection?.helper.installed && gpmConnection.helper.active ? "accent" : "warning"}>
+            <Chip tone={scopedHelperVerifiedProfiles > 0 ? "accent" : "warning"}>
               {scopedHelperVerifiedProfiles > 0
                 ? `Helper verified · ${scopedHelperVerifiedProfiles} profile${scopedHelperVerifiedProfiles === 1 ? "" : "s"}`
                 : "Helper runtime unverified"}

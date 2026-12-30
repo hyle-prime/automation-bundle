@@ -1,0 +1,9 @@
+{
+  "name": "com.local.student_queue_bridge",
+  "description": "Local Student Queue Bridge",
+  "path": "C:\\Users\\HuyHaySuy\\Downloads\\gologin-ui-automation\\extensions\\gologin-student-workspace-v1.0.0\\native-queue-host\\launch-queue-host.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://lobomkiobipjkcmlmnafkdlpmidlhmmk/"
+  ]
+}

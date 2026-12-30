@@ -163,6 +163,11 @@ function createHarness(options = {}) {
     scripting: {
       async executeScript(details) {
         calls.scriptExecutions.push(details);
+        if (details.func?.name === 'readChatgptRegionFromDocument') {
+          assert.equal(details.world, 'MAIN');
+          calls.events.push('geo');
+          return [{ frameId: 0, result: { state: 'ready', country: 'TH', region: 'Bangkok', region_code: '10' } }];
+        }
         if (details.func && details.func.name === 'readChatGptAccountEmailFromDocument') {
           return options.scriptHandler
             ? options.scriptHandler(details, state, calls)
@@ -203,6 +208,9 @@ function createHarness(options = {}) {
     chrome,
     console,
     URL,
+    crypto: require('node:crypto').webcrypto,
+    AbortController,
+    async fetch() { throw new Error('External geolocation must not be called'); },
     __SAF_ENABLE_TEST_HOOKS__: true,
     setTimeout(callback, delay, ...args) {
       const timer = setTimeout(callback, delay, ...args);
@@ -211,6 +219,9 @@ function createHarness(options = {}) {
     },
     clearTimeout
   });
+  if (options.withThaiClient) {
+    vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'thai-address-client.js'), 'utf8'), context);
+  }
   vm.runInContext(fs.readFileSync(BACKGROUND_PATH, 'utf8'), context, {
     filename: BACKGROUND_PATH
   });
@@ -245,6 +256,26 @@ function getStatusTexts(calls, type) {
 }
 
 function successfulNativeResponse(message) {
+  if (message.action === 'consumeThaiAddress') {
+    return {
+      ok: true, requestId: message.requestId, profileKey: message.profileKey,
+      requestedCountry: message.country, requestedCountryCode: message.countryCode,
+      requestedRegion: message.region, selectionMode: message.selectionMode,
+      country: 'Thailand', countryCode: 'TH', region: 'Bangkok',
+      provinceCode: '10', provinceTh: 'กรุงเทพมหานคร', recordId: 'fixture-' + message.requestId,
+      billingText: 'Test User\nกรุงเทพมหานคร\nDistrict\nRoad\nUnit\n10100',
+      resolvedMode: 'matched', remainingEntries: 1
+    };
+  }
+  if (message.action === 'appendSuccessfulPaymentCard') {
+    return {
+      schemaVersion: 1,
+      ok: true,
+      code: 'successful_card_saved',
+      requestId: message.requestId,
+      attempts: 1
+    };
+  }
   if (message.action === 'appendSuccessCard') {
     return {
       schemaVersion: 1,
@@ -450,19 +481,8 @@ async function testLegacyF8RuntimeMessageStartsAutofillWithPlusAllowance() {
   );
 
   const harness = createHarness({
-    nativeHandler(message) {
-      if (message.action === 'consumeUzbekistan') {
-        return {
-          ok: true,
-          country: 'Thailand',
-          countryValue: 'Thailand',
-          billingText: 'Test User\nBangkok\nBangkok\n1 Test Road\nUnit 2\n10100',
-          remainingLines: 10,
-          remainingEntries: 1
-        };
-      }
-      return successfulNativeResponse(message);
-    }
+    withThaiClient: true,
+    nativeHandler: successfulNativeResponse
   });
 
   const response = await new Promise((resolve) => {
@@ -631,15 +651,9 @@ async function testOaicsF9WaitsForPendingF8BeforeLocalSave() {
 async function testOaicsF8RuntimeSavesBeforeAutofill() {
   const id = 'd'.repeat(32);
   const harness = createHarness({
+    withThaiClient: true,
     nativeHandler(message) {
       if (message.action === 'saveOaicsLink') return { ok: true, code: 'saved', identifier: id };
-      if (message.action === 'consumeUzbekistan') {
-        return {
-          ok: true, country: 'Thailand', countryValue: 'Thailand',
-          billingText: 'Test User\nBangkok\nBangkok\n1 Test Road\nUnit 2\n10100',
-          remainingLines: 10, remainingEntries: 1
-        };
-      }
       return successfulNativeResponse(message);
     }
   });
@@ -651,7 +665,8 @@ async function testOaicsF8RuntimeSavesBeforeAutofill() {
     }, { tab: { id: 11, url } }, resolve);
   });
   assert.equal(response.ok, true);
-  assert.ok(harness.calls.events.indexOf('native:saveOaicsLink') < harness.calls.events.indexOf('native:consumeUzbekistan'));
+  assert.ok(harness.calls.events.indexOf('geo') > harness.calls.events.indexOf('native:saveOaicsLink'));
+  assert.ok(harness.calls.events.indexOf('native:consumeThaiAddress') > harness.calls.events.indexOf('geo'));
   assert.equal(harness.chrome.storage.session.data._safOaicsLinkTab_11.identifier, id);
 }
 
@@ -866,6 +881,50 @@ async function testSuccessfulWorkflowReportsEveryCompletedStepOnce() {
     .filter(({ message }) => message.type === 'done')
     .map(({ message }) => message.text);
   assert.deepEqual(toastDoneTexts, doneTexts);
+}
+
+async function testPaymentSuccessPersistsExactAttemptCardWithoutCvc() {
+  const attemptId = '12345678-1234-4234-9234-123456789012';
+  const sessionId = 'multi-f8-fixture-session';
+  const key = '_safLastSuccessfulPaymentCard';
+  const harness = createHarness({
+    nativeHandler: successfulNativeResponse,
+    localData: { [key]: { schemaVersion: 1, sessionId, attemptId,
+      cardNumber: VALID_PROGRESS.cardNumber, expiry: VALID_PROGRESS.expiry,
+      routeLength: VALID_PROGRESS.routeLength, routePrefix: VALID_PROGRESS.routePrefix,
+      recordedAt: Date.now() } }
+  });
+  const originalPreview = structuredClone(harness.chrome.storage.local.data[key]);
+  const result = await harness.api.persistSuccessfulPaymentCard({ sessionIds: { '11': sessionId } }, { id: 11 });
+  assert.equal(result.ok, true);
+  const recorded = harness.calls.native.find(call => call.message.action === 'appendAttemptResult');
+  assert.equal(recorded.message.requestId, 'f9-success-url-' + attemptId);
+  assert.equal(recorded.message.attemptId, attemptId);
+  assert.equal(recorded.message.outcome, 'success');
+  const saved = harness.calls.native.find(call => call.message.action === 'appendSuccessfulPaymentCard');
+  assert.equal(saved.message.requestId, 'f9-successful-card-' + attemptId);
+  assert.equal(saved.message.attemptId, attemptId);
+  assert.equal(saved.message.cardNumber.replace(/\D/g, ''), VALID_PROGRESS.cardNumber.replace(/\D/g, ''));
+  assert.equal(Object.hasOwn(saved.message, 'cvc'), false);
+  assert.deepEqual(harness.chrome.storage.local.data[key], originalPreview);
+}
+
+async function testPaymentSuccessRecoversFromInFlightProgressAfterRedirect() {
+  const attemptId = '12345678-1234-4234-9234-123456789013';
+  const sessionId = 'multi-f8-redirect-session';
+  const harness = createHarness({
+    nativeHandler: successfulNativeResponse,
+    localData: { _autoFillProgress: { schemaVersion: 1, sessionId, attemptId,
+      cardNumber: VALID_PROGRESS.cardNumber, expiry: VALID_PROGRESS.expiry,
+      routeLength: VALID_PROGRESS.routeLength, routePrefix: VALID_PROGRESS.routePrefix,
+      updatedAt: Date.now() } }
+  });
+  const originalPreview = structuredClone(harness.chrome.storage.local.data['_autoFillProgress']);
+  const result = await harness.api.persistSuccessfulPaymentCard({ sessionIds: { '11': sessionId } }, { id: 11 });
+  assert.equal(result.ok, true);
+  assert.deepEqual(harness.calls.native.map(call => call.message.action),
+    ['appendAttemptResult', 'appendSuccessfulPaymentCard']);
+  assert.deepEqual(harness.chrome.storage.local.data['_autoFillProgress'], originalPreview);
 }
 
 async function testPersistentGuardAndStaleRecovery() {
@@ -1160,6 +1219,58 @@ async function testF9AcceptsNoRouteButRejectsIncompleteOrInvalidRoute() {
   }
 }
 
+async function testAutoCreateBindingAndSuccessUseExactProfileAndJob() {
+  const profileId = 'a'.repeat(24), jobId = 'fixture-job-0001';
+  const harness = createHarness({ nativeHandler(message) {
+    return { schemaVersion: 1, ok: true, requestId: message.requestId,
+      code: message.action === 'persistAutoCreateAccountBinding' ? 'account_binding_saved' : 'success_account_saved',
+      profileId: message.profileId, jobId: message.jobId };
+  } });
+  await wait();
+  const request = { profileId, jobId, email: 'winner@example.test' };
+  assert.equal((await harness.api.bindAutoCreateAccount(request, { id: 'untrusted-extension' })).ok, false);
+  assert.equal(harness.calls.native.length, 0);
+  assert.equal((await harness.api.bindAutoCreateAccount(request,
+    { id: 'mkgohmbhiedjbkcaakpmfkpoffonapeb' })).ok, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(harness.chrome.storage.local.data._safAutoCreateBindingV1)), { profileId, jobId });
+  assert.equal(JSON.stringify(harness.chrome.storage.local.data._safAutoCreateBindingV1).includes(request.email), false);
+  const wrongProfile = { ...request, profileId: 'b'.repeat(24), jobId: 'fixture-job-0002' };
+  assert.equal((await harness.api.bindAutoCreateAccount(wrongProfile,
+    { id: 'mkgohmbhiedjbkcaakpmfkpoffonapeb' })).code, 'account_profile_conflict');
+  assert.equal((await harness.api.recordAutoCreateSuccess()).ok, true);
+  const saved = harness.calls.native.find(call => call.message.action === 'appendAutoCreateSuccessAccount').message;
+  assert.equal(saved.profileId, profileId);
+  assert.equal(saved.jobId, jobId);
+  assert.equal(Object.hasOwn(saved, 'email'), false);
+  assert.deepEqual(JSON.parse(JSON.stringify(harness.chrome.storage.local.data._safAutoCreateSuccessOutboxV1)), {});
+  for (const url of ['http://chatgpt.com/payments/success', 'https://chatgpt.com.evil.test/payments/success',
+    'https://chatgpt.com/payments/successful']) assert.equal(harness.api.isAutoCreateSuccessUrl(url), false);
+  assert.equal(harness.api.isAutoCreateSuccessUrl('https://chatgpt.com/payments/success?x=1'), true);
+}
+
+async function testAutoCreateSuccessOutboxSurvivesWorkerRestartAndLostAcknowledgement() {
+  const binding = { profileId: 'a'.repeat(24), jobId: 'fixture-job-0001' };
+  let calls = 0;
+  const first = createHarness({ localData: { _safAutoCreateBindingV1: binding }, nativeHandler(message) {
+    calls++;
+    return { schemaVersion: 1, ok: false, code: 'local_write_io_failed', requestId: message.requestId };
+  } });
+  await wait();
+  const result = await first.api.recordAutoCreateSuccess();
+  assert.equal(result.ok, false);
+  const outbox = first.chrome.storage.local.data._safAutoCreateSuccessOutboxV1;
+  assert.equal(Object.keys(outbox).length, 1);
+  assert.equal(JSON.stringify(outbox).includes('@'), false);
+  const second = createHarness({ localData: first.chrome.storage.local.data, nativeHandler(message) {
+    calls++;
+    return { schemaVersion: 1, ok: true, code: 'success_account_already_saved', requestId: message.requestId,
+      profileId: message.profileId, jobId: message.jobId };
+  } });
+  await second.api.retryAutoCreateSuccessOutbox();
+  assert.deepEqual(JSON.parse(JSON.stringify(second.chrome.storage.local.data._safAutoCreateSuccessOutboxV1)), {});
+  assert.ok(calls >= 2);
+}
+
 async function main() {
   const tests = [
     testEmailNormalization,
@@ -1180,13 +1291,17 @@ async function main() {
     testWorkflowGuardAndRelease,
     testCapturedPopupTabDoesNotDrift,
     testSuccessfulWorkflowReportsEveryCompletedStepOnce,
+    testPaymentSuccessPersistsExactAttemptCardWithoutCvc,
+    testPaymentSuccessRecoversFromInFlightProgressAfterRedirect,
     testPersistentGuardAndStaleRecovery,
     testSaveFailureStopsCriticalPath,
     testEmailTimeoutReleasesWorkflow,
     testAttemptEventNativeBridgeOmitsCvcAndPreservesRoute,
     testImportedCardStoragePreservesAssignedRoute,
     testAuditLifecycleNativeBridgeAndF9Uuid,
-    testF9AcceptsNoRouteButRejectsIncompleteOrInvalidRoute
+    testF9AcceptsNoRouteButRejectsIncompleteOrInvalidRoute,
+    testAutoCreateBindingAndSuccessUseExactProfileAndJob,
+    testAutoCreateSuccessOutboxSurvivesWorkerRestartAndLostAcknowledgement
   ];
   for (const test of tests) {
     await test();
@@ -1194,7 +1309,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+module.exports = { createHarness };
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

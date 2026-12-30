@@ -54,7 +54,11 @@ function loadFixture(options = {}) {
   const chrome = {
     runtime: { id: 'fixture-extension' },
     debugger: { attach: forbiddenDebugger, sendCommand: forbiddenDebugger, detach: forbiddenDebugger },
-    storage: { session: { async get(key) { return { [key]: stored[key] }; } } },
+    storage: { session: {
+      async get(key) { return { [key]: stored[key] }; },
+      async set(values) { Object.assign(stored, values); },
+      async remove(key) { delete stored[key]; }
+    } },
     scripting: {
       async executeScript(details) {
         injections += 1;

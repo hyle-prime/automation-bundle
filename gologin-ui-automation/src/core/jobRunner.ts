@@ -162,17 +162,24 @@ export class JobRunner {
           errorCategory: error ? "operation_error" : undefined,
           errorMessage: error
         }
-      }).catch((logError) => {
-        console.error(`Failed to write terminal job record: ${logError instanceof Error ? logError.message : String(logError)}`);
+      }).catch(() => {
+        console.error(`Failed to write terminal job record for job ${jobId}.`);
       });
     };
 
+    let logOpened = false;
+    let completedDispatch: { data: unknown } | undefined;
     try {
       await logger.write({ action: "job:log-start", status: "started",
         message: "Job log file opened", details: { logPath: logger.logPath } });
+      logOpened = true;
       const data = await this.coordinator.runExclusive(
         `${request.command}:${jobId}`,
-        () => this.dispatch(request, logger, controller.signal),
+        async () => {
+          const data = await this.dispatch(request, logger, controller.signal);
+          completedDispatch = { data };
+          return data;
+        },
         { signal: controller.signal }
       );
       const status: TerminalJobStatus = controller.signal.aborted ? "stopped" : jobStatusFromData(data);
@@ -191,14 +198,18 @@ export class JobRunner {
       return result;
     } catch (error) {
       const stopped = controller.signal.aborted;
+      // Cancellation wins the coordinator race. Keep side effects already reported
+      // in this turn without ever waiting on an unresponsive adapter.
+      if (stopped && !completedDispatch) await new Promise<void>(resolve => setImmediate(resolve));
       const result: JobResult = {
         jobId,
         command: request.command,
         status: stopped ? "stopped" : "failed",
+        ...(stopped && completedDispatch ? { data: completedDispatch.data } : {}),
         startedAt,
         finishedAt: new Date().toISOString(),
         logPath: logger.logPath,
-        error: error instanceof Error ? error.message : String(error)
+        error: logOpened ? logger.publicError(error) : "Could not open the job log."
       };
       await writeTerminalRecord(result.status, undefined, result.error);
       this.emit({ type: "result", jobId, result });
